@@ -41,7 +41,7 @@ Edit [data/resources.json](data/resources.json), using an existing entry as a te
 
 | Fields | Requirements |
 | --- | --- |
-| `summary` | One sentence for the README in Chinese and English |
+| `summary` | Concise Chinese and English README descriptions of the target, core mechanism and distinctive findings |
 | `target`, `state`, `update`, `finding`, `limitation` | Bilingual annotations covering the Infra target, retained state, feedback loop, evidence and limits |
 | `category`, `secondary_categories` | Choose the primary category by the work's core objective and contributions. Explain other demonstrated targets in `category_note` |
 | `mechanisms`, `reuse` | Use the existing labels and source-supported reuse scope |
