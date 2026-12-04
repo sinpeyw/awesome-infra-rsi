@@ -1,4 +1,4 @@
-<h1 align="center">AI 基础设施 RSI 论文、项目与评测汇总</h1>
+<h1 align="center">RSI for Infra：精选论文、项目与评测</h1>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2563eb?style=flat-square" alt="License: MIT"></a>

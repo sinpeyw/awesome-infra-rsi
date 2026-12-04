@@ -1,4 +1,4 @@
-<h1 align="center">Infra RSI: Papers, Projects &amp; Benchmarks</h1>
+<h1 align="center">RSI for Infra: Awesome Papers, Projects &amp; Benchmarks</h1>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2563eb?style=flat-square" alt="License: MIT"></a>
