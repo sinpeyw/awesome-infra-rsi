@@ -269,7 +269,6 @@ def updated_label(catalog, lang):
 
 
 def resource_entry(item, lang):
-    detail = "docs/catalog.md" if lang == "zh" else "docs/catalog.en.md"
     title = item["title"]
     # Expose common method names when the original title does not contain one.
     short_name = item["name"].partition(" · ")[0]
@@ -284,7 +283,6 @@ def resource_entry(item, lang):
         publication = item["publication"] + " · " + item["date"]
     links = [f'[[{wording(LINKS, key, lang)}]({item["links"][key]})]'
              for key in ("paper", "code", "blog", "docs", "project", "artifact") if key in item["links"]]
-    links.append(f'[[{"详注" if lang == "zh" else "Notes"}]({detail}#{item["id"]})]')
     tags = [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
     if item["role"] == "optimizer-training":
         tags.append(f'`{wording(ROLES, item["role"], lang)}`')
