@@ -39,7 +39,7 @@ MECHANISM_NOTES = {
     ),
     "search": (
         "保留候选实现、谱系或搜索树，由实测反馈驱动后续选择、变异、组合或分支扩展。任务内程序进化不单独证明优化器能力递归增长。",
-        "Retain candidate implementations, lineage or search trees; measured feedback guides later selection, mutation, combination or branching. Task-local program evolution alone does not establish recursive improvement of the optimizer.",
+        "Retain candidate implementations, lineage or search trees. Measured feedback guides later selection, mutation, combination or branching. Task-local program evolution alone does not establish recursive improvement of the optimizer.",
     ),
     "model-guidance": (
         "以实测反馈修正性能、内存或行动后果的预测及搜索优先级，再指导后续决策。世界模型和成本模型是具体实现，不是 Infra 主分类。",
@@ -55,7 +55,7 @@ MECHANISM_NOTES = {
     ),
     "evaluation": (
         "闭环支撑：正确性与质量约束、可信测量、独立复验及晋升或回退。用于有实质评测贡献的方法与专门评测资源，不表示评测器自身会进化。",
-        "Loop support: correctness and quality constraints, trusted measurement, independent verification, promotion or rollback. Used for substantive evaluation contributions and dedicated evaluation resources; it does not imply an evolving evaluator.",
+        "Loop support: correctness and quality constraints, trusted measurement, independent verification, promotion or rollback. Used for substantive evaluation contributions and dedicated evaluation resources. It does not imply an evolving evaluator.",
     ),
 }
 ROLES = {
@@ -81,7 +81,7 @@ LINKS = {
 CODE = {
     "public": ("公开仓库", "Public repository"),
     "not-linked": ("未确认官方实现入口", "Official implementation link not confirmed"),
-    "artifacts": ("公开项目页或产物；未确认完整实现", "Public project page or artifacts; full implementation not confirmed"),
+    "artifacts": ("公开项目页或产物，完整实现未确认", "Public project page or artifacts. Full implementation not confirmed"),
 }
 REQUIRED = {
     "id", "name", "title", "kind", "date", "category", "role", "hardware", "mechanisms",
@@ -245,7 +245,7 @@ def category_names(catalog, item, lang):
     primary = names[item["category"]]
     if item.get("secondary_categories"):
         secondary = " / ".join(names[key] for key in item["secondary_categories"])
-        primary += ("；兼及：" if lang == "zh" else "; also: ") + secondary
+        primary += ("（兼及：" if lang == "zh" else " (also: ") + secondary + ("）" if lang == "zh" else ")")
     return primary
 
 
@@ -276,8 +276,7 @@ def resource_entry(item, lang):
     links = [f'[[{wording(LINKS, key, lang)}]({item["links"][key]})]'
              for key in ("paper", "code", "blog", "docs", "project", "artifact") if key in item["links"]]
     links.append(f'[[{"详注" if lang == "zh" else "Notes"}]({detail}#{item["id"]})]')
-    index = "docs/mechanisms.md" if lang == "zh" else "docs/mechanisms.en.md"
-    tags = [f'[`{wording(MECHANISMS, key, lang)}`]({index}#{key})' for key in item["mechanisms"]]
+    tags = [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
     if item["role"] == "optimizer-training":
         tags.append(f'`{wording(ROLES, item["role"], lang)}`')
     tag_text = " ".join(tags)
@@ -300,9 +299,8 @@ def contents(catalog, lang):
         f'- [{"机制索引" if zh else "Mechanism Index"}]({index})',
         f'- [{"贡献" if zh else "Contributing"}](#contributing)', "",
         '<a id="memory"></a><a id="learning"></a><a id="evolution"></a>', "",
-        ("**机制标签**（可多选）：" if zh else "**Mechanism tags** (multiple per work): ") + mechanisms, "",
-        ("主目录按 Infra 优化对象分类；标签可跳转到机制索引。优化代理训练另作标识；实际更新状态、复用范围与来源见详注。[分类说明 →](docs/taxonomy.md)"
-         if zh else "The main list groups work by its Infra target; tags link to the mechanism index. Optimizer training is explicitly marked. Notes record updated state, reuse scope and sources. [Taxonomy →](docs/taxonomy.md)"),
+        ("**机制**：" if zh else "**Mechanisms:** ") + mechanisms, "",
+        ("[分类与收录标准](docs/taxonomy.md)" if zh else "[Taxonomy and inclusion criteria](docs/taxonomy.md)"),
     ])
 
 
@@ -312,8 +310,8 @@ def resource_list(catalog, lang):
     lines = [
         '<a id="resources"></a><a id="papers"></a><a id="projects"></a>', "",
         "## " + ("论文与项目" if zh else "Papers and Projects"), "",
-        ("按主要优化对象分组，组内按论文首次提交、项目发布或博客月份倒序。跨对象工作只完整收录一次；其余应用见交叉引用与详注。论文链接固定到审阅版本。"
-         if zh else "Grouped by primary Infra target, newest first by paper submission, project release or blog month. Each work has one full entry; other applications are cross-referenced and scoped in its notes. Paper links pin reviewed versions."), "",
+        ("组内按论文首次提交、项目发布或博客月份倒序。"
+         if zh else "Newest first by paper submission, project release or blog month."), "",
     ]
     for category in catalog["categories"]:
         items = [e for e in ordered(catalog, category["id"]) if e["role"] != "evaluation"]
@@ -327,10 +325,10 @@ def resource_list(catalog, lang):
         if related:
             detail = "docs/catalog.md" if zh else "docs/catalog.en.md"
             refs = " · ".join(f'[{e["name"]}]({detail}#{e["id"]})' for e in related)
-            lines += [("**其他分类中的相关应用：** " if zh else "**Related applications in other categories:** ") + refs, ""]
+            lines += [("**相关应用：** " if zh else "**Related applications:** ") + refs, ""]
     lines += ['<a id="evaluation"></a>', "", "## " + ("评测与分析" if zh else "Evaluation and Analysis"), "",
-              ("直接研究或支撑 Infra 改进闭环的评测、诊断与集成资源；它们自身不一定会学习或进化。"
-               if zh else "Evaluation, diagnostic and integration resources that directly study or support Infra improvement loops; they do not necessarily learn or evolve themselves."), ""]
+              ("直接研究或支撑 Infra 改进闭环的评测、诊断与集成资源。"
+               if zh else "Evaluation, diagnostic and integration resources for Infra improvement loops."), ""]
     for item in ordered(catalog):
         if item["role"] != "evaluation":
             continue
@@ -345,11 +343,8 @@ def mechanism_index(catalog, lang):
     other = "mechanisms.en.md" if zh else "mechanisms.md"
     lines = [
         "# " + ("机制索引" if zh else "Mechanism Index"), "",
-        ("> 由 data/resources.json 生成。修改数据后运行 python scripts/catalog.py build。" if zh else
-         "> Generated from data/resources.json. After editing metadata, run python scripts/catalog.py build."), "",
+        "<!-- Generated by scripts/catalog.py from data/resources.json. -->", "",
         f'[{"首页" if zh else "Home"}]({home}) · [{"详录" if zh else "Catalog"}]({detail}) · [{"English" if zh else "中文"}]({other}) · [{"分类说明" if zh else "Taxonomy"}](taxonomy.md)', "",
-        ("机制允许多标签；同一工作可出现在多个索引中，资源总数按唯一 ID 统计。表中区分主要与其他 Infra 对象，以及优化方法、优化代理训练和评测资源。"
-         if zh else "Mechanisms are multi-label: a work can appear in several indexes, while resource totals count unique IDs. Tables distinguish primary and other Infra targets, optimization methods, optimizer training and evaluation resources."), "",
         " · ".join(f'[{wording(MECHANISMS, key, lang)}](#{key})' for key in MECHANISMS), "",
     ]
     for mechanism in MECHANISMS:
@@ -370,14 +365,11 @@ def details(catalog, lang):
     other = "catalog.en.md" if zh else "catalog.md"
     lines = [
         "# Awesome Infra RSI · " + ("资源详录" if zh else "Annotated catalog"), "",
-        ("> 由 data/resources.json 生成。修改数据后运行 python scripts/catalog.py build。" if zh else
-         "> Generated from data/resources.json. After editing metadata, run python scripts/catalog.py build."), "",
+        "<!-- Generated by scripts/catalog.py from data/resources.json. -->", "",
         f"[{'首页' if zh else 'Home'}]({home}) · [{'English' if zh else '中文'}]({other}) · [BibTeX](../references.bib) · [{'机制索引' if zh else 'Mechanisms'}]({'mechanisms.md' if zh else 'mechanisms.en.md'})", "",
         stats(catalog, lang), "",
-        (f"性能结论来自作者报告；本仓库独立复现 {sum(e['reproduced'] for e in catalog['entries'])} 项。" if zh else
-         f"Performance claims are author-reported; {sum(e['reproduced'] for e in catalog['entries'])} entries independently reproduced by this catalog."), "",
-        ("方法记录实际更新状态、复用范围、发现和限制；评测资源说明其记录与研究对象。一手来源后附章节定位及审阅版本；这不代表全文审稿、代码审计或独立复现。"
-         if zh else "Methods identify updated state, reuse scope, findings and limits; evaluation resources describe their records and study targets. Primary sources include section locators and reviewed versions; this is not a full peer review, code audit or independent reproduction."), "",
+        (f"性能结论来自作者报告。本仓库独立复现 {sum(e['reproduced'] for e in catalog['entries'])} 项。" if zh else
+         f"Performance claims are author-reported. {sum(e['reproduced'] for e in catalog['entries'])} entries independently reproduced by this catalog."), "",
         " · ".join(f'[{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]) + (" · [评测与分析](#evaluation)" if zh else " · [Evaluation and Analysis](#evaluation)"), "",
     ]
     by_id = {e["id"]: e for e in catalog["entries"]}

@@ -18,16 +18,16 @@ A dedicated evaluation/integration entry must directly support the infrastructur
 
 Keep stable IDs when titles or versions change. Copy a compatible existing entry to preserve the schema.
 
-- `target`, `state`, `update`, `finding` and `limitation` need matching Chinese and English annotations. `state` identifies what is retained or changed; it is distinct from the final Infra target. For evaluation resources it describes the recorded artifacts, not an assumed learning mechanism.
+- `target`, `state`, `update`, `finding` and `limitation` need matching Chinese and English annotations. `state` identifies what is retained or changed. It is distinct from the final Infra target. For evaluation resources it describes the recorded artifacts, not an assumed learning mechanism.
 - Use existing `mechanisms` and `reuse` labels. Distinguish within-task, cross-task, session, run and hardware reuse.
-- Assign one Infra target `category`: `kernels`, `compilers`, `inference`, `training` or `scheduling`. Classify training kernels under `kernels`; using a compiler is not compiler optimization.
+- Assign one Infra target `category`: `kernels`, `compilers`, `inference`, `training` or `scheduling`. Classify training kernels under `kernels`. Using a compiler is not compiler optimization.
 - Optional `secondary_categories` must identify demonstrated additional Infra targets, with a bilingual `category_note` explaining their scope. The main list uses cross-references and counts unique IDs.
 - Keep `role` separate from resource `kind`: `method`, `optimizer-training` or `evaluation`. Training optimizer weights does not by itself belong under training systems. Benchmarks/studies retain an Infra category but use the `evaluation` role.
-- Mechanism IDs are `memory`, `search`, `model-guidance`, `harness`, `parameter-learning` and `evaluation`. Multiple tags are allowed; use `evaluation` for substantive feedback/acceptance contributions, not every method that runs tests. Optimizer-training entries need `parameter-learning`.
+- Mechanism IDs are `memory`, `search`, `model-guidance`, `harness`, `parameter-learning` and `evaluation`. Use `evaluation` for substantive feedback/acceptance contributions, not every method that runs tests. Optimizer-training entries need `parameter-learning`.
 - Papers and projects remain together within each Infra category. Evaluation and analysis resources appear separately, with their targets still recorded.
 - `sources` records a primary URL, specific locator and reviewed version.
 - Paper metadata includes the reviewed title, all authors, first-submission month, arXiv ID and version. Pin `links.paper` to that version.
-- `project_evidence` supplies a `blog` or `writeup` URL, bilingual visibility explanation and evidence URL for projects. Link a `writeup` through `links.docs`; do not label a README or report as a blog.
+- `project_evidence` supplies a `blog` or `writeup` URL, bilingual visibility explanation and evidence URL for projects. Link a `writeup` through `links.docs`. Do not label a README or report as a blog.
 - `code_status` is `public`, `not-linked` or `artifacts`. A project page or prototype is not automatically the paper's full implementation.
 - Use `date_kind: "blog"` for article dates, `"release"` for an explicitly documented project release, or `date: null` when unconfirmed. Record actual `reviewed_on` and catalog `updated` dates.
 - Keep `reproduced: false` unless a real independent local `reproduction_report` is available.
@@ -36,14 +36,14 @@ Do not infer performance, venue, code ownership or release dates. Record related
 
 ## Build and validate
 
-Python 3.10+; standard library only:
+Requires Python 3.10+ and the standard library:
 
 ```bash
 python scripts/catalog.py build
 python scripts/catalog.py check
 ```
 
-Generated content: the `STATS`, `CONTENTS` and `CATALOG` blocks in both READMEs, both `docs/catalog*.md` files, both `docs/mechanisms*.md` indexes, and `references.bib`. The default README is English; the Chinese mirror uses the same metadata. Keep the handwritten classification guide in `docs/taxonomy.md` aligned with the labels and schema.
+Generated content: the `STATS`, `CONTENTS` and `CATALOG` blocks in both READMEs, both `docs/catalog*.md` files, both `docs/mechanisms*.md` indexes, and `references.bib`. The default README is English. The Chinese mirror uses the same metadata. Keep the handwritten classification guide in `docs/taxonomy.md` aligned with the labels and schema.
 
 CI checks metadata, generated content and local Markdown links/anchors offline. Source support and topical relevance still require human review.
 
@@ -53,10 +53,10 @@ Optional external-link check:
 python scripts/catalog.py links --timeout 10 --workers 4 --report .cache/link-report.json
 ```
 
-Exit codes: `0` all reachable; `1` HTTP 404/410 present; `2` unresolved network or other responses. Inspect unresolved results rather than labelling them broken.
+Exit code `0` means all links are reachable. Code `1` indicates HTTP 404/410 responses. Code `2` indicates unresolved network or other responses. Inspect unresolved results rather than labelling them broken.
 
 ## Review
 
 Check that primary sources support the claims, both languages agree, implementation and version limits stay explicit, and stronger learning claims have their own evidence. Run generation and validation before submitting.
 
-Original contributions are covered by the [MIT License](LICENSE). Linked material keeps its own license; write original annotations rather than copying abstracts.
+Original contributions are covered by the [MIT License](LICENSE). Linked material keeps its own license. Write original annotations rather than copying abstracts.
