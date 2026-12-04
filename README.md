@@ -35,8 +35,19 @@ Updated 2026-12-04
 <!-- BEGIN CONTENTS -->
 ## Contents
 
-- [Papers and Projects](#resources): [Kernel Optimization](#kernels) · [Compiler Optimization](#compilers) · [Inference Systems](#inference) · [Training Systems](#training) · [Resource Scheduling](#scheduling)
-- [Mechanisms](docs/mechanisms.en.md): [`Memory`](docs/mechanisms.en.md#memory) · [`Search & Evolution`](docs/mechanisms.en.md#search) · [`Model Guidance`](docs/mechanisms.en.md#model-guidance) · [`Harness Evolution`](docs/mechanisms.en.md#harness) · [`Parameter Learning`](docs/mechanisms.en.md#parameter-learning) · [`Evaluation Feedback`](docs/mechanisms.en.md#evaluation)
+- [Papers and Projects](#resources)
+  - [Kernel Optimization](#kernels)
+  - [Compiler Optimization](#compilers)
+  - [Inference Systems](#inference)
+  - [Training Systems](#training)
+  - [Resource Scheduling](#scheduling)
+- [Mechanisms](docs/mechanisms.en.md)
+  - [Memory](docs/mechanisms.en.md#memory)
+  - [Search & Evolution](docs/mechanisms.en.md#search)
+  - [Model Guidance](docs/mechanisms.en.md#model-guidance)
+  - [Harness Evolution](docs/mechanisms.en.md#harness)
+  - [Parameter Learning](docs/mechanisms.en.md#parameter-learning)
+  - [Evaluation Feedback](docs/mechanisms.en.md#evaluation)
 - [Evaluation and Analysis](#evaluation)
 - [Scope](docs/taxonomy.en.md)
 - [Contributing](#contributing)

@@ -303,17 +303,20 @@ def resource_entry(item, lang):
 def contents(catalog, lang):
     zh = lang == "zh"
     index = "docs/mechanisms.md" if zh else "docs/mechanisms.en.md"
-    links = " · ".join(f'[{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"])
-    mechanisms = " · ".join(f'[`{wording(MECHANISMS, key, lang)}`]({index}#{key})' for key in MECHANISMS)
-    return "\n".join([
+    lines = [
         "## " + ("目录" if zh else "Contents"), "",
-        f'- [{"论文与项目" if zh else "Papers and Projects"}](#resources)' + ("：" if zh else ": ") + links,
-        f'- [{"机制索引" if zh else "Mechanisms"}]({index})' + ("：" if zh else ": ") + mechanisms,
+        f'- [{"论文与项目" if zh else "Papers and Projects"}](#resources)',
+    ]
+    lines += [f'  - [{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]]
+    lines.append(f'- [{"机制索引" if zh else "Mechanisms"}]({index})')
+    lines += [f'  - [{wording(MECHANISMS, key, lang)}]({index}#{key})' for key in MECHANISMS]
+    lines += [
         f'- [{"评测与分析" if zh else "Evaluation and Analysis"}](#evaluation)',
         f'- [{"分类与收录标准" if zh else "Scope"}](docs/{"taxonomy.md" if zh else "taxonomy.en.md"})',
         f'- [{"贡献" if zh else "Contributing"}](#contributing)', "",
         '<a id="memory"></a><a id="learning"></a><a id="evolution"></a>',
-    ])
+    ]
+    return "\n".join(lines)
 
 
 def resource_list(catalog, lang):

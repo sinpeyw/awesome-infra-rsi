@@ -35,8 +35,19 @@
 <!-- BEGIN CONTENTS -->
 ## 目录
 
-- [论文与项目](#resources)：[内核优化](#kernels) · [编译优化](#compilers) · [推理系统](#inference) · [训练系统](#training) · [资源调度](#scheduling)
-- [机制索引](docs/mechanisms.md)：[`经验记忆`](docs/mechanisms.md#memory) · [`搜索进化`](docs/mechanisms.md#search) · [`模型引导`](docs/mechanisms.md#model-guidance) · [`Harness 进化`](docs/mechanisms.md#harness) · [`参数学习`](docs/mechanisms.md#parameter-learning) · [`评测反馈`](docs/mechanisms.md#evaluation)
+- [论文与项目](#resources)
+  - [内核优化](#kernels)
+  - [编译优化](#compilers)
+  - [推理系统](#inference)
+  - [训练系统](#training)
+  - [资源调度](#scheduling)
+- [机制索引](docs/mechanisms.md)
+  - [经验记忆](docs/mechanisms.md#memory)
+  - [搜索进化](docs/mechanisms.md#search)
+  - [模型引导](docs/mechanisms.md#model-guidance)
+  - [Harness 进化](docs/mechanisms.md#harness)
+  - [参数学习](docs/mechanisms.md#parameter-learning)
+  - [评测反馈](docs/mechanisms.md#evaluation)
 - [评测与分析](#evaluation)
 - [分类与收录标准](docs/taxonomy.md)
 - [贡献](#contributing)
