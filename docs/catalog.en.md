@@ -8,7 +8,7 @@ Updated 2026-12-04
 
 Performance results are author-reported and have not been independently reproduced here.
 
-[Kernel Optimization](#kernels) · [Compiler Optimization](#compilers) · [Inference Systems](#inference) · [Training Systems](#training) · [Resource Scheduling](#scheduling) · [Evaluation and Analysis](#evaluation)
+[Kernel Optimization](#kernels) · [Compiler Optimization](#compilers) · [Inference Systems](#inference) · [Training Systems](#training) · [Resource Scheduling](#scheduling) · [Benchmarks](#evaluation)
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a><a id="kernels"></a>
 
@@ -1041,7 +1041,7 @@ Related applications: [AlphaEvolve · Infra](#alphaevolve)
 
 <a id="evaluation"></a>
 
-## Evaluation and Analysis
+## Benchmarks
 
 <a id="rsibench-infra"></a>
 

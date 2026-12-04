@@ -8,7 +8,7 @@
 
 性能结果来自原作者，本仓库尚未独立复现。
 
-[内核优化](#kernels) · [编译优化](#compilers) · [推理系统](#inference) · [训练系统](#training) · [资源调度](#scheduling) · [评测与分析](#evaluation)
+[内核优化](#kernels) · [编译优化](#compilers) · [推理系统](#inference) · [训练系统](#training) · [资源调度](#scheduling) · [评测基准](#evaluation)
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a><a id="kernels"></a>
 
@@ -1041,7 +1041,7 @@ arXiv v1 · 2026-11 · 经验记忆 / 搜索进化 / 模型引导 · 任务内 /
 
 <a id="evaluation"></a>
 
-## 评测与分析
+## 评测基准
 
 <a id="rsibench-infra"></a>
 

@@ -36,7 +36,7 @@
 - [推理系统](#inference)
 - [训练系统](#training)
 - [资源调度](#scheduling)
-- [评测与分析](#evaluation)
+- [评测基准](#evaluation)
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a>
 <!-- END CONTENTS -->
@@ -216,7 +216,7 @@
 
 <a id="evaluation"></a>
 
-## 评测与分析
+## 评测基准
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.24395v2)] [[项目](https://rsibench-infra.github.io/)] [[详注](docs/catalog.md#rsibench-infra)]<br>
   `评测反馈` — 评测代理在训练与推理软件栈中对引擎、算子和指令层的改动。通过独立部署、质量约束及端到端计时，检验修改能否改善跨模型、跨加速器的生产规模工作负载。

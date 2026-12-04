@@ -36,7 +36,7 @@ Updated 2026-12-04
 - [Inference Systems](#inference)
 - [Training Systems](#training)
 - [Resource Scheduling](#scheduling)
-- [Evaluation and Analysis](#evaluation)
+- [Benchmarks](#evaluation)
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a>
 <!-- END CONTENTS -->
@@ -216,7 +216,7 @@ Updated 2026-12-04
 
 <a id="evaluation"></a>
 
-## Evaluation and Analysis
+## Benchmarks
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
   `Evaluation Feedback` — Benchmarks agent changes to training and inference stacks at engine, kernel and instruction levels. Independent deployment, quality constraints and end-to-end timing test whether edits improve production-scale workloads across model families and accelerators.

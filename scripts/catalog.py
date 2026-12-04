@@ -303,7 +303,7 @@ def contents(catalog, lang):
     ]
     lines += [f'- [{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]]
     lines += [
-        f'- [{"评测与分析" if zh else "Evaluation and Analysis"}](#evaluation)', "",
+        f'- [{"评测基准" if zh else "Benchmarks"}](#evaluation)', "",
         '<a id="memory"></a><a id="learning"></a><a id="evolution"></a>',
     ]
     return "\n".join(lines)
@@ -328,7 +328,7 @@ def resource_list(catalog, lang):
             detail = "docs/catalog.md" if zh else "docs/catalog.en.md"
             refs = " · ".join(f'[{e["name"]}]({detail}#{e["id"]})' for e in related)
             lines += [("**相关应用：** " if zh else "**Related applications:** ") + refs, ""]
-    lines += ['<a id="evaluation"></a>', "", "## " + ("评测与分析" if zh else "Evaluation and Analysis"), ""]
+    lines += ['<a id="evaluation"></a>', "", "## " + ("评测基准" if zh else "Benchmarks"), ""]
     for item in ordered(catalog):
         if item["role"] != "evaluation":
             continue
@@ -373,11 +373,11 @@ def details(catalog, lang):
          if not any(e["reproduced"] for e in catalog["entries"]) else
          ("性能结果来自原作者，独立复现记录见各条目。" if zh else
           "Performance results are author-reported. Independent reproductions are linked in the entries.")), "",
-        " · ".join(f'[{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]) + (" · [评测与分析](#evaluation)" if zh else " · [Evaluation and Analysis](#evaluation)"), "",
+        " · ".join(f'[{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]) + (" · [评测基准](#evaluation)" if zh else " · [Benchmarks](#evaluation)"), "",
     ]
     by_id = {e["id"]: e for e in catalog["entries"]}
     groups = [(c["id"], c["title"][lang], [e for e in ordered(catalog, c["id"]) if e["role"] != "evaluation"]) for c in catalog["categories"]]
-    groups.append(("evaluation", "评测与分析" if zh else "Evaluation and Analysis", [e for e in ordered(catalog) if e["role"] == "evaluation"]))
+    groups.append(("evaluation", "评测基准" if zh else "Benchmarks", [e for e in ordered(catalog) if e["role"] == "evaluation"]))
     for category_id, title, items in groups:
         aliases = ""
         if category_id == "kernels":
