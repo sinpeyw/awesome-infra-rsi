@@ -4,9 +4,7 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="docs/catalog.en.md">Catalog</a> ·
-  <a href="references.bib">BibTeX</a>
+  <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -41,16 +39,7 @@ Updated 2026-12-04
   - [Inference Systems](#inference)
   - [Training Systems](#training)
   - [Resource Scheduling](#scheduling)
-- [Mechanisms](docs/mechanisms.en.md)
-  - [Memory](docs/mechanisms.en.md#memory)
-  - [Search & Evolution](docs/mechanisms.en.md#search)
-  - [Model Guidance](docs/mechanisms.en.md#model-guidance)
-  - [Harness Evolution](docs/mechanisms.en.md#harness)
-  - [Parameter Learning](docs/mechanisms.en.md#parameter-learning)
-  - [Evaluation Feedback](docs/mechanisms.en.md#evaluation)
-- [Evaluation and Analysis](#evaluation)
-- [Scope](docs/taxonomy.en.md)
-- [Contributing](#contributing)
+  - [Evaluation and Analysis](#evaluation)
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a>
 <!-- END CONTENTS -->
@@ -232,7 +221,7 @@ Updated 2026-12-04
 
 <a id="evaluation"></a>
 
-## Evaluation and Analysis
+### Evaluation and Analysis
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
   `Evaluation Feedback` — Evaluates agent changes to training and inference stacks through independent deployment and end-to-end checks.
@@ -249,6 +238,9 @@ Updated 2026-12-04
 
 <a id="contributing"></a>
 
-## Contributing
+## Resources and Contributing
 
-Additions and corrections are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- [Annotated Catalog](docs/catalog.en.md): evidence, experimental limits and source locations.
+- [Mechanism Index](docs/mechanisms.en.md): work organized by improvement mechanism.
+- [BibTeX](references.bib): references for paper-backed entries.
+- [Scope and Contributing](CONTRIBUTING.md#scope): inclusion rules, classification and submissions.

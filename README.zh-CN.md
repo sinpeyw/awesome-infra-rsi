@@ -4,9 +4,7 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="docs/catalog.md">资源详录</a> ·
-  <a href="references.bib">BibTeX</a>
+  <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -41,16 +39,7 @@
   - [推理系统](#inference)
   - [训练系统](#training)
   - [资源调度](#scheduling)
-- [机制索引](docs/mechanisms.md)
-  - [经验记忆](docs/mechanisms.md#memory)
-  - [搜索进化](docs/mechanisms.md#search)
-  - [模型引导](docs/mechanisms.md#model-guidance)
-  - [Harness 进化](docs/mechanisms.md#harness)
-  - [参数学习](docs/mechanisms.md#parameter-learning)
-  - [评测反馈](docs/mechanisms.md#evaluation)
-- [评测与分析](#evaluation)
-- [分类与收录标准](docs/taxonomy.md)
-- [贡献](#contributing)
+  - [评测与分析](#evaluation)
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a>
 <!-- END CONTENTS -->
@@ -232,7 +221,7 @@
 
 <a id="evaluation"></a>
 
-## 评测与分析
+### 评测与分析
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.24395v2)] [[项目](https://rsibench-infra.github.io/)] [[详注](docs/catalog.md#rsibench-infra)]<br>
   `评测反馈` — 通过独立部署与端到端验收，评价代理对训练和推理软件栈的改进。
@@ -249,6 +238,9 @@
 
 <a id="contributing"></a>
 
-## 贡献
+## 资料与贡献
 
-欢迎补充或修正条目，提交方式见[贡献指南](CONTRIBUTING.md)。
+- [资源详录](docs/catalog.md)：实验依据、适用限制与来源定位。
+- [机制索引](docs/mechanisms.md)：按改进机制查找工作。
+- [BibTeX](references.bib)：论文引用条目。
+- [收录规则与贡献](CONTRIBUTING.md#scope-zh)：收录标准、分类原则与提交方式。
