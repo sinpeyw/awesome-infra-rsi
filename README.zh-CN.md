@@ -31,7 +31,7 @@
 </p>
 
 <!-- BEGIN STATS -->
-**39 项论文方法 · 6 个项目 · 4 项评测与分析** · 更新于 2026-12-04
+**40 项论文方法 · 8 个项目 · 4 项评测与分析** · 更新于 2026-12-04
 <!-- END STATS -->
 
 ## 目录
@@ -94,7 +94,7 @@
 <a id="learning"></a>
 ### 模型与 Harness 协同进化
 
-- **AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement**. *arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.18083v1)] [[详注](docs/catalog.md#areal-rsi-kernels)]<br>
+- **AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement**. *arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.18083v1)] [[代码](https://github.com/areal-project/AReaL-RSI)] [[详注](docs/catalog.md#areal-rsi-kernels)]<br>
   `Harness 进化` `经验记忆` `跨运行` — 共享带来源和适用条件的经验，研究结束后审阅并修订角色、知识与技能，供后续研究轮次使用。
 
 - **CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU**. *arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.31034v1)] [[项目](https://gitcode.com/cann/cannbot-skills)] [[产物](https://github.com/hicann/cannbot/tree/master/plugins-community/collaborative-agent-kernel-evolution)] [[详注](docs/catalog.md#cannbot-cake)]<br>
@@ -108,6 +108,9 @@
 
 - **daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization**. *arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2606.16497v3)] [[代码](https://github.com/GAIR-NLP/daVinci-kernel)] [[详注](docs/catalog.md#davinci-kernel)]<br>
   `模型更新` `经验记忆` `跨任务` — 将已验证轨迹总结为技能，反馈筛选后写入共享库，并联合训练技能选择、生成和总结代理。
+
+- **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**. *ICLR 2026 (Oral) · 2025-07*. [[论文](https://arxiv.org/abs/2507.19457v2)] [[项目](https://github.com/gepa-ai/gepa)] [[产物](https://github.com/gepa-ai/gepa-artifact)] [[详注](docs/catalog.md#gepa-kernels)]<br>
+  `Harness 进化` `任务内` — 反思编译、剖析和执行反馈，保留并组合高价值提示，更新算子生成代理后续使用的指令。
 
 <a id="evolution"></a>
 ### 内核程序进化
@@ -184,7 +187,10 @@
 <a id="projects"></a>
 ## 项目
 
-提供公开实现与技术说明的算子或推理系统优化项目。
+提供公开实现与技术说明的算子、推理或训练基础设施优化项目。
+
+- **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *技术项目 · 2026-10*. [[代码](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[博客](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[技术说明](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[详注](docs/catalog.md#researchboost-agent)]<br>
+  `代码进化` `搜索状态` `任务内` — 从当前最佳实现继续剖析和修改热点，以冻结裁判筛选并保留候选，将成败、测量和日志用于后续优化。
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *技术项目 · 博客 2026-09*. [[代码](https://github.com/AMD-AGI/Hyperloom)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[详注](docs/catalog.md#hyperloom)]<br>
   `经验记忆` `代码进化` `跨会话` — 会话读入已验证配方，结束时回写配置、补丁、测量和失败经验，供下一会话重放与继续改进。
@@ -203,6 +209,9 @@
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. *技术项目*. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md)] [[详注](docs/catalog.md#inferrsi)]<br>
   `经验记忆` `代码进化` `跨运行` — 冻结质量与性能协议，以逐轮证据指导引擎改动；经审阅的发现写入知识库，供后续优化运行检索。
+
+- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. *技术项目*. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
+  `代码进化` `Harness 进化` `跨运行` — 将已验收的 Manifest 和算子用于下一轮服务，并据运行证据修订任务简报、性能归因与回归门槛。
 
 <a id="evaluation"></a>
 ## 评测与分析

@@ -31,7 +31,7 @@ Methods must use execution feedback to update retained state for subsequent infr
 </p>
 
 <!-- BEGIN STATS -->
-**39 paper-backed methods · 6 projects · 4 evaluation / analysis works** · Updated 2026-12-04
+**40 paper-backed methods · 8 projects · 4 evaluation / analysis works** · Updated 2026-12-04
 <!-- END STATS -->
 
 ## Contents
@@ -94,7 +94,7 @@ Newest first within each group, using first-submission month. Paper links pin th
 <a id="learning"></a>
 ### Model and Harness Co-Evolution
 
-- **AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.18083v1)] [[Notes](docs/catalog.en.md#areal-rsi-kernels)]<br>
+- **AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.18083v1)] [[Code](https://github.com/areal-project/AReaL-RSI)] [[Notes](docs/catalog.en.md#areal-rsi-kernels)]<br>
   `Harness evolution` `Memory` `Cross-run` — Shares experience with provenance and applicability conditions, then reviews and revises researcher orientations, knowledge and skills for later campaigns.
 
 - **CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.31034v1)] [[Project](https://gitcode.com/cann/cannbot-skills)] [[Artifacts](https://github.com/hicann/cannbot/tree/master/plugins-community/collaborative-agent-kernel-evolution)] [[Notes](docs/catalog.en.md#cannbot-cake)]<br>
@@ -108,6 +108,9 @@ Newest first within each group, using first-submission month. Paper links pin th
 
 - **daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization**. *arXiv · 2026-06*. [[Paper](https://arxiv.org/abs/2606.16497v3)] [[Code](https://github.com/GAIR-NLP/daVinci-kernel)] [[Notes](docs/catalog.en.md#davinci-kernel)]<br>
   `Model updates` `Memory` `Cross-task` — Summarizes verified trajectories into skills, admits them through feedback checks, and jointly trains skill-selection, generation and summarization agents.
+
+- **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**. *ICLR 2026 (Oral) · 2025-07*. [[Paper](https://arxiv.org/abs/2507.19457v2)] [[Project](https://github.com/gepa-ai/gepa)] [[Artifacts](https://github.com/gepa-ai/gepa-artifact)] [[Notes](docs/catalog.en.md#gepa-kernels)]<br>
+  `Harness evolution` `Within task` — Reflects on compilation, profiling and execution feedback, retaining and combining useful prompts to update instructions used by the kernel-generation agent.
 
 <a id="evolution"></a>
 ### Kernel Program Evolution
@@ -184,7 +187,10 @@ Newest first within each group, using first-submission month. Paper links pin th
 <a id="projects"></a>
 ## Projects
 
-Public systems with technical write-ups and concrete kernel or inference optimization workflows.
+Public systems with technical write-ups and concrete kernel, inference or training-infrastructure optimization workflows.
+
+- **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *Project · 2026-10*. [[Code](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[Blog](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[Write-up](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[Notes](docs/catalog.en.md#researchboost-agent)]<br>
+  `Code evolution` `Search` `Within task` — Profiles and edits hotspots from the current best implementation, retains candidates under a frozen judge, and carries outcomes, measurements and logs into subsequent optimization.
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *Project · Blog 2026-09*. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
   `Memory` `Code evolution` `Cross-session` — Sessions replay validated recipes and write back configuration, patches, measurements and failure lessons for later sessions.
@@ -203,6 +209,9 @@ Public systems with technical write-ups and concrete kernel or inference optimiz
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. *Project*. [[Code](https://github.com/InferMatrixLab/InferRSI)] [[Write-up](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md)] [[Notes](docs/catalog.en.md#inferrsi)]<br>
   `Memory` `Code evolution` `Cross-run` — Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
+
+- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. *Project*. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Notes](docs/catalog.en.md#kern)]<br>
+  `Code evolution` `Harness evolution` `Cross-run` — Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates.
 
 <a id="evaluation"></a>
 ## Evaluation and Analysis

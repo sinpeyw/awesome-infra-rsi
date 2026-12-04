@@ -1944,17 +1944,23 @@
         "en": "Includes seven KernelBench tasks and parallel-coordination comparisons, with fixed-seed final reevaluation on an exclusively allocated GPU."
       },
       "limitation": {
-        "zh": "只收录 GPU 算子范围。等计算预算扩展与跨轮 Harness 进化的因果收益尚未确立；均值同时包含正确性和速度因素。",
-        "en": "Scoped to GPU kernels. Matched-compute scaling and causal benefits from cross-campaign harness evolution remain unestablished; the aggregate mixes correctness and speed."
+        "zh": "只收录 GPU 算子范围。等计算预算扩展与跨轮 Harness 进化的因果收益尚未确立；均值同时包含正确性和速度因素。公开仓库为通用框架，论文全部任务与复测脚本的发布覆盖未逐项确认。",
+        "en": "Scoped to GPU kernels. Matched-compute scaling and causal benefits from cross-campaign harness evolution remain unestablished; the aggregate mixes correctness and speed. The public repository is the general framework; release coverage of every paper task and reevaluation script has not been confirmed."
       },
       "links": {
-        "paper": "https://arxiv.org/abs/2610.18083v1"
+        "paper": "https://arxiv.org/abs/2610.18083v1",
+        "code": "https://github.com/areal-project/AReaL-RSI"
       },
       "sources": [
         {
           "url": "https://arxiv.org/html/2610.18083v1",
           "locator": "§3 Conditional Memory Sharing; §4 Experience-Driven Evolution of Researcher Harnesses; §5.1–5.3",
           "version": "arXiv v1"
+        },
+        {
+          "url": "https://github.com/areal-project/AReaL-RSI/blob/main/README.md",
+          "locator": "Paper identity; Highlights: persistent execution, reusable experience and auditable research; Research Examples",
+          "version": "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-04"
         }
       ],
       "reviewed_on": "2026-12-04",
@@ -1978,7 +1984,7 @@
         "Binhang Yuan"
       ],
       "publication": "arXiv",
-      "code_status": "not-linked"
+      "code_status": "public"
     },
     {
       "id": "cannbot-cake",
@@ -3281,6 +3287,226 @@
         "source": "https://github.com/TongmingLAIC/AKO4X"
       },
       "date_kind": "release"
+    },
+    {
+      "id": "kern",
+      "name": "kern",
+      "title": "kern: Manifest-Based Inference Execution and Agent-Driven Optimization",
+      "kind": "project",
+      "date": null,
+      "category": "systems",
+      "hardware": [
+        "NVIDIA GB300"
+      ],
+      "mechanisms": [
+        "code-evolution",
+        "harness-evolution"
+      ],
+      "reuse": [
+        "cross-run"
+      ],
+      "target": {
+        "zh": "实际服务负载下的模型前向执行、Manifest 与 GPU 算子",
+        "en": "Model forward execution, manifests and GPU kernels under serving workloads"
+      },
+      "update": {
+        "zh": "将已验收的 Manifest 和算子用于下一轮服务，并据运行证据修订任务简报、性能归因与回归门槛。",
+        "en": "Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates."
+      },
+      "finding": {
+        "zh": "公开 Qwen3.8-27B 在 GB300 上的三轮 AgentX 回放案例，分别比较初始 Manifest、优化后版本和原生 vLLM，并记录优化流程本身的改动。",
+        "en": "Publishes a three-round Qwen3.8-27B campaign on GB300 with AgentX replay, comparing initial and optimized manifests with stock vLLM and recording changes to the optimization loop."
+      },
+      "limitation": {
+        "zh": "该案例限于单模型、单卡和一种流量；基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。",
+        "en": "The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution; stock vLLM retains better tail latency. A human set the budget and stopped the run; cross-task learning is not established."
+      },
+      "links": {
+        "code": "https://github.com/pegainfer-project/kern",
+        "docs": "https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/pegainfer-project/kern/blob/master/README.md",
+          "locator": "What agents have done with it; Architecture; Agents change the whole stack",
+          "version": "blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04"
+        },
+        {
+          "url": "https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md",
+          "locator": "How the loop turns §§3–5; Results; What the loop learned; Limits",
+          "version": "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-04"
+        }
+      ],
+      "reviewed_on": "2026-12-04",
+      "reproduced": false,
+      "publication": "Project case study",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md",
+        "visibility": {
+          "zh": "公开仓库有 254 stars（2026-12-04 快照），并发布 vLLM 与 SGLang 集成及可追踪的优化案例。",
+          "en": "The public repository has 254 stars at the 2026-12-04 snapshot and publishes vLLM/SGLang integrations with traceable optimization cases."
+        },
+        "source": "https://github.com/pegainfer-project/kern"
+      },
+      "date_note": "The documented campaign ran on 2026-09-25–26; the project's first release month is unconfirmed."
+    },
+    {
+      "id": "researchboost-agent",
+      "name": "ResearchBoost-Agent",
+      "title": "ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation",
+      "kind": "project",
+      "date": "2026-10",
+      "date_kind": "release",
+      "category": "training",
+      "hardware": [
+        "NVIDIA GPU",
+        "Ascend 910C NPU"
+      ],
+      "mechanisms": [
+        "code-evolution",
+        "search-state"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "保持训练语义的代码执行、热点算子与显存使用",
+        "en": "Training-code execution, hot kernels and memory use under preserved training semantics"
+      },
+      "update": {
+        "zh": "从当前最佳实现继续剖析和修改热点，以冻结裁判筛选并保留候选，将成败、测量和日志用于后续优化。",
+        "en": "Profiles and edits hotspots from the current best implementation, retains candidates under a frozen judge, and carries outcomes, measurements and logs into subsequent optimization."
+      },
+      "finding": {
+        "zh": "公开真实训练案例、短程数值核验和独立终验工作流；官方技术文章解释反馈如何指导下一步，并另有 Ascend 910C 实测与工具链分支。",
+        "en": "Publishes real training cases, short-run numerical checks and an independent final check. Official articles explain how feedback guides further edits and document an Ascend 910C branch and measurements."
+      },
+      "limitation": {
+        "zh": "按任务内程序进化收录，不把静态技能卡或会话恢复当作跨任务学习。位级与统计验收的保证不同，短程检查不能替代长程训练验证。",
+        "en": "Included as task-local program evolution; static skill cards and session recovery do not establish cross-task learning. Bitwise and statistical gates provide different guarantees, and short checks do not replace long-run training validation."
+      },
+      "links": {
+        "code": "https://github.com/DAGroup-PKU/ResearchBoost-Agent",
+        "blog": "https://ydove0324.github.io/hx_resume/blog/researchboost/",
+        "docs": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/README.md",
+          "locator": "News: 2026-10-19 public release and 2026-11-30 Ascend branch; How it works: A run and The judge",
+          "version": "blob f54fd9dd39aaee9b21c845119ec60129fbd1f477 · checked 2026-12-04"
+        },
+        {
+          "url": "https://ydove0324.github.io/hx_resume/blog/researchboost/",
+          "locator": "§3 Eval and actionable feedback; §4 frozen evaluation, single-hypothesis rounds and retained progress",
+          "version": "checked 2026-12-04"
+        },
+        {
+          "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md",
+          "locator": "Goal mode; Layout: WORK_LOG.md, run evidence and FINAL.json; persistent session and external final check",
+          "version": "blob 3b8b2f2359caa1e98274295ef56de6e5587a6582 · checked 2026-12-04"
+        },
+        {
+          "url": "https://ai4ai-for-anything.github.io/blog/ascend-910c/",
+          "locator": "Optimization cases on Ascend 910C; platform-specific measurements and toolchain/skill scope",
+          "version": "checked 2026-12-04"
+        }
+      ],
+      "reviewed_on": "2026-12-04",
+      "reproduced": false,
+      "publication": "Project technical release",
+      "code_status": "public",
+      "project_evidence": {
+        "blog": "https://ydove0324.github.io/hx_resume/blog/researchboost/",
+        "visibility": {
+          "zh": "公开仓库有 609 stars（2026-12-04 快照），提供项目技术发布、案例代码与社区使用记录。",
+          "en": "The public repository has 609 stars at the 2026-12-04 snapshot, with technical releases, case code and documented community use."
+        },
+        "source": "https://github.com/DAGroup-PKU/ResearchBoost-Agent"
+      }
+    },
+    {
+      "id": "gepa-kernels",
+      "name": "GEPA · Kernel scope",
+      "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+      "kind": "paper",
+      "date": "2025-07",
+      "category": "learning",
+      "hardware": [
+        "AMD XDNA2 NPU",
+        "NVIDIA V100 GPU"
+      ],
+      "mechanisms": [
+        "harness-evolution"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "AMD NPU 与 NVIDIA CUDA 算子生成及性能优化",
+        "en": "AMD NPU and NVIDIA CUDA kernel generation and performance optimization"
+      },
+      "update": {
+        "zh": "反思编译、剖析和执行反馈，保留并组合高价值提示，更新算子生成代理后续使用的指令。",
+        "en": "Reflects on compilation, profiling and execution feedback, retaining and combining useful prompts to update instructions used by the kernel-generation agent."
+      },
+      "finding": {
+        "zh": "§5.1 在早期 NPUEval 与 35 个 KernelBench 代表任务上实测，评价 NPU 向量利用率和 CUDA 相对 PyTorch eager 的速度；附录 M 展示进化后的提示。",
+        "en": "Section 5.1 evaluates an early NPUEval and 35 representative KernelBench tasks, measuring NPU vector utilization and CUDA performance against PyTorch eager; Appendix M shows evolved prompts."
+      },
+      "limitation": {
+        "zh": "仅收录算子应用；完整目标任务集同时用于搜索和选择，不能据此声称未见任务泛化。通用算法与论文产物公开，但完整 Kernel 实验管线的发布覆盖尚未确认。",
+        "en": "Scoped to kernel applications. Search and selection use the full target task set, not a held-out-task generalization test. Generic algorithm code and paper artifacts are public; release of the full kernel experiment pipeline is not confirmed."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2507.19457v2",
+        "project": "https://github.com/gepa-ai/gepa",
+        "artifact": "https://github.com/gepa-ai/gepa-artifact"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2507.19457v2",
+          "locator": "§3 reflection, prompt archive and Pareto selection; §5.1 GEPA for inference-time search; Appendix M.1–M.2 kernel prompts",
+          "version": "arXiv v2"
+        },
+        {
+          "url": "https://github.com/gepa-ai/gepa-artifact/blob/main/README.md",
+          "locator": "Research-artifact release scope; experiment data; configuration and citation",
+          "version": "blob 6e2438b1fac3184c38a9efa9dca93417e750b08d · checked 2026-12-04"
+        },
+        {
+          "url": "https://github.com/gepa-ai/gepa-artifact/blob/main/scripts/experiment_configs.py",
+          "locator": "get_benchmarks(): released launch configuration lists six NLP/QA/math benchmark families",
+          "version": "blob eb3a815f6f11c779f3c14c3bd53b0008be113912 · checked 2026-12-04"
+        }
+      ],
+      "reviewed_on": "2026-12-04",
+      "reproduced": false,
+      "publication": "ICLR 2026 (Oral)",
+      "code_status": "artifacts",
+      "arxiv": "2507.19457",
+      "version": "v2",
+      "authors": [
+        "Lakshya A Agrawal",
+        "Shangyin Tan",
+        "Dilara Soylu",
+        "Noah Ziems",
+        "Rishi Khare",
+        "Krista Opsahl-Ong",
+        "Arnav Singhvi",
+        "Herumb Shandilya",
+        "Michael J Ryan",
+        "Meng Jiang",
+        "Christopher Potts",
+        "Koushik Sen",
+        "Alexandros G. Dimakis",
+        "Ion Stoica",
+        "Dan Klein",
+        "Matei Zaharia",
+        "Omar Khattab"
+      ],
+      "date_note": "The month is the first arXiv submission; kernel applications are reviewed in v2 (2026-02-14)."
     }
   ]
 }

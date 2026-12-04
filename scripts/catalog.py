@@ -275,8 +275,8 @@ def resource_list(catalog, lang):
         for item in items:
             lines += resource_entry(item, lang)
     lines += ['<a id="projects"></a>', "## " + ("项目" if zh else "Projects"), "",
-              ("提供公开实现与技术说明的算子或推理系统优化项目。"
-               if zh else "Public systems with technical write-ups and concrete kernel or inference optimization workflows."), ""]
+              ("提供公开实现与技术说明的算子、推理或训练基础设施优化项目。"
+               if zh else "Public systems with technical write-ups and concrete kernel, inference or training-infrastructure optimization workflows."), ""]
     projects = sorted((e for e in catalog["entries"] if e["kind"] == "project"),
                       key=lambda e: (-(int(e["date"].replace("-", "")) if e["date"] else 0), e["id"]))
     for item in projects:

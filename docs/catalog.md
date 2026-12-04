@@ -4,7 +4,7 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib)
 
-**39 项论文方法 · 6 个项目 · 4 项评测与分析** · 更新于 2026-12-04
+**40 项论文方法 · 8 个项目 · 4 项评测与分析** · 更新于 2026-12-04
 
 性能结论来自作者报告；本仓库独立复现 0 项。
 
@@ -364,15 +364,16 @@ Harness 进化 / 经验记忆 · 跨运行
 - **Infra 对象**: GPU 算子优化的研究团队、经验和流程
 - **反馈与更新**: 共享带来源和适用条件的经验，研究结束后审阅并修订角色、知识与技能，供后续研究轮次使用。
 - **证据与发现**: 包含七个 KernelBench 任务及并行协作对照；最终候选用固定种子和独占 GPU 复测。
-- **适用边界**: 只收录 GPU 算子范围。等计算预算扩展与跨轮 Harness 进化的因果收益尚未确立；均值同时包含正确性和速度因素。
+- **适用边界**: 只收录 GPU 算子范围。等计算预算扩展与跨轮 Harness 进化的因果收益尚未确立；均值同时包含正确性和速度因素。公开仓库为通用框架，论文全部任务与复测脚本的发布覆盖未逐项确认。
 - **涉及平台**: NVIDIA GPU
-- **实现入口**: 未确认官方实现入口
+- **实现入口**: 公开仓库
 
-[论文](https://arxiv.org/abs/2610.18083v1)
+[论文](https://arxiv.org/abs/2610.18083v1) · [代码](https://github.com/areal-project/AReaL-RSI)
 
 **来源定位**
 
 - [arXiv v1](https://arxiv.org/html/2610.18083v1) — §3 Conditional Memory Sharing; §4 Experience-Driven Evolution of Researcher Harnesses; §5.1–5.3
+- [blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-04](https://github.com/areal-project/AReaL-RSI/blob/main/README.md) — Paper identity; Highlights: persistent execution, reusable experience and auditable research; Research Examples
 
 来源审阅: 2026-12-04.
 
@@ -493,6 +494,32 @@ Harness 进化 / 经验记忆 · 跨会话
 
 - [blob b578a89681cde69e7d0c90eae543ad271367017f · checked 2026-12-04](https://github.com/TongmingLAIC/AKO4X/blob/main/README.md) — News 2026-05-31 release; comparison with AKO4ALL; Three Operating Modes; Results
 - [checked 2026-12-04](https://tongminglaic.github.io/AKO/) — AKO4ALL / AKO4X comparison, campaign workflow and technical report
+
+来源审阅: 2026-12-04.
+
+<a id="gepa-kernels"></a>
+### GEPA · Kernel scope
+
+**GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**
+
+2025-07 · 论文方法 · ICLR 2026 (Oral) · arXiv v2
+Harness 进化 · 任务内
+
+- **Infra 对象**: AMD NPU 与 NVIDIA CUDA 算子生成及性能优化
+- **反馈与更新**: 反思编译、剖析和执行反馈，保留并组合高价值提示，更新算子生成代理后续使用的指令。
+- **证据与发现**: §5.1 在早期 NPUEval 与 35 个 KernelBench 代表任务上实测，评价 NPU 向量利用率和 CUDA 相对 PyTorch eager 的速度；附录 M 展示进化后的提示。
+- **适用边界**: 仅收录算子应用；完整目标任务集同时用于搜索和选择，不能据此声称未见任务泛化。通用算法与论文产物公开，但完整 Kernel 实验管线的发布覆盖尚未确认。
+- **涉及平台**: AMD XDNA2 NPU, NVIDIA V100 GPU
+- **实现入口**: 公开项目页或产物；未确认完整实现
+- **日期备注**: The month is the first arXiv submission; kernel applications are reviewed in v2 (2026-02-14).
+
+[论文](https://arxiv.org/abs/2507.19457v2) · [项目](https://github.com/gepa-ai/gepa) · [产物](https://github.com/gepa-ai/gepa-artifact)
+
+**来源定位**
+
+- [arXiv v2](https://arxiv.org/html/2507.19457v2) — §3 reflection, prompt archive and Pareto selection; §5.1 GEPA for inference-time search; Appendix M.1–M.2 kernel prompts
+- [blob 6e2438b1fac3184c38a9efa9dca93417e750b08d · checked 2026-12-04](https://github.com/gepa-ai/gepa-artifact/blob/main/README.md) — Research-artifact release scope; experiment data; configuration and citation
+- [blob eb3a815f6f11c779f3c14c3bd53b0008be113912 · checked 2026-12-04](https://github.com/gepa-ai/gepa-artifact/blob/main/scripts/experiment_configs.py) — get_benchmarks(): released launch configuration lists six NLP/QA/math benchmark families
 
 来源审阅: 2026-12-04.
 
@@ -1036,6 +1063,32 @@ Harness 进化 / 经验记忆 · 跨会话
 
 来源审阅: 2026-12-04.
 
+<a id="kern"></a>
+### kern
+
+**kern: Manifest-Based Inference Execution and Agent-Driven Optimization**
+
+— · 项目 · Project case study
+代码进化 / Harness 进化 · 跨运行
+
+- **Infra 对象**: 实际服务负载下的模型前向执行、Manifest 与 GPU 算子
+- **反馈与更新**: 将已验收的 Manifest 和算子用于下一轮服务，并据运行证据修订任务简报、性能归因与回归门槛。
+- **证据与发现**: 公开 Qwen3.8-27B 在 GB300 上的三轮 AgentX 回放案例，分别比较初始 Manifest、优化后版本和原生 vLLM，并记录优化流程本身的改动。
+- **适用边界**: 该案例限于单模型、单卡和一种流量；基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。
+- **涉及平台**: NVIDIA GB300
+- **实现入口**: 公开仓库
+- **行业或社区可见度**: 公开仓库有 254 stars（2026-12-04 快照），并发布 vLLM 与 SGLang 集成及可追踪的优化案例。 [依据](https://github.com/pegainfer-project/kern)
+- **日期备注**: The documented campaign ran on 2026-09-25–26; the project's first release month is unconfirmed.
+
+[代码](https://github.com/pegainfer-project/kern) · [技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)
+
+**来源定位**
+
+- [blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04](https://github.com/pegainfer-project/kern/blob/master/README.md) — What agents have done with it; Architecture; Agents change the whole stack
+- [blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-04](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md) — How the loop turns §§3–5; Results; What the loop learned; Limits
+
+来源审阅: 2026-12-04.
+
 <a id="training"></a>
 ## 训练与计算资源
 
@@ -1059,6 +1112,33 @@ Harness 进化 / 经验记忆 · 跨会话
 **来源定位**
 
 - [arXiv v1](https://arxiv.org/html/2611.11558v1) — Five-stage workflow; online prior revision; cross-hardware experience bank
+
+来源审阅: 2026-12-04.
+
+<a id="researchboost-agent"></a>
+### ResearchBoost-Agent
+
+**ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**
+
+2026-10 · 项目 · Project technical release
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: 保持训练语义的代码执行、热点算子与显存使用
+- **反馈与更新**: 从当前最佳实现继续剖析和修改热点，以冻结裁判筛选并保留候选，将成败、测量和日志用于后续优化。
+- **证据与发现**: 公开真实训练案例、短程数值核验和独立终验工作流；官方技术文章解释反馈如何指导下一步，并另有 Ascend 910C 实测与工具链分支。
+- **适用边界**: 按任务内程序进化收录，不把静态技能卡或会话恢复当作跨任务学习。位级与统计验收的保证不同，短程检查不能替代长程训练验证。
+- **涉及平台**: NVIDIA GPU, Ascend 910C NPU
+- **实现入口**: 公开仓库
+- **行业或社区可见度**: 公开仓库有 609 stars（2026-12-04 快照），提供项目技术发布、案例代码与社区使用记录。 [依据](https://github.com/DAGroup-PKU/ResearchBoost-Agent)
+
+[代码](https://github.com/DAGroup-PKU/ResearchBoost-Agent) · [博客](https://ydove0324.github.io/hx_resume/blog/researchboost/) · [技术说明](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)
+
+**来源定位**
+
+- [blob f54fd9dd39aaee9b21c845119ec60129fbd1f477 · checked 2026-12-04](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/README.md) — News: 2026-10-19 public release and 2026-11-30 Ascend branch; How it works: A run and The judge
+- [checked 2026-12-04](https://ydove0324.github.io/hx_resume/blog/researchboost/) — §3 Eval and actionable feedback; §4 frozen evaluation, single-hypothesis rounds and retained progress
+- [blob 3b8b2f2359caa1e98274295ef56de6e5587a6582 · checked 2026-12-04](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md) — Goal mode; Layout: WORK_LOG.md, run evidence and FINAL.json; persistent session and external final check
+- [checked 2026-12-04](https://ai4ai-for-anything.github.io/blog/ascend-910c/) — Optimization cases on Ascend 910C; platform-specific measurements and toolchain/skill scope
 
 来源审阅: 2026-12-04.
 

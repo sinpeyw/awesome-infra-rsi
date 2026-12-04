@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib)
 
-**39 paper-backed methods · 6 projects · 4 evaluation / analysis works** · Updated 2026-12-04
+**40 paper-backed methods · 8 projects · 4 evaluation / analysis works** · Updated 2026-12-04
 
 Performance claims are author-reported; 0 entries independently reproduced by this catalog.
 
@@ -364,15 +364,16 @@ Harness evolution / Experience memory · Across runs
 - **Infra target**: Research teams, experience and procedures for GPU kernel optimization
 - **Feedback and update**: Shares experience with provenance and applicability conditions, then reviews and revises researcher orientations, knowledge and skills for later campaigns.
 - **Evidence and findings**: Includes seven KernelBench tasks and parallel-coordination comparisons, with fixed-seed final reevaluation on an exclusively allocated GPU.
-- **Limitations**: Scoped to GPU kernels. Matched-compute scaling and causal benefits from cross-campaign harness evolution remain unestablished; the aggregate mixes correctness and speed.
+- **Limitations**: Scoped to GPU kernels. Matched-compute scaling and causal benefits from cross-campaign harness evolution remain unestablished; the aggregate mixes correctness and speed. The public repository is the general framework; release coverage of every paper task and reevaluation script has not been confirmed.
 - **Platforms in scope**: NVIDIA GPU
-- **Implementation availability**: Official implementation link not confirmed
+- **Implementation availability**: Public repository
 
-[Paper](https://arxiv.org/abs/2610.18083v1)
+[Paper](https://arxiv.org/abs/2610.18083v1) · [Code](https://github.com/areal-project/AReaL-RSI)
 
 **Source locations**
 
 - [arXiv v1](https://arxiv.org/html/2610.18083v1) — §3 Conditional Memory Sharing; §4 Experience-Driven Evolution of Researcher Harnesses; §5.1–5.3
+- [blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-04](https://github.com/areal-project/AReaL-RSI/blob/main/README.md) — Paper identity; Highlights: persistent execution, reusable experience and auditable research; Research Examples
 
 Sources reviewed: 2026-12-04.
 
@@ -493,6 +494,32 @@ Program evolution / Harness evolution · Across runs
 
 - [blob b578a89681cde69e7d0c90eae543ad271367017f · checked 2026-12-04](https://github.com/TongmingLAIC/AKO4X/blob/main/README.md) — News 2026-05-31 release; comparison with AKO4ALL; Three Operating Modes; Results
 - [checked 2026-12-04](https://tongminglaic.github.io/AKO/) — AKO4ALL / AKO4X comparison, campaign workflow and technical report
+
+Sources reviewed: 2026-12-04.
+
+<a id="gepa-kernels"></a>
+### GEPA · Kernel scope
+
+**GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**
+
+2025-07 · Paper-backed method · ICLR 2026 (Oral) · arXiv v2
+Harness evolution · Within task
+
+- **Infra target**: AMD NPU and NVIDIA CUDA kernel generation and performance optimization
+- **Feedback and update**: Reflects on compilation, profiling and execution feedback, retaining and combining useful prompts to update instructions used by the kernel-generation agent.
+- **Evidence and findings**: Section 5.1 evaluates an early NPUEval and 35 representative KernelBench tasks, measuring NPU vector utilization and CUDA performance against PyTorch eager; Appendix M shows evolved prompts.
+- **Limitations**: Scoped to kernel applications. Search and selection use the full target task set, not a held-out-task generalization test. Generic algorithm code and paper artifacts are public; release of the full kernel experiment pipeline is not confirmed.
+- **Platforms in scope**: AMD XDNA2 NPU, NVIDIA V100 GPU
+- **Implementation availability**: Public project page or artifacts; full implementation not confirmed
+- **Date note**: The month is the first arXiv submission; kernel applications are reviewed in v2 (2026-02-14).
+
+[Paper](https://arxiv.org/abs/2507.19457v2) · [Project](https://github.com/gepa-ai/gepa) · [Artifacts](https://github.com/gepa-ai/gepa-artifact)
+
+**Source locations**
+
+- [arXiv v2](https://arxiv.org/html/2507.19457v2) — §3 reflection, prompt archive and Pareto selection; §5.1 GEPA for inference-time search; Appendix M.1–M.2 kernel prompts
+- [blob 6e2438b1fac3184c38a9efa9dca93417e750b08d · checked 2026-12-04](https://github.com/gepa-ai/gepa-artifact/blob/main/README.md) — Research-artifact release scope; experiment data; configuration and citation
+- [blob eb3a815f6f11c779f3c14c3bd53b0008be113912 · checked 2026-12-04](https://github.com/gepa-ai/gepa-artifact/blob/main/scripts/experiment_configs.py) — get_benchmarks(): released launch configuration lists six NLP/QA/math benchmark families
 
 Sources reviewed: 2026-12-04.
 
@@ -1036,6 +1063,32 @@ Experience memory / Program evolution · Across runs
 
 Sources reviewed: 2026-12-04.
 
+<a id="kern"></a>
+### kern
+
+**kern: Manifest-Based Inference Execution and Agent-Driven Optimization**
+
+— · Project · Project case study
+Program evolution / Harness evolution · Across runs
+
+- **Infra target**: Model forward execution, manifests and GPU kernels under serving workloads
+- **Feedback and update**: Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates.
+- **Evidence and findings**: Publishes a three-round Qwen3.8-27B campaign on GB300 with AgentX replay, comparing initial and optimized manifests with stock vLLM and recording changes to the optimization loop.
+- **Limitations**: The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution; stock vLLM retains better tail latency. A human set the budget and stopped the run; cross-task learning is not established.
+- **Platforms in scope**: NVIDIA GB300
+- **Implementation availability**: Public repository
+- **Industry or community visibility**: The public repository has 254 stars at the 2026-12-04 snapshot and publishes vLLM/SGLang integrations with traceable optimization cases. [Source](https://github.com/pegainfer-project/kern)
+- **Date note**: The documented campaign ran on 2026-09-25–26; the project's first release month is unconfirmed.
+
+[Code](https://github.com/pegainfer-project/kern) · [Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)
+
+**Source locations**
+
+- [blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04](https://github.com/pegainfer-project/kern/blob/master/README.md) — What agents have done with it; Architecture; Agents change the whole stack
+- [blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-04](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md) — How the loop turns §§3–5; Results; What the loop learned; Limits
+
+Sources reviewed: 2026-12-04.
+
 <a id="training"></a>
 ## Training and Compute Resources
 
@@ -1059,6 +1112,33 @@ Experience memory / Search state · Within task / Across hardware
 **Source locations**
 
 - [arXiv v1](https://arxiv.org/html/2611.11558v1) — Five-stage workflow; online prior revision; cross-hardware experience bank
+
+Sources reviewed: 2026-12-04.
+
+<a id="researchboost-agent"></a>
+### ResearchBoost-Agent
+
+**ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**
+
+2026-10 · Project · Project technical release
+Program evolution / Search state · Within task
+
+- **Infra target**: Training-code execution, hot kernels and memory use under preserved training semantics
+- **Feedback and update**: Profiles and edits hotspots from the current best implementation, retains candidates under a frozen judge, and carries outcomes, measurements and logs into subsequent optimization.
+- **Evidence and findings**: Publishes real training cases, short-run numerical checks and an independent final check. Official articles explain how feedback guides further edits and document an Ascend 910C branch and measurements.
+- **Limitations**: Included as task-local program evolution; static skill cards and session recovery do not establish cross-task learning. Bitwise and statistical gates provide different guarantees, and short checks do not replace long-run training validation.
+- **Platforms in scope**: NVIDIA GPU, Ascend 910C NPU
+- **Implementation availability**: Public repository
+- **Industry or community visibility**: The public repository has 609 stars at the 2026-12-04 snapshot, with technical releases, case code and documented community use. [Source](https://github.com/DAGroup-PKU/ResearchBoost-Agent)
+
+[Code](https://github.com/DAGroup-PKU/ResearchBoost-Agent) · [Blog](https://ydove0324.github.io/hx_resume/blog/researchboost/) · [Write-up](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)
+
+**Source locations**
+
+- [blob f54fd9dd39aaee9b21c845119ec60129fbd1f477 · checked 2026-12-04](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/README.md) — News: 2026-10-19 public release and 2026-11-30 Ascend branch; How it works: A run and The judge
+- [checked 2026-12-04](https://ydove0324.github.io/hx_resume/blog/researchboost/) — §3 Eval and actionable feedback; §4 frozen evaluation, single-hypothesis rounds and retained progress
+- [blob 3b8b2f2359caa1e98274295ef56de6e5587a6582 · checked 2026-12-04](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md) — Goal mode; Layout: WORK_LOG.md, run evidence and FINAL.json; persistent session and external final check
+- [checked 2026-12-04](https://ai4ai-for-anything.github.io/blog/ascend-910c/) — Optimization cases on Ascend 910C; platform-specific measurements and toolchain/skill scope
 
 Sources reviewed: 2026-12-04.
 
