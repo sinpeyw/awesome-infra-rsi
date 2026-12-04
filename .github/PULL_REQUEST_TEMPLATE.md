@@ -5,7 +5,8 @@ Describe the work added or the factual correction. Link primary sources and spec
 ## Evidence
 
 - Self-improvement mechanism: feedback → retained state → subsequent use.
-- Actual Infra task, or the directly evaluated improvement loop.
+- Actual Infra target and updated state; primary category and supported secondary targets.
+- Mechanism tags and role: optimization method, optimizer training, or evaluation/analysis.
 - For projects without papers: technical blog and visibility evidence.
 - Scope limits, code availability, aliases or related resources.
 

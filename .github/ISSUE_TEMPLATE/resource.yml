@@ -30,14 +30,32 @@ body:
     id: mechanism
     attributes:
       label: 自改进机制 / Improvement mechanism
-      description: 什么反馈更新什么状态，下一轮、任务或会话怎样使用；评测条目说明被评价的闭环
+      description: 选用经验记忆、搜索进化、模型引导、Harness 进化、参数学习或评测反馈；说明实际更新状态及后续如何使用。评测条目说明被研究或支撑的闭环
     validations:
       required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 主要 Infra 分类 / Primary Infra target
+      options:
+        - 内核优化 / Kernel Optimization
+        - 编译优化 / Compiler Optimization
+        - 推理系统 / Inference Systems
+        - 训练系统 / Training Systems
+        - 资源调度 / Resource Scheduling
+  - type: dropdown
+    id: role
+    attributes:
+      label: 资源角色 / Resource role
+      options:
+        - 优化方法 / Optimization Method
+        - 优化代理训练 / Optimizer Training
+        - 评测与分析 / Evaluation or Analysis
   - type: textarea
     id: target
     attributes:
       label: 实际 Infra 对象 / Actual Infra target
-      description: 原工作实际改进的算子、引擎、训练执行或资源任务，并给出处
+      description: 原工作实际改进或评价的对象及出处；如跨多个对象，分别说明。训练内核优化代理不等同于优化训练系统
     validations:
       required: true
   - type: textarea

@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
   "updated": "2026-12-04",
@@ -9,45 +9,58 @@
   },
   "categories": [
     {
-      "id": "memory",
+      "id": "kernels",
       "title": {
-        "zh": "记忆、经验与世界模型",
-        "en": "Memory, Experience and World Models"
+        "zh": "内核优化",
+        "en": "Kernel Optimization"
+      },
+      "description": {
+        "zh": "单算子、融合算子及内核库的生成与优化；训练场景中的算子仍归此类。",
+        "en": "Generation and optimization of individual or fused kernels and kernel libraries, including kernels used in training."
       }
     },
     {
-      "id": "learning",
+      "id": "compilers",
       "title": {
-        "zh": "模型与 Harness 协同进化",
-        "en": "Model and Harness Co-Evolution"
+        "zh": "编译优化",
+        "en": "Compiler Optimization"
+      },
+      "description": {
+        "zh": "反馈驱动的编译器、IR、优化 Pass 与图变换改进；仅调用编译器不属于本类。",
+        "en": "Feedback-driven changes to compilers, IRs, optimization passes and graph transformations; using a compiler alone does not qualify."
       }
     },
     {
-      "id": "evolution",
-      "title": {
-        "zh": "内核程序进化",
-        "en": "Kernel Program Evolution"
-      }
-    },
-    {
-      "id": "systems",
+      "id": "inference",
       "title": {
         "zh": "推理系统",
         "en": "Inference Systems"
+      },
+      "description": {
+        "zh": "推理引擎与运行时的整体改进，包括请求调度、缓存管理、执行路径和部署更新。",
+        "en": "System-level improvements to inference engines and runtimes, including request scheduling, cache management, execution paths and deployment updates."
       }
     },
     {
       "id": "training",
       "title": {
-        "zh": "训练与计算资源",
-        "en": "Training and Compute Resources"
+        "zh": "训练系统",
+        "en": "Training Systems"
+      },
+      "description": {
+        "zh": "训练执行、并行通信、显存管理与配置／代码联合优化；训练优化代理的权重另按其 Infra 目标归类。",
+        "en": "Training execution, parallel communication, memory management and joint configuration/code optimization. Training optimizer weights is classified by the optimizer's Infra target."
       }
     },
     {
-      "id": "evaluation",
+      "id": "scheduling",
       "title": {
-        "zh": "评测与分析",
-        "en": "Evaluation and Analysis"
+        "zh": "资源调度",
+        "en": "Resource Scheduling"
+      },
+      "description": {
+        "zh": "数据中心作业调度、放置与计算资源分配；优化代理自身的搜索预算不等于集群资源调度。",
+        "en": "Datacenter job scheduling, placement and compute allocation. An optimizer's own search-budget allocation is not cluster resource scheduling."
       }
     }
   ],
@@ -58,12 +71,13 @@
       "title": "Adaptive Self-improvement LLM Agentic System for ML Library Development",
       "kind": "paper",
       "date": "2025-02",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Reconfigurable accelerator"
       ],
       "mechanisms": [
-        "experience"
+        "memory"
       ],
       "reuse": [
         "cross-task"
@@ -71,6 +85,10 @@
       "target": {
         "zh": "架构专用机器学习算子库",
         "en": "Architecture-specific ML libraries"
+      },
+      "state": {
+        "zh": "筛选后的已验证示例与分层演示集合",
+        "en": "Selected verified examples and stratified demonstration sets"
       },
       "update": {
         "zh": "从已解决任务筛选、去重和分层选择演示经验，用于下一轮未解决或新增的算子任务。",
@@ -125,13 +143,14 @@
       "title": "AccelOpt: A Self-Improving LLM Agentic System for AI Accelerator Kernel Optimization",
       "kind": "paper",
       "date": "2025-11",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "AWS Trainium",
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "experience"
+        "memory"
       ],
       "reuse": [
         "cross-task"
@@ -139,6 +158,10 @@
       "target": {
         "zh": "AI 加速器算子",
         "en": "AI accelerator kernels"
+      },
+      "state": {
+        "zh": "由慢快算子对归纳的优化策略记忆",
+        "en": "Optimization-strategy memory distilled from slow–fast kernel pairs"
       },
       "update": {
         "zh": "从执行过的慢快算子对总结可复用策略，整理进优化记忆，指导后续任务。",
@@ -193,15 +216,16 @@
       "title": "KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators at Meta",
       "kind": "paper",
       "date": "2025-12",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU",
         "AMD GPU",
         "Meta MTIA"
       ],
       "mechanisms": [
-        "experience",
-        "search-state"
+        "memory",
+        "search"
       ],
       "reuse": [
         "task",
@@ -210,6 +234,10 @@
       "target": {
         "zh": "推荐模型的训练与推理算子",
         "en": "Training and inference kernels for recommendation models"
+      },
+      "state": {
+        "zh": "搜索节点、诊断报告与写回的成功策略",
+        "en": "Search nodes, diagnostic reports and written-back successful strategies"
       },
       "update": {
         "zh": "持久化搜索节点和诊断报告，按运行反馈组织后续上下文；官方技术报告还描述成功策略写回技能库。",
@@ -293,12 +321,13 @@
       "title": "KernelBlaster: Continual Cross-Task CUDA Optimization via Memory-Augmented In-Context Reinforcement Learning",
       "kind": "paper",
       "date": "2026-02",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "experience"
+        "memory"
       ],
       "reuse": [
         "cross-task",
@@ -307,6 +336,10 @@
       "target": {
         "zh": "多代 GPU 上的 CUDA 优化",
         "en": "CUDA optimization across GPU generations"
+      },
+      "state": {
+        "zh": "持续更新的 CUDA 性能状态、动作与结果知识库",
+        "en": "A persistent CUDA knowledge base of performance states, actions and outcomes"
       },
       "update": {
         "zh": "把性能状态、变换和结果写入 Persistent CUDA Knowledge Base，后续任务检索并更新优化策略。",
@@ -353,13 +386,14 @@
       "title": "K-Search: LLM Kernel Generation via Co-Evolving Intrinsic World Model",
       "kind": "paper",
       "date": "2026-02",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "world-model",
-        "search-state"
+        "model-guidance",
+        "search"
       ],
       "reuse": [
         "task"
@@ -368,9 +402,13 @@
         "zh": "GQA、MLA、MoE 等复杂算子",
         "en": "Complex GQA, MLA and MoE kernels"
       },
+      "state": {
+        "zh": "任务内搜索树、前沿行动与优先级；不据此推断权重更新",
+        "en": "Task-local search trees, frontier actions and priorities; no weight updates inferred"
+      },
       "update": {
-        "zh": "执行反馈共同更新世界模型与搜索，分离高层算法规划和底层实现，保留非单调优化路径。",
-        "en": "Co-evolves an intrinsic world model with execution feedback, separating algorithm planning from implementation and preserving non-monotonic search paths."
+        "zh": "执行反馈更新搜索树、前沿行动与优先级，以模型引导规划和局部代码改写继续探索，保留非单调优化路径。",
+        "en": "Execution feedback revises the search tree, frontier actions and priorities; model-guided planning and local code refinement continue exploration, including non-monotonic paths."
       },
       "finding": {
         "zh": "评估包含 FlashInfer 复杂算子与 GPU Mode 任务，重点是结构性规划。",
@@ -415,12 +453,13 @@
       "title": "KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration",
       "kind": "project",
       "date": "2026-03",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "experience"
+        "memory"
       ],
       "reuse": [
         "task"
@@ -428,6 +467,10 @@
       "target": {
         "zh": "推理用 Triton 算子",
         "en": "Triton inference kernels"
+      },
+      "state": {
+        "zh": "跨轮共享的反思、硬件诊断与改动结果",
+        "en": "Shared cross-round reflections, hardware diagnoses and change outcomes"
       },
       "update": {
         "zh": "将硬件诊断、改动效果和失败原因写成跨轮共享反思，供后续优化代理调整方向。",
@@ -477,14 +520,14 @@
       "title": "Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis",
       "kind": "paper",
       "date": "2026-03",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Ascend NPU",
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "experience",
-        "retrieval-policy"
+        "memory"
       ],
       "reuse": [
         "cross-task",
@@ -493,6 +536,10 @@
       "target": {
         "zh": "以 Ascend C 为主的 NPU 算子合成",
         "en": "NPU kernel synthesis, primarily in Ascend C"
+      },
+      "state": {
+        "zh": "跨任务经验与分阶段检索价值／Q 值",
+        "en": "Cross-task experience and stage-specific retrieval values / Q-values"
       },
       "update": {
         "zh": "为起草和提速阶段学习不同的记忆价值，反馈更新检索 Q 值，并在算子任务间共享经验。",
@@ -543,12 +590,13 @@
       "title": "KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms",
       "kind": "paper",
       "date": "2026-03",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "experience"
+        "memory"
       ],
       "reuse": [
         "task"
@@ -556,6 +604,10 @@
       "target": {
         "zh": "GPU 算子优化与修复",
         "en": "GPU kernel optimization and repair"
+      },
+      "state": {
+        "zh": "任务内修复、优化轨迹与失败记录",
+        "en": "Task-local repair and optimization trajectories and failure records"
       },
       "update": {
         "zh": "在任务内写回修复和优化尝试及结果，下一轮规划读取轨迹，减少重复失败与低收益策略。",
@@ -608,14 +660,14 @@
       "title": "Beyond Scaling: Self-Evolving LLM Agents for Hardware Kernel Optimization via an Experience-Driven Workflow and Experience Graph Memory",
       "kind": "paper",
       "date": "2026-08",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Ascend 910C",
         "K3 accelerator"
       ],
       "mechanisms": [
-        "experience",
-        "retrieval-policy"
+        "memory"
       ],
       "reuse": [
         "cross-task",
@@ -624,6 +676,10 @@
       "target": {
         "zh": "Ascend 等硬件上的算子优化",
         "en": "Kernel optimization on Ascend and other accelerators"
+      },
+      "state": {
+        "zh": "含决策、分支及执行结果的经验图",
+        "en": "An experience graph of decisions, branches and execution outcomes"
       },
       "update": {
         "zh": "把决策、执行结果与分支写入经验图，在固定上下文预算下检索注入，影响后续步骤和任务。",
@@ -672,14 +728,15 @@
       "title": "ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents",
       "kind": "paper",
       "date": "2026-11",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU",
         "Ascend NPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "experience"
+        "search",
+        "memory"
       ],
       "reuse": [
         "cross-run",
@@ -688,6 +745,10 @@
       "target": {
         "zh": "Attention、MoE 等硬件算子",
         "en": "Hardware kernels including attention and MoE"
+      },
+      "state": {
+        "zh": "已验收算子谱系与独立验证的硬件机制知识",
+        "en": "Accepted kernel lineage and independently validated hardware-mechanism knowledge"
       },
       "update": {
         "zh": "晋级经过验证的算子作为下一代参考，同时将独立验证的硬件机制积累为跨运行知识。",
@@ -748,13 +809,13 @@
       "title": "CompoundingKernel: Self-Improving from Zero to First",
       "kind": "paper",
       "date": "2026-11",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA B200"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -762,6 +823,10 @@
       "target": {
         "zh": "GPU 算子实现",
         "en": "GPU kernel implementations"
+      },
+      "state": {
+        "zh": "正确实现档案、派生关系与搜索历史",
+        "en": "Archives of correct implementations, derivation links and search history"
       },
       "update": {
         "zh": "每个问题保留正确算子与谱系，控制器读取历史选择父代和探索方向，继续产生经外部检查的后代。",
@@ -814,13 +879,13 @@
       "title": "AVO: Agentic Variation Operators for Autonomous Evolutionary Search",
       "kind": "paper",
       "date": "2026-03",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -828,6 +893,10 @@
       "target": {
         "zh": "高性能 Attention 等算子",
         "en": "High-performance attention and related kernels"
+      },
+      "state": {
+        "zh": "算子实现谱系、执行反馈与后续探索方向",
+        "en": "Kernel implementation lineage, execution feedback and subsequent exploration directions"
       },
       "update": {
         "zh": "代理读取实现谱系与执行反馈，进行实现变异、修复和验证；长程监督在搜索停滞时重定向探索。",
@@ -892,14 +961,15 @@
       "title": "SEIS: Self-Evolving Inference Systems",
       "kind": "paper",
       "date": "2026-10",
-      "category": "systems",
+      "category": "inference",
+      "role": "method",
       "hardware": [
         "NVIDIA H100 (paper)",
         "NVIDIA RTX PRO 6000 (linked scaffold)"
       ],
       "mechanisms": [
-        "code-evolution",
-        "experience"
+        "search",
+        "memory"
       ],
       "reuse": [
         "cross-session"
@@ -907,6 +977,10 @@
       "target": {
         "zh": "完整 mini-sglang 推理引擎",
         "en": "The complete mini-sglang inference engine"
+      },
+      "state": {
+        "zh": "已验收引擎代码、进度报告与评价结果",
+        "en": "Accepted engine code, progress reports and evaluation results"
       },
       "update": {
         "zh": "后续会话继承已验收的引擎代码、进度报告与评价结果；并行链可共享发现。",
@@ -962,13 +1036,21 @@
       "title": "Arbor: How Search Policy Shapes Agent Behavior in System Optimization",
       "kind": "paper",
       "date": "2026-06",
-      "category": "systems",
+      "category": "inference",
+      "role": "method",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "系统配置、框架修复和内核重写共同服务实际推理任务；按系统级优化主归类，内核作为交叉对象。",
+        "en": "System configuration, framework fixes and kernel rewrites serve actual inference tasks; system-level optimization determines the primary category, with kernels as another target."
+      },
       "hardware": [
         "AMD GPU"
       ],
       "mechanisms": [
-        "experience",
-        "search-state"
+        "memory",
+        "search"
       ],
       "reuse": [
         "task"
@@ -976,6 +1058,10 @@
       "target": {
         "zh": "跨框架、配置与算子的系统优化",
         "en": "System optimization across framework, configuration and kernels"
+      },
+      "state": {
+        "zh": "系统优化树、知识账本与按证据调整的搜索顺序",
+        "en": "System optimization trees, a knowledge ledger and evidence-adjusted search ordering"
       },
       "update": {
         "zh": "每轮将验收与失败写回优化树和知识账本，搜索策略据累计证据重新排序并扩展目标。",
@@ -1026,13 +1112,21 @@
       "title": "Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs",
       "kind": "project",
       "date": "2026-09",
-      "category": "systems",
+      "category": "inference",
+      "role": "method",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "主要改进推理服务的整体配置和执行，部分配方包含内核改动；不把项目能力直接视为 Arbor 论文结果。",
+        "en": "Primarily improves serving configuration and execution, with some recipes changing kernels. Project capabilities are not automatically Arbor paper results."
+      },
       "hardware": [
         "AMD GPU"
       ],
       "mechanisms": [
-        "experience",
-        "code-evolution"
+        "memory",
+        "search"
       ],
       "reuse": [
         "cross-session"
@@ -1040,6 +1134,10 @@
       "target": {
         "zh": "推理服务的配置、框架与算子",
         "en": "Serving configuration, framework source and kernels"
+      },
+      "state": {
+        "zh": "可重放的配置／补丁配方、测量与失败经验",
+        "en": "Replayable configuration/patch recipes, measurements and failure experience"
       },
       "update": {
         "zh": "会话读入已验证配方，结束时回写配置、补丁、测量和失败经验，供下一会话重放与继续改进。",
@@ -1093,13 +1191,21 @@
       "title": "GEAK v4",
       "kind": "project",
       "date": null,
-      "category": "systems",
+      "category": "inference",
+      "role": "method",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "本条同时覆盖 GPU 内核与完整推理服务；按包含端到端验收的推理系统主归类，并保留内核交叉引用。",
+        "en": "This entry covers GPU kernels and complete serving systems; end-to-end serving acceptance determines the primary category, with a kernel cross-reference."
+      },
       "hardware": [
         "AMD GPU"
       ],
       "mechanisms": [
-        "experience",
-        "search-state"
+        "memory",
+        "search"
       ],
       "reuse": [
         "task",
@@ -1108,6 +1214,10 @@
       "target": {
         "zh": "GPU 算子和完整模型推理服务",
         "en": "GPU kernels and whole-model inference serving"
+      },
+      "state": {
+        "zh": "实机验收后的工作流记忆、洞察与经验卡片",
+        "en": "Workflow memory, insights and experience cards after hardware acceptance checks"
       },
       "update": {
         "zh": "独立验收后更新工作流记忆、洞察和经验卡片，后续轮次或运行再检索，并以实机结果裁定。",
@@ -1157,12 +1267,21 @@
       "kind": "paper",
       "date": "2026-11",
       "category": "training",
+      "role": "method",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "主要对象是训练执行中的配置、代码与通信耦合；内核参与联合搜索。性能／内存模型更新属于机制，不单独成为 Infra 类别。",
+        "en": "The main target is coupled configuration, code and communication in training execution; kernels participate in joint search. Performance/memory model updates are mechanisms, not infrastructure categories."
+      },
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "experience",
-        "search-state"
+        "memory",
+        "search",
+        "model-guidance"
       ],
       "reuse": [
         "task",
@@ -1171,6 +1290,10 @@
       "target": {
         "zh": "分布式训练执行、算子与启动配置",
         "en": "Distributed training execution, kernels and launch configuration"
+      },
+      "state": {
+        "zh": "候选配置／代码、在线先验、时间／内存预测模型与跨硬件经验",
+        "en": "Candidate configurations/code, online priors, time/memory prediction models and cross-hardware experience"
       },
       "update": {
         "zh": "用执行时间、OOM 和验证结果修正先验及性能/内存模型，沉淀跨硬件经验指导后续搜索。",
@@ -1221,13 +1344,22 @@
       "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
       "kind": "paper",
       "date": "2025-06",
-      "category": "training",
+      "category": "scheduling",
+      "role": "method",
+      "secondary_categories": [
+        "kernels",
+        "training"
+      ],
+      "category_note": {
+        "zh": "以数据中心调度应用作为主归属，并交叉标注训练执行与内核案例；仅限 §3.3 的计算基础设施应用，不纳入数学发现。",
+        "en": "The datacenter scheduling application determines the primary placement, with cross-references for training execution and kernels. Scope is limited to computing-infrastructure applications in §3.3, excluding mathematical discovery."
+      },
       "hardware": [
         "Google TPU",
         "Datacenter"
       ],
       "mechanisms": [
-        "code-evolution"
+        "search"
       ],
       "reuse": [
         "system-bootstrap"
@@ -1235,6 +1367,10 @@
       "target": {
         "zh": "数据中心调度、训练内核与编译后代码",
         "en": "Datacenter scheduling, training kernels and compiler-generated code"
+      },
+      "state": {
+        "zh": "已评价程序库与被选作后续父代的基础设施实现",
+        "en": "Evaluated program archives and infrastructure implementations selected as later parents"
       },
       "update": {
         "zh": "候选代码经自动评价进入程序库，再作为后续进化的父代；这里只收录论文中的基础设施应用。",
@@ -1292,7 +1428,16 @@
       "title": "RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?",
       "kind": "benchmark",
       "date": "2026-11",
-      "category": "evaluation",
+      "category": "inference",
+      "role": "evaluation",
+      "secondary_categories": [
+        "training",
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "是覆盖训练、推理与内核的软件栈评测资源；推理为主索引，其余任务显式标注，不把环境当作自学习优化器。",
+        "en": "An evaluation resource spanning training, inference and kernels. Inference is its primary index placement; other tasks are explicit, and the environment is not treated as a self-learning optimizer."
+      },
       "hardware": [
         "NVIDIA GPU",
         "Ascend NPU"
@@ -1306,6 +1451,10 @@
       "target": {
         "zh": "生产规模训练与推理软件栈",
         "en": "Production-scale training and inference stacks"
+      },
+      "state": {
+        "zh": "任务提交、独立部署、质量与端到端计时记录；环境不声明学习",
+        "en": "Task submissions, independent deployments, quality and end-to-end timing records; the environment does not claim learning"
       },
       "update": {
         "zh": "让代理改动引擎、算子和指令层，以独立部署、质量约束和端到端计时评价基础设施改进。",
@@ -1355,7 +1504,8 @@
       "title": "InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents",
       "kind": "benchmark",
       "date": "2026-05",
-      "category": "evaluation",
+      "category": "inference",
+      "role": "evaluation",
       "hardware": [
         "NVIDIA H100"
       ],
@@ -1368,6 +1518,10 @@
       "target": {
         "zh": "可运行的 LLM 推理服务",
         "en": "A deployable LLM inference server"
+      },
+      "state": {
+        "zh": "候选服务实现、执行轨迹与质量／性能评价记录",
+        "en": "Candidate serving implementations, execution trajectories and quality/performance evaluation records"
       },
       "update": {
         "zh": "给代理固定时间预算优化 Prefill、Decode、并发或综合目标，保留执行轨迹并检查质量与完整性。",
@@ -1411,7 +1565,15 @@
       "title": "FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems",
       "kind": "benchmark",
       "date": "2026-01",
-      "category": "evaluation",
+      "category": "kernels",
+      "role": "evaluation",
+      "secondary_categories": [
+        "inference"
+      ],
+      "category_note": {
+        "zh": "主要评价并集成生成内核，同时覆盖真实推理轨迹和引擎接入；属于闭环支撑资源。",
+        "en": "Primarily evaluates and integrates generated kernels, also covering real serving traces and engine integration. It is a loop-support resource."
+      },
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -1424,6 +1586,10 @@
       "target": {
         "zh": "真实 Serving 轨迹上的算子与引擎集成",
         "en": "Kernels and engine integration under real serving traces"
+      },
+      "state": {
+        "zh": "真实负载定义、候选内核、评价记录与引擎集成产物",
+        "en": "Real-workload definitions, candidate kernels, evaluation records and engine integration artifacts"
       },
       "update": {
         "zh": "统一工作负载、候选实现和评测记录，并将已选算子替换回推理引擎，连接生成、评价与部署。",
@@ -1476,13 +1642,13 @@
       "title": "From Experience to Expertise: Adoption-Aware Memory Learning for Data-Scarce NPU Kernel Synthesis",
       "kind": "paper",
       "date": "2026-09",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Ascend NPU"
       ],
       "mechanisms": [
-        "experience",
-        "retrieval-policy"
+        "memory"
       ],
       "reuse": [
         "cross-task"
@@ -1490,6 +1656,10 @@
       "target": {
         "zh": "低样本 Ascend 算子合成",
         "en": "Data-scarce Ascend kernel synthesis"
+      },
+      "state": {
+        "zh": "经验效用估计、检索选择与有容量限制的常驻记忆",
+        "en": "Experience-utility estimates, retrieval choices and capacity-limited resident memory"
       },
       "update": {
         "zh": "追踪经验是否被采用及其执行收益，更新检索效用，并将高价值规则整合进有容量限制的常驻记忆。",
@@ -1536,13 +1706,13 @@
       "title": "HTAM: Hierarchical Transition-Attended Memory for Operator Optimization",
       "kind": "paper",
       "date": "2026-05",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "experience",
-        "search-state"
+        "memory"
       ],
       "reuse": [
         "task"
@@ -1550,6 +1720,10 @@
       "target": {
         "zh": "GPU 算子优化",
         "en": "GPU operator optimization"
+      },
+      "state": {
+        "zh": "随反馈修订的层级经验图节点、边与状态转移",
+        "en": "Feedback-revised hierarchical experience-graph nodes, edges and state transitions"
       },
       "update": {
         "zh": "将全局方向、局部策略和状态转移组织为层级记忆图，用执行反馈更新节点与边，指导后续动作。",
@@ -1596,14 +1770,22 @@
       "title": "ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends",
       "kind": "paper",
       "date": "2026-11",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
+      "secondary_categories": [
+        "inference"
+      ],
+      "category_note": {
+        "zh": "以跨后端内核优化为主，同时包含子图与整模型执行优化；模型级执行变换不等同于模型能力训练。",
+        "en": "Primarily cross-backend kernel optimization, also covering subgraph and whole-model execution. Model-level execution transformations are distinct from model-capability training."
+      },
       "hardware": [
         "NVIDIA GPU",
         "Qualcomm GPU",
         "RISC-V RVV"
       ],
       "mechanisms": [
-        "experience"
+        "memory"
       ],
       "reuse": [
         "cross-task",
@@ -1612,6 +1794,10 @@
       "target": {
         "zh": "跨后端的算子、子图和整模型执行",
         "en": "Kernels, subgraphs and whole-model execution across backends"
+      },
+      "state": {
+        "zh": "长期性能知识库与文本形式的优化策略；模型权重固定",
+        "en": "A long-term performance knowledge base and textual optimization policy; model weights stay fixed"
       },
       "update": {
         "zh": "把性能状态、变换和结果积累到长期知识库，以 Actor–Critic 文本反馈指导后续算子和模型优化。",
@@ -1666,13 +1852,14 @@
       "title": "A Case Study of a Multi-Agent Kernel-Optimization Loop That Learns a New AI Accelerator",
       "kind": "paper",
       "date": "2026-10",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "FuriosaAI RNGD NPU"
       ],
       "mechanisms": [
-        "experience",
-        "search-state"
+        "memory",
+        "search"
       ],
       "reuse": [
         "cross-session"
@@ -1680,6 +1867,10 @@
       "target": {
         "zh": "Gemma 解码的三个 RNGD NPU 算子",
         "en": "Three RNGD NPU kernels for Gemma decoding"
+      },
+      "state": {
+        "zh": "目标硬件知识库、Design Tree 与已验收算子实现",
+        "en": "A target-hardware knowledge base, Design Tree and accepted kernel implementations"
       },
       "update": {
         "zh": "从文档核验、微基准与编译错误建立并修订目标知识库，保留 Design Tree 和已验收实现供后续代理使用。",
@@ -1725,13 +1916,18 @@
       "title": "daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization",
       "kind": "paper",
       "date": "2026-06",
-      "category": "learning",
+      "category": "kernels",
+      "role": "optimizer-training",
+      "category_note": {
+        "zh": "最终对象是 CUDA／Triton 内核；技能与代理权重属于优化器状态。训练阶段的优化器学习不代表部署引擎在线训练。",
+        "en": "CUDA/Triton kernels are the final target; skills and agent weights are optimizer state. Training-phase optimizer learning does not imply online training inside a deployed engine."
+      },
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "model-update",
-        "experience"
+        "parameter-learning",
+        "memory"
       ],
       "reuse": [
         "cross-task"
@@ -1739,6 +1935,10 @@
       "target": {
         "zh": "CUDA 与 Triton 算子生成和优化",
         "en": "CUDA and Triton kernel generation and optimization"
+      },
+      "state": {
+        "zh": "反馈筛选的技能库及选择、生成、总结代理的权重",
+        "en": "A feedback-filtered skill library and the weights of selection, generation and summarization agents"
       },
       "update": {
         "zh": "将已验证轨迹总结为技能，反馈筛选后写入共享库，并联合训练技能选择、生成和总结代理。",
@@ -1791,19 +1991,28 @@
       "title": "KernelZero: Co-Evolving Proposer and Coder for Continuously Improved GPU Kernel Generation",
       "kind": "paper",
       "date": "2026-09",
-      "category": "learning",
+      "category": "kernels",
+      "role": "optimizer-training",
+      "category_note": {
+        "zh": "优化对象是 GPU 内核；Proposer／Coder 的权重与课程是改进机制。资源角色为优化代理训练，不归训练系统。",
+        "en": "GPU kernels are the optimization target; Proposer/Coder weights and curriculum are the improvement mechanism. Its role is optimizer training, not training-system optimization."
+      },
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "model-update"
+        "parameter-learning"
       ],
       "reuse": [
         "cross-task"
       ],
       "target": {
-        "zh": "GPU 算子生成模型与训练任务分布",
-        "en": "GPU kernel-generation models and their training-task distribution"
+        "zh": "GPU 算子生成与性能优化",
+        "en": "GPU kernel generation and performance optimization"
+      },
+      "state": {
+        "zh": "Proposer／Coder 权重与由能力边界驱动的任务课程",
+        "en": "Proposer/Coder weights and a task curriculum driven by the coder's capability frontier"
       },
       "update": {
         "zh": "Proposer 持续生成贴近 Coder 能力边界的任务，两者由正确性和性能奖励交替更新，推动课程与模型协同进化。",
@@ -1857,20 +2066,25 @@
       "title": "Evolving Agent Teams",
       "kind": "paper",
       "date": "2026-10",
-      "category": "learning",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "harness-evolution",
-        "experience"
+        "harness",
+        "memory"
       ],
       "reuse": [
         "cross-session"
       ],
       "target": {
-        "zh": "专家级 GPU 算子的优化团队与实现",
-        "en": "Optimization teams and implementations for expert GPU kernels"
+        "zh": "专家级 GPU 算子实现；团队与协调流程作为优化机制",
+        "en": "Expert-level GPU kernel implementations, with teams and coordination as the optimization mechanism"
+      },
+      "state": {
+        "zh": "团队角色、协调规则、知识组织与持久化算子产物",
+        "en": "Team roles, coordination rules, knowledge organization and persistent kernel artifacts"
       },
       "update": {
         "zh": "监督代理依据成败重设团队角色、协作和知识组织；持久文件系统把发现与算子版本传给后续团队。",
@@ -1920,20 +2134,25 @@
       "title": "AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement",
       "kind": "paper",
       "date": "2026-10",
-      "category": "learning",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "harness-evolution",
-        "experience"
+        "harness",
+        "memory"
       ],
       "reuse": [
         "cross-run"
       ],
       "target": {
-        "zh": "GPU 算子优化的研究团队、经验和流程",
-        "en": "Research teams, experience and procedures for GPU kernel optimization"
+        "zh": "实际 GPU 算子优化任务；研究角色、经验与流程作为优化机制",
+        "en": "Actual GPU kernel optimization tasks, with research roles, experience and procedures as the optimization mechanism"
+      },
+      "state": {
+        "zh": "研究角色、经验、技能与后续研究流程",
+        "en": "Research roles, experience, skills and procedures for subsequent research runs"
       },
       "update": {
         "zh": "共享带来源和适用条件的经验，研究结束后审阅并修订角色、知识与技能，供后续研究轮次使用。",
@@ -1992,13 +2211,14 @@
       "title": "CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU",
       "kind": "paper",
       "date": "2026-10",
-      "category": "learning",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Ascend 950PR NPU"
       ],
       "mechanisms": [
-        "experience",
-        "harness-evolution"
+        "memory",
+        "harness"
       ],
       "reuse": [
         "cross-run"
@@ -2006,6 +2226,10 @@
       "target": {
         "zh": "Ascend 算子生成、DSL 路由与优化工具链",
         "en": "Ascend kernel generation, DSL routing and optimization tooling"
+      },
+      "state": {
+        "zh": "有来源与版本的 CAKE Book，以及经审阅的路由、技能与修复",
+        "en": "The versioned, source-linked CAKE Book and reviewed routing, skill and repair updates"
       },
       "update": {
         "zh": "CAKE Book 记录有版本和来源的运行经验；持续代理据 CI 证据提出路由、技能与修复更新，经人工审阅后用于后续运行。",
@@ -2057,15 +2281,19 @@
       "title": "AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR",
       "kind": "paper",
       "date": "2026-09",
-      "category": "training",
+      "category": "kernels",
+      "role": "method",
+      "category_note": {
+        "zh": "主要修改 rollout 与更新阶段的耦合算子，因此归内核优化；训练是应用场景，优化 IR 是搜索与证据表示，不能仅凭名称归编译优化。",
+        "en": "Primarily changes coupled rollout/update kernels, so the target is kernel optimization. Training is the application context; its optimization IR represents search and evidence, not by itself compiler optimization."
+      },
       "hardware": [
         "NVIDIA A100",
         "NVIDIA H20",
         "NVIDIA H200"
       ],
       "mechanisms": [
-        "search-state",
-        "code-evolution"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2073,6 +2301,10 @@
       "target": {
         "zh": "RL 训练中 rollout 与更新阶段的耦合算子",
         "en": "Coupled rollout and update kernels in RL training"
+      },
+      "state": {
+        "zh": "优化派生图、失败候选与数值／性能验证证据",
+        "en": "Optimization derivation graphs, failed candidates and numerical/performance verification evidence"
       },
       "update": {
         "zh": "以优化 IR 持久保存派生图、失败候选和验证证据，后续分支复用历史，并只晋级满足数值与时延约束的实现。",
@@ -2125,13 +2357,14 @@
       "title": "Beyond Experience: Knowledge-Guided Evolution for NPU Kernel Generation",
       "kind": "paper",
       "date": "2026-10",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Ascend NPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "experience"
+        "search",
+        "memory"
       ],
       "reuse": [
         "task"
@@ -2139,6 +2372,10 @@
       "target": {
         "zh": "Ascend NPU 算子合成与优化",
         "en": "Ascend NPU kernel synthesis and optimization"
+      },
+      "state": {
+        "zh": "经过评价的候选算子及任务内累积的优化经验",
+        "en": "Evaluated candidate kernels and optimization experience accumulated within a task"
       },
       "update": {
         "zh": "以版本核验的硬件知识解释运行结果，把候选和经验积累进两阶段进化搜索，指导后续变换。",
@@ -2182,13 +2419,13 @@
       "title": "AgenticCANN: Automated Ascend C Operator Generation via Knowledge-Augmented Agentic Evolution",
       "kind": "paper",
       "date": "2026-07",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Ascend 910B NPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2196,6 +2433,10 @@
       "target": {
         "zh": "Ascend C 算子生成与性能优化",
         "en": "Ascend C operator generation and performance optimization"
+      },
+      "state": {
+        "zh": "由编译、精度与性能反馈筛选的候选种群",
+        "en": "Candidate populations selected using compilation, numerical and performance feedback"
       },
       "update": {
         "zh": "按阶段在算法与实现变异之间调整探索，利用编译、精度与性能反馈更新候选种群。",
@@ -2240,15 +2481,15 @@
       "title": "AutoKernel: Autonomous GPU Kernel Optimization via Iterative Agent-Driven Search",
       "kind": "paper",
       "date": "2026-03",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA H100",
         "NVIDIA A100",
         "NVIDIA RTX 4090"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2256,6 +2497,10 @@
       "target": {
         "zh": "整模型热路径中的 Triton/CUDA 算子",
         "en": "Triton/CUDA kernels on whole-model hot paths"
+      },
+      "state": {
+        "zh": "已验收热路径算子、结果账本与后续搜索起点",
+        "en": "Accepted hot-path kernels, result ledgers and starting points for later search"
       },
       "update": {
         "zh": "保留通过验证的实现与结果账本，以编辑—测量—保留或回退循环演进算子，并按模型耗时分配后续预算。",
@@ -2297,13 +2542,13 @@
       "title": "Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization",
       "kind": "paper",
       "date": "2025-09",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2311,6 +2556,10 @@
       "target": {
         "zh": "严格验证下的 CUDA 算子发现",
         "en": "CUDA kernel discovery under robust verification"
+      },
+      "state": {
+        "zh": "已评价算子档案及继续变异与组合的父代",
+        "en": "Evaluated kernel archives and parents for further mutation and combination"
       },
       "update": {
         "zh": "从已评价算子档案采样父代与组合候选，将正确性和性能检查的结果写回进化搜索。",
@@ -2363,13 +2612,13 @@
       "title": "EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models",
       "kind": "paper",
       "date": "2025-10",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA RTX 4090"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2377,6 +2626,10 @@
       "target": {
         "zh": "已有 CUDA 算子的程序优化",
         "en": "Program optimization of existing CUDA kernels"
+      },
+      "state": {
+        "zh": "按实测性能维护的实现种群、分支与父代选择",
+        "en": "Implementation populations, branches and parent selection maintained using measured performance"
       },
       "update": {
         "zh": "以执行性能维护候选种群，并用分层遍历策略选择待变异实现，保留分支供后续搜索。",
@@ -2422,14 +2675,14 @@
       "title": "Kernel-Smith: A Unified Recipe for Evolutionary Kernel Optimization",
       "kind": "paper",
       "date": "2026-03",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU",
         "MetaX GPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2437,6 +2690,10 @@
       "target": {
         "zh": "多后端算子与推理库集成",
         "en": "Multi-backend kernels and inference-library integration"
+      },
+      "state": {
+        "zh": "质量—多样性档案及候选的编译、数值与性能反馈",
+        "en": "Quality-diversity archives and candidate compilation, numerical and performance feedback"
       },
       "update": {
         "zh": "从质量—多样性档案抽取父代与启发候选，把编译、数值、性能和错误日志反馈给下一代搜索。",
@@ -2500,13 +2757,14 @@
       "title": "Kernel Foundry: A Diagnosis-driven Evolutionary Kernel Optimizer with Multi-Experts",
       "kind": "paper",
       "date": "2026-05",
-      "category": "memory",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "experience"
+        "search",
+        "memory"
       ],
       "reuse": [
         "task"
@@ -2514,6 +2772,10 @@
       "target": {
         "zh": "诊断驱动的 GPU 算子优化",
         "en": "Diagnosis-driven GPU kernel optimization"
+      },
+      "state": {
+        "zh": "多岛候选档案与诊断生成的可检索经验",
+        "en": "Multi-island candidate archives and retrievable experience generated from diagnoses"
       },
       "update": {
         "zh": "多岛候选进化结合诊断反馈，将优化经验整理进库，检索后用于后续候选生成。",
@@ -2563,15 +2825,16 @@
       "title": "KernelFoundry: Hardware-aware evolutionary GPU kernel optimization",
       "kind": "paper",
       "date": "2026-03",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Intel Arc 140V",
         "Intel Arc B580",
         "NVIDIA RTX A6000"
       ],
       "mechanisms": [
-        "code-evolution",
-        "harness-evolution"
+        "search",
+        "harness"
       ],
       "reuse": [
         "task"
@@ -2579,6 +2842,10 @@
       "target": {
         "zh": "以 Intel SYCL 为重点的硬件感知算子优化",
         "en": "Hardware-aware kernel optimization with an Intel SYCL focus"
+      },
+      "state": {
+        "zh": "MAP-Elites 档案与按轨迹修订的提示组件",
+        "en": "MAP-Elites archives and trajectory-revised prompt components"
       },
       "update": {
         "zh": "保留 MAP-Elites 多样性档案指导变异，同时根据搜索轨迹修订提示组件，减少长程上下文退化。",
@@ -2631,13 +2898,13 @@
       "title": "MKEvolve: A Modular Multi-Agent Framework for Kernel Code Generation",
       "kind": "paper",
       "date": "2026-06",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2645,6 +2912,10 @@
       "target": {
         "zh": "可分解、重组与融合的多算子程序",
         "en": "Multi-kernel programs with decomposition, restructuring and fusion"
+      },
+      "state": {
+        "zh": "已验证子程序、组合与性能束搜索状态",
+        "en": "Verified subprograms, compositions and performance beam-search state"
       },
       "update": {
         "zh": "在模块化搜索中保留已验证子程序和组合，以性能束搜索迭代拆分、融合及算子实现。",
@@ -2689,14 +2960,15 @@
       "title": "Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent",
       "kind": "paper",
       "date": "2026-07",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA H20",
         "XPU-A (anonymized)"
       ],
       "mechanisms": [
-        "code-evolution",
-        "experience"
+        "search",
+        "memory"
       ],
       "reuse": [
         "task"
@@ -2704,6 +2976,10 @@
       "target": {
         "zh": "生产推理热点算子与实际形状分布",
         "en": "Production inference kernels and traced shape distributions"
+      },
+      "state": {
+        "zh": "已验收算子、性能诊断、迭代记忆与保留的基线",
+        "en": "Accepted kernels, performance diagnoses, iteration memory and retained baselines"
       },
       "update": {
         "zh": "记录性能诊断、已验收算子与迭代记忆；停滞时仅遮蔽部分记忆，保留基线和证据后重启搜索。",
@@ -2760,14 +3036,14 @@
       "title": "Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization",
       "kind": "paper",
       "date": "2026-11",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA Hopper GPU",
         "NVIDIA Blackwell GPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2775,6 +3051,10 @@
       "target": {
         "zh": "无依赖 FlashAttention 的深度性能优化",
         "en": "Deep optimization of dependency-free FlashAttention"
+      },
+      "state": {
+        "zh": "实现谱系、评价结果及下一代待验证优化问题",
+        "en": "Implementation lineage, evaluation results and optimization questions for the next generation"
       },
       "update": {
         "zh": "在进化变体中保留实现谱系与评测结果，策略代理据历史提出下一代待验证问题，驱动并行变异。",
@@ -2825,13 +3105,13 @@
       "title": "Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models",
       "kind": "paper",
       "date": "2025-09",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "RISC-V RVV"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -2839,6 +3119,10 @@
       "target": {
         "zh": "RISC-V 向量计算算子",
         "en": "RISC-V vector compute kernels"
+      },
+      "state": {
+        "zh": "优化思路及与其共同演进的算子代码种群",
+        "en": "Optimization ideas and co-evolving kernel-code populations"
       },
       "update": {
         "zh": "将历史库优化抽象为思路先验，以性能评价共同选择和变异优化思路及对应代码种群。",
@@ -2886,12 +3170,21 @@
       "title": "CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution",
       "kind": "paper",
       "date": "2026-08",
-      "category": "evolution",
+      "category": "compilers",
+      "role": "method",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "主要对象是随算子需求与失败反馈演进的 IR、编译支持和验证规则；GPU 算子是共同改进与验证对象。",
+        "en": "The primary target is IR, compiler support and verification rules that evolve from kernel demands and failures; GPU kernels are co-optimized and used for validation."
+      },
       "hardware": [
         "NVIDIA Blackwell GPU"
       ],
       "mechanisms": [
-        "code-evolution"
+        "search",
+        "harness"
       ],
       "reuse": [
         "cross-task"
@@ -2899,6 +3192,10 @@
       "target": {
         "zh": "GPU 算子、IR 与编译器验证能力",
         "en": "GPU kernels, IR and compiler validation capabilities"
+      },
+      "state": {
+        "zh": "CAKE IR、编译支持、静态验证规则与经验证的算子实现",
+        "en": "CAKE IR, compiler support, static verification rules and validated kernel implementations"
       },
       "update": {
         "zh": "由新算子需求与失败报告驱动 IR、降级规则和静态检查更新，经算子集验证后用于下一类算子搜索。",
@@ -2952,14 +3249,15 @@
       "title": "RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement",
       "kind": "paper",
       "date": "2026-12",
-      "category": "systems",
+      "category": "inference",
+      "role": "method",
       "hardware": [
         "NVIDIA SM100 GPU",
         "NVIDIA SM103 GPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search",
+        "evaluation"
       ],
       "reuse": [
         "task"
@@ -2967,6 +3265,10 @@
       "target": {
         "zh": "可持续热更新与回退的 LLM 推理引擎",
         "en": "An LLM serving engine supporting continued updates and rollback"
+      },
+      "state": {
+        "zh": "通过独立校验的引擎版本、状态标识与可回退更新记录",
+        "en": "Independently verified engine versions, state identities and reversible update records"
       },
       "update": {
         "zh": "代理在事务化隔离单元上修改引擎，冷启动校验通过后晋级已标识的系统版本，作为后续优化基线。",
@@ -3022,7 +3324,8 @@
       "title": "Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation",
       "kind": "study",
       "date": "2026-05",
-      "category": "evaluation",
+      "category": "kernels",
+      "role": "evaluation",
       "hardware": [
         "NVIDIA GPU",
         "CPU / Numba"
@@ -3036,6 +3339,10 @@
       "target": {
         "zh": "算子优化代理从工具反馈到执行计划的决策",
         "en": "Tool-feedback-to-plan decisions in kernel-optimization agents"
+      },
+      "state": {
+        "zh": "冻结的算子状态、受控反馈干预与后续规划记录",
+        "en": "Frozen kernel states, controlled feedback interventions and subsequent planning records"
       },
       "update": {
         "zh": "冻结算子状态，对调试器、分析器和 profiler 反馈作受控干预，分析它们如何改变下一步计划。",
@@ -3085,14 +3392,15 @@
       "title": "InferRSI: Evidence-driven inference optimization with reusable knowledge",
       "kind": "project",
       "date": null,
-      "category": "systems",
+      "category": "inference",
+      "role": "method",
       "hardware": [
         "Ascend NPU",
         "NVIDIA GPU"
       ],
       "mechanisms": [
-        "experience",
-        "code-evolution"
+        "memory",
+        "search"
       ],
       "reuse": [
         "cross-run"
@@ -3100,6 +3408,10 @@
       "target": {
         "zh": "推理引擎、模型接入与多模态执行路径",
         "en": "Inference engines, model bring-up and multimodal execution paths"
+      },
+      "state": {
+        "zh": "已验收引擎改动、逐轮证据与经审阅的知识库发现",
+        "en": "Accepted engine changes, round-by-round evidence and reviewed knowledge-base findings"
       },
       "update": {
         "zh": "冻结质量与性能协议，以逐轮证据指导引擎改动；经审阅的发现写入知识库，供后续优化运行检索。",
@@ -3158,13 +3470,13 @@
       "title": "OpenEvolve: Evolutionary Metal attention-kernel discovery",
       "kind": "project",
       "date": "2025-06",
-      "category": "evolution",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "Apple Silicon GPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search"
       ],
       "reuse": [
         "task"
@@ -3172,6 +3484,10 @@
       "target": {
         "zh": "Apple Silicon 的 Metal 注意力算子",
         "en": "Metal attention kernels on Apple Silicon"
+      },
+      "state": {
+        "zh": "经数值与性能评价筛选的 Metal 候选档案与种群",
+        "en": "Metal candidate archives and populations selected by numerical and performance evaluation"
       },
       "update": {
         "zh": "以数值与性能评价维护候选档案和岛屿种群，抽取父代与参考实现继续变异 Metal 代码。",
@@ -3230,13 +3546,14 @@
       "title": "AKO4X: Campaign-based kernel optimization with optional harness co-evolution",
       "kind": "project",
       "date": "2026-05",
-      "category": "learning",
+      "category": "kernels",
+      "role": "method",
       "hardware": [
         "NVIDIA B200"
       ],
       "mechanisms": [
-        "code-evolution",
-        "harness-evolution"
+        "search",
+        "harness"
       ],
       "reuse": [
         "cross-run"
@@ -3244,6 +3561,10 @@
       "target": {
         "zh": "单算子的跨轮性能搜索与优化 Harness",
         "en": "Multi-round search and optimization harnesses for individual kernels"
+      },
+      "state": {
+        "zh": "跨轮候选档案；可选的经审阅知识、模板与工具更新",
+        "en": "Cross-round candidate archives; optional reviewed knowledge, template and tool updates"
       },
       "update": {
         "zh": "主代理从每轮验收档案选择下一轮起点；可选模式还据回顾证据审核并应用知识、模板和工具改进。",
@@ -3294,13 +3615,21 @@
       "title": "kern: Manifest-Based Inference Execution and Agent-Driven Optimization",
       "kind": "project",
       "date": null,
-      "category": "systems",
+      "category": "inference",
+      "role": "method",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "按实际服务负载下的前向执行和 Manifest 优化归推理系统；内核是其中的优化对象，不能仅由服务收益推断内核级收益。",
+        "en": "Classified as inference-system optimization of forward execution and manifests under serving load. Kernels are another target; serving gains do not establish individual kernel gains."
+      },
       "hardware": [
         "NVIDIA GB300"
       ],
       "mechanisms": [
-        "code-evolution",
-        "harness-evolution"
+        "search",
+        "harness"
       ],
       "reuse": [
         "cross-run"
@@ -3308,6 +3637,10 @@
       "target": {
         "zh": "实际服务负载下的模型前向执行、Manifest 与 GPU 算子",
         "en": "Model forward execution, manifests and GPU kernels under serving workloads"
+      },
+      "state": {
+        "zh": "已验收 Manifest／内核及按运行证据修订的简报和回归门槛",
+        "en": "Accepted manifests/kernels and run-evidence-driven revisions to briefs and regression gates"
       },
       "update": {
         "zh": "将已验收的 Manifest 和算子用于下一轮服务，并据运行证据修订任务简报、性能归因与回归门槛。",
@@ -3359,13 +3692,21 @@
       "date": "2026-10",
       "date_kind": "release",
       "category": "training",
+      "role": "method",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "整体目标是保持训练语义的执行效率与显存使用，热点算子是其中的优化手段；按训练系统主归类。",
+        "en": "The overall target is execution efficiency and memory use while preserving training semantics; hot kernels are part of that optimization. Training systems are the primary category."
+      },
       "hardware": [
         "NVIDIA GPU",
         "Ascend 910C NPU"
       ],
       "mechanisms": [
-        "code-evolution",
-        "search-state"
+        "search",
+        "evaluation"
       ],
       "reuse": [
         "task"
@@ -3373,6 +3714,10 @@
       "target": {
         "zh": "保持训练语义的代码执行、热点算子与显存使用",
         "en": "Training-code execution, hot kernels and memory use under preserved training semantics"
+      },
+      "state": {
+        "zh": "保留的最佳训练实现、测量、成败与工作日志；裁判冻结",
+        "en": "Retained best training implementations, measurements, outcomes and work logs; the judge stays frozen"
       },
       "update": {
         "zh": "从当前最佳实现继续剖析和修改热点，以冻结裁判筛选并保留候选，将成败、测量和日志用于后续优化。",
@@ -3432,13 +3777,18 @@
       "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
       "kind": "paper",
       "date": "2025-07",
-      "category": "learning",
+      "category": "kernels",
+      "role": "method",
+      "category_note": {
+        "zh": "只收录原文的 AMD NPU／NVIDIA 内核实验；进化的是生成代理提示，不能据此将通用 GEPA 全部应用视作 Infra。",
+        "en": "Limited to the paper's AMD NPU/NVIDIA kernel experiments. Generator prompts evolve; generic GEPA applications are not all infrastructure work."
+      },
       "hardware": [
         "AMD XDNA2 NPU",
         "NVIDIA V100 GPU"
       ],
       "mechanisms": [
-        "harness-evolution"
+        "harness"
       ],
       "reuse": [
         "task"
@@ -3446,6 +3796,10 @@
       "target": {
         "zh": "AMD NPU 与 NVIDIA CUDA 算子生成及性能优化",
         "en": "AMD NPU and NVIDIA CUDA kernel generation and performance optimization"
+      },
+      "state": {
+        "zh": "由编译与执行反馈选择、反思和组合的生成代理提示",
+        "en": "Generator prompts selected, reflected on and combined using compilation and execution feedback"
       },
       "update": {
         "zh": "反思编译、剖析和执行反馈，保留并组合高价值提示，更新算子生成代理后续使用的指令。",
