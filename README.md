@@ -13,7 +13,7 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8055c8?style=flat-square" alt="PRs welcome"></a>
 </p>
 
-Papers, projects and benchmarks on **recursive self-improvement for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling.
+A curated collection of papers, projects and benchmarks on **recursive self-improvement for AI infrastructure**, spanning kernel and compiler optimization, inference and training systems, and resource scheduling. It covers program evolution guided by execution feedback, memory and experience reuse, harness adaptation, and optimizer learning. Evaluation and analysis resources complement these methods, with primary-source links and notes on experimental scope, reuse and implementation limits.
 
 <p align="center">
   <a href="assets/infra-rsi-map.svg">
