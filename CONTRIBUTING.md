@@ -6,7 +6,9 @@ Open a resource issue or submit a pull request to add a work or correct an entry
 
 ## Scope
 
-Work must optimize actual AI compute infrastructure and provide evidence of execution feedback, retained-state updates and subsequent reuse. General methods are limited to their demonstrated Infra applications.
+Core Infra methods must optimize actual AI compute infrastructure and provide evidence of execution feedback, retained-state updates and subsequent reuse. Infra application claims for general methods are limited to their demonstrated applications.
+
+General RSI papers may also be listed as explicitly labeled `related-method` references within an existing category. Their category is a mechanism-reading placement, not a claim of demonstrated Infra optimization. These entries require bilingual `category_note` and limitations identifying the actual experiments and missing Infra evidence; they must not be presented as Infra optimization methods or optimizer-training results.
 
 Papers need primary sources. Projects without papers need public code, a technical article explaining the mechanism and experiments, and verifiable industry or community use or release records. Evaluation and analysis resources must directly study or support an Infra improvement loop.
 
@@ -45,7 +47,7 @@ Edit [data/resources.json](data/resources.json), using an existing entry as a te
 | `target`, `state`, `update`, `finding`, `limitation` | Bilingual annotations covering the Infra target, retained state, feedback loop, evidence and limits |
 | `category`, `secondary_categories` | Choose the primary category by the work's core objective and contributions. Explain other demonstrated targets in `category_note` |
 | `mechanisms`, `reuse` | Use the existing labels and source-supported reuse scope |
-| `role` | `method`, `optimizer-training` or `evaluation`. Optimizer training requires `parameter-learning` |
+| `role` | `method`, `optimizer-training`, `evaluation` or `related-method`. Optimizer training requires `parameter-learning`; a related method requires a bilingual `category_note` and an explicit general-reference label |
 | `sources` | Primary URLs with specific section locators and reviewed versions |
 | Paper metadata | Exact title, authors, first-submission month, arXiv ID and reviewed version. Pin `links.paper` to that version |
 | `project_evidence` | Public code, a technical blog/report/case write-up, and verifiable use or release evidence. Link reports through `links.docs` |
@@ -79,7 +81,9 @@ Exit codes: `0` reachable, `1` HTTP 404/410 found, `2` unresolved responses. Ins
 
 ## 中文收录与分类规则
 
-收录以 AI 计算基础设施为实际优化或评价对象，并有执行反馈、状态更新与后续复用证据的工作。通用方法只纳入已经展示的 Infra 应用，评测资源自身不必学习。
+核心 Infra 条目以 AI 计算基础设施为实际优化或评价对象，并有执行反馈、状态更新与后续复用证据。通用方法的 Infra 应用主张限于已经展示的应用，评测资源自身不必学习。
+
+通用 RSI 论文也可在现有类别中以 `related-method` 明确标为“通用机制参考”。此时分类表示机制阅读方向，不表示已经验证对应的 Infra 优化。条目必须用双语 `category_note` 与限制说明实际实验及缺少的 Infra 证据，不能将其呈现为已验证的 Infra 优化方法或优化代理训练成果。
 
 论文需有一手来源。无论文项目需提供公开代码、解释机制与实验的技术文章，以及可核查的行业或社区使用、发布记录。
 

@@ -34,8 +34,11 @@
 | [KernelEvolve](catalog.md#kernelevolve) | 内核优化 | 优化方法 |
 | [AccelOpt](catalog.md#accelopt) | 内核优化 | 优化方法 |
 | [ASPL Agent (V1)](catalog.md#aspl-agent) | 内核优化 | 优化方法 |
+| [Harness²](catalog.md#harness2) | 推理系统（机制参考） | 通用机制参考 |
 | [SEIS](catalog.md#seis) | 推理系统 | 优化方法 |
+| [SwarmRSI](catalog.md#swarmrsi) | 推理系统（机制参考） | 通用机制参考 |
 | [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 优化方法 |
+| [RRSI](catalog.md#rrsi) | 推理系统（机制参考） | 通用机制参考 |
 | [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 优化方法 |
 | [GEAK v4](catalog.md#geak) | 推理系统（兼及：内核优化） | 优化方法 |
 | [InferRSI](catalog.md#inferrsi) | 推理系统 | 优化方法 |
@@ -74,6 +77,7 @@
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 优化方法 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 优化方法 |
 | [SEIS](catalog.md#seis) | 推理系统 | 优化方法 |
+| [SwarmRSI](catalog.md#swarmrsi) | 推理系统（机制参考） | 通用机制参考 |
 | [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 优化方法 |
 | [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 优化方法 |
 | [GEAK v4](catalog.md#geak) | 推理系统（兼及：内核优化） | 优化方法 |
@@ -108,7 +112,11 @@
 | [KernelFoundry · ISL](catalog.md#kernelfoundry-isl) | 内核优化 | 优化方法 |
 | [GEPA · Kernel scope](catalog.md#gepa-kernels) | 内核优化 | 优化方法 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 优化方法 |
+| [Harness²](catalog.md#harness2) | 推理系统（机制参考） | 通用机制参考 |
+| [SwarmRSI](catalog.md#swarmrsi) | 推理系统（机制参考） | 通用机制参考 |
+| [RRSI](catalog.md#rrsi) | 推理系统（机制参考） | 通用机制参考 |
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 优化方法 |
+| [Evo²](catalog.md#evo2) | 训练系统（机制参考） | 通用机制参考 |
 
 <a id="parameter-learning"></a>
 
@@ -120,6 +128,7 @@
 | --- | --- | --- |
 | [KernelZero](catalog.md#kernelzero) | 内核优化 | 优化代理训练 |
 | [daVinci-kernel](catalog.md#davinci-kernel) | 内核优化 | 优化代理训练 |
+| [Evo²](catalog.md#evo2) | 训练系统（机制参考） | 通用机制参考 |
 
 <a id="evaluation"></a>
 
@@ -129,6 +138,7 @@
 
 | 工作 | Infra 优化对象 | 资源角色 |
 | --- | --- | --- |
+| [KernelBench-M](catalog.md#kernelbench-m) | 内核优化 | 评测与分析 |
 | [CUDAnalyst](catalog.md#cudanalyst) | 内核优化 | 评测与分析 |
 | [FlashInfer-Bench](catalog.md#flashinfer-bench) | 内核优化（兼及：推理系统） | 评测与分析 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 优化方法 |

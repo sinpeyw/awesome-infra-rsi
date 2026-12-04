@@ -25,7 +25,7 @@
 A curated collection of papers and projects on **recursive self-improvement (RSI) for AI infrastructure**. It covers kernel and compiler optimization, inference and training systems, and resource scheduling, alongside benchmarks for evaluating these methods. These methods use execution feedback and reuse verified implementations, experience or learned strategies to guide subsequent improvements.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-04
+Updated 2026-12-05
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -178,11 +178,20 @@ Updated 2026-12-04
 - **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. *arXiv · 2026-12*. [[Paper](https://arxiv.org/abs/2612.05815v1)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates mutable serving logic from persistent GPU state to support transactional multi-rank updates and rollback. Cold-start checks validate candidates, and accepted engine versions seed later optimization rounds without rebuilding all runtime state.
 
+- **Harness²: Recursive Agent Harnessing for an Open World**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.14224v1)] [[Code](https://github.com/google-research/harness2)] [[Notes](docs/catalog.en.md#harness2)]<br>
+  `Harness Evolution` `Memory` `General RSI Reference` — Contrasts and composes execution-harness edits with Propose–Probe–Compose, then retains reusable components and lessons in a continual improvement library. Task-level and harnessing-level recursion support later task adaptation; a mechanism reference for inference-time orchestration.
+
 - **SEIS: Self-Evolving Inference Systems**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.04646v1)] [[Project](https://github.com/nehzux/SEIS)] [[Artifacts](https://github.com/smth-fun/self-evolving-inference-system)] [[Notes](docs/catalog.en.md#seis)]<br>
   `Search & Evolution` `Memory` — Carries accepted mini-sglang engine code, progress reports and evaluations into later sessions, with parallel chains sharing discoveries. Inherited-session experiments compare against independent attempts, enforcing numerical and downstream-quality checks on whole-engine improvements.
 
+- **SwarmRSI: Recursive Self-Improvement through Evolving Scientific Agent Swarm**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.20431v1)] [[Code](https://github.com/EvoScientist/SwarmRSI)] [[Notes](docs/catalog.en.md#swarmrsi)]<br>
+  `Search & Evolution` `Memory` `Harness Evolution` `General RSI Reference` — Retains hypotheses, code and experimental feedback in a shared research graph, separates hypothesis/program mutation and recombines useful peer components through rebase/crossover. Inherited-state evaluation studies reuse on scientific tasks; a reference for multi-agent runtime coordination.
+
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *Project · Blog 2026-09*. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
   `Memory` `Search & Evolution` — Replays validated AMD inference-serving recipes across sessions, writing back configurations, patches, measurements and failure experience. End-to-end checks retest recipes across operating points before reuse.
+
+- **RRSI: Regularized Recursive Self-Improvement of Agent Harnesses**. *arXiv · 2026-09*. [[Paper](https://arxiv.org/abs/2609.24972v3)] [[Code](https://github.com/google-research/rrsi)] [[Notes](docs/catalog.en.md#rrsi)]<br>
+  `Harness Evolution` `Memory` `General RSI Reference` — Regularizes recursive agent-harness updates with annealed edit budgets, historical counterevidence, a critic and a pruner. Held-out and out-of-distribution evaluation tests transfer while controlling execution cost; a mechanism reference for inference-time orchestration.
 
 - **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. *arXiv · 2026-06*. [[Paper](https://arxiv.org/abs/2606.12563v2)] [[Notes](docs/catalog.en.md#arbor)]<br>
   `Memory` `Search & Evolution` — Organizes configuration, framework and kernel changes in an optimization tree and knowledge ledger, including failed attempts. Accumulated evidence reorders later search, with controlled comparisons holding the agent, tools and evaluator fixed to isolate search-policy effects.
@@ -205,6 +214,9 @@ Updated 2026-12-04
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.11558v1)] [[Code](https://github.com/TokenRhythm/InfraRSI)] [[Notes](docs/catalog.en.md#infrarsi)]<br>
   `Memory` `Search & Evolution` `Model Guidance` — Jointly searches distributed-training configurations, kernels and communication choices. Runtime, OOM and verification feedback revise online priors and time/memory models, while a cross-hardware experience bank guides subsequent trials under a frozen workload contract.
 
+- **Evo²: Evolving the Evolver through Weight-Harness Co-Evolution**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.13025v1)] [[Notes](docs/catalog.en.md#evo2)]<br>
+  `Harness Evolution` `Parameter Learning` `General RSI Reference` — Evolves harnesses with a shared Proposer/Reflector policy and trains the evolver through EvoTIDE SFT/RL on edit trajectories. Updated weights drive further search, with coding/memory transfer evaluation; a reference for model–harness co-evolution.
+
 - **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *Project · 2026-10*. [[Code](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[Blog](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[Write-up](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[Notes](docs/catalog.en.md#researchboost-agent)]<br>
   `Search & Evolution` `Evaluation Feedback` — Iteratively profiles and rewrites training hotspots from the best retained implementation, using a frozen judge to select improvements. Numerical checks, final reevaluation and accumulated measurements guide further changes while preserving the specified training semantics.
 
@@ -220,6 +232,9 @@ Updated 2026-12-04
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
   `Evaluation Feedback` — Benchmarks agent changes to training and inference stacks at engine, kernel and instruction levels. Independent deployment, quality constraints and end-to-end timing test whether edits improve production-scale workloads across model families and accelerators.
+
+- **KernelBench-M — Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**. *arXiv · 2026-09*. [[Paper](https://arxiv.org/abs/2609.22220v1)] [[Artifacts](https://huggingface.co/datasets/Elfsong/KernelBench-M)] [[Notes](docs/catalog.en.md#kernelbench-m)]<br>
+  `Evaluation Feedback` — Injects faults into verified CUDA implementations and builds a detection matrix using independent, validity-gated kill witnesses. Measures oracle blind spots and selects tests evaluated on held-out mutants; precision faults escape the original checker more often than ordinary arithmetic faults.
 
 - **CUDAnalyst — Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**. *ICML 2026 · 2026-05*. [[Paper](https://arxiv.org/abs/2605.26720v1)] [[Code](https://github.com/yuxuan-z19/cudanalyst)] [[Notes](docs/catalog.en.md#cudanalyst)]<br>
   `Evaluation Feedback` — Freezes CUDA kernel states, varying debugger, analyzer and profiler feedback while observing summaries and next-step plans. These controlled interventions attribute planning decisions to specific tool signals.

@@ -34,8 +34,11 @@ Accumulate execution experience and update the skills and retrieval policies use
 | [KernelEvolve](catalog.en.md#kernelevolve) | Kernel Optimization | Optimization Method |
 | [AccelOpt](catalog.en.md#accelopt) | Kernel Optimization | Optimization Method |
 | [ASPL Agent (V1)](catalog.en.md#aspl-agent) | Kernel Optimization | Optimization Method |
+| [Harness²](catalog.en.md#harness2) | Inference Systems (mechanism reference) | General RSI Reference |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Optimization Method |
+| [SwarmRSI](catalog.en.md#swarmrsi) | Inference Systems (mechanism reference) | General RSI Reference |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Optimization Method |
+| [RRSI](catalog.en.md#rrsi) | Inference Systems (mechanism reference) | General RSI Reference |
 | [Arbor](catalog.en.md#arbor) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [GEAK v4](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Optimization Method |
@@ -74,6 +77,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Optimization Method |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Optimization Method |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Optimization Method |
+| [SwarmRSI](catalog.en.md#swarmrsi) | Inference Systems (mechanism reference) | General RSI Reference |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [Arbor](catalog.en.md#arbor) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [GEAK v4](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Optimization Method |
@@ -108,7 +112,11 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | [KernelFoundry · ISL](catalog.en.md#kernelfoundry-isl) | Kernel Optimization | Optimization Method |
 | [GEPA · Kernel scope](catalog.en.md#gepa-kernels) | Kernel Optimization | Optimization Method |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Optimization Method |
+| [Harness²](catalog.en.md#harness2) | Inference Systems (mechanism reference) | General RSI Reference |
+| [SwarmRSI](catalog.en.md#swarmrsi) | Inference Systems (mechanism reference) | General RSI Reference |
+| [RRSI](catalog.en.md#rrsi) | Inference Systems (mechanism reference) | General RSI Reference |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Optimization Method |
+| [Evo²](catalog.en.md#evo2) | Training Systems (mechanism reference) | General RSI Reference |
 
 <a id="parameter-learning"></a>
 
@@ -120,6 +128,7 @@ Train agents that generate or optimize infrastructure using execution feedback.
 | --- | --- | --- |
 | [KernelZero](catalog.en.md#kernelzero) | Kernel Optimization | Optimizer Training |
 | [daVinci-kernel](catalog.en.md#davinci-kernel) | Kernel Optimization | Optimizer Training |
+| [Evo²](catalog.en.md#evo2) | Training Systems (mechanism reference) | General RSI Reference |
 
 <a id="evaluation"></a>
 
@@ -129,6 +138,7 @@ Select improvements through correctness checks, reliable timing and independent 
 
 | Work | Infra Target | Role |
 | --- | --- | --- |
+| [KernelBench-M](catalog.en.md#kernelbench-m) | Kernel Optimization | Evaluation / Analysis |
 | [CUDAnalyst](catalog.en.md#cudanalyst) | Kernel Optimization | Evaluation / Analysis |
 | [FlashInfer-Bench](catalog.en.md#flashinfer-bench) | Kernel Optimization (also: Inference Systems) | Evaluation / Analysis |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Optimization Method |

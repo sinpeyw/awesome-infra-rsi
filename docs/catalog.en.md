@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-04
+Updated 2026-12-05
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -34,6 +34,8 @@ arXiv v2 · 2026-11 · Search & Evolution · Within task
 
 - [arXiv v2](https://arxiv.org/abs/2611.19230v2 "arXiv v2") — Abstract: per-problem archive, lineage and controller
 
+Sources reviewed: 2026-12-04.
+
 <a id="forgekernel"></a>
 
 ### ForgeKernel
@@ -55,6 +57,8 @@ arXiv v1 · 2026-11 · Search & Evolution / Memory · Across runs / Across tasks
 - [arXiv v1](https://arxiv.org/html/2611.04998v1 "arXiv v1") — §3.4 Self-Evolution · §3.5 Knowledge Validation and Reuse · §4.3 experiments
 - [Repository docs](https://github.com/OpenBMB/ForgeKernel/blob/main/docs/design/v1-launch.md "checked 2026-12-04") — §11 The self-evolution script
 
+Sources reviewed: 2026-12-04.
+
 <a id="kernelseek"></a>
 
 ### KernelSeek
@@ -75,6 +79,8 @@ arXiv v1 · 2026-11 · Search & Evolution · Within task
 
 - [arXiv v1](https://arxiv.org/html/2611.03517v1 "arXiv v1") — §2.4–2.6 question bank and evolutionary variant · §5.5 Questions and Evolutionary Search · §5.6 Reuse
 - [Snapshot 9972a4f554](https://github.com/Snowflake-AI-Research/flash-cuda/blob/main/README.md "blob 9972a4f554b2ae904718acfa3d4a35e01b226e66 · checked 2026-12-04") — Dependency-free FlashAttention-3 CUDA/PTX implementation · generated-kernel release scope
+
+Sources reviewed: 2026-12-04.
 
 <a id="modelblaster"></a>
 
@@ -98,6 +104,8 @@ arXiv v1 · 2026-11 · Memory · Across tasks / Across hardware
 - [arXiv v1](https://arxiv.org/html/2611.04104v1 "arXiv v1") — §3.1.3 Persistent Long-Term Memory · §3.1.4 Actor–Critic Textual Gradient Descent · §3.2 · §4.2–4.5
 - [Snapshot e99b947780](https://github.com/ucb-bar/ModelBlaster/blob/main/README.md "blob e99b94778009a2bd6df23439e6b9643e25e702b5 · checked 2026-12-04") — Overview and Zephyr/RISC-V optimization workflow
 
+Sources reviewed: 2026-12-04.
+
 <a id="areal-rsi-kernels"></a>
 
 ### AReaL-RSI · Kernel scope
@@ -119,6 +127,8 @@ arXiv v1 · 2026-10 · Harness Evolution / Memory · Across runs
 - [arXiv v1](https://arxiv.org/html/2610.18083v1 "arXiv v1") — §3 Conditional Memory Sharing · §4 Experience-Driven Evolution of Researcher Harnesses · §5.1–5.3
 - [Snapshot e5b4fe30ea](https://github.com/areal-project/AReaL-RSI/blob/main/README.md "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-04") — Paper identity · Highlights: persistent execution, reusable experience and auditable research · Research Examples
 
+Sources reviewed: 2026-12-04.
+
 <a id="ascendevolve"></a>
 
 ### AscendEvolve
@@ -139,6 +149,8 @@ arXiv v1 · 2026-10 · Search & Evolution / Memory · Within task
 
 - [arXiv v1](https://arxiv.org/html/2610.27588v1 "arXiv v1") — §3.2–3.5 knowledge, experience and evolutionary search · §4.3–4.6 ablations
 
+Sources reviewed: 2026-12-04.
+
 <a id="cannbot-cake"></a>
 
 ### CANNBot-CAKE
@@ -158,6 +170,8 @@ arXiv v1 · 2026-10 · Memory / Harness Evolution · Across runs
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2610.31034v1 "arXiv v1") — §3 Adaptive Routing · §4 Evolutionary Optimization · §5.1–5.4 CAKE Book and governance · §6.2
+
+Sources reviewed: 2026-12-04.
 
 <a id="evolving-agent-teams"></a>
 
@@ -180,6 +194,8 @@ arXiv v1 · 2026-10 · Harness Evolution / Memory · Across sessions
 - [arXiv v1](https://arxiv.org/html/2610.36848v1 "arXiv v1") — §3.2 Evolving Agent Teams · §3.3 MLA Decode · §4.1–4.7
 - [Snapshot a8b74be069](https://github.com/caoshiyi/EAT/blob/main/README.md "blob a8b74be069f8130673daf55c2c1875c61e9add7f · checked 2026-12-04") — Evolving teams, persistent shared knowledge and kernel experiments
 
+Sources reviewed: 2026-12-04.
+
 <a id="rngd-kernel-loop"></a>
 
 ### RNGD Kernel Loop
@@ -200,6 +216,8 @@ arXiv v1 · 2026-10 · Memory / Search & Evolution · Across sessions
 
 - [arXiv v1](https://arxiv.org/html/2610.38329v1 "arXiv v1") — §III Experimental Setup · §IV Onboarding the Agent · §V Loop Architecture and Design Trees · §VI Results
 - [Snapshot ebc95c6cc2](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop/blob/main/README.md "blob ebc95c6cc2eac8d6a6bc1024ce347e738fc6101d · checked 2026-12-04") — Public prompts, profiling and acceptance-test materials
+
+Sources reviewed: 2026-12-04.
 
 <a id="areal-tik"></a>
 
@@ -222,6 +240,8 @@ arXiv v1 · 2026-09 · Search & Evolution · Within task
 - [arXiv v1](https://arxiv.org/html/2609.35140v1 "arXiv v1") — §4.3 Persistent Search State · §5.2–5.4 · §6.1 End-to-End PPO and GRPO Training · §6.4–6.5
 - [Snapshot 6fcbdf9a4b](https://github.com/areal-project/AReaL-TIK/blob/main/README.md "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-04") — Optimization IR, persistent search and unified RL kernel workflow
 
+Sources reviewed: 2026-12-04.
+
 <a id="kernelzero"></a>
 
 ### KernelZero
@@ -243,6 +263,8 @@ arXiv v2 · 2026-09 · Parameter Learning · Across tasks · Optimizer Training
 - [arXiv v2](https://arxiv.org/html/2609.33074v2 "arXiv v2") — §2.1 KernelZero Framework · §2.2 Proposer · §2.3 Coder · §3.2–3.3
 - [Snapshot 5c211f70be](https://github.com/kcxain/KernelZero/blob/master/README.md "blob 5c211f70be55c910336b31ca48fb149d8dd04b2e · checked 2026-12-04") — Co-evolving proposer/coder training and evaluation
 
+Sources reviewed: 2026-12-04.
+
 <a id="sage"></a>
 
 ### SAGE
@@ -262,6 +284,8 @@ arXiv v1 · 2026-09 · Memory · Across tasks
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2609.35568v1 "arXiv v1") — §3.3 Adoption-Traced Utility Estimation · §3.4 Utility-Gated Consolidation · §4.4–4.6
+
+Sources reviewed: 2026-12-04.
 
 <a id="kope"></a>
 
@@ -283,6 +307,8 @@ arXiv v1 · 2026-08 · Memory · Across tasks / Across hardware
 
 - [arXiv v1](https://arxiv.org/html/2608.25570v1 "arXiv v1") — Experience Graph Memory · Experimental Setup · Ablations · Appendix A cross-hardware transfer
 
+Sources reviewed: 2026-12-04.
+
 <a id="agenticcann"></a>
 
 ### AgenticCANN
@@ -302,6 +328,8 @@ arXiv v3 · 2026-07 · Search & Evolution · Within task
 **Sources**
 
 - [arXiv v3](https://arxiv.org/html/2607.26661v3 "arXiv v3") — §3.1 Knowledge-Orchestrated Generation · §3.2 Stage-Adaptive Evolution · §4.1–4.4
+
+Sources reviewed: 2026-12-04.
 
 <a id="atrex-aka"></a>
 
@@ -324,6 +352,8 @@ arXiv v1 · 2026-07 · Search & Evolution / Memory · Within task
 - [arXiv v1](https://arxiv.org/html/2607.14541v1 "arXiv v1") — §3 Atrex-Bench · §4.3 correctness illusion · §5.2–5.3 retained run state and optimization dropout · §5.4–5.6 cases
 - [Snapshot e0001584e8](https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md "blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-04") — AKA v0.4 accepted full-evaluation Git history, private runs and peer refs
 
+Sources reviewed: 2026-12-04.
+
 <a id="davinci-kernel"></a>
 
 ### daVinci-kernel
@@ -345,6 +375,8 @@ arXiv v3 · 2026-06 · Parameter Learning / Memory · Across tasks · Optimizer 
 - [arXiv v3](https://arxiv.org/html/2606.16497v3 "arXiv v3") — §3.2 Skill Library · §3.3–3.5 agents · §3.7 Joint Reinforcement Learning · §4.3–4.5
 - [Snapshot 3f50853b9c](https://github.com/GAIR-NLP/daVinci-kernel/blob/main/README.md "blob 3f50853b9c99f1c91798d4d59f50435f2b2a7f87 · checked 2026-12-04") — Paper identity, skill-library and training workflow
 
+Sources reviewed: 2026-12-04.
+
 <a id="mkevolve"></a>
 
 ### MKEvolve
@@ -364,6 +396,8 @@ arXiv v1 · 2026-06 · Search & Evolution · Within task
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2607.20501v1 "arXiv v1") — §3 Methodology: LLMEvolveKernel, LLMSplit and fusion agents · §4 Experiments
+
+Sources reviewed: 2026-12-04.
 
 <a id="ako4x"></a>
 
@@ -386,6 +420,8 @@ Project · 2026-05 · Search & Evolution / Harness Evolution · Across runs
 - [Snapshot b578a89681](https://github.com/TongmingLAIC/AKO4X/blob/main/README.md "blob b578a89681cde69e7d0c90eae543ad271367017f · checked 2026-12-04") — News 2026-05-31 release · comparison with AKO4ALL · Three Operating Modes · Results
 - [Technical article](https://tongminglaic.github.io/AKO/ "checked 2026-12-04") — AKO4ALL / AKO4X comparison, campaign workflow and technical report
 
+Sources reviewed: 2026-12-04.
+
 <a id="htam"></a>
 
 ### HTAM
@@ -405,6 +441,8 @@ arXiv v2 · 2026-05 · Memory · Within task
 **Sources**
 
 - [arXiv v2](https://arxiv.org/html/2605.29734v2 "arXiv v2") — §4.1–4.3 Hierarchical Transition-Attended Memory · §5.4 Backend and Transfer Analysis · §5.5 Ablation Study
+
+Sources reviewed: 2026-12-04.
 
 <a id="kernel-foundry-experts"></a>
 
@@ -427,6 +465,8 @@ arXiv v2 · 2026-05 · Search & Evolution / Memory · Within task
 
 - [arXiv v2](https://arxiv.org/html/2605.30359v2 "arXiv v2") — §3.3.1 Evolution · §3.3.2 Diagnosis and Experience-Guided Feedback · §3.4 Domain Knowledge Collection · §4.3–4.4
 
+Sources reviewed: 2026-12-04.
+
 <a id="autokernel"></a>
 
 ### AutoKernel
@@ -446,6 +486,8 @@ arXiv v1 · 2026-03 · Search & Evolution · Within task
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2603.21331v1 "arXiv v1") — §3.1–3.4 model profiling and retained keep/revert state · §4 Five-Stage Correctness Verification · §7–§8 evaluation
+
+Sources reviewed: 2026-12-04.
 
 <a id="avo"></a>
 
@@ -467,6 +509,8 @@ NeurIPS 2026 · 2026-03 · arXiv v2 · Search & Evolution · Within task
 
 - [arXiv v2](https://arxiv.org/html/2603.24517v2 "arXiv v2") — §3.3 Continuous Evolution · Appendices E/F/G
 
+Sources reviewed: 2026-12-04.
+
 <a id="evokernel"></a>
 
 ### EvoKernel
@@ -486,6 +530,8 @@ arXiv v1 · 2026-03 · Memory · Across tasks / Within task
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2603.10846v1 "arXiv v1") — §3.2–3.5 value-driven memory and verification · §4.3–4.5 generalization and ablations
+
+Sources reviewed: 2026-12-04.
 
 <a id="kernel-smith"></a>
 
@@ -508,6 +554,8 @@ arXiv v2 · 2026-03 · Search & Evolution · Within task
 
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — §3.2 Agent Framework · §4 Training Recipe · §5.1 metrics · §5.2–5.3 backends · §6 applications
 
+Sources reviewed: 2026-12-04.
+
 <a id="kernelagent"></a>
 
 ### KernelAgent
@@ -529,6 +577,8 @@ Project · Blog 2026-03 · Memory · Within task
 - [2026-03-06](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/ "2026-03-06") — Learn across rounds through shared memory · Orchestration · performance summary
 - [Repository docs](https://github.com/meta-pytorch/KernelAgent/blob/main/README.md "checked 2026-12-04") — Hardware-guided optimization pipeline
 
+Sources reviewed: 2026-12-04.
+
 <a id="kernelclaw"></a>
 
 ### KernelClaw
@@ -549,6 +599,8 @@ arXiv v2 · 2026-03 · Memory · Within task
 **Sources**
 
 - [arXiv v2](https://arxiv.org/html/2603.10085v2 "arXiv v2") — §4.3 Dual-Memory · §5.6 Ablation · Appendices H/Q/R
+
+Sources reviewed: 2026-12-04.
 
 <a id="kernelfoundry-isl"></a>
 
@@ -572,6 +624,8 @@ arXiv v2 · 2026-03 · Search & Evolution / Harness Evolution · Within task
 - [arXiv v2](https://arxiv.org/html/2603.12440v2 "arXiv v2") — §3.2 MAP-Elites · §3.5 Meta-Prompting · §4 hardware and filtered benchmarks · §5.1–5.5
 - [Snapshot 571ff1677a](https://github.com/isl-org/kernelfoundry/blob/main/README.md "blob 571ff1677a69c35a1d890ca98ebb15bc2b65951c · checked 2026-12-04") — Hardware-aware evolutionary optimizer and supported languages
 
+Sources reviewed: 2026-12-04.
+
 <a id="k-search"></a>
 
 ### K-Search
@@ -593,6 +647,8 @@ arXiv v2 · 2026-02 · Model Guidance / Search & Evolution · Within task
 - [arXiv v2](https://arxiv.org/html/2602.19128v2 "arXiv v2") — Search via Co-Evolving World Model · experiments
 - [Repository docs](https://github.com/caoshiyi/K-Search/blob/main/README.md "checked 2026-12-04") — Overview · multi-backend task system
 
+Sources reviewed: 2026-12-04.
+
 <a id="kernelblaster"></a>
 
 ### KernelBlaster
@@ -612,6 +668,8 @@ arXiv v1 · 2026-02 · Memory · Across tasks / Across hardware
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2602.14293v1 "arXiv v1") — §3 Methodology: knowledge-base construction and policy evaluation · §4 Evaluation
+
+Sources reviewed: 2026-12-04.
 
 <a id="kernelevolve"></a>
 
@@ -634,6 +692,8 @@ ISCA 2026 · 2025-12 · arXiv v4 · Memory / Search & Evolution · Within task /
 - [arXiv v4](https://arxiv.org/html/2512.23236v4 "arXiv v4") — §3.2.2 Context Memory Sub-Agent · §4–5 evaluation
 - [2026-04-02](https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/ "2026-04-02") — Retrieval-Augmented Knowledge Base
 
+Sources reviewed: 2026-12-04.
+
 <a id="accelopt"></a>
 
 ### AccelOpt
@@ -655,6 +715,8 @@ MLSys 2026 · 2025-11 · arXiv v2 · Memory · Across tasks
 - [arXiv v2](https://arxiv.org/html/2511.15915v2 "arXiv v2") — Optimization memory · NKIBench evaluation
 - [Repository docs](https://github.com/zhang677/AccelOpt/blob/master/README.md "checked 2026-12-04") — Setup: AWS Trainium / NVIDIA GPU
 
+Sources reviewed: 2026-12-04.
+
 <a id="evoengineer"></a>
 
 ### EvoEngineer
@@ -674,6 +736,8 @@ arXiv v1 · 2025-10 · Search & Evolution · Within task
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2510.03760v1 "arXiv v1") — §4.1.1 Traverse Techniques · §4.1.2 Population Management · §4.3 implementation · §5.1–5.4
+
+Sources reviewed: 2026-12-04.
 
 <a id="ai-cuda-engineer"></a>
 
@@ -696,6 +760,8 @@ arXiv v1 · 2025-09 · Search & Evolution · Within task
 - [arXiv v1](https://arxiv.org/html/2509.14279v1 "arXiv v1") — §3 robust-kbench · §4 verification · §5 kernel discovery · §6 scaffolding ablations
 - [Snapshot 77aea670cc](https://github.com/SakanaAI/robust-kbench/blob/main/README.md "blob 77aea670ccc41dd40d07dbd831a359924514e458 · checked 2026-12-04") — Robust benchmark, verification and release scope
 
+Sources reviewed: 2026-12-04.
+
 <a id="eok"></a>
 
 ### EoK
@@ -716,6 +782,8 @@ arXiv v1 · 2025-09 · Search & Evolution · Within task
 
 - [arXiv v1](https://arxiv.org/html/2509.14265v1 "arXiv v1") — §3.3 Idea Pool · §3.4 Parallel Idea-Guided EoH Searches with RAG · §4.2–4.4
 - [Snapshot d9f86f32d8](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/README.md "blob d9f86f32d84557980c45db27409a7aedc8ac187d · checked 2026-12-04") — Evolution of Kernels paper and RISC-V optimization workflow
+
+Sources reviewed: 2026-12-04.
 
 <a id="gepa-kernels"></a>
 
@@ -740,6 +808,8 @@ ICLR 2026 (Oral) · 2025-07 · arXiv v2 · Harness Evolution · Within task
 - [Snapshot 6e2438b1fa](https://github.com/gepa-ai/gepa-artifact/blob/main/README.md "blob 6e2438b1fac3184c38a9efa9dca93417e750b08d · checked 2026-12-04") — Research-artifact release scope · experiment data · configuration and citation
 - [Snapshot eb3a815f6f](https://github.com/gepa-ai/gepa-artifact/blob/main/scripts/experiment_configs.py "blob eb3a815f6f11c779f3c14c3bd53b0008be113912 · checked 2026-12-04") — get_benchmarks(): released launch configuration lists six NLP/QA/math benchmark families
 
+Sources reviewed: 2026-12-04.
+
 <a id="alphaevolve"></a>
 
 ### AlphaEvolve · Infra
@@ -759,6 +829,8 @@ arXiv v1 · 2025-06 · Search & Evolution · Deployed in the AI compute stack
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2506.13131v1 "arXiv v1") — §2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR
+
+Sources reviewed: 2026-12-04.
 
 <a id="openevolve-metal"></a>
 
@@ -783,6 +855,8 @@ Project · Blog 2025-06 · Search & Evolution · Within task
 - [Snapshot e7fae54c6e](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/examples/mlx_metal_kernel_opt/README.md "blob e7fae54c6e6795772a3ed44f982f70a884b226ae · checked 2026-12-04") — Validity Fixes · Current Status · committed corrected run and Known Limitations
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — §3.2: Kernel-Smith explicitly instantiates OpenEvolve for GPU kernel search
 
+Sources reviewed: 2026-12-04.
+
 <a id="aspl-agent"></a>
 
 ### ASPL Agent (V1)
@@ -804,6 +878,8 @@ ICML 2025 · 2025-02 · arXiv v2 · Memory · Across tasks
 
 - [arXiv v2](https://arxiv.org/html/2502.02534v2 "arXiv v2") — §3 Adaptive self-improvement learning · §6 Experiments
 - [Repository docs](https://github.com/zhang677/PCL-lite/blob/master/README.md "checked 2026-12-04") — Self-improvement agent experiment · Guide §3: only BMM tasks are public
+
+Sources reviewed: 2026-12-04.
 
 <a id="compilers"></a>
 
@@ -828,6 +904,8 @@ arXiv v1 · 2026-08 · Search & Evolution / Harness Evolution · Across tasks
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2608.12629v1 "arXiv v1") — §2.1 Bottom-up IR evolution · §3.2 Compiler evolution · §4 Agent workflow · §5–6
+
+Sources reviewed: 2026-12-04.
 
 <a id="systems"></a><a id="inference"></a>
 
@@ -855,6 +933,29 @@ arXiv v1 · 2026-12 · Search & Evolution / Evaluation Feedback · Within task
 - [arXiv v1](https://arxiv.org/html/2612.05815v1 "arXiv v1") — §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5
 - [Snapshot 9edc1cdd8c](https://github.com/open-agent-infra/RSInfer/blob/master/README.md "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04") — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
 
+Sources reviewed: 2026-12-04.
+
+<a id="harness2"></a>
+
+### Harness²
+
+**Harness²: Recursive Agent Harnessing for an Open World**
+
+arXiv v1 · 2026-10 · Harness Evolution / Memory · Across tasks · General RSI Reference
+
+- **Category note**: Placed under Inference Systems for runtime orchestration around frozen models as a general mechanism reference; professional/legal task gains are not serving-performance gains.
+- **Target**: General agent execution harnesses and continual improvement harnesses for open-world tasks
+- **Mechanism**: Uses Propose–Probe–Compose to contrast candidate behavior and combine supported edits; task-level recursion refines execution harnesses while harnessing-level recursion retains experience for later tasks.
+- **Evidence**: Compares model/harness configurations on professional and legal tasks, reporting budget/cost curves, library/role/composition ablations and cross-benchmark library transfer.
+- **Limitations**: Does not demonstrate inference-engine optimization. Some tasks use LLM grading, and retrospective leave-one-out library tests can use later-task experience rather than establishing chronological online learning.
+- **Platforms**: LLM agent evaluation environments
+
+[Paper](https://arxiv.org/abs/2610.14224v1) · [Code](https://github.com/google-research/harness2)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2610.14224v1 "arXiv v1") — §2.1–2.3 two recursion levels and Propose–Probe–Compose · §4–5 cost, ablations and transfer · Appendix E retrospective reuse
+
 <a id="seis"></a>
 
 ### SEIS
@@ -876,6 +977,29 @@ arXiv v1 · 2026-10 · Search & Evolution / Memory · Across sessions
 - [arXiv v1](https://arxiv.org/html/2610.04646v1 "arXiv v1") — §3.2–3.4 gates and session protocols · §5 inherited work · §6 evaluation limits
 - [Repository docs](https://github.com/nehzux/SEIS/blob/main/README.md "checked 2026-12-04") — Engine code and reports pass between sessions
 - [Repository docs](https://github.com/smth-fun/self-evolving-inference-system/blob/main/README.md "checked 2026-12-04") — How it works · Results · Reproducing — linked public scaffold
+
+Sources reviewed: 2026-12-04.
+
+<a id="swarmrsi"></a>
+
+### SwarmRSI
+
+**SwarmRSI: Recursive Self-Improvement through Evolving Scientific Agent Swarm**
+
+arXiv v1 · 2026-10 · Search & Evolution / Memory / Harness Evolution · Across tasks · General RSI Reference
+
+- **Category note**: Placed under Inference Systems as a reference for multi-agent runtime coordination; scientific-task gains do not establish inference-engine, request-scheduling or cluster-allocation optimization.
+- **Target**: Hypotheses, programs and collaborative research processes of scientific-agent swarms
+- **Mechanism**: Uses execution/audit feedback to mutate hypotheses or programs separately, rebases/crosses over other branches, and retains successful and failed attempts in a shared graph for later search.
+- **Evidence**: Reports matched-configuration comparisons, multiple seeds and component ablations on OpenProblems, NatureBench and MLE-Bench Lite, with cold-start versus inherited-state evaluation on held-out tasks.
+- **Limitations**: Main experiments concern scientific coding and ML engineering rather than inference engines. Cross-task inheritance covers limited tasks and one backbone, with generations confounded by source-task exposure; public code does not imply independent reproduction here.
+- **Platforms**: LLM agent evaluation environments
+
+[Paper](https://arxiv.org/abs/2610.20431v1) · [Code](https://github.com/EvoScientist/SwarmRSI)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2610.20431v1 "arXiv v1") — §3.2–3.4 mutation, recombination and swarm evolution · §4–5 matched evaluation/ablations · Appendix B.7 statistics and held-out inheritance
 
 <a id="hyperloom"></a>
 
@@ -899,6 +1023,29 @@ Project · Blog 2026-09 · Memory / Search & Evolution · Across sessions
 - [2026-09-21](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html "2026-09-21") — How Hyperloom Works · Self-Evolving Experience for Cumulative Optimization
 - [Repository docs](https://github.com/AMD-AGI/Hyperloom/blob/main/docs/conceptual/optimization-loop.md "checked 2026-12-04") — CLOSE · Feedback loops · artifacts
 
+Sources reviewed: 2026-12-04.
+
+<a id="rrsi"></a>
+
+### RRSI
+
+**RRSI: Regularized Recursive Self-Improvement of Agent Harnesses**
+
+arXiv v3 · 2026-09 · Harness Evolution / Memory · Across tasks · General RSI Reference
+
+- **Category note**: Placed under Inference Systems as a related mechanism for inference-time agent orchestration, not as evidence of serving-engine, cache or request-scheduling optimization.
+- **Target**: General agent harnesses and cross-task generalization with frozen backbone models
+- **Mechanism**: Limits bundled edits, allocates exploration using historical evidence, screens benchmark-specific proposals with a critic, and accepts changes under noise/cost constraints while pruning unproductive components.
+- **Evidence**: Freezes evolved harnesses for held-out and out-of-distribution evaluation across coding, workspace and engineering tasks, with component ablations, task-paired bootstrapping and repeated evolution runs.
+- **Limitations**: Experiments concern general agents rather than inference engines. Retained gains on finite benchmarks do not establish long-term open-world learning, and regularization analogies are not generalization guarantees.
+- **Platforms**: LLM agent evaluation environments
+
+[Paper](https://arxiv.org/abs/2609.24972v3) · [Code](https://github.com/google-research/rrsi)
+
+**Sources**
+
+- [arXiv v3](https://arxiv.org/html/2609.24972v3 "arXiv v3") — §3.1–3.3 proposal/selection regularization · §4 held-out and OOD evaluation · Appendix repeated evolution and task-paired uncertainty
+
 <a id="arbor"></a>
 
 ### Arbor
@@ -920,6 +1067,8 @@ arXiv v2 · 2026-06 · Memory / Search & Evolution · Within task
 
 - [arXiv v2](https://arxiv.org/html/2606.12563v2 "arXiv v2") — §2.2 Optimization Tree and Knowledge Ledger · §2.3 validation · §4.2 policy comparison
 
+Sources reviewed: 2026-12-04.
+
 <a id="geak"></a>
 
 ### GEAK v4
@@ -940,6 +1089,8 @@ Project · Memory / Search & Evolution · Within task / Across runs
 
 - [GEAK v4 report](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html "GEAK v4 report") — Evolution · kernel workflow · evidence-gated learning loop
 - [v4.0.0](https://github.com/AMD-AGI/GEAK/blob/v4.0.0/README.md "v4.0.0") — Cross-round memory · repository layout
+
+Sources reviewed: 2026-12-04.
 
 <a id="inferrsi"></a>
 
@@ -964,6 +1115,8 @@ Project · Memory / Search & Evolution · Across runs
 - [Snapshot 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-04") — Paired knowledge-on/off campaigns · evidence and corpus boundaries
 - [Repository docs](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md "technical write-up · checked 2026-12-04") — InferRSI technical introduction and measured inference cases
 
+Sources reviewed: 2026-12-04.
+
 <a id="kern"></a>
 
 ### kern
@@ -985,6 +1138,8 @@ Project · Search & Evolution / Harness Evolution · Across runs
 
 - [Snapshot e55edaf260](https://github.com/pegainfer-project/kern/blob/master/README.md "blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04") — What agents have done with it · Architecture · Agents change the whole stack
 - [Snapshot 2a8cb2f02c](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-04") — How the loop turns §§3–5 · Results · What the loop learned · Limits
+
+Sources reviewed: 2026-12-04.
 
 <a id="training"></a>
 
@@ -1010,6 +1165,29 @@ arXiv v1 · 2026-11 · Memory / Search & Evolution / Model Guidance · Within ta
 
 - [arXiv v1](https://arxiv.org/html/2611.11558v1 "arXiv v1") — Five-stage workflow · online prior revision · cross-hardware experience bank
 
+Sources reviewed: 2026-12-04.
+
+<a id="evo2"></a>
+
+### Evo²
+
+**Evo²: Evolving the Evolver through Weight-Harness Co-Evolution**
+
+arXiv v1 · 2026-10 · Harness Evolution / Parameter Learning · Across tasks · General RSI Reference
+
+- **Category note**: Placed under Training Systems as a reference for model–harness co-training, not evidence of training-execution, communication, memory or throughput optimization.
+- **Target**: General agent harnesses and the Proposer/Reflector policy that evolves them
+- **Mechanism**: A shared policy proposes and reflects on harness edits while retaining execution outcomes; EvoTIDE applies SFT and interleaved role RL to usable trajectories, and updated evolver weights drive later edits while the task executor remains fixed.
+- **Evidence**: Evaluates coding/memory evolution and cross-benchmark transfer, with frozen-weight proprietary-model search examining harness evolution without training the evolver.
+- **Limitations**: Weight updates train a general evolver, not a training-execution system. In §4.4 baselines evaluate one top-ranked harness while Evo² reports the better result of two candidates, so selection is not identical; release of a complete training implementation was not confirmed.
+- **Platforms**: LLM agent evaluation environments
+
+[Paper](https://arxiv.org/abs/2610.13025v1)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2610.13025v1 "arXiv v1") — §3.1–3.3 dual-role harness search and EvoTIDE · §4.1–4.6 coding/memory transfer · §4.4 candidate-selection protocol
+
 <a id="researchboost-agent"></a>
 
 ### ResearchBoost-Agent
@@ -1032,6 +1210,8 @@ Project · 2026-10 · Search & Evolution / Evaluation Feedback · Within task
 - [Technical article](https://ydove0324.github.io/hx_resume/blog/researchboost/ "checked 2026-12-04") — §3 Eval and actionable feedback · §4 frozen evaluation, single-hypothesis rounds and retained progress
 - [Snapshot 3b8b2f2359](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md "blob 3b8b2f2359caa1e98274295ef56de6e5587a6582 · checked 2026-12-04") — Goal mode · Layout: WORK_LOG.md, run evidence and FINAL.json · persistent session and external final check
 - [Technical article](https://ai4ai-for-anything.github.io/blog/ascend-910c/ "checked 2026-12-04") — Optimization cases on Ascend 910C · platform-specific measurements and toolchain/skill scope
+
+Sources reviewed: 2026-12-04.
 
 <a id="scheduling"></a>
 
@@ -1063,6 +1243,28 @@ arXiv v2 · 2026-11 · Evaluation Feedback
 
 - [arXiv v2](https://arxiv.org/abs/2611.24395v2 "arXiv v2") — Benchmark tasks · OCI submission protocol · independent evaluation
 
+Sources reviewed: 2026-12-04.
+
+<a id="kernelbench-m"></a>
+
+### KernelBench-M
+
+**Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**
+
+arXiv v1 · 2026-09 · Analysis · Evaluation Feedback
+
+- **Target**: Fault-detection adequacy of GPU-kernel benchmark correctness oracles
+- **Mechanism**: Injects faults into verified implementations, admits faults with independent valid-input witnesses, measures oracle misses and selects stronger suites from the detection matrix.
+- **Evidence**: Compares official/hardened checks, analyzes fault families including precision/boundaries and evaluates suite selection on held-out mutants.
+- **Limitations**: Detection is relative to the constructed fault model and witnessed set, not population-wide error coverage or formal verification. Unwitnessed mutants are not thereby correct.
+- **Platforms**: NVIDIA GPU
+
+[Paper](https://arxiv.org/abs/2609.22220v1) · [Artifacts](https://huggingface.co/datasets/Elfsong/KernelBench-M)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2609.22220v1 "arXiv v1") — §3 mutation and validity-gated witnesses · §4–5 oracle adequacy · §6 suite synthesis and held-out mutants · §9 limitations
+
 <a id="cudanalyst"></a>
 
 ### CUDAnalyst
@@ -1083,6 +1285,8 @@ ICML 2026 · 2026-05 · arXiv v1 · Analysis · Evaluation Feedback
 
 - [arXiv v1](https://arxiv.org/html/2605.26720v1 "arXiv v1") — §3.1–3.4 feedback intervention and attribution · §4 empirical study · §5.1–5.5 generalization · §6 limitations
 - [Snapshot e42d9c70dc](https://github.com/yuxuan-z19/cudanalyst/blob/master/readme.md "blob e42d9c70dc7ab1d7670de9a03767f514b8ac2053 · checked 2026-12-04") — CUDAnalyst paper, feedback interventions and experiment code
+
+Sources reviewed: 2026-12-04.
 
 <a id="inferencebench"></a>
 
@@ -1105,6 +1309,8 @@ arXiv v1 · 2026-05 · Evaluation Feedback
 
 - [arXiv v1](https://arxiv.org/html/2607.20468v1 "arXiv v1") — §3.1–3.4 task, scenarios, quality/integrity gates · §4–5 results
 
+Sources reviewed: 2026-12-04.
+
 <a id="flashinfer-bench"></a>
 
 ### FlashInfer-Bench
@@ -1124,3 +1330,5 @@ arXiv v1 · 2026-01 · Evaluation Feedback
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2601.00227v1 "arXiv v1") — FlashInfer Trace · benchmarking · dynamic substitution / apply
+
+Sources reviewed: 2026-12-04.
