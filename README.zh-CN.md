@@ -15,7 +15,7 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8055c8?style=flat-square" alt="PRs welcome"></a>
 </p>
 
-收录面向 **AI 基础设施递归自改进**的论文、项目与评测，重点关注内核和推理系统，涵盖编译优化、训练系统与资源调度。
+收录面向 **AI 基础设施递归自改进**的论文、项目与评测，涵盖内核优化、编译优化、推理系统、训练系统和资源调度。
 
 <p align="center">
   <a href="assets/infra-rsi-map.svg">

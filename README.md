@@ -15,7 +15,7 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8055c8?style=flat-square" alt="PRs welcome"></a>
 </p>
 
-Papers, projects and benchmarks on **recursive self-improvement for AI infrastructure**. The focus is on kernels and inference systems, with coverage of compilers, training systems and resource scheduling.
+Papers, projects and benchmarks on **recursive self-improvement for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling.
 
 <p align="center">
   <a href="assets/infra-rsi-map.svg">

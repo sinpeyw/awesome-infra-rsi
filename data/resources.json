@@ -4,8 +4,8 @@
   "title": "Awesome Infra RSI",
   "updated": "2026-12-04",
   "scope": {
-    "zh": "RSI 直接相关，且改进或评价对象是 AI 计算基础设施。以推理为重点，训练与计算资源应用明确标注。",
-    "en": "Work directly related to self-improvement whose optimization or evaluation target is AI compute infrastructure. Inference-first, with training and resource applications explicitly labelled."
+    "zh": "收录直接关联递归自改进、实际优化或评价 AI 计算基础设施的工作，覆盖内核、编译、推理、训练和资源调度等方向。",
+    "en": "Work on recursive self-improvement whose optimization or evaluation target is AI compute infrastructure, including kernels, compilers, inference and training systems, and resource scheduling."
   },
   "categories": [
     {
