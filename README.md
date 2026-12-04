@@ -22,7 +22,7 @@
   </a>
 </p>
 
-A curated collection of papers, projects and benchmarks on **recursive self-improvement for AI infrastructure**, spanning kernel and compiler optimization, inference and training systems, and resource scheduling. It covers program evolution guided by execution feedback, memory and experience reuse, harness adaptation, and optimizer learning.
+A curated collection of papers and projects on **recursive self-improvement (RSI) for AI infrastructure**. It covers kernel and compiler optimization, inference and training systems, and resource scheduling, alongside benchmarks for evaluating these methods. These methods use execution feedback and reuse verified implementations, experience or learned strategies to guide subsequent improvements.
 
 <!-- BEGIN UPDATED -->
 Updated 2026-12-04
