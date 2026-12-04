@@ -14,7 +14,7 @@ body:
       label: 工作类型 / Type
       options:
         - 论文 / Paper
-        - 项目（可无论文） / Project
+        - 项目 / Project
         - 闭环评测、分析与集成 / Evaluation, analysis or integration
         - 修正已有条目 / Correction
     validations:
@@ -30,7 +30,7 @@ body:
     id: mechanism
     attributes:
       label: 自改进机制 / Improvement mechanism
-      description: 选用经验记忆、搜索进化、模型引导、Harness 进化、参数学习或评测反馈；说明实际更新状态及后续如何使用。评测条目说明被研究或支撑的闭环
+      description: 说明执行反馈、保留状态及后续使用方式。评测条目说明被研究或支撑的闭环
     validations:
       required: true
   - type: dropdown
@@ -55,16 +55,16 @@ body:
     id: target
     attributes:
       label: 实际 Infra 对象 / Actual Infra target
-      description: 原工作实际改进或评价的对象及出处；如跨多个对象，分别说明。训练内核优化代理不等同于优化训练系统
+      description: 实际改进或评价的 Infra 对象，以及相关实验
     validations:
       required: true
   - type: textarea
     id: project
     attributes:
       label: 项目证据 / Project evidence
-      description: 无论文项目提供公开仓库、解释机制与实验的技术博客、报告或案例文章及可核查的行业或社区可见度
+      description: 公开代码、技术文章及可核查的使用或发布记录
   - type: textarea
     id: limits
     attributes:
       label: 适用边界 / Limitations
-      description: 实际平台、复用范围、实现可用性、版本差异和独立复现状态
+      description: 实验平台、复用范围、代码可用性及重要限制

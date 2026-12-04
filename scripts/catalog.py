@@ -34,28 +34,28 @@ MECHANISMS = {
 }
 MECHANISM_NOTES = {
     "memory": (
-        "从执行结果提炼、筛选和更新经验、技能或检索策略，供后续优化使用。静态文档和未被复用的日志不算经验学习。",
-        "Distil, select and update experience, skills or retrieval policies from execution for later optimization. Static documentation and unused logs do not establish learning.",
+        "积累执行经验，并更新后续优化使用的技能与检索策略。",
+        "Accumulate execution experience and update the skills and retrieval policies used in later optimization.",
     ),
     "search": (
-        "保留候选实现、谱系或搜索树，由实测反馈驱动后续选择、变异、组合或分支扩展。任务内程序进化不单独证明优化器能力递归增长。",
-        "Retain candidate implementations, lineage or search trees. Measured feedback guides later selection, mutation, combination or branching. Task-local program evolution alone does not establish recursive improvement of the optimizer.",
+        "依据实测结果选择和演化候选程序，保留实现谱系或搜索树。",
+        "Use measured feedback to select and evolve candidate programs, retaining implementation lineage or search trees.",
     ),
     "model-guidance": (
-        "以实测反馈修正性能、内存或行动后果的预测及搜索优先级，再指导后续决策。世界模型和成本模型是具体实现，不是 Infra 主分类。",
-        "Revise predictions of performance, memory or action outcomes, or search priorities, using measured feedback to guide later decisions. World models and cost models are implementations, not infrastructure categories.",
+        "用执行结果校准性能、内存或行动预测，指导后续搜索。",
+        "Calibrate predictions of performance, memory or action outcomes using execution results to guide further search.",
     ),
     "harness": (
-        "反馈促使优化代理修改提示词、角色协作、工具或验证规则。固定的多代理流程和静态技能包不因此成为自改进 Harness。",
-        "Feedback changes optimizer prompts, team coordination, tools or verification rules. A fixed multi-agent workflow or static skill pack does not establish harness self-improvement.",
+        "依据反馈调整提示词、工具、验证规则或代理协作流程。",
+        "Adapt prompts, tools, verification rules or agent coordination from feedback.",
     ),
     "parameter-learning": (
-        "用执行反馈更新负责生成、选择或优化 Infra 的代理权重。这里的学习对象是优化代理，最终优化对象仍需是具体 Infra。",
-        "Execution feedback updates the weights of an agent that generates, selects or optimizes infrastructure. The trained optimizer and its actual infrastructure target are recorded separately.",
+        "用执行反馈训练负责生成或优化 Infra 的代理。",
+        "Train agents that generate or optimize infrastructure using execution feedback.",
     ),
     "evaluation": (
-        "闭环支撑：正确性与质量约束、可信测量、独立复验及晋升或回退。用于有实质评测贡献的方法与专门评测资源，不表示评测器自身会进化。",
-        "Loop support: correctness and quality constraints, trusted measurement, independent verification, promotion or rollback. Used for substantive evaluation contributions and dedicated evaluation resources. It does not imply an evolving evaluator.",
+        "通过正确性检查、可信计时和独立复验筛选改进。",
+        "Select improvements through correctness checks, reliable timing and independent verification.",
     ),
 }
 ROLES = {
@@ -90,7 +90,7 @@ REQUIRED = {
 }
 OPTIONAL = {
     "arxiv", "version", "authors", "aliases", "related", "date_kind", "date_note",
-    "project_evidence", "reproduction_report", "secondary_categories", "category_note",
+    "project_evidence", "reproduction_report", "secondary_categories", "category_note", "summary",
 }
 
 
@@ -156,6 +156,8 @@ def read_catalog():
             require("category_note" in item, f"{rid}: explain the scope of secondary categories")
         if "category_note" in item:
             require(bilingual(item["category_note"]), f"{rid}: category note requires both languages")
+        if "summary" in item:
+            require(bilingual(item["summary"]), f"{rid}: summary requires both languages")
         require(item["code_status"] in CODE, f"{rid}: unknown code status")
         for field in ("target", "state", "update", "finding", "limitation"):
             require(bilingual(item[field]), f"{rid}: {field} requires Chinese and English annotations")
@@ -209,7 +211,7 @@ def read_catalog():
             if field in item:
                 require(string_list(item[field]), f"{rid}: invalid {field}")
         if "date_note" in item:
-            require(single(item["date_note"]), f"{rid}: invalid date note")
+            require(single(item["date_note"]) or bilingual(item["date_note"]), f"{rid}: invalid date note")
         require(type(item["reproduced"]) is bool, f"{rid}: reproduced must be boolean")
         if item["reproduced"]:
             report = item.get("reproduction_report", "")
@@ -217,7 +219,8 @@ def read_catalog():
             require(single(report) and report_path.is_relative_to(ROOT) and report_path.is_file(), f"{rid}: reproduction needs a local report")
         else:
             require("reproduction_report" not in item, f"{rid}: report supplied without reproduction status")
-    require(set(category_ids) == {e["category"] for e in items}, "Empty category")
+    covered = {key for e in items for key in [e["category"], *e.get("secondary_categories", [])]}
+    require(set(category_ids) == covered, "Category has no entries or cross-references")
     for item in items:
         require(all(r in ids and r != item["id"] for r in item.get("related", [])), f"{item['id']}: invalid related-work link")
     return catalog
@@ -235,6 +238,22 @@ def links_for(item, lang):
     return " · ".join(f"[{wording(LINKS, key, lang)}]({url})" for key, url in item["links"].items())
 
 
+def source_link(source, lang):
+    version = source["version"]
+    snapshot = re.match(r"blob ([a-f0-9]{40})", version)
+    if snapshot:
+        label = ("仓库快照 " if lang == "zh" else "Snapshot ") + snapshot[1][:10]
+    elif "checked " in version:
+        if urlsplit(source["url"]).hostname == "github.com":
+            label = "仓库文档" if lang == "zh" else "Repository docs"
+        else:
+            label = "技术文章" if lang == "zh" else "Technical article"
+    else:
+        label = version
+    tooltip = version.replace('"', "&quot;")
+    return f'[{safe(label)}]({source["url"]} "{tooltip}")'
+
+
 def ordered(catalog, category=None):
     return sorted((e for e in catalog["entries"] if category is None or e["category"] == category),
                   key=lambda e: (-(int(e["date"].replace("-", "")) if e["date"] else 0), e["id"]))
@@ -249,14 +268,8 @@ def category_names(catalog, item, lang):
     return primary
 
 
-def stats(catalog, lang):
-    counts = Counter(e["kind"] for e in catalog["entries"])
-    evaluation = counts["benchmark"] + counts["study"]
-    if lang == "zh":
-        return (f"**{counts['paper']} 项论文方法 · {counts['project']} 个项目 · {evaluation} 项评测与分析**"
-                f" · 更新于 {catalog['updated']}")
-    return (f"**{counts['paper']} paper-backed methods · {counts['project']} projects · {evaluation} evaluation / analysis works**"
-            f" · Updated {catalog['updated']}")
+def updated_label(catalog, lang):
+    return ("更新于 " if lang == "zh" else "Updated ") + catalog["updated"]
 
 
 def resource_entry(item, lang):
@@ -265,9 +278,9 @@ def resource_entry(item, lang):
     # Expose common method names when the original title does not contain one.
     short_name = item["name"].partition(" · ")[0]
     if short_name.casefold() not in title.casefold():
-        title = item["name"] + " — " + title
+        title = short_name + " — " + title
     if item["kind"] == "project":
-        publication = ("技术项目" if lang == "zh" else "Project")
+        publication = ("项目" if lang == "zh" else "Project")
         if item["date"]:
             date_label = ("博客 " if lang == "zh" else "Blog ") if item.get("date_kind") == "blog" else ""
             publication += " · " + date_label + item["date"]
@@ -283,7 +296,7 @@ def resource_entry(item, lang):
     punctuation = "" if title.endswith((".", "?", "!")) else "."
     return [
         f'- **{title}**{punctuation} *{publication}*. ' + " ".join(links) + "<br>",
-        f'  {tag_text} — {item["update"][lang]}', "",
+        f'  {tag_text} — {item.get("summary", item["update"])[lang]}', "",
     ]
 
 
@@ -295,12 +308,11 @@ def contents(catalog, lang):
     return "\n".join([
         "## " + ("目录" if zh else "Contents"), "",
         f'- [{"论文与项目" if zh else "Papers and Projects"}](#resources)' + ("：" if zh else ": ") + links,
+        f'- [{"机制索引" if zh else "Mechanisms"}]({index})' + ("：" if zh else ": ") + mechanisms,
         f'- [{"评测与分析" if zh else "Evaluation and Analysis"}](#evaluation)',
-        f'- [{"机制索引" if zh else "Mechanism Index"}]({index})',
+        f'- [{"分类与收录标准" if zh else "Scope"}](docs/{"taxonomy.md" if zh else "taxonomy.en.md"})',
         f'- [{"贡献" if zh else "Contributing"}](#contributing)', "",
-        '<a id="memory"></a><a id="learning"></a><a id="evolution"></a>', "",
-        ("**机制**：" if zh else "**Mechanisms:** ") + mechanisms, "",
-        ("[分类与收录标准](docs/taxonomy.md)" if zh else "[Taxonomy and inclusion criteria](docs/taxonomy.md)"),
+        '<a id="memory"></a><a id="learning"></a><a id="evolution"></a>',
     ])
 
 
@@ -310,25 +322,21 @@ def resource_list(catalog, lang):
     lines = [
         '<a id="resources"></a><a id="papers"></a><a id="projects"></a>', "",
         "## " + ("论文与项目" if zh else "Papers and Projects"), "",
-        ("组内按论文首次提交、项目发布或博客月份倒序。"
-         if zh else "Newest first by paper submission, project release or blog month."), "",
     ]
     for category in catalog["categories"]:
         items = [e for e in ordered(catalog, category["id"]) if e["role"] != "evaluation"]
-        if not items:
+        related = [e for e in ordered(catalog) if e["role"] != "evaluation" and category["id"] in e.get("secondary_categories", [])]
+        if not items and not related:
             continue
         aliases = '<a id="systems"></a>' if category["id"] == "inference" else ""
-        lines += [aliases + f'<a id="{category["id"]}"></a>', "", f'### {category["title"][lang]}', "", category["description"][lang], ""]
+        lines += [aliases + f'<a id="{category["id"]}"></a>', "", f'### {category["title"][lang]}', ""]
         for item in items:
             lines += resource_entry(item, lang)
-        related = [e for e in ordered(catalog) if e["role"] != "evaluation" and category["id"] in e.get("secondary_categories", [])]
         if related:
             detail = "docs/catalog.md" if zh else "docs/catalog.en.md"
             refs = " · ".join(f'[{e["name"]}]({detail}#{e["id"]})' for e in related)
             lines += [("**相关应用：** " if zh else "**Related applications:** ") + refs, ""]
-    lines += ['<a id="evaluation"></a>', "", "## " + ("评测与分析" if zh else "Evaluation and Analysis"), "",
-              ("直接研究或支撑 Infra 改进闭环的评测、诊断与集成资源。"
-               if zh else "Evaluation, diagnostic and integration resources for Infra improvement loops."), ""]
+    lines += ['<a id="evaluation"></a>', "", "## " + ("评测与分析" if zh else "Evaluation and Analysis"), ""]
     for item in ordered(catalog):
         if item["role"] != "evaluation":
             continue
@@ -344,7 +352,7 @@ def mechanism_index(catalog, lang):
     lines = [
         "# " + ("机制索引" if zh else "Mechanism Index"), "",
         "<!-- Generated by scripts/catalog.py from data/resources.json. -->", "",
-        f'[{"首页" if zh else "Home"}]({home}) · [{"详录" if zh else "Catalog"}]({detail}) · [{"English" if zh else "中文"}]({other}) · [{"分类说明" if zh else "Taxonomy"}](taxonomy.md)', "",
+        f'[{"首页" if zh else "Home"}]({home}) · [{"详录" if zh else "Catalog"}]({detail}) · [{"English" if zh else "中文"}]({other}) · [{"分类说明" if zh else "Scope"}]({"taxonomy.md" if zh else "taxonomy.en.md"})', "",
         " · ".join(f'[{wording(MECHANISMS, key, lang)}](#{key})' for key in MECHANISMS), "",
     ]
     for mechanism in MECHANISMS:
@@ -367,9 +375,12 @@ def details(catalog, lang):
         "# Awesome Infra RSI · " + ("资源详录" if zh else "Annotated catalog"), "",
         "<!-- Generated by scripts/catalog.py from data/resources.json. -->", "",
         f"[{'首页' if zh else 'Home'}]({home}) · [{'English' if zh else '中文'}]({other}) · [BibTeX](../references.bib) · [{'机制索引' if zh else 'Mechanisms'}]({'mechanisms.md' if zh else 'mechanisms.en.md'})", "",
-        stats(catalog, lang), "",
-        (f"性能结论来自作者报告。本仓库独立复现 {sum(e['reproduced'] for e in catalog['entries'])} 项。" if zh else
-         f"Performance claims are author-reported. {sum(e['reproduced'] for e in catalog['entries'])} entries independently reproduced by this catalog."), "",
+        updated_label(catalog, lang), "",
+        (("性能结果来自原作者，本仓库尚未独立复现。" if zh else
+          "Performance results are author-reported and have not been independently reproduced here.")
+         if not any(e["reproduced"] for e in catalog["entries"]) else
+         ("性能结果来自原作者，独立复现记录见各条目。" if zh else
+          "Performance results are author-reported. Independent reproductions are linked in the entries.")), "",
         " · ".join(f'[{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]) + (" · [评测与分析](#evaluation)" if zh else " · [Evaluation and Analysis](#evaluation)"), "",
     ]
     by_id = {e["id"]: e for e in catalog["entries"]}
@@ -382,47 +393,55 @@ def details(catalog, lang):
         elif category_id == "inference":
             aliases = '<a id="systems"></a>'
         lines += [aliases + f'<a id="{category_id}"></a>', "", f'## {title}', ""]
+        if not items:
+            related = [e for e in ordered(catalog) if e["role"] != "evaluation" and category_id in e.get("secondary_categories", [])]
+            refs = " · ".join(f'[{e["name"]}](#{e["id"]})' for e in related)
+            lines += [("相关应用：" if zh else "Related applications: ") + refs, ""]
         for item in items:
             version = f" · arXiv {item['version']}" if item.get("arxiv") else ""
+            if item["kind"] == "project":
+                publication = "项目" if zh else "Project"
+                if item["date"]:
+                    prefix = ("博客 " if zh else "Blog ") if item.get("date_kind") == "blog" else ""
+                    publication += " · " + prefix + item["date"]
+            else:
+                publication = (f'arXiv {item["version"]} · {item["date"]}' if item["publication"] == "arXiv" else
+                               f'{item["publication"]} · {item["date"]}{version}')
+                if item["kind"] == "study":
+                    publication += " · " + wording(KINDS, "study", lang)
+            tags = [labels(MECHANISMS, item["mechanisms"], lang)]
+            if item["role"] != "evaluation":
+                tags.append(labels(REUSE, item["reuse"], lang))
+            if item["role"] == "optimizer-training":
+                tags.append(wording(ROLES, item["role"], lang))
             lines += [
                 f'<a id="{item["id"]}"></a>', "", f'### {item["name"]}', "",
                 f'**{item["title"]}**', "",
-                f'{item["date"] or "—"} · {wording(KINDS, item["kind"], lang)} · {item["publication"]}{version}',
-                f'{wording(ROLES, item["role"], lang)} · {labels(MECHANISMS, item["mechanisms"], lang)} · {labels(REUSE, item["reuse"], lang)}', "",
+                publication + " · " + " · ".join(tags), "",
             ]
-            state_label = ("记录状态" if zh else "Recorded state") if item["role"] == "evaluation" else ("更新状态" if zh else "Updated state")
             fields = [
-                ("对象分类" if zh else "Target categories", category_names(catalog, item, lang)),
-                ("Infra 对象" if zh else "Infra target", item["target"][lang]),
-                (state_label, item["state"][lang]),
-                ("反馈与更新" if zh else "Feedback and update", item["update"][lang]),
-                ("证据与发现" if zh else "Evidence and findings", item["finding"][lang]),
-                ("适用边界" if zh else "Limitations", item["limitation"][lang]),
-                ("涉及平台" if zh else "Platforms in scope", ", ".join(item["hardware"])),
-                ("实现入口" if zh else "Implementation availability", wording(CODE, item["code_status"], lang)),
+                ("对象" if zh else "Target", item["target"][lang]),
+                ("机制" if zh else "Mechanism", item["update"][lang]),
+                ("证据" if zh else "Evidence", item["finding"][lang]),
+                ("限制" if zh else "Limitations", item["limitation"][lang]),
+                ("平台" if zh else "Platforms", ", ".join(item["hardware"])),
             ]
-            if item.get("category_note"):
-                fields.insert(1, ("分类说明" if zh else "Classification scope", item["category_note"][lang]))
             lines += [f"- **{key}**: {value}" for key, value in fields]
             if item.get("aliases"):
-                lines.append(f'- **{"别名 / 旧名" if zh else "Aliases / former names"}**: {", ".join(item["aliases"])}')
+                lines.append(f'- **{"别名" if zh else "Aliases"}**: {", ".join(item["aliases"])}')
             if item.get("related"):
                 refs = " · ".join(f'[{by_id[r]["name"]}](#{r})' for r in item["related"])
                 lines.append(f'- **{"相关工作" if zh else "Related work"}**: {refs}')
-            if item["kind"] == "project":
-                proof = item["project_evidence"]
-                lines.append(f'- **{"行业或社区可见度" if zh else "Industry or community visibility"}**: {proof["visibility"][lang]} [{"依据" if zh else "Source"}]({proof["source"]})')
-            if item.get("date_kind") == "blog":
-                lines.append("- " + ("月份为所列技术博客的日期，项目首次发布日未据此推断。" if zh else "The month refers to the linked technical blog, not an inferred first project release."))
             if item.get("date_note"):
-                lines.append(f'- **{"日期备注" if zh else "Date note"}**: {item["date_note"]}')
-            lines += ["", links_for(item, lang), "", ("**来源定位**" if zh else "**Source locations**"), ""]
+                note = item["date_note"][lang] if isinstance(item["date_note"], dict) else item["date_note"]
+                lines.append(f'- **{"日期" if zh else "Date note"}**: {note}')
+            lines += ["", links_for(item, lang), "", ("**来源**" if zh else "**Sources**"), ""]
             for source in item["sources"]:
-                lines.append(f'- [{safe(source["version"])}]({source["url"]}) — {source["locator"]}')
-            status = ("独立复现" if zh else "Independently reproduced") if item["reproduced"] else ("来源审阅" if zh else "Sources reviewed")
-            lines += ["", f'{status}: {item["reviewed_on"]}.']
+                lines.append(f'- {source_link(source, lang)} — {source["locator"]}')
             if item["reproduced"]:
-                lines.append(f'[{"复现报告" if zh else "Reproduction report"}](../{item["reproduction_report"]})')
+                lines += ["", f'[{"复现报告" if zh else "Reproduction report"}](../{item["reproduction_report"]}) · {item["reviewed_on"]}']
+            elif item["reviewed_on"] != catalog["updated"]:
+                lines += ["", f'{"来源核对" if zh else "Sources reviewed"}: {item["reviewed_on"]}.']
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -467,7 +486,7 @@ def outputs(catalog):
     result = {}
     for lang, filename in (("en", "README.md"), ("zh", "README.zh-CN.md")):
         text = (ROOT / filename).read_text(encoding="utf-8")
-        text = replace_block(text, "STATS", stats(catalog, lang))
+        text = replace_block(text, "UPDATED", updated_label(catalog, lang))
         text = replace_block(text, "CONTENTS", contents(catalog, lang))
         result[ROOT / filename] = replace_block(text, "CATALOG", resource_list(catalog, lang))
         result[ROOT / "docs" / ("catalog.md" if lang == "zh" else "catalog.en.md")] = details(catalog, lang)

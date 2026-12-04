@@ -135,7 +135,11 @@
       "aliases": [
         "ASPL Agent",
         "PCL-lite"
-      ]
+      ],
+      "summary": {
+        "zh": "筛选已验证的算子实现作为示例，继续解决未完成与新增任务。",
+        "en": "Selects verified kernel implementations as demonstrations for unsolved and newly introduced tasks."
+      }
     },
     {
       "id": "accelopt",
@@ -208,7 +212,11 @@
         "Nandita Vijaykumar",
         "Yida Wang",
         "Kunle Olukotun"
-      ]
+      ],
+      "summary": {
+        "zh": "从慢快算子对提炼优化策略，供后续任务检索复用。",
+        "en": "Distils strategies from slow–fast kernel pairs into memory for later tasks."
+      }
     },
     {
       "id": "kernelevolve",
@@ -313,7 +321,11 @@
         "Wyatt Cook",
         "Carole-Jean Wu",
         "Gaoxiang Liu"
-      ]
+      ],
+      "summary": {
+        "zh": "保留搜索状态与诊断报告，结合技能积累推进异构算子优化。",
+        "en": "Retains search state and diagnostics, with reported skill accumulation for heterogeneous kernel optimization."
+      }
     },
     {
       "id": "kernelblaster",
@@ -378,7 +390,11 @@
         "Edward Lin",
         "Siva Kumar Sastry Hari",
         "Christos Kozyrakis"
-      ]
+      ],
+      "summary": {
+        "zh": "持续更新 CUDA 性能知识库，将优化经验迁移到后续任务与硬件。",
+        "en": "Updates a persistent CUDA knowledge base to reuse optimization experience across tasks and hardware."
+      }
     },
     {
       "id": "k-search",
@@ -445,7 +461,11 @@
         "Ziming Mao",
         "Joseph E. Gonzalez",
         "Ion Stoica"
-      ]
+      ],
+      "summary": {
+        "zh": "根据执行反馈更新搜索优先级，协调算法规划与局部内核改写。",
+        "en": "Updates search priorities from execution feedback to coordinate algorithm planning and local kernel refinement."
+      }
     },
     {
       "id": "kernelagent",
@@ -512,6 +532,10 @@
           "en": "Published by PyTorch with a public implementation in meta-pytorch."
         },
         "source": "https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/"
+      },
+      "summary": {
+        "zh": "共享硬件诊断与失败反思，指导后续算子优化。",
+        "en": "Shares hardware diagnoses and failure reflections to guide later kernel optimization."
       }
     },
     {
@@ -550,8 +574,8 @@
         "en": "Includes retrieval-policy and multi-task-memory ablations, with experiments on additional backends."
       },
       "limitation": {
-        "zh": "生成正确性和相对初稿加速是不同指标。官方项目页已确认，未把同名 Triton 仓库当作论文实现。",
-        "en": "Correctness and speedup over initial drafts are distinct outcomes. An unrelated same-name Triton repository is not treated as this paper's implementation."
+        "zh": "生成正确性和相对初稿加速是不同指标。官方项目页已确认，未把同名 Triton 仓库当作论文实现。官方实现入口未确认。",
+        "en": "Correctness and speedup over initial drafts are distinct outcomes. An unrelated same-name Triton repository is not treated as this paper's implementation. An official implementation link is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2603.10846v1",
@@ -582,7 +606,11 @@
         "Ying Wen",
         "Bo Tang",
         "Muning Wen"
-      ]
+      ],
+      "summary": {
+        "zh": "按起草与提速阶段学习检索价值，在算子任务间复用经验。",
+        "en": "Learns stage-specific retrieval values for drafting and refinement, sharing experience across kernel tasks."
+      }
     },
     {
       "id": "kernelclaw",
@@ -652,7 +680,11 @@
         "Aishan Liu",
         "Xianglong Liu",
         "Yang Liu"
-      ]
+      ],
+      "summary": {
+        "zh": "从任务内修复与优化轨迹更新记忆，减少重复失败。",
+        "en": "Updates memory from task-local repair and optimization trajectories to reduce repeated failures."
+      }
     },
     {
       "id": "kope",
@@ -720,7 +752,11 @@
         "Junhao Qiu",
         "Zhichao Lu",
         "Qingfu Zhang"
-      ]
+      ],
+      "summary": {
+        "zh": "将执行经验组织为图，在上下文预算内检索后续优化所需的信息。",
+        "en": "Organizes execution experience as a graph for retrieval under a fixed context budget."
+      }
     },
     {
       "id": "forgekernel",
@@ -801,7 +837,11 @@
         "Yuxuan Li",
         "Xu Han",
         "Zhiyuan Liu"
-      ]
+      ],
+      "summary": {
+        "zh": "从已验证算子继续进化，并积累经验证的硬件优化知识。",
+        "en": "Evolves from validated kernels while accumulating verified hardware-optimization knowledge."
+      }
     },
     {
       "id": "compoundingkernel",
@@ -837,8 +877,8 @@
         "en": "Studies reliable evaluation throughput, search control and reuse of an implementation archive."
       },
       "limitation": {
-        "zh": "这支持问题内代码与搜索状态的累积改进。不据此声称模型权重学习、跨任务泛化或当前榜单名次。",
-        "en": "Supports accumulated code and search-state improvement within a problem, not model-weight learning, cross-task generalization or a current leaderboard rank."
+        "zh": "结果支持问题内的程序改进，尚不支持跨任务泛化。已有公开展示产物，完整实现未确认。",
+        "en": "Results establish program improvement within individual problems. Cross-task generalization is not established. Public artifacts are linked, but a complete implementation is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2611.19230v2",
@@ -871,7 +911,11 @@
         "Yutong Chen",
         "Zheshen Wang",
         "Benoit Dumoulin"
-      ]
+      ],
+      "summary": {
+        "zh": "保留正确实现与谱系，据此选择父代并继续探索。",
+        "en": "Retains correct implementations and lineage to select parents for further exploration."
+      }
     },
     {
       "id": "avo",
@@ -907,8 +951,8 @@
         "en": "Version 2 includes continuous evolution, matched-budget component ablations and preliminary cross-lineage sharing."
       },
       "limitation": {
-        "zh": "领域知识库在报告的演化运行中保持固定。不能表述为知识库已共同学习或长期跨任务经验积累。",
-        "en": "The domain knowledge base is fixed during the reported run. Do not describe it as co-evolving knowledge or established long-term cross-task learning."
+        "zh": "领域知识库在报告的演化运行中保持固定。不能表述为知识库已共同学习或长期跨任务经验积累。官方实现入口未确认。",
+        "en": "The domain knowledge base is fixed during the reported run. Do not describe it as co-evolving knowledge or established long-term cross-task learning. An official implementation link is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2603.24517v2"
@@ -953,7 +997,11 @@
         "Fung Xie",
         "Michael Lightstone",
         "Humphrey Shi"
-      ]
+      ],
+      "summary": {
+        "zh": "沿实现谱系变异与验证算子，在搜索停滞时调整探索方向。",
+        "en": "Mutates and verifies kernels along implementation lineages, redirecting exploration when search stalls."
+      }
     },
     {
       "id": "seis",
@@ -1028,7 +1076,11 @@
         "Zongze Li",
         "Tahseen Rabbani",
         "Ce Zhang"
-      ]
+      ],
+      "summary": {
+        "zh": "跨会话继承已验收引擎与实验记录，持续优化完整推理系统。",
+        "en": "Carries accepted engine code and experiment records across sessions to improve a complete serving system."
+      }
     },
     {
       "id": "arbor",
@@ -1072,8 +1124,8 @@
         "en": "Compares search policies with the same agent, tree, tools and evaluator, distinguishing framework fixes from kernel rewrites."
       },
       "limitation": {
-        "zh": "Arbor 是方法论文。Hyperloom 是相关项目。项目的 Recipe KB 与生产功能不自动当作该论文的实验或开源实现。",
-        "en": "Arbor is a methods paper. Hyperloom is a related project. Its Recipe KB and production features are not automatically this paper's evaluated implementation."
+        "zh": "Hyperloom 的 Recipe KB 与生产功能不能直接视为 Arbor 论文的实验或实现，论文官方实现入口未确认。",
+        "en": "Hyperloom’s Recipe KB and production features are not established as Arbor’s evaluated implementation. An official implementation of the paper is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2606.12563v2"
@@ -1104,7 +1156,11 @@
         "Xi Zhao",
         "Zhenyu Gu",
         "Emad Barsoum"
-      ]
+      ],
+      "summary": {
+        "zh": "将系统优化结果写回搜索树与知识账本，比较不同搜索策略。",
+        "en": "Records system-optimization outcomes in a search tree and knowledge ledger to guide and compare search policies."
+      }
     },
     {
       "id": "hyperloom",
@@ -1148,8 +1204,8 @@
         "en": "The official report describes end-to-end acceptance, recipe memory and operating-point sweeps. The repository lists upstream optimization records."
       },
       "limitation": {
-        "zh": "按博客与项目审阅，性能属于作者报告。与 Arbor 相关，但不将二者的版本、功能和实验合并。",
-        "en": "This is a blog-backed project with author-reported performance. It is related to Arbor, but versions, features and experiments are kept separate."
+        "zh": "与 Arbor 论文相关，项目功能与论文实验按各自版本记录。",
+        "en": "Related to Arbor, with project features and paper experiments recorded separately."
       },
       "links": {
         "code": "https://github.com/AMD-AGI/Hyperloom",
@@ -1183,6 +1239,10 @@
           "en": "An official ROCm technical release with a public project and upstream integration records."
         },
         "source": "https://github.com/AMD-AGI/Hyperloom"
+      },
+      "summary": {
+        "zh": "跨会话复用并更新推理服务的配置、补丁与实验配方。",
+        "en": "Replays and updates serving configurations, patches and experiment recipes across sessions."
       }
     },
     {
@@ -1258,6 +1318,10 @@
           "en": "Published by AMD with a public v4 implementation tag."
         },
         "source": "https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html"
+      },
+      "summary": {
+        "zh": "按整模型实测结果优化服务热点，并复用验收后的工作流经验。",
+        "en": "Optimizes serving bottlenecks against model-level measurements and reuses validated workflow experience."
       }
     },
     {
@@ -1336,7 +1400,11 @@
         "Allen Chen",
         "Yunhe Wang",
         "Yu Wang"
-      ]
+      ],
+      "summary": {
+        "zh": "联合搜索训练配置与代码，用在线性能模型和跨硬件经验指导迭代。",
+        "en": "Co-optimizes training configuration and code using online performance models and cross-hardware experience."
+      }
     },
     {
       "id": "alphaevolve",
@@ -1344,15 +1412,14 @@
       "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
       "kind": "paper",
       "date": "2025-06",
-      "category": "scheduling",
+      "category": "kernels",
       "role": "method",
       "secondary_categories": [
-        "kernels",
-        "training"
+        "scheduling"
       ],
       "category_note": {
-        "zh": "以数据中心调度应用作为主归属，并交叉标注训练执行与内核案例。仅限 §3.3 的计算基础设施应用，不纳入数学发现。",
-        "en": "The datacenter scheduling application determines the primary placement, with cross-references for training execution and kernels. Scope is limited to computing-infrastructure applications in §3.3, excluding mathematical discovery."
+        "zh": "以 Gemini GEMM 分块策略与 Attention 代码优化作为主要 Infra 贡献，主归内核优化。集群调度保留交叉引用。",
+        "en": "Its Gemini GEMM tiling and attention-code improvements determine the primary kernel-optimization placement. Datacenter scheduling is cross-referenced."
       },
       "hardware": [
         "Google TPU",
@@ -1365,8 +1432,8 @@
         "system-bootstrap"
       ],
       "target": {
-        "zh": "数据中心调度、训练内核与编译后代码",
-        "en": "Datacenter scheduling, training kernels and compiler-generated code"
+        "zh": "GEMM 分块策略、Attention 编译后代码与集群调度",
+        "en": "GEMM tiling heuristics, compiler-generated attention code and datacenter scheduling"
       },
       "state": {
         "zh": "已评价程序库与被选作后续父代的基础设施实现",
@@ -1377,12 +1444,12 @@
         "en": "Evaluated programs enter a population and seed later evolution. This entry is limited to the paper's infrastructure applications."
       },
       "finding": {
-        "zh": "§3.3 描述已部署的调度和 Gemini 训练内核改进，形成 AI 改进支撑自身计算栈的具体案例。",
-        "en": "Section 3.3 describes deployed scheduling and Gemini training-kernel changes: concrete AI-driven improvement of its supporting compute stack."
+        "zh": "§3.3 给出 Gemini 训练内核、推理 Attention 与 Borg 调度的实测或部署案例。",
+        "en": "Section 3.3 reports measured or deployed applications in Gemini training kernels, inference attention and Borg scheduling."
       },
       "limitation": {
-        "zh": "通用数学发现不属于本条范围。代码进化和部署案例不等于已证明优化器能力无界递归增长。",
-        "en": "General mathematical discovery is outside this entry. Program evolution and deployment do not establish unbounded recursive growth of optimizer capability."
+        "zh": "仅收录 §3.3 的基础设施应用，官方实现入口未确认。",
+        "en": "Limited to the infrastructure applications in Section 3.3. An official implementation link is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2506.13131v1",
@@ -1391,7 +1458,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2506.13131v1",
-          "locator": "§2.4–2.5 evaluation/evolution · §3.3 computing ecosystem",
+          "locator": "§2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR",
           "version": "arXiv v1"
         }
       ],
@@ -1420,7 +1487,11 @@
         "Sebastian Nowozin",
         "Pushmeet Kohli",
         "Matej Balog"
-      ]
+      ],
+      "summary": {
+        "zh": "通过程序进化改进 GEMM 分块策略、Attention 代码与集群调度。",
+        "en": "Evolves programs for GEMM tiling, attention-code optimization and datacenter scheduling."
+      }
     },
     {
       "id": "rsibench-infra",
@@ -1465,8 +1536,8 @@
         "en": "Covers multiple model families, modalities and accelerators, directly evaluating the infrastructure-improvement component."
       },
       "limitation": {
-        "zh": "任务级加速不自动证明跨任务学习。训练/推理子集与任务覆盖需分开报告。",
-        "en": "Task-level speedup does not establish cross-task learning. Separate training, inference and task coverage."
+        "zh": "训练、推理子集与任务覆盖需分开比较。已有公开项目页，完整评测实现未确认。",
+        "en": "Training and inference subsets and task coverage need separate comparison. A public project page is available, but the complete benchmark implementation is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2611.24395v2",
@@ -1496,7 +1567,11 @@
         "Ya-Qin Zhang",
         "Jingjing Liu",
         "Hao Zhou"
-      ]
+      ],
+      "summary": {
+        "zh": "通过独立部署与端到端验收，评价代理对训练和推理软件栈的改进。",
+        "en": "Evaluates agent changes to training and inference stacks through independent deployment and end-to-end checks."
+      }
     },
     {
       "id": "inferencebench",
@@ -1552,12 +1627,19 @@
       "version": "v1",
       "publication": "arXiv",
       "code_status": "public",
-      "date_note": "First-submission date reported on the primary arXiv page: 2026-05-20.",
+      "date_note": {
+        "zh": "首次提交日期据 arXiv 原始页面记为 2026-05-20。",
+        "en": "The primary arXiv page reports the first submission as 2026-05-20."
+      },
       "authors": [
         "Jehyeok Yeon",
         "Ben Rank",
         "Maksym Andriushchenko"
-      ]
+      ],
+      "summary": {
+        "zh": "在固定预算与质量约束下，评价代理对实际推理服务的优化能力。",
+        "en": "Benchmarks agent optimization of real inference services under fixed budgets and quality constraints."
+      }
     },
     {
       "id": "flashinfer-bench",
@@ -1634,7 +1716,11 @@
         "Aksara Bayyapu",
         "Luis Ceze",
         "Tianqi Chen"
-      ]
+      ],
+      "summary": {
+        "zh": "以真实服务轨迹连接内核生成、评测与引擎集成。",
+        "en": "Connects kernel generation, evaluation and engine integration through real serving traces."
+      }
     },
     {
       "id": "sage",
@@ -1698,7 +1784,11 @@
         "Weiwei Sun"
       ],
       "publication": "arXiv",
-      "code_status": "not-linked"
+      "code_status": "not-linked",
+      "summary": {
+        "zh": "按经验采用情况与执行收益更新检索效用，维护有容量限制的技能记忆。",
+        "en": "Updates retrieval utility from experience adoption and execution gains within bounded skill memory."
+      }
     },
     {
       "id": "htam",
@@ -1734,8 +1824,8 @@
         "en": "Reports operator experiments, backend and benchmark transfer analysis, and memory-structure and action-selection ablations."
       },
       "limitation": {
-        "zh": "本条按任务内状态复用标注。后端迁移实验不能单独证明持续跨任务记忆学习。未确认官方实现。",
-        "en": "This entry records task-local reuse. Backend transfer alone does not establish continual memory learning across tasks. An official implementation is not confirmed."
+        "zh": "后端迁移实验未单独验证持续跨任务记忆学习，官方实现未确认。",
+        "en": "Backend-transfer experiments do not establish continual memory learning across tasks. An official implementation is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2605.29734v2"
@@ -1762,7 +1852,11 @@
         "Yue Wang"
       ],
       "publication": "arXiv",
-      "code_status": "not-linked"
+      "code_status": "not-linked",
+      "summary": {
+        "zh": "用执行反馈更新层级经验图，联合管理全局方向与局部策略。",
+        "en": "Updates a hierarchical experience graph to coordinate global directions and local optimization strategies."
+      }
     },
     {
       "id": "modelblaster",
@@ -1844,7 +1938,11 @@
       "code_status": "public",
       "related": [
         "kernelblaster"
-      ]
+      ],
+      "summary": {
+        "zh": "积累并复用性能知识，指导跨后端内核与整模型优化。",
+        "en": "Accumulates and reuses performance knowledge for cross-backend kernel and whole-model optimization."
+      }
     },
     {
       "id": "rngd-kernel-loop",
@@ -1908,7 +2006,11 @@
         "Byonggon Chun"
       ],
       "publication": "arXiv",
-      "code_status": "artifacts"
+      "code_status": "artifacts",
+      "summary": {
+        "zh": "从编译、微基准与文档核验积累新硬件知识，并保留有效搜索分支。",
+        "en": "Builds accelerator knowledge from compilation, microbenchmarks and checked documentation while retaining useful search branches."
+      }
     },
     {
       "id": "davinci-kernel",
@@ -1983,7 +2085,11 @@
         "Pengfei Liu"
       ],
       "publication": "arXiv",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "将验证轨迹转化为技能，同时训练技能选择、生成与总结代理。",
+        "en": "Turns verified trajectories into skills while training skill-selection, generation and summarization agents."
+      }
     },
     {
       "id": "kernelzero",
@@ -2023,8 +2129,8 @@
         "en": "Compares co-training, fixed-task alternatives and component ablations, evaluating generalization on kernel-generation benchmarks."
       },
       "limitation": {
-        "zh": "属于模型训练阶段的自博弈闭环。不是部署中的 Serving 引擎自行修改权重。",
-        "en": "A training-stage self-play loop, not evidence of a deployed serving engine autonomously changing its weights."
+        "zh": "自博弈发生在内核优化代理的训练阶段。",
+        "en": "Self-play takes place while training the kernel optimizer."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2609.33074v2",
@@ -2058,7 +2164,11 @@
         "Yunji Chen"
       ],
       "publication": "arXiv",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "交替训练任务提议者与内核编码者，让课程随编码能力共同演进。",
+        "en": "Alternates training of task proposers and kernel coders so the curriculum evolves with coding capability."
+      }
     },
     {
       "id": "evolving-agent-teams",
@@ -2095,8 +2205,8 @@
         "en": "Reports budget-controlled progress curves, team-mechanism ablations and expert comparisons on tasks including FlashInfer kernels."
       },
       "limitation": {
-        "zh": "本条仅收录实际算子实验。团队配置进化不等于基础模型权重更新，也未单独证明跨任务能力持续增长。",
-        "en": "Scoped to actual kernel experiments. Team-configuration evolution does not update backbone weights or independently establish continual cross-task capability growth."
+        "zh": "实验未单独验证团队配置进化带来的持续跨任务收益。",
+        "en": "The experiments do not separately establish continual cross-task gains from evolving team configurations."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2610.36848v1",
@@ -2126,7 +2236,11 @@
         "Ion Stoica"
       ],
       "publication": "arXiv",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "根据算子优化结果调整团队分工，并向后续团队传递经验与实现。",
+        "en": "Adapts team roles from kernel-optimization outcomes and passes experience and implementations to later teams."
+      }
     },
     {
       "id": "areal-rsi-kernels",
@@ -2163,8 +2277,8 @@
         "en": "Includes seven KernelBench tasks and parallel-coordination comparisons, with fixed-seed final reevaluation on an exclusively allocated GPU."
       },
       "limitation": {
-        "zh": "只收录 GPU 算子范围。等计算预算扩展与跨轮 Harness 进化的因果收益尚未确立。均值同时包含正确性和速度因素。公开仓库为通用框架，论文全部任务与复测脚本的发布覆盖未逐项确认。",
-        "en": "Scoped to GPU kernels. Matched-compute scaling and causal benefits from cross-campaign harness evolution remain unestablished. The aggregate mixes correctness and speed. The public repository is the general framework. Release coverage of every paper task and reevaluation script has not been confirmed."
+        "zh": "等计算预算扩展与跨轮 Harness 进化的因果收益尚未确立。均值同时包含正确性和速度因素。公开仓库为通用框架，论文全部任务与复测脚本的发布覆盖未逐项确认。",
+        "en": "Matched-compute scaling and causal benefits from cross-campaign harness evolution remain unestablished. The aggregate mixes correctness and speed. The public repository is the general framework. Release coverage of every paper task and reevaluation script has not been confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2610.18083v1",
@@ -2203,7 +2317,11 @@
         "Binhang Yuan"
       ],
       "publication": "arXiv",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "在 GPU 算子实验中跨轮修订研究角色、知识与技能。",
+        "en": "Revises researcher roles, knowledge and skills across campaigns in GPU kernel experiments."
+      }
     },
     {
       "id": "cannbot-cake",
@@ -2273,7 +2391,11 @@
         "Yuwei Fan"
       ],
       "publication": "arXiv",
-      "code_status": "artifacts"
+      "code_status": "artifacts",
+      "summary": {
+        "zh": "将运行经验写入 CAKE Book，经 CI 与人工审阅更新路由和技能。",
+        "en": "Records experience in CAKE Book and updates routing and skills through CI evidence and human review."
+      }
     },
     {
       "id": "areal-tik",
@@ -2349,7 +2471,11 @@
         "Binhang Yuan"
       ],
       "publication": "arXiv",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "复用实现谱系与验证证据，联合优化数值一致的 rollout 与更新算子。",
+        "en": "Reuses implementation lineage and verification evidence to co-optimize numerically consistent rollout and update kernels."
+      }
     },
     {
       "id": "ascendevolve",
@@ -2411,7 +2537,11 @@
         "Tianjun Yao"
       ],
       "publication": "arXiv",
-      "code_status": "not-linked"
+      "code_status": "not-linked",
+      "summary": {
+        "zh": "结合硬件知识与执行经验，推进两阶段 NPU 算子进化。",
+        "en": "Combines hardware knowledge and execution experience in two-stage NPU kernel evolution."
+      }
     },
     {
       "id": "agenticcann",
@@ -2473,7 +2603,11 @@
         "Qingfu Zhang"
       ],
       "publication": "arXiv",
-      "code_status": "not-linked"
+      "code_status": "not-linked",
+      "summary": {
+        "zh": "以编译、精度与性能反馈，驱动 Ascend C 算法和实现变异。",
+        "en": "Uses compilation, correctness and performance feedback to evolve Ascend C algorithms and implementations."
+      }
     },
     {
       "id": "autokernel",
@@ -2511,8 +2645,8 @@
         "en": "Provides staged correctness checks, multi-kernel orchestration and model-level evaluation, distinguishing local gains from final outcomes."
       },
       "limitation": {
-        "zh": "固定代理与验证流程下的任务内程序进化。硬件数据库支持范围不能当作已测试平台，亦未证明跨任务学习。",
-        "en": "Task-local program evolution under a fixed agent and verifier. Hardware-database support is not measured coverage, and cross-task learning is not established."
+        "zh": "代理与验证流程固定，硬件数据库的支持范围不代表已测试平台。",
+        "en": "The agent and validation workflow are fixed. Hardware-database coverage does not establish which platforms were tested."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2603.21331v1",
@@ -2534,7 +2668,11 @@
         "Osama Jaber"
       ],
       "publication": "arXiv",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "按整模型热点分配优化预算，在验证与回退之间持续改进内核。",
+        "en": "Allocates optimization effort by model hotspots and iterates kernels through validation and rollback."
+      }
     },
     {
       "id": "ai-cuda-engineer",
@@ -2604,7 +2742,11 @@
         "David Ha"
       ],
       "publication": "arXiv",
-      "code_status": "artifacts"
+      "code_status": "artifacts",
+      "summary": {
+        "zh": "从已评价档案选择与组合父代，继续搜索正确且更快的 CUDA 实现。",
+        "en": "Selects and combines archived parents to search for correct, faster CUDA implementations."
+      }
     },
     {
       "id": "evoengineer",
@@ -2640,8 +2782,8 @@
         "en": "Controls per-task trial budgets across 91 deep-learning operators, comparing search configurations and token costs."
       },
       "limitation": {
-        "zh": "从预置 C++/CUDA 实现出发，并非完整 KernelBench 的从零生成。未确认官方公开实现，未证明跨任务记忆学习。",
-        "en": "Starts from supplied C++/CUDA implementations rather than generating the full KernelBench from scratch. Official code and cross-task memory learning are not established."
+        "zh": "从预置 C++/CUDA 实现出发，并非完整 KernelBench 的从零生成。官方实现未确认。",
+        "en": "Starts from supplied C++/CUDA implementations rather than generating the full KernelBench from scratch. An official implementation is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2510.03760v1"
@@ -2667,7 +2809,11 @@
         "Qingfu Zhang"
       ],
       "publication": "arXiv",
-      "code_status": "not-linked"
+      "code_status": "not-linked",
+      "summary": {
+        "zh": "用实测性能维护候选种群，分层选择分支继续变异。",
+        "en": "Maintains a performance-scored population and selects branches for further mutation through layered traversal."
+      }
     },
     {
       "id": "kernel-smith",
@@ -2749,7 +2895,11 @@
       "code_status": "artifacts",
       "related": [
         "openevolve-metal"
-      ]
+      ],
+      "summary": {
+        "zh": "以质量—多样性档案保存候选，用编译与性能反馈推进后续搜索。",
+        "en": "Retains candidates in a quality-diversity archive, using compilation and performance feedback for later search."
+      }
     },
     {
       "id": "kernel-foundry-experts",
@@ -2786,8 +2936,8 @@
         "en": "Reports KernelBench experiments and ablations of multi-expert diagnosis, experience feedback and search components."
       },
       "limitation": {
-        "zh": "与 ISL 的 KernelFoundry 是不同工作。按任务内复用标注，不将知识收集等同于已验证的持续跨任务学习。未确认代码。",
-        "en": "Distinct from ISL’s KernelFoundry. Labelled as task-local reuse rather than validated continual cross-task learning. Official code is not confirmed."
+        "zh": "与 ISL 的 KernelFoundry 是不同工作，官方实现未确认。",
+        "en": "Distinct from ISL’s KernelFoundry. An official implementation is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2605.30359v2"
@@ -2817,7 +2967,11 @@
       "code_status": "not-linked",
       "related": [
         "kernelfoundry-isl"
-      ]
+      ],
+      "summary": {
+        "zh": "结合多岛进化与诊断经验检索，改进后续算子候选。",
+        "en": "Combines multi-island evolution with retrieval of diagnostic experience to improve later kernel candidates."
+      }
     },
     {
       "id": "kernelfoundry-isl",
@@ -2890,7 +3044,11 @@
       "code_status": "public",
       "related": [
         "kernel-foundry-experts"
-      ]
+      ],
+      "summary": {
+        "zh": "联合演化 MAP-Elites 候选档案与生成代理的提示组件。",
+        "en": "Evolves a MAP-Elites candidate archive alongside the generator’s prompt components."
+      }
     },
     {
       "id": "mkevolve",
@@ -2952,7 +3110,11 @@
         "Youngsuk Park"
       ],
       "publication": "arXiv",
-      "code_status": "not-linked"
+      "code_status": "not-linked",
+      "summary": {
+        "zh": "复用已验证子程序，通过束搜索探索拆分、重组与融合。",
+        "en": "Reuses verified subprograms in beam search over decomposition, restructuring and fusion."
+      }
     },
     {
       "id": "atrex-aka",
@@ -3028,7 +3190,11 @@
         "Liping Zhang"
       ],
       "publication": "arXiv",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "积累诊断与验收记忆，停滞时保留基线并有选择地重启搜索。",
+        "en": "Accumulates diagnostic and acceptance memory, selectively restarting stalled search while retaining the baseline."
+      }
     },
     {
       "id": "kernelseek",
@@ -3097,7 +3263,11 @@
         "Samyam Rajbhandari"
       ],
       "publication": "arXiv",
-      "code_status": "artifacts"
+      "code_status": "artifacts",
+      "summary": {
+        "zh": "从实现谱系提出待验证的优化问题，驱动并行内核进化。",
+        "en": "Derives testable optimization questions from implementation lineage to guide parallel kernel evolution."
+      }
     },
     {
       "id": "eok",
@@ -3162,7 +3332,11 @@
         "Qingfu Zhang"
       ],
       "publication": "arXiv",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "从历史库优化提炼先验，共同演化优化思路与 RISC-V 算子代码。",
+        "en": "Distils priors from library history to co-evolve optimization ideas and RISC-V kernel code."
+      }
     },
     {
       "id": "cake-compiler",
@@ -3241,7 +3415,11 @@
         "Luis Ceze"
       ],
       "publication": "arXiv",
-      "code_status": "artifacts"
+      "code_status": "artifacts",
+      "summary": {
+        "zh": "让 IR、编译支持与验证规则随内核需求和失败反馈共同演进。",
+        "en": "Evolves IR, compiler support and verification rules from kernel requirements and failure feedback."
+      }
     },
     {
       "id": "rsinfer",
@@ -3316,7 +3494,11 @@
       "code_status": "public",
       "related": [
         "atrex-aka"
-      ]
+      ],
+      "summary": {
+        "zh": "通过事务化更新、回退与冷启动复验，支持代理持续改进推理引擎。",
+        "en": "Supports iterative engine improvement through transactional updates, rollback and cold-start verification."
+      }
     },
     {
       "id": "cudanalyst",
@@ -3384,7 +3566,11 @@
         "Peng Qu"
       ],
       "publication": "ICML 2026",
-      "code_status": "public"
+      "code_status": "public",
+      "summary": {
+        "zh": "控制工具反馈输入，分析其对内核优化规划的影响。",
+        "en": "Controls tool-feedback inputs to analyze their effect on kernel-optimization planning."
+      }
     },
     {
       "id": "inferrsi",
@@ -3462,6 +3648,10 @@
           "en": "The public project has 238 stars at the 2026-12-04 snapshot and documents traceable inference and upstream optimization cases."
         },
         "source": "https://github.com/InferMatrixLab/InferRSI"
+      },
+      "summary": {
+        "zh": "在固定质量协议下优化引擎，将审阅后的发现用于后续运行。",
+        "en": "Optimizes engines under a fixed quality protocol and reuses reviewed findings in later runs."
       }
     },
     {
@@ -3498,8 +3688,8 @@
         "en": "The author’s blog presents a concrete kernel case. After subprocess-hook, dtype and model-configuration fixes, the current example’s best of 25 iterations remains 3.2% slower than MLX."
       },
       "limitation": {
-        "zh": "本条仅限具体 Metal 应用，不泛收通用进化框架。历史博客与修正后代码结论不同。有进化闭环不保证超过专家基线。",
-        "en": "Scoped to the Metal application rather than the generic framework. Historical blog claims differ from corrected code results. An evolutionary loop does not guarantee beating an expert baseline."
+        "zh": "历史博客结论与修正后代码的实测结果不同。",
+        "en": "Historical blog claims differ from measurements using the corrected code."
       },
       "links": {
         "code": "https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt",
@@ -3538,7 +3728,11 @@
       "related": [
         "kernel-smith"
       ],
-      "date_kind": "blog"
+      "date_kind": "blog",
+      "summary": {
+        "zh": "用数值与性能反馈维护候选档案，进化 Metal 注意力实现。",
+        "en": "Evolves Metal attention implementations using candidate archives and numerical/performance feedback."
+      }
     },
     {
       "id": "ako4x",
@@ -3607,7 +3801,11 @@
         },
         "source": "https://github.com/TongmingLAIC/AKO4X"
       },
-      "date_kind": "release"
+      "date_kind": "release",
+      "summary": {
+        "zh": "跨轮继承已验收候选，并可选择启用 Harness 协同进化。",
+        "en": "Carries accepted candidates across rounds, with optional harness co-evolution."
+      }
     },
     {
       "id": "kern",
@@ -3682,7 +3880,14 @@
         },
         "source": "https://github.com/pegainfer-project/kern"
       },
-      "date_note": "The documented campaign ran on 2026-09-25–26. The project's first release month is unconfirmed."
+      "date_note": {
+        "zh": "案例运行于 2026-09-25–26，项目首次发布日期未确认。",
+        "en": "The campaign ran on 2026-09-25–26. The first project release date is unconfirmed."
+      },
+      "summary": {
+        "zh": "在真实服务负载下演进 Manifest 与算子，并修订优化流程。",
+        "en": "Evolves manifests and kernels under serving workloads while revising the optimization workflow."
+      }
     },
     {
       "id": "researchboost-agent",
@@ -3769,6 +3974,10 @@
           "en": "The public repository has 609 stars at the 2026-12-04 snapshot, with technical releases, case code and documented community use."
         },
         "source": "https://github.com/DAGroup-PKU/ResearchBoost-Agent"
+      },
+      "summary": {
+        "zh": "从最佳训练实现继续剖析与优化，以冻结裁判筛选后续改进。",
+        "en": "Continues profiling and optimization from the best training implementation under a frozen judge."
       }
     },
     {
@@ -3810,8 +4019,8 @@
         "en": "Section 5.1 evaluates an early NPUEval and 35 representative KernelBench tasks, measuring NPU vector utilization and CUDA performance against PyTorch eager. Appendix M shows evolved prompts."
       },
       "limitation": {
-        "zh": "仅收录算子应用。完整目标任务集同时用于搜索和选择，不能据此声称未见任务泛化。通用算法与论文产物公开，但完整 Kernel 实验管线的发布覆盖尚未确认。",
-        "en": "Scoped to kernel applications. Search and selection use the full target task set, not a held-out-task generalization test. Generic algorithm code and paper artifacts are public. Release of the full kernel experiment pipeline is not confirmed."
+        "zh": "内核实验的目标任务集同时用于搜索和选择，未证明未见任务泛化。通用算法与论文产物公开，完整内核实验管线的发布覆盖未确认。",
+        "en": "In the kernel experiments, search and selection use the full target task set. Held-out-task generalization is not established. Generic algorithm code and paper artifacts are public, but release of the full kernel experiment pipeline is not confirmed."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2507.19457v2",
@@ -3860,7 +4069,14 @@
         "Matei Zaharia",
         "Omar Khattab"
       ],
-      "date_note": "The month is the first arXiv submission. Kernel applications are reviewed in v2 (2026-02-14)."
+      "date_note": {
+        "zh": "按首次提交月份排序，内核实验审阅版本为 v2（2026-02-14）。",
+        "en": "Listed by first submission, with kernel experiments reviewed in v2 (2026-02-14)."
+      },
+      "summary": {
+        "zh": "用内核编译与执行反馈，进化代码生成代理的提示。",
+        "en": "Evolves kernel-generator prompts from compilation and execution feedback."
+      }
     }
   ]
 }
