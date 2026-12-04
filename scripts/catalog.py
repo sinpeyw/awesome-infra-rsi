@@ -262,25 +262,20 @@ def resource_entry(item, lang):
 
 def resource_list(catalog, lang):
     zh = lang == "zh"
+    # Preserve published section links at the new combined section.
     lines = [
-        '<a id="papers"></a>', "## " + ("论文" if zh else "Papers"), "",
-        ("同一分组内按首次提交月份从新到旧排列；链接固定到审阅版本。"
-         if zh else "Newest first within each group, using first-submission month. Paper links pin the reviewed version."), "",
+        '<a id="resources"></a>', '<a id="papers"></a>', '<a id="projects"></a>',
+        "## " + ("论文与项目" if zh else "Papers and Projects"), "",
+        ("同组按论文首次提交、项目发布或博客月份倒序；日期未确认者列于组末。论文链接固定到审阅版本。"
+         if zh else "Newest first within each group by paper submission, project release or blog month; undated entries follow. Paper links pin reviewed versions."), "",
     ]
     for category in catalog["categories"]:
-        items = [e for e in ordered(catalog, category["id"]) if e["kind"] == "paper"]
+        items = [e for e in ordered(catalog, category["id"]) if e["kind"] in {"paper", "project"}]
         if not items:
             continue
         lines += [f'<a id="{category["id"]}"></a>', f'### {category["title"][lang]}', ""]
         for item in items:
             lines += resource_entry(item, lang)
-    lines += ['<a id="projects"></a>', "## " + ("项目" if zh else "Projects"), "",
-              ("提供公开实现与技术说明的算子、推理或训练基础设施优化项目。"
-               if zh else "Public systems with technical write-ups and concrete kernel, inference or training-infrastructure optimization workflows."), ""]
-    projects = sorted((e for e in catalog["entries"] if e["kind"] == "project"),
-                      key=lambda e: (-(int(e["date"].replace("-", "")) if e["date"] else 0), e["id"]))
-    for item in projects:
-        lines += resource_entry(item, lang)
     lines += ['<a id="evaluation"></a>', "## " + ("评测与分析" if zh else "Evaluation and Analysis"), "",
               ("直接研究 Infra 自改进的评价、诊断与生成—验证—部署环境。"
                if zh else "Evaluation, diagnostic studies and generation–validation–deployment environments for self-improving infrastructure."), ""]

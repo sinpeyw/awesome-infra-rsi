@@ -32,6 +32,10 @@ Task-local evolution does not establish cross-task learning or recursive growth 
 
 无论文项目满足相同主题条件。行业发布与社区可见度不能替代机制核对。评测工作单列，普通系统基准不因可能被 agent 使用而自动入选。
 
+The README groups papers and projects together by topic, retaining their resource types and source labels. Evaluation and analysis remain separate.
+
+首页按主题合并展示论文与项目，保留资源类型和来源标识；评测与分析单列。
+
 ## Versions and evidence / 版本与证据
 
 The catalog records source locations, reviewed versions, implementation availability and limitations. Related resources keep separate evidence: Arbor and Hyperloom are not merged; GEAK v4 is reviewed on v4 sources; renamed works retain their aliases.

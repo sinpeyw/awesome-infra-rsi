@@ -36,18 +36,19 @@
 
 ## 目录
 
-- [论文](#papers)：[记忆与经验](#memory) · [模型与 Harness 进化](#learning) · [内核进化](#evolution) · [推理系统](#systems) · [训练与资源](#training)
-- [项目](#projects)
+- [论文与项目](#resources)：[记忆与经验](#memory) · [模型与 Harness 进化](#learning) · [内核进化](#evolution) · [推理系统](#systems) · [训练与资源](#training)
 - [评测与分析](#evaluation)
 - [贡献](#contributing)
 
 **标签**标明更新状态与实际复用范围；**详注**提供原始来源、审阅版本和适用边界。
 
 <!-- BEGIN CATALOG -->
+<a id="resources"></a>
 <a id="papers"></a>
-## 论文
+<a id="projects"></a>
+## 论文与项目
 
-同一分组内按首次提交月份从新到旧排列；链接固定到审阅版本。
+同组按论文首次提交、项目发布或博客月份倒序；日期未确认者列于组末。论文链接固定到审阅版本。
 
 <a id="memory"></a>
 ### 记忆、经验与世界模型
@@ -72,6 +73,9 @@
 
 - **EvoKernel — Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis**. *arXiv · 2026-03*. [[论文](https://arxiv.org/abs/2603.10846v1)] [[项目](https://evokernel.zhuo.li/)] [[详注](docs/catalog.md#evokernel)]<br>
   `经验记忆` `检索策略` `跨任务` `任务内` — 为起草和提速阶段学习不同的记忆价值，反馈更新检索 Q 值，并在算子任务间共享经验。
+
+- **KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration**. *技术项目 · 博客 2026-03*. [[代码](https://github.com/meta-pytorch/KernelAgent)] [[博客](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/)] [[详注](docs/catalog.md#kernelagent)]<br>
+  `经验记忆` `任务内` — 将硬件诊断、改动效果和失败原因写成跨轮共享反思，供后续优化代理调整方向。
 
 - **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**. *arXiv · 2026-03*. [[论文](https://arxiv.org/abs/2603.10085v2)] [[代码](https://github.com/0satan0/KernelMem)] [[详注](docs/catalog.md#kernelclaw)]<br>
   `经验记忆` `任务内` — 在任务内写回修复和优化尝试及结果，下一轮规划读取轨迹，减少重复失败与低收益策略。
@@ -108,6 +112,9 @@
 
 - **daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization**. *arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2606.16497v3)] [[代码](https://github.com/GAIR-NLP/daVinci-kernel)] [[详注](docs/catalog.md#davinci-kernel)]<br>
   `模型更新` `经验记忆` `跨任务` — 将已验证轨迹总结为技能，反馈筛选后写入共享库，并联合训练技能选择、生成和总结代理。
+
+- **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**. *技术项目 · 2026-05*. [[代码](https://github.com/TongmingLAIC/AKO4X)] [[技术说明](https://tongminglaic.github.io/AKO/)] [[项目](https://github.com/TongmingLAIC/AKO4ALL)] [[详注](docs/catalog.md#ako4x)]<br>
+  `代码进化` `Harness 进化` `跨运行` — 主代理从每轮验收档案选择下一轮起点；可选模式还据回顾证据审核并应用知识、模板和工具改进。
 
 - **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**. *ICLR 2026 (Oral) · 2025-07*. [[论文](https://arxiv.org/abs/2507.19457v2)] [[项目](https://github.com/gepa-ai/gepa)] [[产物](https://github.com/gepa-ai/gepa-artifact)] [[详注](docs/catalog.md#gepa-kernels)]<br>
   `Harness 进化` `任务内` — 反思编译、剖析和执行反馈，保留并组合高价值提示，更新算子生成代理后续使用的指令。
@@ -160,6 +167,9 @@
 - **EoK — Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models**. *arXiv · 2025-09*. [[论文](https://arxiv.org/abs/2509.14265v1)] [[代码](https://github.com/Optima-CityU/Evolution_of_Kernels)] [[详注](docs/catalog.md#eok)]<br>
   `代码进化` `搜索状态` `任务内` — 将历史库优化抽象为思路先验，以性能评价共同选择和变异优化思路及对应代码种群。
 
+- **OpenEvolve: Evolutionary Metal attention-kernel discovery**. *技术项目 · 博客 2025-06*. [[代码](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt)] [[博客](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery)] [[项目](https://github.com/algorithmicsuperintelligence/openevolve)] [[详注](docs/catalog.md#openevolve-metal)]<br>
+  `代码进化` `搜索状态` `任务内` — 以数值与性能评价维护候选档案和岛屿种群，抽取父代与参考实现继续变异 Metal 代码。
+
 <a id="systems"></a>
 ### 推理系统
 
@@ -169,40 +179,11 @@
 - **SEIS: Self-Evolving Inference Systems**. *arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.04646v1)] [[项目](https://github.com/nehzux/SEIS)] [[产物](https://github.com/smth-fun/self-evolving-inference-system)] [[详注](docs/catalog.md#seis)]<br>
   `代码进化` `经验记忆` `跨会话` — 后续会话继承已验收的引擎代码、进度报告与评价结果；并行链可共享发现。
 
-- **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. *arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2606.12563v2)] [[详注](docs/catalog.md#arbor)]<br>
-  `经验记忆` `搜索状态` `任务内` — 每轮将验收与失败写回优化树和知识账本，搜索策略据累计证据重新排序并扩展目标。
-
-<a id="training"></a>
-### 训练与计算资源
-
-- **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.11558v1)] [[代码](https://github.com/TokenRhythm/InfraRSI)] [[详注](docs/catalog.md#infrarsi)]<br>
-  `经验记忆` `搜索状态` `任务内` `跨硬件` — 用执行时间、OOM 和验证结果修正先验及性能/内存模型，沉淀跨硬件经验指导后续搜索。
-
-- **AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**. *arXiv · 2026-09*. [[论文](https://arxiv.org/abs/2609.35140v1)] [[代码](https://github.com/areal-project/AReaL-TIK)] [[详注](docs/catalog.md#areal-tik)]<br>
-  `搜索状态` `代码进化` `任务内` — 以优化 IR 持久保存派生图、失败候选和验证证据，后续分支复用历史，并只晋级满足数值与时延约束的实现。
-
-- **AlphaEvolve: A coding agent for scientific and algorithmic discovery**. *arXiv · 2025-06*. [[论文](https://arxiv.org/abs/2506.13131v1)] [[博客](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)] [[详注](docs/catalog.md#alphaevolve)]<br>
-  `代码进化` `计算栈应用` — 候选代码经自动评价进入程序库，再作为后续进化的父代；这里只收录论文中的基础设施应用。
-
-<a id="projects"></a>
-## 项目
-
-提供公开实现与技术说明的算子、推理或训练基础设施优化项目。
-
-- **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *技术项目 · 2026-10*. [[代码](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[博客](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[技术说明](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[详注](docs/catalog.md#researchboost-agent)]<br>
-  `代码进化` `搜索状态` `任务内` — 从当前最佳实现继续剖析和修改热点，以冻结裁判筛选并保留候选，将成败、测量和日志用于后续优化。
-
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *技术项目 · 博客 2026-09*. [[代码](https://github.com/AMD-AGI/Hyperloom)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[详注](docs/catalog.md#hyperloom)]<br>
   `经验记忆` `代码进化` `跨会话` — 会话读入已验证配方，结束时回写配置、补丁、测量和失败经验，供下一会话重放与继续改进。
 
-- **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**. *技术项目 · 2026-05*. [[代码](https://github.com/TongmingLAIC/AKO4X)] [[技术说明](https://tongminglaic.github.io/AKO/)] [[项目](https://github.com/TongmingLAIC/AKO4ALL)] [[详注](docs/catalog.md#ako4x)]<br>
-  `代码进化` `Harness 进化` `跨运行` — 主代理从每轮验收档案选择下一轮起点；可选模式还据回顾证据审核并应用知识、模板和工具改进。
-
-- **KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration**. *技术项目 · 博客 2026-03*. [[代码](https://github.com/meta-pytorch/KernelAgent)] [[博客](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/)] [[详注](docs/catalog.md#kernelagent)]<br>
-  `经验记忆` `任务内` — 将硬件诊断、改动效果和失败原因写成跨轮共享反思，供后续优化代理调整方向。
-
-- **OpenEvolve: Evolutionary Metal attention-kernel discovery**. *技术项目 · 博客 2025-06*. [[代码](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt)] [[博客](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery)] [[项目](https://github.com/algorithmicsuperintelligence/openevolve)] [[详注](docs/catalog.md#openevolve-metal)]<br>
-  `代码进化` `搜索状态` `任务内` — 以数值与性能评价维护候选档案和岛屿种群，抽取父代与参考实现继续变异 Metal 代码。
+- **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. *arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2606.12563v2)] [[详注](docs/catalog.md#arbor)]<br>
+  `经验记忆` `搜索状态` `任务内` — 每轮将验收与失败写回优化树和知识账本，搜索策略据累计证据重新排序并扩展目标。
 
 - **GEAK v4**. *技术项目*. [[代码](https://github.com/AMD-AGI/GEAK/tree/v4.0.0)] [[博客](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[详注](docs/catalog.md#geak)]<br>
   `经验记忆` `搜索状态` `任务内` `跨运行` — 独立验收后更新工作流记忆、洞察和经验卡片，后续轮次或运行再检索，并以实机结果裁定。
@@ -212,6 +193,21 @@
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. *技术项目*. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
   `代码进化` `Harness 进化` `跨运行` — 将已验收的 Manifest 和算子用于下一轮服务，并据运行证据修订任务简报、性能归因与回归门槛。
+
+<a id="training"></a>
+### 训练与计算资源
+
+- **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.11558v1)] [[代码](https://github.com/TokenRhythm/InfraRSI)] [[详注](docs/catalog.md#infrarsi)]<br>
+  `经验记忆` `搜索状态` `任务内` `跨硬件` — 用执行时间、OOM 和验证结果修正先验及性能/内存模型，沉淀跨硬件经验指导后续搜索。
+
+- **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *技术项目 · 2026-10*. [[代码](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[博客](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[技术说明](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[详注](docs/catalog.md#researchboost-agent)]<br>
+  `代码进化` `搜索状态` `任务内` — 从当前最佳实现继续剖析和修改热点，以冻结裁判筛选并保留候选，将成败、测量和日志用于后续优化。
+
+- **AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**. *arXiv · 2026-09*. [[论文](https://arxiv.org/abs/2609.35140v1)] [[代码](https://github.com/areal-project/AReaL-TIK)] [[详注](docs/catalog.md#areal-tik)]<br>
+  `搜索状态` `代码进化` `任务内` — 以优化 IR 持久保存派生图、失败候选和验证证据，后续分支复用历史，并只晋级满足数值与时延约束的实现。
+
+- **AlphaEvolve: A coding agent for scientific and algorithmic discovery**. *arXiv · 2025-06*. [[论文](https://arxiv.org/abs/2506.13131v1)] [[博客](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)] [[详注](docs/catalog.md#alphaevolve)]<br>
+  `代码进化` `计算栈应用` — 候选代码经自动评价进入程序库，再作为后续进化的父代；这里只收录论文中的基础设施应用。
 
 <a id="evaluation"></a>
 ## 评测与分析

@@ -19,6 +19,7 @@ Keep stable IDs when titles or versions change. Copy a compatible existing entry
 
 - `target`, `update`, `finding` and `limitation` need matching Chinese and English annotations.
 - Use existing `mechanisms` and `reuse` labels. Distinguish within-task, cross-task, session, run and hardware reuse.
+- Assign one topic category and retain the resource `kind`; the README presents papers and projects together within that category.
 - `sources` records a primary URL, specific locator and reviewed version.
 - Paper metadata includes the reviewed title, all authors, first-submission month, arXiv ID and version. Pin `links.paper` to that version.
 - `project_evidence` supplies a `blog` or `writeup` URL, bilingual visibility explanation and evidence URL for projects. Link a `writeup` through `links.docs`; do not label a README or report as a blog.

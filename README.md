@@ -36,18 +36,19 @@ Methods must use execution feedback to update retained state for subsequent infr
 
 ## Contents
 
-- [Papers](#papers): [Memory & Experience](#memory) · [Model & Harness Evolution](#learning) · [Kernel Evolution](#evolution) · [Inference Systems](#systems) · [Training & Resources](#training)
-- [Projects](#projects)
+- [Papers and Projects](#resources): [Memory & Experience](#memory) · [Model & Harness Evolution](#learning) · [Kernel Evolution](#evolution) · [Inference Systems](#systems) · [Training & Resources](#training)
 - [Evaluation and Analysis](#evaluation)
 - [Contributing](#contributing)
 
 **Tags** identify the updated state and reported reuse scope. **Notes** links to primary evidence, reviewed versions and limitations.
 
 <!-- BEGIN CATALOG -->
+<a id="resources"></a>
 <a id="papers"></a>
-## Papers
+<a id="projects"></a>
+## Papers and Projects
 
-Newest first within each group, using first-submission month. Paper links pin the reviewed version.
+Newest first within each group by paper submission, project release or blog month; undated entries follow. Paper links pin reviewed versions.
 
 <a id="memory"></a>
 ### Memory, Experience and World Models
@@ -72,6 +73,9 @@ Newest first within each group, using first-submission month. Paper links pin th
 
 - **EvoKernel — Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis**. *arXiv · 2026-03*. [[Paper](https://arxiv.org/abs/2603.10846v1)] [[Project](https://evokernel.zhuo.li/)] [[Notes](docs/catalog.en.md#evokernel)]<br>
   `Memory` `Retrieval` `Cross-task` `Within task` — Learns stage-specific memory values for drafting and refinement, updates retrieval Q-values from feedback and shares experience across operators.
+
+- **KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration**. *Project · Blog 2026-03*. [[Code](https://github.com/meta-pytorch/KernelAgent)] [[Blog](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/)] [[Notes](docs/catalog.en.md#kernelagent)]<br>
+  `Memory` `Within task` — Shares structured reflections on hardware diagnosis, edits and failures across rounds to guide subsequent optimization.
 
 - **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**. *arXiv · 2026-03*. [[Paper](https://arxiv.org/abs/2603.10085v2)] [[Code](https://github.com/0satan0/KernelMem)] [[Notes](docs/catalog.en.md#kernelclaw)]<br>
   `Memory` `Within task` — Writes task-local repair and optimization attempts back into memory so later planning avoids repeated failures and low-yield strategies.
@@ -108,6 +112,9 @@ Newest first within each group, using first-submission month. Paper links pin th
 
 - **daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization**. *arXiv · 2026-06*. [[Paper](https://arxiv.org/abs/2606.16497v3)] [[Code](https://github.com/GAIR-NLP/daVinci-kernel)] [[Notes](docs/catalog.en.md#davinci-kernel)]<br>
   `Model updates` `Memory` `Cross-task` — Summarizes verified trajectories into skills, admits them through feedback checks, and jointly trains skill-selection, generation and summarization agents.
+
+- **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**. *Project · 2026-05*. [[Code](https://github.com/TongmingLAIC/AKO4X)] [[Write-up](https://tongminglaic.github.io/AKO/)] [[Project](https://github.com/TongmingLAIC/AKO4ALL)] [[Notes](docs/catalog.en.md#ako4x)]<br>
+  `Code evolution` `Harness evolution` `Cross-run` — A master seeds successive rounds from accepted variant archives; an optional mode also gates retrospective changes to knowledge, templates and tools.
 
 - **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**. *ICLR 2026 (Oral) · 2025-07*. [[Paper](https://arxiv.org/abs/2507.19457v2)] [[Project](https://github.com/gepa-ai/gepa)] [[Artifacts](https://github.com/gepa-ai/gepa-artifact)] [[Notes](docs/catalog.en.md#gepa-kernels)]<br>
   `Harness evolution` `Within task` — Reflects on compilation, profiling and execution feedback, retaining and combining useful prompts to update instructions used by the kernel-generation agent.
@@ -160,6 +167,9 @@ Newest first within each group, using first-submission month. Paper links pin th
 - **EoK — Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models**. *arXiv · 2025-09*. [[Paper](https://arxiv.org/abs/2509.14265v1)] [[Code](https://github.com/Optima-CityU/Evolution_of_Kernels)] [[Notes](docs/catalog.en.md#eok)]<br>
   `Code evolution` `Search` `Within task` — Uses ideas distilled from library history as priors, jointly selecting and varying optimization ideas and code populations through performance evaluation.
 
+- **OpenEvolve: Evolutionary Metal attention-kernel discovery**. *Project · Blog 2025-06*. [[Code](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt)] [[Blog](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery)] [[Project](https://github.com/algorithmicsuperintelligence/openevolve)] [[Notes](docs/catalog.en.md#openevolve-metal)]<br>
+  `Code evolution` `Search` `Within task` — Maintains candidate archives and island populations from numerical and performance evaluation, sampling parents and inspirations for further Metal-code mutation.
+
 <a id="systems"></a>
 ### Inference Systems
 
@@ -169,40 +179,11 @@ Newest first within each group, using first-submission month. Paper links pin th
 - **SEIS: Self-Evolving Inference Systems**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.04646v1)] [[Project](https://github.com/nehzux/SEIS)] [[Artifacts](https://github.com/smth-fun/self-evolving-inference-system)] [[Notes](docs/catalog.en.md#seis)]<br>
   `Code evolution` `Memory` `Cross-session` — Later sessions inherit accepted engine code, progress reports and evaluation results; parallel chains can exchange discoveries.
 
-- **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. *arXiv · 2026-06*. [[Paper](https://arxiv.org/abs/2606.12563v2)] [[Notes](docs/catalog.en.md#arbor)]<br>
-  `Memory` `Search` `Within task` — Writes accepted and failed outcomes into an optimization tree and knowledge ledger; search policies re-rank and expand targets from accumulated evidence.
-
-<a id="training"></a>
-### Training and Compute Resources
-
-- **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.11558v1)] [[Code](https://github.com/TokenRhythm/InfraRSI)] [[Notes](docs/catalog.en.md#infrarsi)]<br>
-  `Memory` `Search` `Within task` `Cross-hardware` — Uses runtime, OOM and verification feedback to revise priors and time/memory models, retaining cross-hardware experience for later search.
-
-- **AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**. *arXiv · 2026-09*. [[Paper](https://arxiv.org/abs/2609.35140v1)] [[Code](https://github.com/areal-project/AReaL-TIK)] [[Notes](docs/catalog.en.md#areal-tik)]<br>
-  `Search` `Code evolution` `Within task` — An optimization IR retains derivations, failed candidates and verification evidence; later branches reuse this history and promote kernels meeting numerical and latency constraints.
-
-- **AlphaEvolve: A coding agent for scientific and algorithmic discovery**. *arXiv · 2025-06*. [[Paper](https://arxiv.org/abs/2506.13131v1)] [[Blog](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)] [[Notes](docs/catalog.en.md#alphaevolve)]<br>
-  `Code evolution` `AI compute stack` — Evaluated programs enter a population and seed later evolution; this entry is limited to the paper's infrastructure applications.
-
-<a id="projects"></a>
-## Projects
-
-Public systems with technical write-ups and concrete kernel, inference or training-infrastructure optimization workflows.
-
-- **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *Project · 2026-10*. [[Code](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[Blog](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[Write-up](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[Notes](docs/catalog.en.md#researchboost-agent)]<br>
-  `Code evolution` `Search` `Within task` — Profiles and edits hotspots from the current best implementation, retains candidates under a frozen judge, and carries outcomes, measurements and logs into subsequent optimization.
-
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *Project · Blog 2026-09*. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
   `Memory` `Code evolution` `Cross-session` — Sessions replay validated recipes and write back configuration, patches, measurements and failure lessons for later sessions.
 
-- **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**. *Project · 2026-05*. [[Code](https://github.com/TongmingLAIC/AKO4X)] [[Write-up](https://tongminglaic.github.io/AKO/)] [[Project](https://github.com/TongmingLAIC/AKO4ALL)] [[Notes](docs/catalog.en.md#ako4x)]<br>
-  `Code evolution` `Harness evolution` `Cross-run` — A master seeds successive rounds from accepted variant archives; an optional mode also gates retrospective changes to knowledge, templates and tools.
-
-- **KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration**. *Project · Blog 2026-03*. [[Code](https://github.com/meta-pytorch/KernelAgent)] [[Blog](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/)] [[Notes](docs/catalog.en.md#kernelagent)]<br>
-  `Memory` `Within task` — Shares structured reflections on hardware diagnosis, edits and failures across rounds to guide subsequent optimization.
-
-- **OpenEvolve: Evolutionary Metal attention-kernel discovery**. *Project · Blog 2025-06*. [[Code](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt)] [[Blog](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery)] [[Project](https://github.com/algorithmicsuperintelligence/openevolve)] [[Notes](docs/catalog.en.md#openevolve-metal)]<br>
-  `Code evolution` `Search` `Within task` — Maintains candidate archives and island populations from numerical and performance evaluation, sampling parents and inspirations for further Metal-code mutation.
+- **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. *arXiv · 2026-06*. [[Paper](https://arxiv.org/abs/2606.12563v2)] [[Notes](docs/catalog.en.md#arbor)]<br>
+  `Memory` `Search` `Within task` — Writes accepted and failed outcomes into an optimization tree and knowledge ledger; search policies re-rank and expand targets from accumulated evidence.
 
 - **GEAK v4**. *Project*. [[Code](https://github.com/AMD-AGI/GEAK/tree/v4.0.0)] [[Blog](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[Notes](docs/catalog.en.md#geak)]<br>
   `Memory` `Search` `Within task` `Cross-run` — Updates workflow memory, insights and learned cards after independent acceptance, then reuses them in later rounds or runs with on-device validation.
@@ -212,6 +193,21 @@ Public systems with technical write-ups and concrete kernel, inference or traini
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. *Project*. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Notes](docs/catalog.en.md#kern)]<br>
   `Code evolution` `Harness evolution` `Cross-run` — Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates.
+
+<a id="training"></a>
+### Training and Compute Resources
+
+- **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.11558v1)] [[Code](https://github.com/TokenRhythm/InfraRSI)] [[Notes](docs/catalog.en.md#infrarsi)]<br>
+  `Memory` `Search` `Within task` `Cross-hardware` — Uses runtime, OOM and verification feedback to revise priors and time/memory models, retaining cross-hardware experience for later search.
+
+- **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *Project · 2026-10*. [[Code](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[Blog](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[Write-up](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[Notes](docs/catalog.en.md#researchboost-agent)]<br>
+  `Code evolution` `Search` `Within task` — Profiles and edits hotspots from the current best implementation, retains candidates under a frozen judge, and carries outcomes, measurements and logs into subsequent optimization.
+
+- **AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**. *arXiv · 2026-09*. [[Paper](https://arxiv.org/abs/2609.35140v1)] [[Code](https://github.com/areal-project/AReaL-TIK)] [[Notes](docs/catalog.en.md#areal-tik)]<br>
+  `Search` `Code evolution` `Within task` — An optimization IR retains derivations, failed candidates and verification evidence; later branches reuse this history and promote kernels meeting numerical and latency constraints.
+
+- **AlphaEvolve: A coding agent for scientific and algorithmic discovery**. *arXiv · 2025-06*. [[Paper](https://arxiv.org/abs/2506.13131v1)] [[Blog](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)] [[Notes](docs/catalog.en.md#alphaevolve)]<br>
+  `Code evolution` `AI compute stack` — Evaluated programs enter a population and seed later evolution; this entry is limited to the paper's infrastructure applications.
 
 <a id="evaluation"></a>
 ## Evaluation and Analysis
