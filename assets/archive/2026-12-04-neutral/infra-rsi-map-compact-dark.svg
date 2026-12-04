@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="580" viewBox="0 0 480 580" role="img" aria-labelledby="title desc">
+  <title id="title">RSI for Infra: optimization and evaluation loop</title>
+  <desc id="desc">An agent optimizes kernels, compilers, inference systems, training systems and resource scheduling. Benchmarks evaluate candidates, and feedback updates retained state for reuse in later iterations.</desc>
+  <defs>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#b4b8be" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="improvement-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#df9a69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; text-anchor: middle; }
+      .node { font-size: 22px; font-weight: 600; fill: #e3e5e8; }
+      .target { font-size: 22px; font-weight: 500; fill: #e3e5e8; }
+      .action { font-size: 20px; font-weight: 500; }
+      .glyph { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+      .flow { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+      .paper { fill: #0d1117; }
+      .solid { fill: currentColor; stroke: none; }
+      .agent-label { fill: #171b20; }
+      .agent-icon .paper { fill: #d9dde2; }
+      .state-icon .paper { fill: #b45d27; }
+    </style>
+  </defs>
+  <rect width="480" height="580" rx="18" fill="#0d1117" />
+  <!-- Optimization agent -->
+  <circle cx="240" cy="64" r="48" fill="#d9dde2" />
+  <g class="glyph agent-icon" stroke="#171b20" color="#171b20" transform="translate(240 51) scale(0.82)">
+    <rect x="-29" y="-23" width="58" height="48" rx="13" class="paper" />
+    <path d="M0-34v11m-36 15v18m72-18v18m-48 3h24" />
+    <circle cx="0" cy="-38" r="3.5" class="solid" />
+    <circle cx="-12" cy="-4" r="3.4" class="solid" />
+    <circle cx="12" cy="-4" r="3.4" class="solid" />
+  </g>
+  <text x="240" y="96" class="node agent-label">Agent</text>
+  <!-- Five infrastructure targets, grouped as peers -->
+  <rect x="44" y="164" width="392" height="236" rx="24" fill="none" stroke="#666c74" stroke-width="1.5" />
+  <text x="240" y="195" class="node">Infrastructure</text>
+  <g class="glyph target-icon" stroke="#c8cbd0" color="#c8cbd0" transform="translate(112 242) scale(0.83)">
+    <rect x="-18" y="-18" width="36" height="36" rx="4" class="paper" />
+    <rect x="-9" y="-9" width="18" height="18" rx="2" />
+    <path d="M-12-24v6m12-6v6m12-6v6m-24 36v6m12-6v6m12-6v6m-36-36h6m-6 12h6m-6 12h6m36-24h6m-6 12h6m-6 12h6" />
+  </g>
+  <text x="112" y="294" class="target">Kernels</text>
+  <g class="glyph target-icon" stroke="#c8cbd0" color="#c8cbd0" transform="translate(240 242) scale(0.83)">
+    <path d="M-15-21H7l10 10v31h-32z" class="paper" />
+    <path d="M7-21v10h10M-5-4l-6 6 6 6m10-12 6 6-6 6m-9 7h8" />
+  </g>
+  <text x="240" y="294" class="target">Compilers</text>
+  <g class="glyph target-icon" stroke="#c8cbd0" color="#c8cbd0" transform="translate(368 242) scale(0.83)">
+    <rect x="-23" y="-21" width="46" height="17" rx="4" class="paper" />
+    <rect x="-23" y="5" width="46" height="17" rx="4" class="paper" />
+    <path d="M-14-12h15m-15 26h15" />
+    <circle cx="13" cy="-12" r="2.2" class="solid" />
+    <circle cx="13" cy="14" r="2.2" class="solid" />
+  </g>
+  <text x="368" y="294" class="target">Inference</text>
+  <g class="glyph target-icon" stroke="#c8cbd0" color="#c8cbd0" transform="translate(176 330) scale(0.83)">
+    <path d="M-6-14H6m-12 28H6M-14-6V6m28-12V6" />
+    <rect x="-22" y="-22" width="16" height="16" rx="3" class="paper" />
+    <rect x="6" y="-22" width="16" height="16" rx="3" class="paper" />
+    <rect x="-22" y="6" width="16" height="16" rx="3" class="paper" />
+    <rect x="6" y="6" width="16" height="16" rx="3" class="paper" />
+  </g>
+  <text x="176" y="382" class="target">Training</text>
+  <g class="glyph target-icon" stroke="#c8cbd0" color="#c8cbd0" transform="translate(304 330) scale(0.83)">
+    <rect x="-22" y="-20" width="34" height="38" rx="5" class="paper" />
+    <path d="M-22-9h34m-23-16v10m15-10v10" />
+    <rect x="-14" y="-2" width="5" height="5" rx="1" class="solid" />
+    <path d="M-2 0h6m-18 10h5" />
+    <circle cx="13" cy="12" r="12" class="paper" />
+    <path d="M13 5v8h6" />
+  </g>
+  <text x="304" y="382" class="target">Scheduling</text>
+  <!-- Benchmarks evaluate candidates and provide feedback -->
+  <circle cx="355" cy="489" r="40" fill="#2b3036" />
+  <g class="glyph benchmark-icon" stroke="#e3e5e8" color="#e3e5e8" transform="translate(355 486) scale(0.9)">
+    <path d="M-26 10a26 26 0 0 1 52 0m-26-25v5m-18 1 4 4m32-4-4 4M0 10 15-6" />
+    <circle cx="0" cy="10" r="3" class="solid" />
+  </g>
+  <text x="355" y="553" class="target">Benchmarks</text>
+  <!-- Retained artifacts and experience support the next iteration -->
+  <circle cx="130" cy="489" r="40" fill="#b45d27" />
+  <g class="glyph state-icon" stroke="#ffffff" color="#ffffff" transform="translate(130 489) scale(0.9)">
+    <path d="M-13-23h26m-30 7h34" />
+    <rect x="-22" y="-9" width="44" height="32" rx="5" class="paper" />
+    <path d="m-8 0-6 6 6 6m16-12 6 6-6 6" />
+  </g>
+  <text x="130" y="553" class="target">Retained state</text>
+  <!-- Optimization, evaluation, feedback and reuse form one loop -->
+  <path d="M240 124v26" class="flow" stroke="#b4b8be" marker-end="url(#flow-arrow)" />
+  <text x="305" y="144" class="action" fill="#b4b8be">Optimize</text>
+  <path d="M355 414v21" class="flow" stroke="#b4b8be" marker-end="url(#flow-arrow)" />
+  <text x="409" y="425" class="action" fill="#b4b8be">Evaluate</text>
+  <path d="M300 489H184" class="flow" stroke="#df9a69" marker-end="url(#improvement-arrow)" />
+  <text x="242" y="470" class="action" fill="#df9a69">Feedback</text>
+  <path d="M76 489H40q-20 0-20-20V84q0-20 20-20h138" class="flow" stroke="#df9a69" marker-end="url(#improvement-arrow)" />
+  <text x="107" y="45" class="action" fill="#df9a69">Reuse</text>
+</svg>
