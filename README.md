@@ -33,13 +33,12 @@ Updated 2026-12-04
 <!-- BEGIN CONTENTS -->
 ## Contents
 
-- [Papers and Projects](#resources)
-  - [Kernel Optimization](#kernels)
-  - [Compiler Optimization](#compilers)
-  - [Inference Systems](#inference)
-  - [Training Systems](#training)
-  - [Resource Scheduling](#scheduling)
-  - [Evaluation and Analysis](#evaluation)
+- [Kernel Optimization](#kernels)
+- [Compiler Optimization](#compilers)
+- [Inference Systems](#inference)
+- [Training Systems](#training)
+- [Resource Scheduling](#scheduling)
+- [Evaluation and Analysis](#evaluation)
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a>
 <!-- END CONTENTS -->
@@ -47,11 +46,9 @@ Updated 2026-12-04
 <!-- BEGIN CATALOG -->
 <a id="resources"></a><a id="papers"></a><a id="projects"></a>
 
-## Papers and Projects
-
 <a id="kernels"></a>
 
-### Kernel Optimization
+## Kernel Optimization
 
 - **CompoundingKernel: Self-Improving from Zero to First**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.19230v2)] [[Artifacts](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer)] [[Notes](docs/catalog.en.md#compoundingkernel)]<br>
   `Search & Evolution` — Retains correct implementations and lineage to select parents for further exploration.
@@ -171,14 +168,14 @@ Updated 2026-12-04
 
 <a id="compilers"></a>
 
-### Compiler Optimization
+## Compiler Optimization
 
 - **CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution**. *arXiv · 2026-08*. [[Paper](https://arxiv.org/abs/2608.12629v1)] [[Artifacts](https://github.com/flashinfer-ai/flashinfer/pull/4262)] [[Notes](docs/catalog.en.md#cake-compiler)]<br>
   `Search & Evolution` `Harness Evolution` — Evolves IR, compiler support and verification rules from kernel requirements and failure feedback.
 
 <a id="systems"></a><a id="inference"></a>
 
-### Inference Systems
+## Inference Systems
 
 - **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. *arXiv · 2026-12*. [[Paper](https://arxiv.org/abs/2612.05815v1)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
   `Search & Evolution` `Evaluation Feedback` — Supports iterative engine improvement through transactional updates, rollback and cold-start verification.
@@ -205,7 +202,7 @@ Updated 2026-12-04
 
 <a id="training"></a>
 
-### Training Systems
+## Training Systems
 
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.11558v1)] [[Code](https://github.com/TokenRhythm/InfraRSI)] [[Notes](docs/catalog.en.md#infrarsi)]<br>
   `Memory` `Search & Evolution` `Model Guidance` — Co-optimizes training configuration and code using online performance models and cross-hardware experience.
@@ -215,13 +212,13 @@ Updated 2026-12-04
 
 <a id="scheduling"></a>
 
-### Resource Scheduling
+## Resource Scheduling
 
 **Related applications:** [AlphaEvolve · Infra](docs/catalog.en.md#alphaevolve)
 
 <a id="evaluation"></a>
 
-### Evaluation and Analysis
+## Evaluation and Analysis
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
   `Evaluation Feedback` — Evaluates agent changes to training and inference stacks through independent deployment and end-to-end checks.

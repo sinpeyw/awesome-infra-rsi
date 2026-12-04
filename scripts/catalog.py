@@ -300,11 +300,10 @@ def contents(catalog, lang):
     zh = lang == "zh"
     lines = [
         "## " + ("目录" if zh else "Contents"), "",
-        f'- [{"论文与项目" if zh else "Papers and Projects"}](#resources)',
     ]
-    lines += [f'  - [{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]]
+    lines += [f'- [{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]]
     lines += [
-        f'  - [{"评测与分析" if zh else "Evaluation and Analysis"}](#evaluation)', "",
+        f'- [{"评测与分析" if zh else "Evaluation and Analysis"}](#evaluation)', "",
         '<a id="memory"></a><a id="learning"></a><a id="evolution"></a>',
     ]
     return "\n".join(lines)
@@ -312,10 +311,9 @@ def contents(catalog, lang):
 
 def resource_list(catalog, lang):
     zh = lang == "zh"
-    # Preserve published section links at the new combined section.
+    # Keep historical section anchors at the start of the list.
     lines = [
         '<a id="resources"></a><a id="papers"></a><a id="projects"></a>', "",
-        "## " + ("论文与项目" if zh else "Papers and Projects"), "",
     ]
     for category in catalog["categories"]:
         items = [e for e in ordered(catalog, category["id"]) if e["role"] != "evaluation"]
@@ -323,14 +321,14 @@ def resource_list(catalog, lang):
         if not items and not related:
             continue
         aliases = '<a id="systems"></a>' if category["id"] == "inference" else ""
-        lines += [aliases + f'<a id="{category["id"]}"></a>', "", f'### {category["title"][lang]}', ""]
+        lines += [aliases + f'<a id="{category["id"]}"></a>', "", f'## {category["title"][lang]}', ""]
         for item in items:
             lines += resource_entry(item, lang)
         if related:
             detail = "docs/catalog.md" if zh else "docs/catalog.en.md"
             refs = " · ".join(f'[{e["name"]}]({detail}#{e["id"]})' for e in related)
             lines += [("**相关应用：** " if zh else "**Related applications:** ") + refs, ""]
-    lines += ['<a id="evaluation"></a>', "", "### " + ("评测与分析" if zh else "Evaluation and Analysis"), ""]
+    lines += ['<a id="evaluation"></a>', "", "## " + ("评测与分析" if zh else "Evaluation and Analysis"), ""]
     for item in ordered(catalog):
         if item["role"] != "evaluation":
             continue

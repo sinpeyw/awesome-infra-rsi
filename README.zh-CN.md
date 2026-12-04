@@ -33,13 +33,12 @@
 <!-- BEGIN CONTENTS -->
 ## 目录
 
-- [论文与项目](#resources)
-  - [内核优化](#kernels)
-  - [编译优化](#compilers)
-  - [推理系统](#inference)
-  - [训练系统](#training)
-  - [资源调度](#scheduling)
-  - [评测与分析](#evaluation)
+- [内核优化](#kernels)
+- [编译优化](#compilers)
+- [推理系统](#inference)
+- [训练系统](#training)
+- [资源调度](#scheduling)
+- [评测与分析](#evaluation)
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a>
 <!-- END CONTENTS -->
@@ -47,11 +46,9 @@
 <!-- BEGIN CATALOG -->
 <a id="resources"></a><a id="papers"></a><a id="projects"></a>
 
-## 论文与项目
-
 <a id="kernels"></a>
 
-### 内核优化
+## 内核优化
 
 - **CompoundingKernel: Self-Improving from Zero to First**. *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.19230v2)] [[产物](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer)] [[详注](docs/catalog.md#compoundingkernel)]<br>
   `搜索进化` — 保留正确实现与谱系，据此选择父代并继续探索。
@@ -171,14 +168,14 @@
 
 <a id="compilers"></a>
 
-### 编译优化
+## 编译优化
 
 - **CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution**. *arXiv · 2026-08*. [[论文](https://arxiv.org/abs/2608.12629v1)] [[产物](https://github.com/flashinfer-ai/flashinfer/pull/4262)] [[详注](docs/catalog.md#cake-compiler)]<br>
   `搜索进化` `Harness 进化` — 让 IR、编译支持与验证规则随内核需求和失败反馈共同演进。
 
 <a id="systems"></a><a id="inference"></a>
 
-### 推理系统
+## 推理系统
 
 - **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. *arXiv · 2026-12*. [[论文](https://arxiv.org/abs/2612.05815v1)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
   `搜索进化` `评测反馈` — 通过事务化更新、回退与冷启动复验，支持代理持续改进推理引擎。
@@ -205,7 +202,7 @@
 
 <a id="training"></a>
 
-### 训练系统
+## 训练系统
 
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.11558v1)] [[代码](https://github.com/TokenRhythm/InfraRSI)] [[详注](docs/catalog.md#infrarsi)]<br>
   `经验记忆` `搜索进化` `模型引导` — 联合搜索训练配置与代码，用在线性能模型和跨硬件经验指导迭代。
@@ -215,13 +212,13 @@
 
 <a id="scheduling"></a>
 
-### 资源调度
+## 资源调度
 
 **相关应用：** [AlphaEvolve · Infra](docs/catalog.md#alphaevolve)
 
 <a id="evaluation"></a>
 
-### 评测与分析
+## 评测与分析
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.24395v2)] [[项目](https://rsibench-infra.github.io/)] [[详注](docs/catalog.md#rsibench-infra)]<br>
   `评测反馈` — 通过独立部署与端到端验收，评价代理对训练和推理软件栈的改进。
