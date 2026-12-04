@@ -1,0 +1,52 @@
+name: 补充或修正工作 / Resource
+description: 提供直接关联 RSI 与 Infra 的论文、项目或闭环评测
+title: "[Resource] "
+body:
+  - type: input
+    id: resource
+    attributes:
+      label: 工作标题或已有条目 ID / Title or existing ID
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 工作类型 / Type
+      options:
+        - 论文 / Paper
+        - 项目（可无论文） / Project
+        - 闭环评测与集成 / Evaluation or integration
+        - 修正已有条目 / Correction
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 一手来源与版本 / Primary sources and versions
+      description: 论文、官方技术博客或作者仓库，并注明章节、版本或代码标签
+    validations:
+      required: true
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: 自改进机制 / Improvement mechanism
+      description: 什么反馈更新什么状态，下一轮、任务或会话怎样使用；评测条目说明被评价的闭环
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: 实际 Infra 对象 / Actual Infra target
+      description: 原工作实际改进的算子、引擎、训练执行或资源任务，并给出处
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: 项目证据 / Project evidence
+      description: 无论文项目提供公开仓库、解释机制和案例的博客及可核查的行业或社区可见度
+  - type: textarea
+    id: limits
+    attributes:
+      label: 适用边界 / Limitations
+      description: 实际平台、复用范围、实现可用性、版本差异和独立复现状态
