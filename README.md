@@ -17,7 +17,7 @@
       <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/infra-rsi-map-compact-dark.svg">
       <source media="(max-width: 640px)" srcset="assets/infra-rsi-map-compact.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/infra-rsi-map-dark.svg">
-      <img src="assets/infra-rsi-map.svg" width="960" alt="Agent → infrastructure → feedback → retained state → next iteration.">
+      <img src="assets/infra-rsi-map.svg" width="960" alt="An agent optimizes kernels, compilers, inference, training and resource scheduling. Benchmark feedback updates retained state for the next iteration.">
     </picture>
   </a>
 </p>

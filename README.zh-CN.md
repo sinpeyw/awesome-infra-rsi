@@ -17,7 +17,7 @@
       <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/infra-rsi-map-compact-dark.svg">
       <source media="(max-width: 640px)" srcset="assets/infra-rsi-map-compact.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/infra-rsi-map-dark.svg">
-      <img src="assets/infra-rsi-map.svg" width="960" alt="Agent 优化 Infra，反馈更新保留状态，并用于下一轮优化。">
+      <img src="assets/infra-rsi-map.svg" width="960" alt="代理优化内核、编译器、推理系统、训练系统与资源调度。基准评测的反馈更新保留状态，供后续迭代复用。">
     </picture>
   </a>
 </p>
