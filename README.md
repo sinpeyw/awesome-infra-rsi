@@ -22,21 +22,23 @@ Methods must use execution feedback to update retained state for subsequent infr
 <p align="center">
   <a href="assets/infra-rsi-map.svg">
     <picture>
+      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/infra-rsi-map-compact-dark.svg">
+      <source media="(max-width: 640px)" srcset="assets/infra-rsi-map-compact.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/infra-rsi-map-dark.svg">
-      <img src="assets/infra-rsi-map.svg" width="960" alt="Agent → infrastructure → feedback → learned state → next iteration.">
+      <img src="assets/infra-rsi-map.svg" width="960" alt="Agent → infrastructure → feedback → retained state → next iteration.">
     </picture>
   </a>
 </p>
 
 <!-- BEGIN STATS -->
-**15 paper-backed methods · 3 projects · 3 evaluation/integration works** · Updated 2026-12-04
+**39 paper-backed methods · 6 projects · 4 evaluation / analysis works** · Updated 2026-12-04
 <!-- END STATS -->
 
 ## Contents
 
-- [Papers](#papers): [Memory & Models](#memory) · [Kernel Evolution](#evolution) · [Inference Systems](#systems) · [Training & Resources](#training)
+- [Papers](#papers): [Memory & Experience](#memory) · [Model & Harness Evolution](#learning) · [Kernel Evolution](#evolution) · [Inference Systems](#systems) · [Training & Resources](#training)
 - [Projects](#projects)
-- [Benchmarks and Integration](#evaluation)
+- [Evaluation and Analysis](#evaluation)
 - [Contributing](#contributing)
 
 **Tags** identify the updated state and reported reuse scope. **Notes** links to primary evidence, reviewed versions and limitations.
@@ -50,8 +52,23 @@ Newest first within each group, using first-submission month. Paper links pin th
 <a id="memory"></a>
 ### Memory, Experience and World Models
 
+- **ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.04104v1)] [[Code](https://github.com/ucb-bar/ModelBlaster)] [[Notes](docs/catalog.en.md#modelblaster)]<br>
+  `Memory` `Cross-task` `Cross-hardware` — Accumulates performance states, transformations and outcomes in long-term memory, using actor–critic textual feedback for later kernel and model optimization.
+
+- **RNGD Kernel Loop — A Case Study of a Multi-Agent Kernel-Optimization Loop That Learns a New AI Accelerator**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.38329v1)] [[Artifacts](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop)] [[Notes](docs/catalog.en.md#rngd-kernel-loop)]<br>
+  `Memory` `Search` `Cross-session` — Builds and revises target knowledge from checked documentation, microbenchmarks and compiler errors, retaining design trees and accepted kernels across agents.
+
+- **SAGE — From Experience to Expertise: Adoption-Aware Memory Learning for Data-Scarce NPU Kernel Synthesis**. *arXiv · 2026-09*. [[Paper](https://arxiv.org/abs/2609.35568v1)] [[Notes](docs/catalog.en.md#sage)]<br>
+  `Memory` `Retrieval` `Cross-task` — Updates retrieval utility from adopted experience and execution outcomes, then consolidates useful rules into bounded resident memory.
+
 - **KOPE — Beyond Scaling: Self-Evolving LLM Agents for Hardware Kernel Optimization via an Experience-Driven Workflow and Experience Graph Memory**. *arXiv · 2026-08*. [[Paper](https://arxiv.org/abs/2608.25570v1)] [[Notes](docs/catalog.en.md#kope)]<br>
   `Memory` `Retrieval` `Cross-task` `Cross-hardware` — Records decisions, execution outcomes and branches in an experience graph, retrieving them under a fixed context budget for later steps and tasks.
+
+- **HTAM: Hierarchical Transition-Attended Memory for Operator Optimization**. *arXiv · 2026-05*. [[Paper](https://arxiv.org/abs/2605.29734v2)] [[Notes](docs/catalog.en.md#htam)]<br>
+  `Memory` `Search` `Within task` — Organizes directions, local strategies and transitions in a hierarchical memory graph, updating it from execution feedback for later action selection.
+
+- **Kernel Foundry: A Diagnosis-driven Evolutionary Kernel Optimizer with Multi-Experts**. *arXiv · 2026-05*. [[Paper](https://arxiv.org/abs/2605.30359v2)] [[Notes](docs/catalog.en.md#kernel-foundry-experts)]<br>
+  `Code evolution` `Memory` `Within task` — Combines multi-island candidate evolution with diagnosis, collecting optimization experience for retrieval in later candidate generation.
 
 - **EvoKernel — Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis**. *arXiv · 2026-03*. [[Paper](https://arxiv.org/abs/2603.10846v1)] [[Project](https://evokernel.zhuo.li/)] [[Notes](docs/catalog.en.md#evokernel)]<br>
   `Memory` `Retrieval` `Cross-task` `Within task` — Learns stage-specific memory values for drafting and refinement, updates retrieval Q-values from feedback and shares experience across operators.
@@ -74,6 +91,24 @@ Newest first within each group, using first-submission month. Paper links pin th
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. *ICML 2025 · 2025-02*. [[Paper](https://arxiv.org/abs/2502.02534v2)] [[Code](https://github.com/zhang677/PCL-lite)] [[Blog](https://zhang677.github.io/blog_md/aspl.html)] [[Notes](docs/catalog.en.md#aspl-agent)]<br>
   `Memory` `Cross-task` — Filters and stratifies verified solutions into demonstrations for subsequent unsolved or newly introduced operator tasks.
 
+<a id="learning"></a>
+### Model and Harness Co-Evolution
+
+- **AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.18083v1)] [[Notes](docs/catalog.en.md#areal-rsi-kernels)]<br>
+  `Harness evolution` `Memory` `Cross-run` — Shares experience with provenance and applicability conditions, then reviews and revises researcher orientations, knowledge and skills for later campaigns.
+
+- **CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.31034v1)] [[Project](https://gitcode.com/cann/cannbot-skills)] [[Artifacts](https://github.com/hicann/cannbot/tree/master/plugins-community/collaborative-agent-kernel-evolution)] [[Notes](docs/catalog.en.md#cannbot-cake)]<br>
+  `Memory` `Harness evolution` `Cross-run` — CAKE Book records versioned run experience; a persistent agent proposes routing, skill and repair updates from CI evidence for human-reviewed reuse.
+
+- **EAT · Kernel scope — Evolving Agent Teams**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.36848v1)] [[Code](https://github.com/caoshiyi/EAT)] [[Notes](docs/catalog.en.md#evolving-agent-teams)]<br>
+  `Harness evolution` `Memory` `Cross-session` — A supervisor revises roles, coordination and knowledge management from outcomes, passing findings and kernel versions to later teams through persistent files.
+
+- **KernelZero: Co-Evolving Proposer and Coder for Continuously Improved GPU Kernel Generation**. *arXiv · 2026-09*. [[Paper](https://arxiv.org/abs/2609.33074v2)] [[Code](https://github.com/kcxain/KernelZero)] [[Notes](docs/catalog.en.md#kernelzero)]<br>
+  `Model updates` `Cross-task` — Alternates updates to a task proposer and kernel coder, using correctness and performance rewards to co-evolve the curriculum and model capabilities.
+
+- **daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization**. *arXiv · 2026-06*. [[Paper](https://arxiv.org/abs/2606.16497v3)] [[Code](https://github.com/GAIR-NLP/daVinci-kernel)] [[Notes](docs/catalog.en.md#davinci-kernel)]<br>
+  `Model updates` `Memory` `Cross-task` — Summarizes verified trajectories into skills, admits them through feedback checks, and jointly trains skill-selection, generation and summarization agents.
+
 <a id="evolution"></a>
 ### Kernel Program Evolution
 
@@ -83,11 +118,50 @@ Newest first within each group, using first-submission month. Paper links pin th
 - **ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.04998v1)] [[Code](https://github.com/OpenBMB/ForgeKernel)] [[Notes](docs/catalog.en.md#forgekernel)]<br>
   `Code evolution` `Memory` `Cross-run` `Cross-task` — Promotes validated kernels into next-generation references while accumulating independently tested hardware mechanisms as reusable cross-run knowledge.
 
+- **KernelSeek — Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.03517v1)] [[Artifacts](https://github.com/Snowflake-AI-Research/flash-cuda)] [[Notes](docs/catalog.en.md#kernelseek)]<br>
+  `Code evolution` `Search` `Within task` — Its evolutionary variant retains implementation lineage and evaluations; a strategist uses this history to pose testable questions for subsequent parallel mutations.
+
+- **AscendEvolve — Beyond Experience: Knowledge-Guided Evolution for NPU Kernel Generation**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.27588v1)] [[Notes](docs/catalog.en.md#ascendevolve)]<br>
+  `Code evolution` `Memory` `Within task` — Uses version-checked hardware knowledge to interpret outcomes and accumulates candidates and experience in a two-stage evolutionary search.
+
+- **CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution**. *arXiv · 2026-08*. [[Paper](https://arxiv.org/abs/2608.12629v1)] [[Artifacts](https://github.com/flashinfer-ai/flashinfer/pull/4262)] [[Notes](docs/catalog.en.md#cake-compiler)]<br>
+  `Code evolution` `Cross-task` — Evolves IR, lowering and static checks from new kernel requirements and failure reports, validating changes on a corpus before subsequent kernel-family search.
+
+- **AgenticCANN: Automated Ascend C Operator Generation via Knowledge-Augmented Agentic Evolution**. *arXiv · 2026-07*. [[Paper](https://arxiv.org/abs/2607.26661v3)] [[Notes](docs/catalog.en.md#agenticcann)]<br>
+  `Code evolution` `Search` `Within task` — Adapts algorithmic and implementation variation by stage, updating the candidate population from compilation, accuracy and performance feedback.
+
+- **Atrex-Kernel-Agent (AKA) — Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent**. *arXiv · 2026-07*. [[Paper](https://arxiv.org/abs/2607.14541v1)] [[Code](https://github.com/alibaba/atrex-kernel-agent)] [[Project](https://github.com/alibaba/atrex-bench)] [[Notes](docs/catalog.en.md#atrex-aka)]<br>
+  `Code evolution` `Memory` `Within task` — Records profiling, accepted kernels and iteration memory; on stagnation, selectively masks memory while retaining the baseline and evidence for restarted search.
+
+- **MKEvolve: A Modular Multi-Agent Framework for Kernel Code Generation**. *arXiv · 2026-06*. [[Paper](https://arxiv.org/abs/2607.20501v1)] [[Notes](docs/catalog.en.md#mkevolve)]<br>
+  `Code evolution` `Search` `Within task` — Retains verified subprograms and compositions, using performance-scored beam search to evolve decomposition, fusion and kernel implementations.
+
+- **AutoKernel: Autonomous GPU Kernel Optimization via Iterative Agent-Driven Search**. *arXiv · 2026-03*. [[Paper](https://arxiv.org/abs/2603.21331v1)] [[Code](https://github.com/RightNow-AI/autokernel)] [[Notes](docs/catalog.en.md#autokernel)]<br>
+  `Code evolution` `Search` `Within task` — Retains verified implementations and a results ledger through edit–measure–keep/revert cycles, allocating further effort by model-runtime contribution.
+
 - **AVO: Agentic Variation Operators for Autonomous Evolutionary Search**. *NeurIPS 2026 · 2026-03*. [[Paper](https://arxiv.org/abs/2603.24517v2)] [[Notes](docs/catalog.en.md#avo)]<br>
   `Code evolution` `Search` `Within task` — Agents use implementation lineage and execution feedback to mutate, repair and verify kernels; long-horizon supervision redirects stalled search.
 
+- **Kernel-Smith: A Unified Recipe for Evolutionary Kernel Optimization**. *arXiv · 2026-03*. [[Paper](https://arxiv.org/abs/2603.28342v2)] [[Artifacts](https://github.com/sgl-project/sglang/pull/20778)] [[Notes](docs/catalog.en.md#kernel-smith)]<br>
+  `Code evolution` `Search` `Within task` — Samples parents and inspirations from a quality-diversity archive, feeding compilation, numerical, performance and error evidence into subsequent generations.
+
+- **KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**. *arXiv · 2026-03*. [[Paper](https://arxiv.org/abs/2603.12440v2)] [[Code](https://github.com/isl-org/kernelfoundry)] [[Notes](docs/catalog.en.md#kernelfoundry-isl)]<br>
+  `Code evolution` `Harness evolution` `Within task` — Retains a MAP-Elites archive to guide mutations and revises prompt components from search trajectories to reduce long-context degradation.
+
+- **EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models**. *arXiv · 2025-10*. [[Paper](https://arxiv.org/abs/2510.03760v1)] [[Notes](docs/catalog.en.md#evoengineer)]<br>
+  `Code evolution` `Search` `Within task` — Maintains a performance-scored population and uses layered traversal to select implementations for mutation, retaining branches for further search.
+
+- **AI CUDA Engineer · Robust revision — Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization**. *arXiv · 2025-09*. [[Paper](https://arxiv.org/abs/2509.14279v1)] [[Blog](https://sakana.ai/ai-cuda-engineer/)] [[Project](https://github.com/SakanaAI/robust-kbench)] [[Artifacts](https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive)] [[Notes](docs/catalog.en.md#ai-cuda-engineer)]<br>
+  `Code evolution` `Search` `Within task` — Samples parents and combinations from evaluated kernel archives, feeding correctness and performance checks back into evolutionary search.
+
+- **EoK — Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models**. *arXiv · 2025-09*. [[Paper](https://arxiv.org/abs/2509.14265v1)] [[Code](https://github.com/Optima-CityU/Evolution_of_Kernels)] [[Notes](docs/catalog.en.md#eok)]<br>
+  `Code evolution` `Search` `Within task` — Uses ideas distilled from library history as priors, jointly selecting and varying optimization ideas and code populations through performance evaluation.
+
 <a id="systems"></a>
 ### Inference Systems
+
+- **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. *arXiv · 2026-12*. [[Paper](https://arxiv.org/abs/2612.05815v1)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
+  `Code evolution` `Search` `Within task` — Agents modify isolated engine units transactionally, promoting identified system versions after cold verification as baselines for further optimization.
 
 - **SEIS: Self-Evolving Inference Systems**. *arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.04646v1)] [[Project](https://github.com/nehzux/SEIS)] [[Artifacts](https://github.com/smth-fun/self-evolving-inference-system)] [[Notes](docs/catalog.en.md#seis)]<br>
   `Code evolution` `Memory` `Cross-session` — Later sessions inherit accepted engine code, progress reports and evaluation results; parallel chains can exchange discoveries.
@@ -101,6 +175,9 @@ Newest first within each group, using first-submission month. Paper links pin th
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.11558v1)] [[Code](https://github.com/TokenRhythm/InfraRSI)] [[Notes](docs/catalog.en.md#infrarsi)]<br>
   `Memory` `Search` `Within task` `Cross-hardware` — Uses runtime, OOM and verification feedback to revise priors and time/memory models, retaining cross-hardware experience for later search.
 
+- **AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**. *arXiv · 2026-09*. [[Paper](https://arxiv.org/abs/2609.35140v1)] [[Code](https://github.com/areal-project/AReaL-TIK)] [[Notes](docs/catalog.en.md#areal-tik)]<br>
+  `Search` `Code evolution` `Within task` — An optimization IR retains derivations, failed candidates and verification evidence; later branches reuse this history and promote kernels meeting numerical and latency constraints.
+
 - **AlphaEvolve: A coding agent for scientific and algorithmic discovery**. *arXiv · 2025-06*. [[Paper](https://arxiv.org/abs/2506.13131v1)] [[Blog](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)] [[Notes](docs/catalog.en.md#alphaevolve)]<br>
   `Code evolution` `AI compute stack` — Evaluated programs enter a population and seed later evolution; this entry is limited to the paper's infrastructure applications.
 
@@ -112,19 +189,31 @@ Public systems with technical write-ups and concrete kernel or inference optimiz
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *Project · Blog 2026-09*. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
   `Memory` `Code evolution` `Cross-session` — Sessions replay validated recipes and write back configuration, patches, measurements and failure lessons for later sessions.
 
+- **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**. *Project · 2026-05*. [[Code](https://github.com/TongmingLAIC/AKO4X)] [[Write-up](https://tongminglaic.github.io/AKO/)] [[Project](https://github.com/TongmingLAIC/AKO4ALL)] [[Notes](docs/catalog.en.md#ako4x)]<br>
+  `Code evolution` `Harness evolution` `Cross-run` — A master seeds successive rounds from accepted variant archives; an optional mode also gates retrospective changes to knowledge, templates and tools.
+
 - **KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration**. *Project · Blog 2026-03*. [[Code](https://github.com/meta-pytorch/KernelAgent)] [[Blog](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/)] [[Notes](docs/catalog.en.md#kernelagent)]<br>
   `Memory` `Within task` — Shares structured reflections on hardware diagnosis, edits and failures across rounds to guide subsequent optimization.
+
+- **OpenEvolve: Evolutionary Metal attention-kernel discovery**. *Project · Blog 2025-06*. [[Code](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt)] [[Blog](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery)] [[Project](https://github.com/algorithmicsuperintelligence/openevolve)] [[Notes](docs/catalog.en.md#openevolve-metal)]<br>
+  `Code evolution` `Search` `Within task` — Maintains candidate archives and island populations from numerical and performance evaluation, sampling parents and inspirations for further Metal-code mutation.
 
 - **GEAK v4**. *Project*. [[Code](https://github.com/AMD-AGI/GEAK/tree/v4.0.0)] [[Blog](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[Notes](docs/catalog.en.md#geak)]<br>
   `Memory` `Search` `Within task` `Cross-run` — Updates workflow memory, insights and learned cards after independent acceptance, then reuses them in later rounds or runs with on-device validation.
 
-<a id="evaluation"></a>
-## Benchmarks and Integration
+- **InferRSI: Evidence-driven inference optimization with reusable knowledge**. *Project*. [[Code](https://github.com/InferMatrixLab/InferRSI)] [[Write-up](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md)] [[Notes](docs/catalog.en.md#inferrsi)]<br>
+  `Memory` `Code evolution` `Cross-run` — Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
 
-Environments that directly evaluate infrastructure improvement or connect candidate generation, validation and deployment.
+<a id="evaluation"></a>
+## Evaluation and Analysis
+
+Evaluation, diagnostic studies and generation–validation–deployment environments for self-improving infrastructure.
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
   `Evaluation` — Evaluates agent changes across engine, kernel and instruction levels through independent deployment, quality constraints and end-to-end timing.
+
+- **CUDAnalyst — Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**. *ICML 2026 · 2026-05*. [[Paper](https://arxiv.org/abs/2605.26720v1)] [[Code](https://github.com/yuxuan-z19/cudanalyst)] [[Notes](docs/catalog.en.md#cudanalyst)]<br>
+  `Evaluation` — Freezes kernel states and intervenes on debugger, analyzer and profiler feedback to analyze how it changes subsequent plans.
 
 - **InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents**. *arXiv · 2026-05*. [[Paper](https://arxiv.org/abs/2607.20468v1)] [[Code](https://github.com/aisa-group/InferenceBench)] [[Notes](docs/catalog.en.md#inferencebench)]<br>
   `Evaluation` — Gives agents a fixed budget to optimize prefill, decode, concurrency or a combined objective, retaining trajectories and checking quality and integrity.

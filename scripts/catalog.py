@@ -20,13 +20,18 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "resources.json"
 TOKEN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 LANGS = {"zh", "en"}
-KINDS = {"paper": ("论文", "Paper"), "project": ("项目", "Project"), "benchmark": ("评测", "Benchmark")}
+KINDS = {
+    "paper": ("论文方法", "Paper-backed method"), "project": ("项目", "Project"),
+    "benchmark": ("评测与集成", "Benchmark / integration"), "study": ("分析研究", "Analysis"),
+}
 MECHANISMS = {
     "experience": ("经验记忆", "Experience memory"),
     "search-state": ("搜索状态", "Search state"),
     "world-model": ("世界模型", "World model"),
     "retrieval-policy": ("检索策略", "Retrieval policy"),
     "code-evolution": ("代码进化", "Program evolution"),
+    "model-update": ("模型更新", "Model updates"),
+    "harness-evolution": ("Harness 进化", "Harness evolution"),
     "evaluation": ("闭环评价", "Evaluation"),
 }
 REUSE = {
@@ -41,7 +46,8 @@ REUSE = {
 LINKS = {
     "paper": ("论文", "Paper"), "publication": ("出版页", "Proceedings"),
     "code": ("代码", "Code"), "project": ("项目", "Project"),
-    "blog": ("博客", "Blog"), "artifact": ("产物", "Artifacts"),
+    "blog": ("博客", "Blog"), "docs": ("技术说明", "Write-up"),
+    "artifact": ("产物", "Artifacts"),
 }
 CODE = {
     "public": ("公开仓库", "Public repository"),
@@ -135,8 +141,8 @@ def read_catalog():
             require(isinstance(source, dict) and set(source) == {"url", "locator", "version"}, f"{rid}: invalid source fields")
             require(is_url(source["url"]) and single(source["locator"]) and single(source["version"]), f"{rid}: source requires URL, locator and version")
         require(len({s["url"] for s in sources}) == len(sources), f"{rid}: duplicate evidence source")
-        if item["kind"] == "benchmark":
-            require(item["category"] == "evaluation" and item["mechanisms"] == ["evaluation"] and item["reuse"] == ["evaluation"], f"{rid}: benchmarks must be labelled as evaluation")
+        if item["kind"] in {"benchmark", "study"}:
+            require(item["category"] == "evaluation" and item["mechanisms"] == ["evaluation"] and item["reuse"] == ["evaluation"], f"{rid}: evaluation and analysis need evaluation labels")
         else:
             require(item["category"] != "evaluation" and "evaluation" not in item["mechanisms"] + item["reuse"], f"{rid}: method needs an improvement mechanism")
         if "arxiv" in item:
@@ -148,15 +154,18 @@ def read_catalog():
             require(published is not None and string_list(item.get("authors")), f"{rid}: paper needs publication month and authors")
         else:
             require(not ({"version", "authors"} & item.keys()), f"{rid}: paper metadata without an arXiv ID")
-        require(item["kind"] != "paper" or "arxiv" in item, f"{rid}: paper requires bibliographic metadata")
+        require(item["kind"] not in {"paper", "study"} or "arxiv" in item, f"{rid}: paper or study requires bibliographic metadata")
         if item["kind"] == "project":
             evidence = item.get("project_evidence")
-            require(isinstance(evidence, dict) and set(evidence) == {"blog", "visibility", "source"}, f"{rid}: project needs blog and visibility evidence")
-            require(evidence["blog"] == links.get("blog") and "code" in links, f"{rid}: project needs public code and technical blog")
-            require(bilingual(evidence["visibility"]) and is_url(evidence["source"]) and evidence["source"] in links.values(), f"{rid}: invalid project visibility evidence")
+            require(isinstance(evidence, dict) and set(evidence) in ({"blog", "visibility", "source"}, {"writeup", "visibility", "source"}), f"{rid}: project needs a technical write-up and visibility evidence")
+            evidence_key = "blog" if "blog" in evidence else "writeup"
+            link_key = "blog" if evidence_key == "blog" else "docs"
+            require(evidence[evidence_key] == links.get(link_key) and "code" in links, f"{rid}: project needs public code and a linked technical write-up")
+            evidence_urls = set(links.values()) | {s["url"] for s in sources}
+            require(bilingual(evidence["visibility"]) and is_url(evidence["source"]) and evidence["source"] in evidence_urls, f"{rid}: invalid project visibility evidence")
         else:
             require("project_evidence" not in item, f"{rid}: unexpected project-only evidence")
-        require(item.get("date_kind", "paper") in {"paper", "blog"}, f"{rid}: unknown date kind")
+        require(item.get("date_kind", "paper") in {"paper", "blog", "release"}, f"{rid}: unknown date kind")
         for field in ("aliases", "related"):
             if field in item:
                 require(string_list(item[field]), f"{rid}: invalid {field}")
@@ -194,10 +203,11 @@ def ordered(catalog, category):
 
 def stats(catalog, lang):
     counts = Counter(e["kind"] for e in catalog["entries"])
+    evaluation = counts["benchmark"] + counts["study"]
     if lang == "zh":
-        return (f"**{counts['paper']} 项论文方法 · {counts['project']} 个项目 · {counts['benchmark']} 项评测与集成工作**"
+        return (f"**{counts['paper']} 项论文方法 · {counts['project']} 个项目 · {evaluation} 项评测与分析**"
                 f" · 更新于 {catalog['updated']}")
-    return (f"**{counts['paper']} paper-backed methods · {counts['project']} projects · {counts['benchmark']} evaluation/integration works**"
+    return (f"**{counts['paper']} paper-backed methods · {counts['project']} projects · {evaluation} evaluation / analysis works**"
             f" · Updated {catalog['updated']}")
 
 
@@ -207,6 +217,8 @@ SHORT_MECHANISMS = {
     "world-model": ("世界模型", "World model"),
     "retrieval-policy": ("检索策略", "Retrieval"),
     "code-evolution": ("代码进化", "Code evolution"),
+    "model-update": ("模型更新", "Model updates"),
+    "harness-evolution": ("Harness 进化", "Harness evolution"),
     "evaluation": ("闭环评价", "Evaluation"),
 }
 SHORT_REUSE = {
@@ -230,14 +242,15 @@ def resource_entry(item, lang):
     if item["kind"] == "project":
         publication = ("技术项目" if lang == "zh" else "Project")
         if item["date"]:
-            publication += (" · 博客 " if lang == "zh" else " · Blog ") + item["date"]
+            date_label = ("博客 " if lang == "zh" else "Blog ") if item.get("date_kind") == "blog" else ""
+            publication += " · " + date_label + item["date"]
     else:
         publication = item["publication"] + " · " + item["date"]
     links = [f'[[{wording(LINKS, key, lang)}]({item["links"][key]})]'
-             for key in ("paper", "code", "blog", "project", "artifact") if key in item["links"]]
+             for key in ("paper", "code", "blog", "docs", "project", "artifact") if key in item["links"]]
     links.append(f'[[{"详注" if lang == "zh" else "Notes"}]({detail}#{item["id"]})]')
     tags = [wording(SHORT_MECHANISMS, key, lang) for key in item["mechanisms"]]
-    if item["kind"] != "benchmark":
+    if item["kind"] not in {"benchmark", "study"}:
         tags += [wording(SHORT_REUSE, key, lang) for key in item["reuse"]]
     tag_text = " ".join("`" + t + "`" for t in tags)
     punctuation = "" if title.endswith((".", "?", "!")) else "."
@@ -268,9 +281,9 @@ def resource_list(catalog, lang):
                       key=lambda e: (-(int(e["date"].replace("-", "")) if e["date"] else 0), e["id"]))
     for item in projects:
         lines += resource_entry(item, lang)
-    lines += ['<a id="evaluation"></a>', "## " + ("评测与集成" if zh else "Benchmarks and Integration"), "",
-              ("直接评价 Infra 改进，或连接候选生成、验证与部署的环境。"
-               if zh else "Environments that directly evaluate infrastructure improvement or connect candidate generation, validation and deployment."), ""]
+    lines += ['<a id="evaluation"></a>', "## " + ("评测与分析" if zh else "Evaluation and Analysis"), "",
+              ("直接研究 Infra 自改进的评价、诊断与生成—验证—部署环境。"
+               if zh else "Evaluation, diagnostic studies and generation–validation–deployment environments for self-improving infrastructure."), ""]
     for item in ordered(catalog, "evaluation"):
         lines += resource_entry(item, lang)
     return "\n".join(lines).rstrip()

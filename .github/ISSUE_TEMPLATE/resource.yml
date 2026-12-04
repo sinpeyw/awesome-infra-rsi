@@ -15,7 +15,7 @@ body:
       options:
         - 论文 / Paper
         - 项目（可无论文） / Project
-        - 闭环评测与集成 / Evaluation or integration
+        - 闭环评测、分析与集成 / Evaluation, analysis or integration
         - 修正已有条目 / Correction
     validations:
       required: true
@@ -44,7 +44,7 @@ body:
     id: project
     attributes:
       label: 项目证据 / Project evidence
-      description: 无论文项目提供公开仓库、解释机制和案例的博客及可核查的行业或社区可见度
+      description: 无论文项目提供公开仓库、解释机制与实验的技术博客、报告或案例文章及可核查的行业或社区可见度
   - type: textarea
     id: limits
     attributes:

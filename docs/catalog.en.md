@@ -4,23 +4,95 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib)
 
-**15 paper-backed methods · 3 projects · 3 evaluation/integration works** · Updated 2026-12-04
+**39 paper-backed methods · 6 projects · 4 evaluation / analysis works** · Updated 2026-12-04
 
 Performance claims are author-reported; 0 entries independently reproduced by this catalog.
 
 Each entry identifies updated state, reuse scope, findings and limits. Primary sources include section locators and reviewed versions; this is not a full peer review, code audit or independent reproduction.
 
-[Memory, Experience and World Models](#memory) · [Kernel Program Evolution](#evolution) · [Inference Systems](#systems) · [Training and Compute Resources](#training) · [Benchmarks and Integration](#evaluation)
+[Memory, Experience and World Models](#memory) · [Model and Harness Co-Evolution](#learning) · [Kernel Program Evolution](#evolution) · [Inference Systems](#systems) · [Training and Compute Resources](#training) · [Evaluation and Analysis](#evaluation)
 
 <a id="memory"></a>
 ## Memory, Experience and World Models
+
+<a id="modelblaster"></a>
+### ModelBlaster
+
+**ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends**
+
+2026-11 · Paper-backed method · arXiv · arXiv v1
+Experience memory · Across tasks / Across hardware
+
+- **Infra target**: Kernels, subgraphs and whole-model execution across backends
+- **Feedback and update**: Accumulates performance states, transformations and outcomes in long-term memory, using actor–critic textual feedback for later kernel and model optimization.
+- **Evidence and findings**: Evaluates CUDA, OpenCL and RVV, with cross-target transfer, model-level optimization and analysis of learned memory.
+- **Limitations**: Uses inference-time contextual learning with fixed weights. The current repository emphasizes Zephyr/RISC-V and does not establish release of every paper backend.
+- **Platforms in scope**: NVIDIA GPU, Qualcomm GPU, RISC-V RVV
+- **Implementation availability**: Public repository
+- **Related work**: [KernelBlaster](#kernelblaster)
+
+[Paper](https://arxiv.org/abs/2611.04104v1) · [Code](https://github.com/ucb-bar/ModelBlaster)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2611.04104v1) — §3.1.3 Persistent Long-Term Memory; §3.1.4 Actor–Critic Textual Gradient Descent; §3.2; §4.2–4.5
+- [blob e99b94778009a2bd6df23439e6b9643e25e702b5 · checked 2026-12-04](https://github.com/ucb-bar/ModelBlaster/blob/main/README.md) — Overview and Zephyr/RISC-V optimization workflow
+
+Sources reviewed: 2026-12-04.
+
+<a id="rngd-kernel-loop"></a>
+### RNGD Kernel Loop
+
+**A Case Study of a Multi-Agent Kernel-Optimization Loop That Learns a New AI Accelerator**
+
+2026-10 · Paper-backed method · arXiv · arXiv v1
+Experience memory / Search state · Across sessions
+
+- **Infra target**: Three RNGD NPU kernels for Gemma decoding
+- **Feedback and update**: Builds and revises target knowledge from checked documentation, microbenchmarks and compiler errors, retaining design trees and accepted kernels across agents.
+- **Evidence and findings**: Reports a 12-day shared-device case with public prompts, profiling and acceptance tools, including knowledge revalidation after toolchain changes.
+- **Limitations**: A three-kernel competition case, not general NPU transfer evidence. Public material centers on prompts and measurement tools; complete experiment artifacts are not confirmed.
+- **Platforms in scope**: FuriosaAI RNGD NPU
+- **Implementation availability**: Public project page or artifacts; full implementation not confirmed
+
+[Paper](https://arxiv.org/abs/2610.38329v1) · [Artifacts](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2610.38329v1) — §III Experimental Setup; §IV Onboarding the Agent; §V Loop Architecture and Design Trees; §VI Results
+- [blob ebc95c6cc2eac8d6a6bc1024ce347e738fc6101d · checked 2026-12-04](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop/blob/main/README.md) — Public prompts, profiling and acceptance-test materials
+
+Sources reviewed: 2026-12-04.
+
+<a id="sage"></a>
+### SAGE
+
+**From Experience to Expertise: Adoption-Aware Memory Learning for Data-Scarce NPU Kernel Synthesis**
+
+2026-09 · Paper-backed method · arXiv · arXiv v1
+Experience memory / Retrieval policy · Across tasks
+
+- **Infra target**: Data-scarce Ascend kernel synthesis
+- **Feedback and update**: Updates retrieval utility from adopted experience and execution outcomes, then consolidates useful rules into bounded resident memory.
+- **Evidence and findings**: Studies task order, memory transfer across generator backbones and ablations, distinguishing retrieval from actual adoption.
+- **Limitations**: Generator weights stay fixed. Memory transfer is not hardware transfer; functional success and speed are separate outcomes. Official code is not confirmed.
+- **Platforms in scope**: Ascend NPU
+- **Implementation availability**: Official implementation link not confirmed
+
+[Paper](https://arxiv.org/abs/2609.35568v1)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2609.35568v1) — §3.3 Adoption-Traced Utility Estimation; §3.4 Utility-Gated Consolidation; §4.4–4.6
+
+Sources reviewed: 2026-12-04.
 
 <a id="kope"></a>
 ### KOPE
 
 **Beyond Scaling: Self-Evolving LLM Agents for Hardware Kernel Optimization via an Experience-Driven Workflow and Experience Graph Memory**
 
-2026-08 · Paper · arXiv · arXiv v1
+2026-08 · Paper-backed method · arXiv · arXiv v1
 Experience memory / Retrieval policy · Across tasks / Across hardware
 
 - **Infra target**: Kernel optimization on Ascend and other accelerators
@@ -38,12 +110,59 @@ Experience memory / Retrieval policy · Across tasks / Across hardware
 
 Sources reviewed: 2026-12-04.
 
+<a id="htam"></a>
+### HTAM
+
+**HTAM: Hierarchical Transition-Attended Memory for Operator Optimization**
+
+2026-05 · Paper-backed method · arXiv · arXiv v2
+Experience memory / Search state · Within task
+
+- **Infra target**: GPU operator optimization
+- **Feedback and update**: Organizes directions, local strategies and transitions in a hierarchical memory graph, updating it from execution feedback for later action selection.
+- **Evidence and findings**: Reports operator experiments, backend and benchmark transfer analysis, and memory-structure and action-selection ablations.
+- **Limitations**: Labelled as task-local reuse; backend transfer alone does not establish continual memory learning across tasks. Official implementation is not confirmed.
+- **Platforms in scope**: NVIDIA GPU
+- **Implementation availability**: Official implementation link not confirmed
+
+[Paper](https://arxiv.org/abs/2605.29734v2)
+
+**Source locations**
+
+- [arXiv v2](https://arxiv.org/html/2605.29734v2) — §4.1–4.3 Hierarchical Transition-Attended Memory; §5.4 Backend and Transfer Analysis; §5.5 Ablation Study
+
+Sources reviewed: 2026-12-04.
+
+<a id="kernel-foundry-experts"></a>
+### Kernel Foundry · Multi-expert
+
+**Kernel Foundry: A Diagnosis-driven Evolutionary Kernel Optimizer with Multi-Experts**
+
+2026-05 · Paper-backed method · arXiv · arXiv v2
+Program evolution / Experience memory · Within task
+
+- **Infra target**: Diagnosis-driven GPU kernel optimization
+- **Feedback and update**: Combines multi-island candidate evolution with diagnosis, collecting optimization experience for retrieval in later candidate generation.
+- **Evidence and findings**: Reports KernelBench experiments and ablations of multi-expert diagnosis, experience feedback and search components.
+- **Limitations**: Distinct from ISL’s KernelFoundry. Labelled as task-local reuse rather than validated continual cross-task learning; official code is not confirmed.
+- **Platforms in scope**: NVIDIA GPU
+- **Implementation availability**: Official implementation link not confirmed
+- **Related work**: [KernelFoundry · ISL](#kernelfoundry-isl)
+
+[Paper](https://arxiv.org/abs/2605.30359v2)
+
+**Source locations**
+
+- [arXiv v2](https://arxiv.org/html/2605.30359v2) — §3.3.1 Evolution; §3.3.2 Diagnosis and Experience-Guided Feedback; §3.4 Domain Knowledge Collection; §4.3–4.4
+
+Sources reviewed: 2026-12-04.
+
 <a id="evokernel"></a>
 ### EvoKernel
 
 **Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis**
 
-2026-03 · Paper · arXiv · arXiv v1
+2026-03 · Paper-backed method · arXiv · arXiv v1
 Experience memory / Retrieval policy · Across tasks / Within task
 
 - **Infra target**: NPU kernel synthesis, primarily in Ascend C
@@ -92,7 +211,7 @@ Sources reviewed: 2026-12-04.
 
 **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**
 
-2026-03 · Paper · arXiv · arXiv v2
+2026-03 · Paper-backed method · arXiv · arXiv v2
 Experience memory · Within task
 
 - **Infra target**: GPU kernel optimization and repair
@@ -116,7 +235,7 @@ Sources reviewed: 2026-12-04.
 
 **K-Search: LLM Kernel Generation via Co-Evolving Intrinsic World Model**
 
-2026-02 · Paper · arXiv · arXiv v2
+2026-02 · Paper-backed method · arXiv · arXiv v2
 World model / Search state · Within task
 
 - **Infra target**: Complex GQA, MLA and MoE kernels
@@ -140,7 +259,7 @@ Sources reviewed: 2026-12-04.
 
 **KernelBlaster: Continual Cross-Task CUDA Optimization via Memory-Augmented In-Context Reinforcement Learning**
 
-2026-02 · Paper · arXiv · arXiv v1
+2026-02 · Paper-backed method · arXiv · arXiv v1
 Experience memory · Across tasks / Across hardware
 
 - **Infra target**: CUDA optimization across GPU generations
@@ -163,7 +282,7 @@ Sources reviewed: 2026-12-04.
 
 **KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators at Meta**
 
-2025-12 · Paper · ISCA 2026 · arXiv v4
+2025-12 · Paper-backed method · ISCA 2026 · arXiv v4
 Experience memory / Search state · Within task / Across sessions
 
 - **Infra target**: Training and inference kernels for recommendation models
@@ -187,7 +306,7 @@ Sources reviewed: 2026-12-04.
 
 **AccelOpt: A Self-Improving LLM Agentic System for AI Accelerator Kernel Optimization**
 
-2025-11 · Paper · MLSys 2026 · arXiv v2
+2025-11 · Paper-backed method · MLSys 2026 · arXiv v2
 Experience memory · Across tasks
 
 - **Infra target**: AI accelerator kernels
@@ -211,7 +330,7 @@ Sources reviewed: 2026-12-04.
 
 **Adaptive Self-improvement LLM Agentic System for ML Library Development**
 
-2025-02 · Paper · ICML 2025 · arXiv v2
+2025-02 · Paper-backed method · ICML 2025 · arXiv v2
 Experience memory · Across tasks
 
 - **Infra target**: Architecture-specific ML libraries
@@ -231,6 +350,152 @@ Experience memory · Across tasks
 
 Sources reviewed: 2026-12-04.
 
+<a id="learning"></a>
+## Model and Harness Co-Evolution
+
+<a id="areal-rsi-kernels"></a>
+### AReaL-RSI · Kernel scope
+
+**AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement**
+
+2026-10 · Paper-backed method · arXiv · arXiv v1
+Harness evolution / Experience memory · Across runs
+
+- **Infra target**: Research teams, experience and procedures for GPU kernel optimization
+- **Feedback and update**: Shares experience with provenance and applicability conditions, then reviews and revises researcher orientations, knowledge and skills for later campaigns.
+- **Evidence and findings**: Includes seven KernelBench tasks and parallel-coordination comparisons, with fixed-seed final reevaluation on an exclusively allocated GPU.
+- **Limitations**: Scoped to GPU kernels. Matched-compute scaling and causal benefits from cross-campaign harness evolution remain unestablished; the aggregate mixes correctness and speed.
+- **Platforms in scope**: NVIDIA GPU
+- **Implementation availability**: Official implementation link not confirmed
+
+[Paper](https://arxiv.org/abs/2610.18083v1)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2610.18083v1) — §3 Conditional Memory Sharing; §4 Experience-Driven Evolution of Researcher Harnesses; §5.1–5.3
+
+Sources reviewed: 2026-12-04.
+
+<a id="cannbot-cake"></a>
+### CANNBot-CAKE
+
+**CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU**
+
+2026-10 · Paper-backed method · arXiv · arXiv v1
+Experience memory / Harness evolution · Across runs
+
+- **Infra target**: Ascend kernel generation, DSL routing and optimization tooling
+- **Feedback and update**: CAKE Book records versioned run experience; a persistent agent proposes routing, skill and repair updates from CI evidence for human-reviewed reuse.
+- **Evidence and findings**: Reports routing observations, operator-evolution cases and operational experience, distinguishing task-local evolution from system-level improvement.
+- **Limitations**: The evaluation does not isolate CAKE Book’s causal benefit. The paper points to GitCode; the public GitHub plugin is CAKE2 and does not establish a complete paper-code release.
+- **Platforms in scope**: Ascend 950PR NPU
+- **Implementation availability**: Public project page or artifacts; full implementation not confirmed
+
+[Paper](https://arxiv.org/abs/2610.31034v1) · [Project](https://gitcode.com/cann/cannbot-skills) · [Artifacts](https://github.com/hicann/cannbot/tree/master/plugins-community/collaborative-agent-kernel-evolution)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2610.31034v1) — §3 Adaptive Routing; §4 Evolutionary Optimization; §5.1–5.4 CAKE Book and governance; §6.2
+
+Sources reviewed: 2026-12-04.
+
+<a id="evolving-agent-teams"></a>
+### EAT · Kernel scope
+
+**Evolving Agent Teams**
+
+2026-10 · Paper-backed method · arXiv · arXiv v1
+Harness evolution / Experience memory · Across sessions
+
+- **Infra target**: Optimization teams and implementations for expert GPU kernels
+- **Feedback and update**: A supervisor revises roles, coordination and knowledge management from outcomes, passing findings and kernel versions to later teams through persistent files.
+- **Evidence and findings**: Reports budget-controlled progress curves, team-mechanism ablations and expert comparisons on tasks including FlashInfer kernels.
+- **Limitations**: Scoped to actual kernel experiments. Team-configuration evolution does not update backbone weights or independently establish continual cross-task capability growth.
+- **Platforms in scope**: NVIDIA GPU
+- **Implementation availability**: Public repository
+
+[Paper](https://arxiv.org/abs/2610.36848v1) · [Code](https://github.com/caoshiyi/EAT)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2610.36848v1) — §3.2 Evolving Agent Teams; §3.3 MLA Decode; §4.1–4.7
+- [blob a8b74be069f8130673daf55c2c1875c61e9add7f · checked 2026-12-04](https://github.com/caoshiyi/EAT/blob/main/README.md) — Evolving teams, persistent shared knowledge and kernel experiments
+
+Sources reviewed: 2026-12-04.
+
+<a id="kernelzero"></a>
+### KernelZero
+
+**KernelZero: Co-Evolving Proposer and Coder for Continuously Improved GPU Kernel Generation**
+
+2026-09 · Paper-backed method · arXiv · arXiv v2
+Model updates · Across tasks
+
+- **Infra target**: GPU kernel-generation models and their training-task distribution
+- **Feedback and update**: Alternates updates to a task proposer and kernel coder, using correctness and performance rewards to co-evolve the curriculum and model capabilities.
+- **Evidence and findings**: Compares co-training, fixed-task alternatives and component ablations, evaluating generalization on kernel-generation benchmarks.
+- **Limitations**: A training-stage self-play loop, not evidence of a deployed serving engine autonomously changing its weights.
+- **Platforms in scope**: NVIDIA GPU
+- **Implementation availability**: Public repository
+
+[Paper](https://arxiv.org/abs/2609.33074v2) · [Code](https://github.com/kcxain/KernelZero)
+
+**Source locations**
+
+- [arXiv v2](https://arxiv.org/html/2609.33074v2) — §2.1 KernelZero Framework; §2.2 Proposer; §2.3 Coder; §3.2–3.3
+- [blob 5c211f70be55c910336b31ca48fb149d8dd04b2e · checked 2026-12-04](https://github.com/kcxain/KernelZero/blob/master/README.md) — Co-evolving proposer/coder training and evaluation
+
+Sources reviewed: 2026-12-04.
+
+<a id="davinci-kernel"></a>
+### daVinci-kernel
+
+**daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization**
+
+2026-06 · Paper-backed method · arXiv · arXiv v3
+Model updates / Experience memory · Across tasks
+
+- **Infra target**: CUDA and Triton kernel generation and optimization
+- **Feedback and update**: Summarizes verified trajectories into skills, admits them through feedback checks, and jointly trains skill-selection, generation and summarization agents.
+- **Evidence and findings**: Provides complementary skill-library and joint-RL ablations, training dynamics and test-time scaling experiments.
+- **Limitations**: Training-stage co-evolution and test-time skill use are distinct; the results do not establish online model updates in production serving.
+- **Platforms in scope**: NVIDIA GPU
+- **Implementation availability**: Public repository
+
+[Paper](https://arxiv.org/abs/2606.16497v3) · [Code](https://github.com/GAIR-NLP/daVinci-kernel)
+
+**Source locations**
+
+- [arXiv v3](https://arxiv.org/html/2606.16497v3) — §3.2 Skill Library; §3.3–3.5 agents; §3.7 Joint Reinforcement Learning; §4.3–4.5
+- [blob 3f50853b9c99f1c91798d4d59f50435f2b2a7f87 · checked 2026-12-04](https://github.com/GAIR-NLP/daVinci-kernel/blob/main/README.md) — Paper identity, skill-library and training workflow
+
+Sources reviewed: 2026-12-04.
+
+<a id="ako4x"></a>
+### AKO4X
+
+**AKO4X: Campaign-based kernel optimization with optional harness co-evolution**
+
+2026-05 · Project · Project technical write-up
+Program evolution / Harness evolution · Across runs
+
+- **Infra target**: Multi-round search and optimization harnesses for individual kernels
+- **Feedback and update**: A master seeds successive rounds from accepted variant archives; an optional mode also gates retrospective changes to knowledge, templates and tools.
+- **Evidence and findings**: Publishes multi-round workflows, a technical report and FlashInfer contest cases on B200, distinguishing three operating modes.
+- **Limitations**: Archives support rounds for one operator, not automatic cross-task learning. Harness co-evolution is opt-in; AKO4ALL’s static skill protocol does not provide that mechanism.
+- **Platforms in scope**: NVIDIA B200
+- **Implementation availability**: Public repository
+- **Industry or community visibility**: Publishes its MLSys 2026 FlashInfer contest system and report; the repository has 88 stars at the 2026-12-04 snapshot. [Source](https://github.com/TongmingLAIC/AKO4X)
+
+[Code](https://github.com/TongmingLAIC/AKO4X) · [Write-up](https://tongminglaic.github.io/AKO/) · [Project](https://github.com/TongmingLAIC/AKO4ALL)
+
+**Source locations**
+
+- [blob b578a89681cde69e7d0c90eae543ad271367017f · checked 2026-12-04](https://github.com/TongmingLAIC/AKO4X/blob/main/README.md) — News 2026-05-31 release; comparison with AKO4ALL; Three Operating Modes; Results
+- [checked 2026-12-04](https://tongminglaic.github.io/AKO/) — AKO4ALL / AKO4X comparison, campaign workflow and technical report
+
+Sources reviewed: 2026-12-04.
+
 <a id="evolution"></a>
 ## Kernel Program Evolution
 
@@ -239,7 +504,7 @@ Sources reviewed: 2026-12-04.
 
 **CompoundingKernel: Self-Improving from Zero to First**
 
-2026-11 · Paper · arXiv · arXiv v2
+2026-11 · Paper-backed method · arXiv · arXiv v2
 Program evolution / Search state · Within task
 
 - **Infra target**: GPU kernel implementations
@@ -262,7 +527,7 @@ Sources reviewed: 2026-12-04.
 
 **ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents**
 
-2026-11 · Paper · arXiv · arXiv v1
+2026-11 · Paper-backed method · arXiv · arXiv v1
 Program evolution / Experience memory · Across runs / Across tasks
 
 - **Infra target**: Hardware kernels including attention and MoE
@@ -281,12 +546,175 @@ Program evolution / Experience memory · Across runs / Across tasks
 
 Sources reviewed: 2026-12-04.
 
+<a id="kernelseek"></a>
+### KernelSeek
+
+**Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization**
+
+2026-11 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Search state · Within task
+
+- **Infra target**: Deep optimization of dependency-free FlashAttention
+- **Feedback and update**: Its evolutionary variant retains implementation lineage and evaluations; a strategist uses this history to pose testable questions for subsequent parallel mutations.
+- **Evidence and findings**: Compares question guidance, a tool-rich agent and evolutionary search, analyzing question reuse across Hopper and Blackwell attention cases.
+- **Limitations**: The question bank largely derives from human experience; autonomous replacement of human steering and other-operator transfer remain unproven. flash-cuda is a kernel artifact, not the full agent.
+- **Platforms in scope**: NVIDIA Hopper GPU, NVIDIA Blackwell GPU
+- **Implementation availability**: Public project page or artifacts; full implementation not confirmed
+
+[Paper](https://arxiv.org/abs/2611.03517v1) · [Artifacts](https://github.com/Snowflake-AI-Research/flash-cuda)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2611.03517v1) — §2.4–2.6 question bank and evolutionary variant; §5.5 Questions and Evolutionary Search; §5.6 Reuse
+- [blob 9972a4f554b2ae904718acfa3d4a35e01b226e66 · checked 2026-12-04](https://github.com/Snowflake-AI-Research/flash-cuda/blob/main/README.md) — Dependency-free FlashAttention-3 CUDA/PTX implementation; generated-kernel release scope
+
+Sources reviewed: 2026-12-04.
+
+<a id="ascendevolve"></a>
+### AscendEvolve
+
+**Beyond Experience: Knowledge-Guided Evolution for NPU Kernel Generation**
+
+2026-10 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Experience memory · Within task
+
+- **Infra target**: Ascend NPU kernel synthesis and optimization
+- **Feedback and update**: Uses version-checked hardware knowledge to interpret outcomes and accumulates candidates and experience in a two-stage evolutionary search.
+- **Evidence and findings**: Separately ablates external knowledge, experience and mechanism-level synthesis, analyzing their effects on exploration.
+- **Limitations**: The platform knowledge base is immutable during search; candidates and experience evolve, not the platform knowledge itself. Official code is not confirmed.
+- **Platforms in scope**: Ascend NPU
+- **Implementation availability**: Official implementation link not confirmed
+
+[Paper](https://arxiv.org/abs/2610.27588v1)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2610.27588v1) — §3.2–3.5 knowledge, experience and evolutionary search; §4.3–4.6 ablations
+
+Sources reviewed: 2026-12-04.
+
+<a id="cake-compiler"></a>
+### CAKE · Compiler–Agent
+
+**CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution**
+
+2026-08 · Paper-backed method · arXiv · arXiv v1
+Program evolution · Across tasks
+
+- **Infra target**: GPU kernels, IR and compiler validation capabilities
+- **Feedback and update**: Evolves IR, lowering and static checks from new kernel requirements and failure reports, validating changes on a corpus before subsequent kernel-family search.
+- **Evidence and findings**: Describes compiler–kernel co-evolution, evaluates frontier synthesis and known-kernel reproduction, and links FlashInfer integration artifacts.
+- **Limitations**: Distinct from Ascend’s CANNBot-CAKE. Public PRs establish integration artifacts, not release of the complete compiler and agent.
+- **Platforms in scope**: NVIDIA Blackwell GPU
+- **Implementation availability**: Public project page or artifacts; full implementation not confirmed
+
+[Paper](https://arxiv.org/abs/2608.12629v1) · [Artifacts](https://github.com/flashinfer-ai/flashinfer/pull/4262)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2608.12629v1) — §2.1 Bottom-up IR evolution; §3.2 Compiler evolution; §4 Agent workflow; §5–6
+
+Sources reviewed: 2026-12-04.
+
+<a id="agenticcann"></a>
+### AgenticCANN
+
+**AgenticCANN: Automated Ascend C Operator Generation via Knowledge-Augmented Agentic Evolution**
+
+2026-07 · Paper-backed method · arXiv · arXiv v3
+Program evolution / Search state · Within task
+
+- **Infra target**: Ascend C operator generation and performance optimization
+- **Feedback and update**: Adapts algorithmic and implementation variation by stage, updating the candidate population from compilation, accuracy and performance feedback.
+- **Evidence and findings**: Evaluates knowledge orchestration, stage-adaptive evolution and production-operator cases.
+- **Limitations**: The six-level knowledge hierarchy is curated prior knowledge, not self-updating memory. Main experiments use a private 54-operator set; official implementation is not confirmed.
+- **Platforms in scope**: Ascend 910B NPU
+- **Implementation availability**: Official implementation link not confirmed
+
+[Paper](https://arxiv.org/abs/2607.26661v3)
+
+**Source locations**
+
+- [arXiv v3](https://arxiv.org/html/2607.26661v3) — §3.1 Knowledge-Orchestrated Generation; §3.2 Stage-Adaptive Evolution; §4.1–4.4
+
+Sources reviewed: 2026-12-04.
+
+<a id="atrex-aka"></a>
+### Atrex-Kernel-Agent (AKA)
+
+**Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent**
+
+2026-07 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Experience memory · Within task
+
+- **Infra target**: Production inference kernels and traced shape distributions
+- **Feedback and update**: Records profiling, accepted kernels and iteration memory; on stagnation, selectively masks memory while retaining the baseline and evidence for restarted search.
+- **Evidence and findings**: Atrex-Bench traces 30 operators and 440 shapes; controlled agent cases distinguish genuine target-DSL kernels from PyTorch fallbacks.
+- **Limitations**: Static GPU Wiki references are not themselves learning. Paper cases and current AKA v0.4 Git-history and multi-agent protocols have separate evidence.
+- **Platforms in scope**: NVIDIA H20, XPU-A (anonymized)
+- **Implementation availability**: Public repository
+
+[Paper](https://arxiv.org/abs/2607.14541v1) · [Code](https://github.com/alibaba/atrex-kernel-agent) · [Project](https://github.com/alibaba/atrex-bench)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2607.14541v1) — §3 Atrex-Bench; §4.3 correctness illusion; §5.2–5.3 retained run state and optimization dropout; §5.4–5.6 cases
+- [blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-04](https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md) — AKA v0.4 accepted full-evaluation Git history, private runs and peer refs
+
+Sources reviewed: 2026-12-04.
+
+<a id="mkevolve"></a>
+### MKEvolve
+
+**MKEvolve: A Modular Multi-Agent Framework for Kernel Code Generation**
+
+2026-06 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Search state · Within task
+
+- **Infra target**: Multi-kernel programs with decomposition, restructuring and fusion
+- **Feedback and update**: Retains verified subprograms and compositions, using performance-scored beam search to evolve decomposition, fusion and kernel implementations.
+- **Evidence and findings**: Compares whole-program generation with modular evolution, evaluating composed programs through numerical checks and cheating detection.
+- **Limitations**: Task-local program search, not cross-task learning. The paper’s ModularKernelEvolution repository was unavailable at review, so no public implementation is claimed.
+- **Platforms in scope**: NVIDIA GPU
+- **Implementation availability**: Official implementation link not confirmed
+
+[Paper](https://arxiv.org/abs/2607.20501v1)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2607.20501v1) — §3 Methodology: LLMEvolveKernel, LLMSplit and fusion agents; §4 Experiments
+
+Sources reviewed: 2026-12-04.
+
+<a id="autokernel"></a>
+### AutoKernel
+
+**AutoKernel: Autonomous GPU Kernel Optimization via Iterative Agent-Driven Search**
+
+2026-03 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Search state · Within task
+
+- **Infra target**: Triton/CUDA kernels on whole-model hot paths
+- **Feedback and update**: Retains verified implementations and a results ledger through edit–measure–keep/revert cycles, allocating further effort by model-runtime contribution.
+- **Evidence and findings**: Provides staged correctness checks, multi-kernel orchestration and model-level evaluation, distinguishing local gains from final outcomes.
+- **Limitations**: Task-local program evolution under a fixed agent and verifier. Hardware-database support is not measured coverage, and cross-task learning is not established.
+- **Platforms in scope**: NVIDIA H100, NVIDIA A100, NVIDIA RTX 4090
+- **Implementation availability**: Public repository
+
+[Paper](https://arxiv.org/abs/2603.21331v1) · [Code](https://github.com/RightNow-AI/autokernel)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2603.21331v1) — §3.1–3.4 model profiling and retained keep/revert state; §4 Five-Stage Correctness Verification; §7–§8 evaluation
+
+Sources reviewed: 2026-12-04.
+
 <a id="avo"></a>
 ### AVO
 
 **AVO: Agentic Variation Operators for Autonomous Evolutionary Search**
 
-2026-03 · Paper · NeurIPS 2026 · arXiv v2
+2026-03 · Paper-backed method · NeurIPS 2026 · arXiv v2
 Program evolution / Search state · Within task
 
 - **Infra target**: High-performance attention and related kernels
@@ -304,15 +732,188 @@ Program evolution / Search state · Within task
 
 Sources reviewed: 2026-12-04.
 
+<a id="kernel-smith"></a>
+### Kernel-Smith
+
+**Kernel-Smith: A Unified Recipe for Evolutionary Kernel Optimization**
+
+2026-03 · Paper-backed method · arXiv · arXiv v2
+Program evolution / Search state · Within task
+
+- **Infra target**: Multi-backend kernels and inference-library integration
+- **Feedback and update**: Samples parents and inspirations from a quality-diversity archive, feeding compilation, numerical, performance and error evidence into subsequent generations.
+- **Evidence and findings**: Instantiates search through OpenEvolve, evaluates NVIDIA and MetaX separately, and presents integration artifacts including SGLang and LMDeploy.
+- **Limitations**: Program search is separate from the SFT/RL recipe. Public integration PRs do not establish full agent code; some aggregates zero out non-speedups.
+- **Platforms in scope**: NVIDIA GPU, MetaX GPU
+- **Implementation availability**: Public project page or artifacts; full implementation not confirmed
+- **Related work**: [OpenEvolve · Metal case](#openevolve-metal)
+
+[Paper](https://arxiv.org/abs/2603.28342v2) · [Artifacts](https://github.com/sgl-project/sglang/pull/20778)
+
+**Source locations**
+
+- [arXiv v2](https://arxiv.org/html/2603.28342v2) — §3.2 Agent Framework; §4 Training Recipe; §5.1 metrics; §5.2–5.3 backends; §6 applications
+
+Sources reviewed: 2026-12-04.
+
+<a id="kernelfoundry-isl"></a>
+### KernelFoundry · ISL
+
+**KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**
+
+2026-03 · Paper-backed method · arXiv · arXiv v2
+Program evolution / Harness evolution · Within task
+
+- **Infra target**: Hardware-aware kernel optimization with an Intel SYCL focus
+- **Feedback and update**: Retains a MAP-Elites archive to guide mutations and revises prompt components from search trajectories to reduce long-context degradation.
+- **Evidence and findings**: Covers Intel SYCL and NVIDIA CUDA, with prompt-evolution, parameter-optimization and hardware-awareness ablations.
+- **Limitations**: Main experiments use filtered task subsets, not the full KernelBench. Prompt evolution is not model training; this is distinct from the multi-expert Kernel Foundry.
+- **Platforms in scope**: Intel Arc 140V, Intel Arc B580, NVIDIA RTX A6000
+- **Implementation availability**: Public repository
+- **Related work**: [Kernel Foundry · Multi-expert](#kernel-foundry-experts)
+
+[Paper](https://arxiv.org/abs/2603.12440v2) · [Code](https://github.com/isl-org/kernelfoundry)
+
+**Source locations**
+
+- [arXiv v2](https://arxiv.org/html/2603.12440v2) — §3.2 MAP-Elites; §3.5 Meta-Prompting; §4 hardware and filtered benchmarks; §5.1–5.5
+- [blob 571ff1677a69c35a1d890ca98ebb15bc2b65951c · checked 2026-12-04](https://github.com/isl-org/kernelfoundry/blob/main/README.md) — Hardware-aware evolutionary optimizer and supported languages
+
+Sources reviewed: 2026-12-04.
+
+<a id="evoengineer"></a>
+### EvoEngineer
+
+**EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models**
+
+2025-10 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Search state · Within task
+
+- **Infra target**: Program optimization of existing CUDA kernels
+- **Feedback and update**: Maintains a performance-scored population and uses layered traversal to select implementations for mutation, retaining branches for further search.
+- **Evidence and findings**: Controls per-task trial budgets across 91 deep-learning operators, comparing search configurations and token costs.
+- **Limitations**: Starts from supplied C++/CUDA implementations rather than generating the full KernelBench from scratch. Official code and cross-task memory learning are not established.
+- **Platforms in scope**: NVIDIA RTX 4090
+- **Implementation availability**: Official implementation link not confirmed
+
+[Paper](https://arxiv.org/abs/2510.03760v1)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2510.03760v1) — §4.1.1 Traverse Techniques; §4.1.2 Population Management; §4.3 implementation; §5.1–5.4
+
+Sources reviewed: 2026-12-04.
+
+<a id="ai-cuda-engineer"></a>
+### AI CUDA Engineer · Robust revision
+
+**Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization**
+
+2025-09 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Search state · Within task
+
+- **Infra target**: CUDA kernel discovery under robust verification
+- **Feedback and update**: Samples parents and combinations from evaluated kernel archives, feeding correctness and performance checks back into evolutionary search.
+- **Evidence and findings**: The revised study supplies robust-kbench, automated correctness checks and search ablations, exposing misleading gains in earlier evaluations.
+- **Limitations**: Uses the robust revision rather than early advertised speedups. Benchmark code and kernel archives are public; the complete agent is not confirmed.
+- **Platforms in scope**: NVIDIA GPU
+- **Implementation availability**: Public project page or artifacts; full implementation not confirmed
+
+[Paper](https://arxiv.org/abs/2509.14279v1) · [Blog](https://sakana.ai/ai-cuda-engineer/) · [Project](https://github.com/SakanaAI/robust-kbench) · [Artifacts](https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2509.14279v1) — §3 robust-kbench; §4 verification; §5 kernel discovery; §6 scaffolding ablations
+- [blob 77aea670ccc41dd40d07dbd831a359924514e458 · checked 2026-12-04](https://github.com/SakanaAI/robust-kbench/blob/main/README.md) — Robust benchmark, verification and release scope
+
+Sources reviewed: 2026-12-04.
+
+<a id="eok"></a>
+### EoK
+
+**Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models**
+
+2025-09 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Search state · Within task
+
+- **Infra target**: RISC-V vector compute kernels
+- **Feedback and update**: Uses ideas distilled from library history as priors, jointly selecting and varying optimization ideas and code populations through performance evaluation.
+- **Evidence and findings**: Provides RISC-V kernel experiments, a Mish case study and idea-guidance ablations.
+- **Limitations**: Historical commits seed priors rather than online cross-task memory. Inferring individual commit value from periodic performance uses approximate attribution.
+- **Platforms in scope**: RISC-V RVV
+- **Implementation availability**: Public repository
+
+[Paper](https://arxiv.org/abs/2509.14265v1) · [Code](https://github.com/Optima-CityU/Evolution_of_Kernels)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2509.14265v1) — §3.3 Idea Pool; §3.4 Parallel Idea-Guided EoH Searches with RAG; §4.2–4.4
+- [blob d9f86f32d84557980c45db27409a7aedc8ac187d · checked 2026-12-04](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/README.md) — Evolution of Kernels paper and RISC-V optimization workflow
+
+Sources reviewed: 2026-12-04.
+
+<a id="openevolve-metal"></a>
+### OpenEvolve · Metal case
+
+**OpenEvolve: Evolutionary Metal attention-kernel discovery**
+
+2025-06 · Project · Project technical write-up
+Program evolution / Search state · Within task
+
+- **Infra target**: Metal attention kernels on Apple Silicon
+- **Feedback and update**: Maintains candidate archives and island populations from numerical and performance evaluation, sampling parents and inspirations for further Metal-code mutation.
+- **Evidence and findings**: The author’s blog presents a concrete kernel case; after subprocess-hook, dtype and model-configuration fixes, the current example’s best of 25 iterations remains 3.2% slower than MLX.
+- **Limitations**: Scoped to the Metal application rather than the generic framework. Historical blog claims differ from corrected code results; an evolutionary loop does not guarantee beating an expert baseline.
+- **Platforms in scope**: Apple Silicon GPU
+- **Implementation availability**: Public repository
+- **Related work**: [Kernel-Smith](#kernel-smith)
+- **Industry or community visibility**: OpenEvolve has 7,939 stars at the 2026-12-04 snapshot; Kernel-Smith explicitly uses it for kernel search. [Source](https://arxiv.org/html/2603.28342v2)
+- The month refers to the linked technical blog, not an inferred first project release.
+
+[Code](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt) · [Blog](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery) · [Project](https://github.com/algorithmicsuperintelligence/openevolve)
+
+**Source locations**
+
+- [2025-06-27](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery) — Evolutionary kernel discovery, evaluation and mixed per-case results
+- [blob e7fae54c6e6795772a3ed44f982f70a884b226ae · checked 2026-12-04](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/examples/mlx_metal_kernel_opt/README.md) — Validity Fixes; Current Status; committed corrected run and Known Limitations
+- [arXiv v2](https://arxiv.org/html/2603.28342v2) — §3.2: Kernel-Smith explicitly instantiates OpenEvolve for GPU kernel search
+
+Sources reviewed: 2026-12-04.
+
 <a id="systems"></a>
 ## Inference Systems
+
+<a id="rsinfer"></a>
+### RSInfer
+
+**RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**
+
+2026-12 · Paper-backed method · arXiv · arXiv v1
+Program evolution / Search state · Within task
+
+- **Infra target**: An LLM serving engine supporting continued updates and rollback
+- **Feedback and update**: Agents modify isolated engine units transactionally, promoting identified system versions after cold verification as baselines for further optimization.
+- **Evidence and findings**: Reports autonomous RSI campaigns across models, update latency, safe rollback and contract checks across configurations.
+- **Limitations**: The external optimization agent is fixed. Safe mutation and engine evolution do not establish recursively growing optimizer capability; evaluation centers on the stated Blackwell workloads.
+- **Platforms in scope**: NVIDIA SM100 GPU, NVIDIA SM103 GPU
+- **Implementation availability**: Public repository
+- **Related work**: [Atrex-Kernel-Agent (AKA)](#atrex-aka)
+
+[Paper](https://arxiv.org/abs/2612.05815v1) · [Code](https://github.com/open-agent-infra/RSInfer)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2612.05815v1) — §3.1 Three Key Designs; §4.1–4.3 isolation, transactional updates and state identity; §6.2–6.5
+- [blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04](https://github.com/open-agent-infra/RSInfer/blob/master/README.md) — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
+
+Sources reviewed: 2026-12-04.
 
 <a id="seis"></a>
 ### SEIS
 
 **SEIS: Self-Evolving Inference Systems**
 
-2026-10 · Paper · arXiv · arXiv v1
+2026-10 · Paper-backed method · arXiv · arXiv v1
 Program evolution / Experience memory · Across sessions
 
 - **Infra target**: The complete mini-sglang inference engine
@@ -364,7 +965,7 @@ Sources reviewed: 2026-12-04.
 
 **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**
 
-2026-06 · Paper · arXiv · arXiv v2
+2026-06 · Paper-backed method · arXiv · arXiv v2
 Experience memory / Search state · Within task
 
 - **Infra target**: System optimization across framework, configuration and kernels
@@ -408,6 +1009,33 @@ Experience memory / Search state · Within task / Across runs
 
 Sources reviewed: 2026-12-04.
 
+<a id="inferrsi"></a>
+### InferRSI
+
+**InferRSI: Evidence-driven inference optimization with reusable knowledge**
+
+— · Project · Project technical write-up
+Experience memory / Program evolution · Across runs
+
+- **Infra target**: Inference engines, model bring-up and multimodal execution paths
+- **Feedback and update**: Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
+- **Evidence and findings**: Provides real-model cases, a paired knowledge-on/off workflow and fresh-process final tests, explicitly marking quality failures and inconclusive results.
+- **Limitations**: Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains; bring-up and quality-qualified speedups are distinct.
+- **Platforms in scope**: Ascend NPU, NVIDIA GPU
+- **Implementation availability**: Public repository
+- **Industry or community visibility**: The public project has 238 stars at the 2026-12-04 snapshot and documents traceable inference and upstream optimization cases. [Source](https://github.com/InferMatrixLab/InferRSI)
+
+[Code](https://github.com/InferMatrixLab/InferRSI) · [Write-up](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md)
+
+**Source locations**
+
+- [blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-04](https://github.com/InferMatrixLab/InferRSI/blob/main/README.md) — How It Works: outer and inner loops; Selected Results and validation status
+- [blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-04](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/architecture.md) — Module responsibilities and current knowledge/harness boundaries
+- [blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-04](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md) — Paired knowledge-on/off campaigns; evidence and corpus boundaries
+- [technical write-up · checked 2026-12-04](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md) — InferRSI technical introduction and measured inference cases
+
+Sources reviewed: 2026-12-04.
+
 <a id="training"></a>
 ## Training and Compute Resources
 
@@ -416,7 +1044,7 @@ Sources reviewed: 2026-12-04.
 
 **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**
 
-2026-11 · Paper · arXiv · arXiv v1
+2026-11 · Paper-backed method · arXiv · arXiv v1
 Experience memory / Search state · Within task / Across hardware
 
 - **Infra target**: Distributed training execution, kernels and launch configuration
@@ -434,12 +1062,36 @@ Experience memory / Search state · Within task / Across hardware
 
 Sources reviewed: 2026-12-04.
 
+<a id="areal-tik"></a>
+### AReaL-TIK
+
+**AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**
+
+2026-09 · Paper-backed method · arXiv · arXiv v1
+Search state / Program evolution · Within task
+
+- **Infra target**: Coupled rollout and update kernels in RL training
+- **Feedback and update**: An optimization IR retains derivations, failed candidates and verification evidence; later branches reuse this history and promote kernels meeting numerical and latency constraints.
+- **Evidence and findings**: Evaluates kernel search and end-to-end PPO/GRPO training, emphasizing numerical agreement between rollout and update paths.
+- **Limitations**: Primarily an RL-training setting; isolated kernel speed is not serving speed. Strict numerical gates and specified workloads constrain admissible optimizations.
+- **Platforms in scope**: NVIDIA A100, NVIDIA H20, NVIDIA H200
+- **Implementation availability**: Public repository
+
+[Paper](https://arxiv.org/abs/2609.35140v1) · [Code](https://github.com/areal-project/AReaL-TIK)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2609.35140v1) — §4.3 Persistent Search State; §5.2–5.4; §6.1 End-to-End PPO and GRPO Training; §6.4–6.5
+- [blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-04](https://github.com/areal-project/AReaL-TIK/blob/main/README.md) — Optimization IR, persistent search and unified RL kernel workflow
+
+Sources reviewed: 2026-12-04.
+
 <a id="alphaevolve"></a>
 ### AlphaEvolve · Infra
 
 **AlphaEvolve: A coding agent for scientific and algorithmic discovery**
 
-2025-06 · Paper · arXiv · arXiv v1
+2025-06 · Paper-backed method · arXiv · arXiv v1
 Program evolution · Deployed in the AI compute stack
 
 - **Infra target**: Datacenter scheduling, training kernels and compiler-generated code
@@ -458,14 +1110,14 @@ Program evolution · Deployed in the AI compute stack
 Sources reviewed: 2026-12-04.
 
 <a id="evaluation"></a>
-## Benchmarks and Integration
+## Evaluation and Analysis
 
 <a id="rsibench-infra"></a>
 ### RSIBench-Infra
 
 **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?**
 
-2026-11 · Benchmark · arXiv · arXiv v2
+2026-11 · Benchmark / integration · arXiv · arXiv v2
 Evaluation · Evaluation and integration
 
 - **Infra target**: Production-scale training and inference stacks
@@ -483,12 +1135,36 @@ Evaluation · Evaluation and integration
 
 Sources reviewed: 2026-12-04.
 
+<a id="cudanalyst"></a>
+### CUDAnalyst
+
+**Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**
+
+2026-05 · Analysis · ICML 2026 · arXiv v1
+Evaluation · Evaluation and integration
+
+- **Infra target**: Tool-feedback-to-plan decisions in kernel-optimization agents
+- **Feedback and update**: Freezes kernel states and intervenes on debugger, analyzer and profiler feedback to analyze how it changes subsequent plans.
+- **Evidence and findings**: Attributes effects of planning, summaries and feedback sources, checking consistency across backbones, workloads and CPU Numba tasks.
+- **Limitations**: An analysis tool for optimization loops, not a self-evolving optimizer. Decision attribution is not a causal speedup claim for an entire optimization system.
+- **Platforms in scope**: NVIDIA GPU, CPU / Numba
+- **Implementation availability**: Public repository
+
+[Paper](https://arxiv.org/abs/2605.26720v1) · [Code](https://github.com/yuxuan-z19/cudanalyst) · [Proceedings](https://proceedings.mlr.press/v306/chong26b.html)
+
+**Source locations**
+
+- [arXiv v1](https://arxiv.org/html/2605.26720v1) — §3.1–3.4 feedback intervention and attribution; §4 empirical study; §5.1–5.5 generalization; §6 limitations
+- [blob e42d9c70dc7ab1d7670de9a03767f514b8ac2053 · checked 2026-12-04](https://github.com/yuxuan-z19/cudanalyst/blob/master/readme.md) — CUDAnalyst paper, feedback interventions and experiment code
+
+Sources reviewed: 2026-12-04.
+
 <a id="inferencebench"></a>
 ### InferenceBench
 
 **InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents**
 
-2026-05 · Benchmark · arXiv · arXiv v1
+2026-05 · Benchmark / integration · arXiv · arXiv v1
 Evaluation · Evaluation and integration
 
 - **Infra target**: A deployable LLM inference server
@@ -512,7 +1188,7 @@ Sources reviewed: 2026-12-04.
 
 **FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems**
 
-2026-01 · Benchmark · arXiv · arXiv v1
+2026-01 · Benchmark / integration · arXiv · arXiv v1
 Evaluation · Evaluation and integration
 
 - **Infra target**: Kernels and engine integration under real serving traces

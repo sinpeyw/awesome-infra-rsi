@@ -16,6 +16,7 @@ A method must be **directly related to self-improvement** and have **AI compute 
 | Evidence / 证据 | Claim supported / 可支持的主张 |
 | --- | --- |
 | Experience, world-model or policy updates / 经验、模型或策略更新 | Feedback learning within the stated reuse scope / 对应范围内的反馈学习 |
+| Model, skill or harness co-evolution / 模型、技能或 Harness 协同进化 | The task generator, weights or research procedures change / 任务生成器、权重或研究流程被更新 |
 | Validated programs and lineage seed later generations / 已验证实现与谱系参与下一代 | Accumulated improvement of Infra programs and search / 程序与搜索的累积改进 |
 | Changes deployed in the AI compute stack / 成果部署到 AI 计算栈 | AI-driven improvement of its compute environment / AI 改进其计算环境 |
 
@@ -26,8 +27,8 @@ Task-local evolution does not establish cross-task learning or recursive growth 
 ## Eligible resources / 资源类型
 
 - **Papers:** primary evidence for both the mechanism and the Infra task; exact title, first-submission month and reviewed version.
-- **Projects:** public repository, a technical blog explaining the mechanism and cases, and verifiable industry or community visibility. No fixed star threshold; official technical releases, public integrations and documented use are possible evidence.
-- **Evaluation and integration:** directly studies Infra improvement or supplies the generation–validation–deployment loop. Its inclusion does not imply that the environment itself learns.
+- **Projects:** public repository, a technical blog, report or case write-up explaining the mechanism and experiments, and verifiable industry or community visibility. No fixed star threshold; official technical releases, public integrations and documented use are possible evidence.
+- **Evaluation and analysis:** directly studies Infra improvement or supplies the generation–validation–deployment loop. Its inclusion does not imply that the environment itself learns.
 
 无论文项目满足相同主题条件。行业发布与社区可见度不能替代机制核对。评测工作单列，普通系统基准不因可能被 agent 使用而自动入选。
 

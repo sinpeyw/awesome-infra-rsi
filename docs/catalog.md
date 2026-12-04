@@ -4,23 +4,95 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib)
 
-**15 项论文方法 · 3 个项目 · 3 项评测与集成工作** · 更新于 2026-12-04
+**39 项论文方法 · 6 个项目 · 4 项评测与分析** · 更新于 2026-12-04
 
 性能结论来自作者报告；本仓库独立复现 0 项。
 
 每条记录实际更新的状态、复用范围、发现和限制。一手来源后附章节定位及审阅版本；这不代表全文审稿、代码审计或独立复现。
 
-[记忆、经验与世界模型](#memory) · [内核程序进化](#evolution) · [推理系统](#systems) · [训练与计算资源](#training) · [评测与集成](#evaluation)
+[记忆、经验与世界模型](#memory) · [模型与 Harness 协同进化](#learning) · [内核程序进化](#evolution) · [推理系统](#systems) · [训练与计算资源](#training) · [评测与分析](#evaluation)
 
 <a id="memory"></a>
 ## 记忆、经验与世界模型
+
+<a id="modelblaster"></a>
+### ModelBlaster
+
+**ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends**
+
+2026-11 · 论文方法 · arXiv · arXiv v1
+经验记忆 · 跨任务 / 跨硬件
+
+- **Infra 对象**: 跨后端的算子、子图和整模型执行
+- **反馈与更新**: 把性能状态、变换和结果积累到长期知识库，以 Actor–Critic 文本反馈指导后续算子和模型优化。
+- **证据与发现**: 论文评估 CUDA、OpenCL 和 RVV，并给出跨目标迁移、模型级优化与记忆内容分析。
+- **适用边界**: 推理时上下文学习，权重不更新；当前公开仓库主要展示 Zephyr/RISC-V 流程，不能视为论文全部后端的完整发布。
+- **涉及平台**: NVIDIA GPU, Qualcomm GPU, RISC-V RVV
+- **实现入口**: 公开仓库
+- **相关工作**: [KernelBlaster](#kernelblaster)
+
+[论文](https://arxiv.org/abs/2611.04104v1) · [代码](https://github.com/ucb-bar/ModelBlaster)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2611.04104v1) — §3.1.3 Persistent Long-Term Memory; §3.1.4 Actor–Critic Textual Gradient Descent; §3.2; §4.2–4.5
+- [blob e99b94778009a2bd6df23439e6b9643e25e702b5 · checked 2026-12-04](https://github.com/ucb-bar/ModelBlaster/blob/main/README.md) — Overview and Zephyr/RISC-V optimization workflow
+
+来源审阅: 2026-12-04.
+
+<a id="rngd-kernel-loop"></a>
+### RNGD Kernel Loop
+
+**A Case Study of a Multi-Agent Kernel-Optimization Loop That Learns a New AI Accelerator**
+
+2026-10 · 论文方法 · arXiv · arXiv v1
+经验记忆 / 搜索状态 · 跨会话
+
+- **Infra 对象**: Gemma 解码的三个 RNGD NPU 算子
+- **反馈与更新**: 从文档核验、微基准与编译错误建立并修订目标知识库，保留 Design Tree 和已验收实现供后续代理使用。
+- **证据与发现**: 报告共享设备上持续 12 天的案例，并公开提示、性能测量和验收工具；工具链变化后重新核验知识。
+- **适用边界**: 单一比赛中的三个算子；不能外推为普遍 NPU 迁移。公开内容以提示和测量工具为主，未确认完整实验产物。
+- **涉及平台**: FuriosaAI RNGD NPU
+- **实现入口**: 公开项目页或产物；未确认完整实现
+
+[论文](https://arxiv.org/abs/2610.38329v1) · [产物](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2610.38329v1) — §III Experimental Setup; §IV Onboarding the Agent; §V Loop Architecture and Design Trees; §VI Results
+- [blob ebc95c6cc2eac8d6a6bc1024ce347e738fc6101d · checked 2026-12-04](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop/blob/main/README.md) — Public prompts, profiling and acceptance-test materials
+
+来源审阅: 2026-12-04.
+
+<a id="sage"></a>
+### SAGE
+
+**From Experience to Expertise: Adoption-Aware Memory Learning for Data-Scarce NPU Kernel Synthesis**
+
+2026-09 · 论文方法 · arXiv · arXiv v1
+经验记忆 / 检索策略 · 跨任务
+
+- **Infra 对象**: 低样本 Ascend 算子合成
+- **反馈与更新**: 追踪经验是否被采用及其执行收益，更新检索效用，并将高价值规则整合进有容量限制的常驻记忆。
+- **证据与发现**: 给出任务顺序、跨生成模型记忆迁移和消融实验，区分检索命中与经验被实际采用。
+- **适用边界**: 生成模型权重固定；记忆迁移不等于跨硬件迁移，功能成功率与算子加速分别看待。未确认官方代码入口。
+- **涉及平台**: Ascend NPU
+- **实现入口**: 未确认官方实现入口
+
+[论文](https://arxiv.org/abs/2609.35568v1)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2609.35568v1) — §3.3 Adoption-Traced Utility Estimation; §3.4 Utility-Gated Consolidation; §4.4–4.6
+
+来源审阅: 2026-12-04.
 
 <a id="kope"></a>
 ### KOPE
 
 **Beyond Scaling: Self-Evolving LLM Agents for Hardware Kernel Optimization via an Experience-Driven Workflow and Experience Graph Memory**
 
-2026-08 · 论文 · arXiv · arXiv v1
+2026-08 · 论文方法 · arXiv · arXiv v1
 经验记忆 / 检索策略 · 跨任务 / 跨硬件
 
 - **Infra 对象**: Ascend 等硬件上的算子优化
@@ -38,12 +110,59 @@
 
 来源审阅: 2026-12-04.
 
+<a id="htam"></a>
+### HTAM
+
+**HTAM: Hierarchical Transition-Attended Memory for Operator Optimization**
+
+2026-05 · 论文方法 · arXiv · arXiv v2
+经验记忆 / 搜索状态 · 任务内
+
+- **Infra 对象**: GPU 算子优化
+- **反馈与更新**: 将全局方向、局部策略和状态转移组织为层级记忆图，用执行反馈更新节点与边，指导后续动作。
+- **证据与发现**: 报告算子实验、后端与基准迁移分析，以及记忆结构和动作选择消融。
+- **适用边界**: 本条按任务内状态复用标注；后端迁移实验不能单独证明持续跨任务记忆学习。未确认官方实现。
+- **涉及平台**: NVIDIA GPU
+- **实现入口**: 未确认官方实现入口
+
+[论文](https://arxiv.org/abs/2605.29734v2)
+
+**来源定位**
+
+- [arXiv v2](https://arxiv.org/html/2605.29734v2) — §4.1–4.3 Hierarchical Transition-Attended Memory; §5.4 Backend and Transfer Analysis; §5.5 Ablation Study
+
+来源审阅: 2026-12-04.
+
+<a id="kernel-foundry-experts"></a>
+### Kernel Foundry · Multi-expert
+
+**Kernel Foundry: A Diagnosis-driven Evolutionary Kernel Optimizer with Multi-Experts**
+
+2026-05 · 论文方法 · arXiv · arXiv v2
+代码进化 / 经验记忆 · 任务内
+
+- **Infra 对象**: 诊断驱动的 GPU 算子优化
+- **反馈与更新**: 多岛候选进化结合诊断反馈，将优化经验整理进库，检索后用于后续候选生成。
+- **证据与发现**: 报告 KernelBench 实验，并分别消融多专家诊断、经验反馈与搜索组件。
+- **适用边界**: 与 ISL 的 KernelFoundry 是不同工作；按任务内复用标注，不将知识收集等同于已验证的持续跨任务学习。未确认代码。
+- **涉及平台**: NVIDIA GPU
+- **实现入口**: 未确认官方实现入口
+- **相关工作**: [KernelFoundry · ISL](#kernelfoundry-isl)
+
+[论文](https://arxiv.org/abs/2605.30359v2)
+
+**来源定位**
+
+- [arXiv v2](https://arxiv.org/html/2605.30359v2) — §3.3.1 Evolution; §3.3.2 Diagnosis and Experience-Guided Feedback; §3.4 Domain Knowledge Collection; §4.3–4.4
+
+来源审阅: 2026-12-04.
+
 <a id="evokernel"></a>
 ### EvoKernel
 
 **Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis**
 
-2026-03 · 论文 · arXiv · arXiv v1
+2026-03 · 论文方法 · arXiv · arXiv v1
 经验记忆 / 检索策略 · 跨任务 / 任务内
 
 - **Infra 对象**: 以 Ascend C 为主的 NPU 算子合成
@@ -92,7 +211,7 @@
 
 **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**
 
-2026-03 · 论文 · arXiv · arXiv v2
+2026-03 · 论文方法 · arXiv · arXiv v2
 经验记忆 · 任务内
 
 - **Infra 对象**: GPU 算子优化与修复
@@ -116,7 +235,7 @@
 
 **K-Search: LLM Kernel Generation via Co-Evolving Intrinsic World Model**
 
-2026-02 · 论文 · arXiv · arXiv v2
+2026-02 · 论文方法 · arXiv · arXiv v2
 世界模型 / 搜索状态 · 任务内
 
 - **Infra 对象**: GQA、MLA、MoE 等复杂算子
@@ -140,7 +259,7 @@
 
 **KernelBlaster: Continual Cross-Task CUDA Optimization via Memory-Augmented In-Context Reinforcement Learning**
 
-2026-02 · 论文 · arXiv · arXiv v1
+2026-02 · 论文方法 · arXiv · arXiv v1
 经验记忆 · 跨任务 / 跨硬件
 
 - **Infra 对象**: 多代 GPU 上的 CUDA 优化
@@ -163,7 +282,7 @@
 
 **KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators at Meta**
 
-2025-12 · 论文 · ISCA 2026 · arXiv v4
+2025-12 · 论文方法 · ISCA 2026 · arXiv v4
 经验记忆 / 搜索状态 · 任务内 / 跨会话
 
 - **Infra 对象**: 推荐模型的训练与推理算子
@@ -187,7 +306,7 @@
 
 **AccelOpt: A Self-Improving LLM Agentic System for AI Accelerator Kernel Optimization**
 
-2025-11 · 论文 · MLSys 2026 · arXiv v2
+2025-11 · 论文方法 · MLSys 2026 · arXiv v2
 经验记忆 · 跨任务
 
 - **Infra 对象**: AI 加速器算子
@@ -211,7 +330,7 @@
 
 **Adaptive Self-improvement LLM Agentic System for ML Library Development**
 
-2025-02 · 论文 · ICML 2025 · arXiv v2
+2025-02 · 论文方法 · ICML 2025 · arXiv v2
 经验记忆 · 跨任务
 
 - **Infra 对象**: 架构专用机器学习算子库
@@ -231,6 +350,152 @@
 
 来源审阅: 2026-12-04.
 
+<a id="learning"></a>
+## 模型与 Harness 协同进化
+
+<a id="areal-rsi-kernels"></a>
+### AReaL-RSI · Kernel scope
+
+**AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement**
+
+2026-10 · 论文方法 · arXiv · arXiv v1
+Harness 进化 / 经验记忆 · 跨运行
+
+- **Infra 对象**: GPU 算子优化的研究团队、经验和流程
+- **反馈与更新**: 共享带来源和适用条件的经验，研究结束后审阅并修订角色、知识与技能，供后续研究轮次使用。
+- **证据与发现**: 包含七个 KernelBench 任务及并行协作对照；最终候选用固定种子和独占 GPU 复测。
+- **适用边界**: 只收录 GPU 算子范围。等计算预算扩展与跨轮 Harness 进化的因果收益尚未确立；均值同时包含正确性和速度因素。
+- **涉及平台**: NVIDIA GPU
+- **实现入口**: 未确认官方实现入口
+
+[论文](https://arxiv.org/abs/2610.18083v1)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2610.18083v1) — §3 Conditional Memory Sharing; §4 Experience-Driven Evolution of Researcher Harnesses; §5.1–5.3
+
+来源审阅: 2026-12-04.
+
+<a id="cannbot-cake"></a>
+### CANNBot-CAKE
+
+**CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU**
+
+2026-10 · 论文方法 · arXiv · arXiv v1
+经验记忆 / Harness 进化 · 跨运行
+
+- **Infra 对象**: Ascend 算子生成、DSL 路由与优化工具链
+- **反馈与更新**: CAKE Book 记录有版本和来源的运行经验；持续代理据 CI 证据提出路由、技能与修复更新，经人工审阅后用于后续运行。
+- **证据与发现**: 报告路由观察、算子进化案例和运行经验；分别描述任务内 Evolution 与系统层自改进。
+- **适用边界**: 当前评测未隔离 CAKE Book 的因果收益。论文指向 GitCode；公开 GitHub 插件为 CAKE2，不据此认定论文完整实现已发布。
+- **涉及平台**: Ascend 950PR NPU
+- **实现入口**: 公开项目页或产物；未确认完整实现
+
+[论文](https://arxiv.org/abs/2610.31034v1) · [项目](https://gitcode.com/cann/cannbot-skills) · [产物](https://github.com/hicann/cannbot/tree/master/plugins-community/collaborative-agent-kernel-evolution)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2610.31034v1) — §3 Adaptive Routing; §4 Evolutionary Optimization; §5.1–5.4 CAKE Book and governance; §6.2
+
+来源审阅: 2026-12-04.
+
+<a id="evolving-agent-teams"></a>
+### EAT · Kernel scope
+
+**Evolving Agent Teams**
+
+2026-10 · 论文方法 · arXiv · arXiv v1
+Harness 进化 / 经验记忆 · 跨会话
+
+- **Infra 对象**: 专家级 GPU 算子的优化团队与实现
+- **反馈与更新**: 监督代理依据成败重设团队角色、协作和知识组织；持久文件系统把发现与算子版本传给后续团队。
+- **证据与发现**: 在 FlashInfer 等算子任务上给出预算控制的进展曲线、团队机制消融与专家实现比较。
+- **适用边界**: 本条仅收录实际算子实验；团队配置进化不等于基础模型权重更新，也未单独证明跨任务能力持续增长。
+- **涉及平台**: NVIDIA GPU
+- **实现入口**: 公开仓库
+
+[论文](https://arxiv.org/abs/2610.36848v1) · [代码](https://github.com/caoshiyi/EAT)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2610.36848v1) — §3.2 Evolving Agent Teams; §3.3 MLA Decode; §4.1–4.7
+- [blob a8b74be069f8130673daf55c2c1875c61e9add7f · checked 2026-12-04](https://github.com/caoshiyi/EAT/blob/main/README.md) — Evolving teams, persistent shared knowledge and kernel experiments
+
+来源审阅: 2026-12-04.
+
+<a id="kernelzero"></a>
+### KernelZero
+
+**KernelZero: Co-Evolving Proposer and Coder for Continuously Improved GPU Kernel Generation**
+
+2026-09 · 论文方法 · arXiv · arXiv v2
+模型更新 · 跨任务
+
+- **Infra 对象**: GPU 算子生成模型与训练任务分布
+- **反馈与更新**: Proposer 持续生成贴近 Coder 能力边界的任务，两者由正确性和性能奖励交替更新，推动课程与模型协同进化。
+- **证据与发现**: 比较协同训练、固定任务和组件消融，并在算子生成基准上评价泛化。
+- **适用边界**: 属于模型训练阶段的自博弈闭环；不是部署中的 Serving 引擎自行修改权重。
+- **涉及平台**: NVIDIA GPU
+- **实现入口**: 公开仓库
+
+[论文](https://arxiv.org/abs/2609.33074v2) · [代码](https://github.com/kcxain/KernelZero)
+
+**来源定位**
+
+- [arXiv v2](https://arxiv.org/html/2609.33074v2) — §2.1 KernelZero Framework; §2.2 Proposer; §2.3 Coder; §3.2–3.3
+- [blob 5c211f70be55c910336b31ca48fb149d8dd04b2e · checked 2026-12-04](https://github.com/kcxain/KernelZero/blob/master/README.md) — Co-evolving proposer/coder training and evaluation
+
+来源审阅: 2026-12-04.
+
+<a id="davinci-kernel"></a>
+### daVinci-kernel
+
+**daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization**
+
+2026-06 · 论文方法 · arXiv · arXiv v3
+模型更新 / 经验记忆 · 跨任务
+
+- **Infra 对象**: CUDA 与 Triton 算子生成和优化
+- **反馈与更新**: 将已验证轨迹总结为技能，反馈筛选后写入共享库，并联合训练技能选择、生成和总结代理。
+- **证据与发现**: 给出技能库与联合 RL 的互补消融、训练动态和测试时扩展实验。
+- **适用边界**: 训练阶段协同进化与测试时技能使用分别看待；不能由论文结果推断生产推理服务会在线更新模型。
+- **涉及平台**: NVIDIA GPU
+- **实现入口**: 公开仓库
+
+[论文](https://arxiv.org/abs/2606.16497v3) · [代码](https://github.com/GAIR-NLP/daVinci-kernel)
+
+**来源定位**
+
+- [arXiv v3](https://arxiv.org/html/2606.16497v3) — §3.2 Skill Library; §3.3–3.5 agents; §3.7 Joint Reinforcement Learning; §4.3–4.5
+- [blob 3f50853b9c99f1c91798d4d59f50435f2b2a7f87 · checked 2026-12-04](https://github.com/GAIR-NLP/daVinci-kernel/blob/main/README.md) — Paper identity, skill-library and training workflow
+
+来源审阅: 2026-12-04.
+
+<a id="ako4x"></a>
+### AKO4X
+
+**AKO4X: Campaign-based kernel optimization with optional harness co-evolution**
+
+2026-05 · 项目 · Project technical write-up
+代码进化 / Harness 进化 · 跨运行
+
+- **Infra 对象**: 单算子的跨轮性能搜索与优化 Harness
+- **反馈与更新**: 主代理从每轮验收档案选择下一轮起点；可选模式还据回顾证据审核并应用知识、模板和工具改进。
+- **证据与发现**: 公开多轮工作流、技术报告与 B200 上的 FlashInfer 比赛案例，明确区分三种运行模式。
+- **适用边界**: 档案默认是单算子跨轮复用，不自动构成跨任务学习。Harness 协同进化须主动开启；AKO4ALL 的静态技能协议不具备同一机制。
+- **涉及平台**: NVIDIA B200
+- **实现入口**: 公开仓库
+- **行业或社区可见度**: AKO4X 已公开 MLSys 2026 FlashInfer 比赛实现与报告；仓库有 88 stars（2026-12-04 快照）。 [依据](https://github.com/TongmingLAIC/AKO4X)
+
+[代码](https://github.com/TongmingLAIC/AKO4X) · [技术说明](https://tongminglaic.github.io/AKO/) · [项目](https://github.com/TongmingLAIC/AKO4ALL)
+
+**来源定位**
+
+- [blob b578a89681cde69e7d0c90eae543ad271367017f · checked 2026-12-04](https://github.com/TongmingLAIC/AKO4X/blob/main/README.md) — News 2026-05-31 release; comparison with AKO4ALL; Three Operating Modes; Results
+- [checked 2026-12-04](https://tongminglaic.github.io/AKO/) — AKO4ALL / AKO4X comparison, campaign workflow and technical report
+
+来源审阅: 2026-12-04.
+
 <a id="evolution"></a>
 ## 内核程序进化
 
@@ -239,7 +504,7 @@
 
 **CompoundingKernel: Self-Improving from Zero to First**
 
-2026-11 · 论文 · arXiv · arXiv v2
+2026-11 · 论文方法 · arXiv · arXiv v2
 代码进化 / 搜索状态 · 任务内
 
 - **Infra 对象**: GPU 算子实现
@@ -262,7 +527,7 @@
 
 **ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents**
 
-2026-11 · 论文 · arXiv · arXiv v1
+2026-11 · 论文方法 · arXiv · arXiv v1
 代码进化 / 经验记忆 · 跨运行 / 跨任务
 
 - **Infra 对象**: Attention、MoE 等硬件算子
@@ -281,12 +546,175 @@
 
 来源审阅: 2026-12-04.
 
+<a id="kernelseek"></a>
+### KernelSeek
+
+**Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization**
+
+2026-11 · 论文方法 · arXiv · arXiv v1
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: 无依赖 FlashAttention 的深度性能优化
+- **反馈与更新**: 在进化变体中保留实现谱系与评测结果，策略代理据历史提出下一代待验证问题，驱动并行变异。
+- **证据与发现**: 比较提问引导、工具密集代理和进化搜索；分析 Hopper 与 Blackwell 注意力案例的提问复用。
+- **适用边界**: 问题库主要由人工经验形成，尚未证明自动取代人工决策或泛化到其他算子。flash-cuda 是生成的内核产物，不是完整代理。
+- **涉及平台**: NVIDIA Hopper GPU, NVIDIA Blackwell GPU
+- **实现入口**: 公开项目页或产物；未确认完整实现
+
+[论文](https://arxiv.org/abs/2611.03517v1) · [产物](https://github.com/Snowflake-AI-Research/flash-cuda)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2611.03517v1) — §2.4–2.6 question bank and evolutionary variant; §5.5 Questions and Evolutionary Search; §5.6 Reuse
+- [blob 9972a4f554b2ae904718acfa3d4a35e01b226e66 · checked 2026-12-04](https://github.com/Snowflake-AI-Research/flash-cuda/blob/main/README.md) — Dependency-free FlashAttention-3 CUDA/PTX implementation; generated-kernel release scope
+
+来源审阅: 2026-12-04.
+
+<a id="ascendevolve"></a>
+### AscendEvolve
+
+**Beyond Experience: Knowledge-Guided Evolution for NPU Kernel Generation**
+
+2026-10 · 论文方法 · arXiv · arXiv v1
+代码进化 / 经验记忆 · 任务内
+
+- **Infra 对象**: Ascend NPU 算子合成与优化
+- **反馈与更新**: 以版本核验的硬件知识解释运行结果，把候选和经验积累进两阶段进化搜索，指导后续变换。
+- **证据与发现**: 分别消融外部知识、经验与机制级综合，并分析对搜索探索能力的影响。
+- **适用边界**: 平台知识库在搜索中保持不变；进化的是候选与经验，不能称为平台知识自动学习。未确认官方代码。
+- **涉及平台**: Ascend NPU
+- **实现入口**: 未确认官方实现入口
+
+[论文](https://arxiv.org/abs/2610.27588v1)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2610.27588v1) — §3.2–3.5 knowledge, experience and evolutionary search; §4.3–4.6 ablations
+
+来源审阅: 2026-12-04.
+
+<a id="cake-compiler"></a>
+### CAKE · Compiler–Agent
+
+**CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution**
+
+2026-08 · 论文方法 · arXiv · arXiv v1
+代码进化 · 跨任务
+
+- **Infra 对象**: GPU 算子、IR 与编译器验证能力
+- **反馈与更新**: 由新算子需求与失败报告驱动 IR、降级规则和静态检查更新，经算子集验证后用于下一类算子搜索。
+- **证据与发现**: 描述编译器与算子共同演进，评价前沿算子和已知实现复现，并给出 FlashInfer 集成产物。
+- **适用边界**: 与 Ascend 的 CANNBot-CAKE 无关；公开 PR 证明集成产物，不等于完整编译器与代理已开放。
+- **涉及平台**: NVIDIA Blackwell GPU
+- **实现入口**: 公开项目页或产物；未确认完整实现
+
+[论文](https://arxiv.org/abs/2608.12629v1) · [产物](https://github.com/flashinfer-ai/flashinfer/pull/4262)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2608.12629v1) — §2.1 Bottom-up IR evolution; §3.2 Compiler evolution; §4 Agent workflow; §5–6
+
+来源审阅: 2026-12-04.
+
+<a id="agenticcann"></a>
+### AgenticCANN
+
+**AgenticCANN: Automated Ascend C Operator Generation via Knowledge-Augmented Agentic Evolution**
+
+2026-07 · 论文方法 · arXiv · arXiv v3
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: Ascend C 算子生成与性能优化
+- **反馈与更新**: 按阶段在算法与实现变异之间调整探索，利用编译、精度与性能反馈更新候选种群。
+- **证据与发现**: 评价知识编排、阶段自适应进化及生产算子案例。
+- **适用边界**: 六层知识编排是人工整理的先验，不是自更新记忆；主要实验为私有的 54 算子集合，未确认官方实现。
+- **涉及平台**: Ascend 910B NPU
+- **实现入口**: 未确认官方实现入口
+
+[论文](https://arxiv.org/abs/2607.26661v3)
+
+**来源定位**
+
+- [arXiv v3](https://arxiv.org/html/2607.26661v3) — §3.1 Knowledge-Orchestrated Generation; §3.2 Stage-Adaptive Evolution; §4.1–4.4
+
+来源审阅: 2026-12-04.
+
+<a id="atrex-aka"></a>
+### Atrex-Kernel-Agent (AKA)
+
+**Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent**
+
+2026-07 · 论文方法 · arXiv · arXiv v1
+代码进化 / 经验记忆 · 任务内
+
+- **Infra 对象**: 生产推理热点算子与实际形状分布
+- **反馈与更新**: 记录性能诊断、已验收算子与迭代记忆；停滞时仅遮蔽部分记忆，保留基线和证据后重启搜索。
+- **证据与发现**: Atrex-Bench 从推理轨迹构建 30 算子、440 形状；受控代理案例区分真正目标 DSL 实现与 PyTorch 回退。
+- **适用边界**: GPU Wiki 的静态参考不自动算作自学习。论文案例与当前 AKA v0.4 的 Git 历史和多代理协议分开看待，不能混用结果。
+- **涉及平台**: NVIDIA H20, XPU-A (anonymized)
+- **实现入口**: 公开仓库
+
+[论文](https://arxiv.org/abs/2607.14541v1) · [代码](https://github.com/alibaba/atrex-kernel-agent) · [项目](https://github.com/alibaba/atrex-bench)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2607.14541v1) — §3 Atrex-Bench; §4.3 correctness illusion; §5.2–5.3 retained run state and optimization dropout; §5.4–5.6 cases
+- [blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-04](https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md) — AKA v0.4 accepted full-evaluation Git history, private runs and peer refs
+
+来源审阅: 2026-12-04.
+
+<a id="mkevolve"></a>
+### MKEvolve
+
+**MKEvolve: A Modular Multi-Agent Framework for Kernel Code Generation**
+
+2026-06 · 论文方法 · arXiv · arXiv v1
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: 可分解、重组与融合的多算子程序
+- **反馈与更新**: 在模块化搜索中保留已验证子程序和组合，以性能束搜索迭代拆分、融合及算子实现。
+- **证据与发现**: 比较整体生成与模块化进化，并通过数值检查和作弊检测评价组合后的程序。
+- **适用边界**: 任务内程序搜索，不等于跨任务学习。论文指向的 ModularKernelEvolution 仓库在审阅时不可访问，故未列为公开代码。
+- **涉及平台**: NVIDIA GPU
+- **实现入口**: 未确认官方实现入口
+
+[论文](https://arxiv.org/abs/2607.20501v1)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2607.20501v1) — §3 Methodology: LLMEvolveKernel, LLMSplit and fusion agents; §4 Experiments
+
+来源审阅: 2026-12-04.
+
+<a id="autokernel"></a>
+### AutoKernel
+
+**AutoKernel: Autonomous GPU Kernel Optimization via Iterative Agent-Driven Search**
+
+2026-03 · 论文方法 · arXiv · arXiv v1
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: 整模型热路径中的 Triton/CUDA 算子
+- **反馈与更新**: 保留通过验证的实现与结果账本，以编辑—测量—保留或回退循环演进算子，并按模型耗时分配后续预算。
+- **证据与发现**: 给出分阶段正确性检查、多算子调度和模型级评价，区别局部提速与最终收益。
+- **适用边界**: 固定代理与验证流程下的任务内程序进化；硬件数据库支持范围不能当作已测试平台，亦未证明跨任务学习。
+- **涉及平台**: NVIDIA H100, NVIDIA A100, NVIDIA RTX 4090
+- **实现入口**: 公开仓库
+
+[论文](https://arxiv.org/abs/2603.21331v1) · [代码](https://github.com/RightNow-AI/autokernel)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2603.21331v1) — §3.1–3.4 model profiling and retained keep/revert state; §4 Five-Stage Correctness Verification; §7–§8 evaluation
+
+来源审阅: 2026-12-04.
+
 <a id="avo"></a>
 ### AVO
 
 **AVO: Agentic Variation Operators for Autonomous Evolutionary Search**
 
-2026-03 · 论文 · NeurIPS 2026 · arXiv v2
+2026-03 · 论文方法 · NeurIPS 2026 · arXiv v2
 代码进化 / 搜索状态 · 任务内
 
 - **Infra 对象**: 高性能 Attention 等算子
@@ -304,15 +732,188 @@
 
 来源审阅: 2026-12-04.
 
+<a id="kernel-smith"></a>
+### Kernel-Smith
+
+**Kernel-Smith: A Unified Recipe for Evolutionary Kernel Optimization**
+
+2026-03 · 论文方法 · arXiv · arXiv v2
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: 多后端算子与推理库集成
+- **反馈与更新**: 从质量—多样性档案抽取父代与启发候选，把编译、数值、性能和错误日志反馈给下一代搜索。
+- **证据与发现**: 使用 OpenEvolve 实现搜索，分别评价 NVIDIA 与 MetaX，并展示 SGLang、LMDeploy 等集成产物。
+- **适用边界**: 程序搜索与独立的 SFT/RL 训练配方分别看待；公开集成 PR 不等于完整代理代码。部分聚合指标把未提速任务记为零。
+- **涉及平台**: NVIDIA GPU, MetaX GPU
+- **实现入口**: 公开项目页或产物；未确认完整实现
+- **相关工作**: [OpenEvolve · Metal case](#openevolve-metal)
+
+[论文](https://arxiv.org/abs/2603.28342v2) · [产物](https://github.com/sgl-project/sglang/pull/20778)
+
+**来源定位**
+
+- [arXiv v2](https://arxiv.org/html/2603.28342v2) — §3.2 Agent Framework; §4 Training Recipe; §5.1 metrics; §5.2–5.3 backends; §6 applications
+
+来源审阅: 2026-12-04.
+
+<a id="kernelfoundry-isl"></a>
+### KernelFoundry · ISL
+
+**KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**
+
+2026-03 · 论文方法 · arXiv · arXiv v2
+代码进化 / Harness 进化 · 任务内
+
+- **Infra 对象**: 以 Intel SYCL 为重点的硬件感知算子优化
+- **反馈与更新**: 保留 MAP-Elites 多样性档案指导变异，同时根据搜索轨迹修订提示组件，减少长程上下文退化。
+- **证据与发现**: 覆盖 Intel SYCL 与 NVIDIA CUDA，给出提示进化、参数优化和硬件感知消融。
+- **适用边界**: 主要实验使用筛选后的算子子集，不能把结果当作完整 KernelBench；提示进化不等于模型训练。与多专家 Kernel Foundry 不同。
+- **涉及平台**: Intel Arc 140V, Intel Arc B580, NVIDIA RTX A6000
+- **实现入口**: 公开仓库
+- **相关工作**: [Kernel Foundry · Multi-expert](#kernel-foundry-experts)
+
+[论文](https://arxiv.org/abs/2603.12440v2) · [代码](https://github.com/isl-org/kernelfoundry)
+
+**来源定位**
+
+- [arXiv v2](https://arxiv.org/html/2603.12440v2) — §3.2 MAP-Elites; §3.5 Meta-Prompting; §4 hardware and filtered benchmarks; §5.1–5.5
+- [blob 571ff1677a69c35a1d890ca98ebb15bc2b65951c · checked 2026-12-04](https://github.com/isl-org/kernelfoundry/blob/main/README.md) — Hardware-aware evolutionary optimizer and supported languages
+
+来源审阅: 2026-12-04.
+
+<a id="evoengineer"></a>
+### EvoEngineer
+
+**EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models**
+
+2025-10 · 论文方法 · arXiv · arXiv v1
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: 已有 CUDA 算子的程序优化
+- **反馈与更新**: 以执行性能维护候选种群，并用分层遍历策略选择待变异实现，保留分支供后续搜索。
+- **证据与发现**: 在 91 个深度学习算子上控制每任务试验预算，比较搜索配置和 token 成本。
+- **适用边界**: 从预置 C++/CUDA 实现出发，并非完整 KernelBench 的从零生成；未确认官方公开实现，未证明跨任务记忆学习。
+- **涉及平台**: NVIDIA RTX 4090
+- **实现入口**: 未确认官方实现入口
+
+[论文](https://arxiv.org/abs/2510.03760v1)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2510.03760v1) — §4.1.1 Traverse Techniques; §4.1.2 Population Management; §4.3 implementation; §5.1–5.4
+
+来源审阅: 2026-12-04.
+
+<a id="ai-cuda-engineer"></a>
+### AI CUDA Engineer · Robust revision
+
+**Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization**
+
+2025-09 · 论文方法 · arXiv · arXiv v1
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: 严格验证下的 CUDA 算子发现
+- **反馈与更新**: 从已评价算子档案采样父代与组合候选，将正确性和性能检查的结果写回进化搜索。
+- **证据与发现**: 更新版研究提供 robust-kbench、自动正确性核查和搜索消融，并揭示早期评测中的虚假加速。
+- **适用边界**: 采用稳健修订版结论，不复用早期宣传倍数。公开的是评测代码和算子档案，未确认完整代理实现。
+- **涉及平台**: NVIDIA GPU
+- **实现入口**: 公开项目页或产物；未确认完整实现
+
+[论文](https://arxiv.org/abs/2509.14279v1) · [博客](https://sakana.ai/ai-cuda-engineer/) · [项目](https://github.com/SakanaAI/robust-kbench) · [产物](https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2509.14279v1) — §3 robust-kbench; §4 verification; §5 kernel discovery; §6 scaffolding ablations
+- [blob 77aea670ccc41dd40d07dbd831a359924514e458 · checked 2026-12-04](https://github.com/SakanaAI/robust-kbench/blob/main/README.md) — Robust benchmark, verification and release scope
+
+来源审阅: 2026-12-04.
+
+<a id="eok"></a>
+### EoK
+
+**Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models**
+
+2025-09 · 论文方法 · arXiv · arXiv v1
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: RISC-V 向量计算算子
+- **反馈与更新**: 将历史库优化抽象为思路先验，以性能评价共同选择和变异优化思路及对应代码种群。
+- **证据与发现**: 给出 RISC-V 算子实验、Mish 案例和思路引导消融。
+- **适用边界**: 历史提交构成初始化先验，不等于在线跨任务记忆；从周期性能推断单个提交价值采用近似归因。
+- **涉及平台**: RISC-V RVV
+- **实现入口**: 公开仓库
+
+[论文](https://arxiv.org/abs/2509.14265v1) · [代码](https://github.com/Optima-CityU/Evolution_of_Kernels)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2509.14265v1) — §3.3 Idea Pool; §3.4 Parallel Idea-Guided EoH Searches with RAG; §4.2–4.4
+- [blob d9f86f32d84557980c45db27409a7aedc8ac187d · checked 2026-12-04](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/README.md) — Evolution of Kernels paper and RISC-V optimization workflow
+
+来源审阅: 2026-12-04.
+
+<a id="openevolve-metal"></a>
+### OpenEvolve · Metal case
+
+**OpenEvolve: Evolutionary Metal attention-kernel discovery**
+
+2025-06 · 项目 · Project technical write-up
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: Apple Silicon 的 Metal 注意力算子
+- **反馈与更新**: 以数值与性能评价维护候选档案和岛屿种群，抽取父代与参考实现继续变异 Metal 代码。
+- **证据与发现**: 作者博客展示具体算子案例；当前示例修正子进程注入、精度和模型配置后，25 轮最佳实现仍比 MLX 基线慢 3.2%。
+- **适用边界**: 本条仅限具体 Metal 应用，不泛收通用进化框架。历史博客与修正后代码结论不同；有进化闭环不保证超过专家基线。
+- **涉及平台**: Apple Silicon GPU
+- **实现入口**: 公开仓库
+- **相关工作**: [Kernel-Smith](#kernel-smith)
+- **行业或社区可见度**: OpenEvolve 有 7,939 stars（2026-12-04 快照）；Kernel-Smith 论文明确使用其实现算子搜索。 [依据](https://arxiv.org/html/2603.28342v2)
+- 月份为所列技术博客的日期，项目首次发布日未据此推断。
+
+[代码](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt) · [博客](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery) · [项目](https://github.com/algorithmicsuperintelligence/openevolve)
+
+**来源定位**
+
+- [2025-06-27](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery) — Evolutionary kernel discovery, evaluation and mixed per-case results
+- [blob e7fae54c6e6795772a3ed44f982f70a884b226ae · checked 2026-12-04](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/examples/mlx_metal_kernel_opt/README.md) — Validity Fixes; Current Status; committed corrected run and Known Limitations
+- [arXiv v2](https://arxiv.org/html/2603.28342v2) — §3.2: Kernel-Smith explicitly instantiates OpenEvolve for GPU kernel search
+
+来源审阅: 2026-12-04.
+
 <a id="systems"></a>
 ## 推理系统
+
+<a id="rsinfer"></a>
+### RSInfer
+
+**RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**
+
+2026-12 · 论文方法 · arXiv · arXiv v1
+代码进化 / 搜索状态 · 任务内
+
+- **Infra 对象**: 可持续热更新与回退的 LLM 推理引擎
+- **反馈与更新**: 代理在事务化隔离单元上修改引擎，冷启动校验通过后晋级已标识的系统版本，作为后续优化基线。
+- **证据与发现**: 报告多模型自主 RSI 运行、更新时延、安全回退和跨配置的契约验证。
+- **适用边界**: 外部优化代理固定；支持安全变更和引擎进化不等于优化器自身能力递归增长。主要评测集中于所列 Blackwell 平台与工作负载。
+- **涉及平台**: NVIDIA SM100 GPU, NVIDIA SM103 GPU
+- **实现入口**: 公开仓库
+- **相关工作**: [Atrex-Kernel-Agent (AKA)](#atrex-aka)
+
+[论文](https://arxiv.org/abs/2612.05815v1) · [代码](https://github.com/open-agent-infra/RSInfer)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2612.05815v1) — §3.1 Three Key Designs; §4.1–4.3 isolation, transactional updates and state identity; §6.2–6.5
+- [blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04](https://github.com/open-agent-infra/RSInfer/blob/master/README.md) — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
+
+来源审阅: 2026-12-04.
 
 <a id="seis"></a>
 ### SEIS
 
 **SEIS: Self-Evolving Inference Systems**
 
-2026-10 · 论文 · arXiv · arXiv v1
+2026-10 · 论文方法 · arXiv · arXiv v1
 代码进化 / 经验记忆 · 跨会话
 
 - **Infra 对象**: 完整 mini-sglang 推理引擎
@@ -364,7 +965,7 @@
 
 **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**
 
-2026-06 · 论文 · arXiv · arXiv v2
+2026-06 · 论文方法 · arXiv · arXiv v2
 经验记忆 / 搜索状态 · 任务内
 
 - **Infra 对象**: 跨框架、配置与算子的系统优化
@@ -408,6 +1009,33 @@
 
 来源审阅: 2026-12-04.
 
+<a id="inferrsi"></a>
+### InferRSI
+
+**InferRSI: Evidence-driven inference optimization with reusable knowledge**
+
+— · 项目 · Project technical write-up
+经验记忆 / 代码进化 · 跨运行
+
+- **Infra 对象**: 推理引擎、模型接入与多模态执行路径
+- **反馈与更新**: 冻结质量与性能协议，以逐轮证据指导引擎改动；经审阅的发现写入知识库，供后续优化运行检索。
+- **证据与发现**: 提供真实模型案例、成对的知识开关实验流程和独立进程终测，并明确标注质量未通过或结论未定的结果。
+- **适用边界**: 知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益；功能接入与通过质量门槛的提速分别看待。
+- **涉及平台**: Ascend NPU, NVIDIA GPU
+- **实现入口**: 公开仓库
+- **行业或社区可见度**: 公开项目已有 238 stars（2026-12-04 快照），并提供可追踪的推理项目与上游优化案例。 [依据](https://github.com/InferMatrixLab/InferRSI)
+
+[代码](https://github.com/InferMatrixLab/InferRSI) · [技术说明](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md)
+
+**来源定位**
+
+- [blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-04](https://github.com/InferMatrixLab/InferRSI/blob/main/README.md) — How It Works: outer and inner loops; Selected Results and validation status
+- [blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-04](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/architecture.md) — Module responsibilities and current knowledge/harness boundaries
+- [blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-04](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md) — Paired knowledge-on/off campaigns; evidence and corpus boundaries
+- [technical write-up · checked 2026-12-04](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md) — InferRSI technical introduction and measured inference cases
+
+来源审阅: 2026-12-04.
+
 <a id="training"></a>
 ## 训练与计算资源
 
@@ -416,7 +1044,7 @@
 
 **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**
 
-2026-11 · 论文 · arXiv · arXiv v1
+2026-11 · 论文方法 · arXiv · arXiv v1
 经验记忆 / 搜索状态 · 任务内 / 跨硬件
 
 - **Infra 对象**: 分布式训练执行、算子与启动配置
@@ -434,12 +1062,36 @@
 
 来源审阅: 2026-12-04.
 
+<a id="areal-tik"></a>
+### AReaL-TIK
+
+**AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**
+
+2026-09 · 论文方法 · arXiv · arXiv v1
+搜索状态 / 代码进化 · 任务内
+
+- **Infra 对象**: RL 训练中 rollout 与更新阶段的耦合算子
+- **反馈与更新**: 以优化 IR 持久保存派生图、失败候选和验证证据，后续分支复用历史，并只晋级满足数值与时延约束的实现。
+- **证据与发现**: 同时评价算子搜索与 PPO/GRPO 端到端训练，强调 rollout 和更新路径的数值一致性。
+- **适用边界**: 主要场景是 RL 训练；孤立算子速度不能直接当作 Serving 加速。严格数值门槛与指定工作负载限制可接受的优化。
+- **涉及平台**: NVIDIA A100, NVIDIA H20, NVIDIA H200
+- **实现入口**: 公开仓库
+
+[论文](https://arxiv.org/abs/2609.35140v1) · [代码](https://github.com/areal-project/AReaL-TIK)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2609.35140v1) — §4.3 Persistent Search State; §5.2–5.4; §6.1 End-to-End PPO and GRPO Training; §6.4–6.5
+- [blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-04](https://github.com/areal-project/AReaL-TIK/blob/main/README.md) — Optimization IR, persistent search and unified RL kernel workflow
+
+来源审阅: 2026-12-04.
+
 <a id="alphaevolve"></a>
 ### AlphaEvolve · Infra
 
 **AlphaEvolve: A coding agent for scientific and algorithmic discovery**
 
-2025-06 · 论文 · arXiv · arXiv v1
+2025-06 · 论文方法 · arXiv · arXiv v1
 代码进化 · 反哺 AI 计算栈
 
 - **Infra 对象**: 数据中心调度、训练内核与编译后代码
@@ -458,14 +1110,14 @@
 来源审阅: 2026-12-04.
 
 <a id="evaluation"></a>
-## 评测与集成
+## 评测与分析
 
 <a id="rsibench-infra"></a>
 ### RSIBench-Infra
 
 **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?**
 
-2026-11 · 评测 · arXiv · arXiv v2
+2026-11 · 评测与集成 · arXiv · arXiv v2
 闭环评价 · 评价与集成
 
 - **Infra 对象**: 生产规模训练与推理软件栈
@@ -483,12 +1135,36 @@
 
 来源审阅: 2026-12-04.
 
+<a id="cudanalyst"></a>
+### CUDAnalyst
+
+**Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**
+
+2026-05 · 分析研究 · ICML 2026 · arXiv v1
+闭环评价 · 评价与集成
+
+- **Infra 对象**: 算子优化代理从工具反馈到执行计划的决策
+- **反馈与更新**: 冻结算子状态，对调试器、分析器和 profiler 反馈作受控干预，分析它们如何改变下一步计划。
+- **证据与发现**: 给出计划、摘要与反馈来源的归因实验，并检查跨模型、工作负载及 CPU Numba 的一致性。
+- **适用边界**: 这是闭环优化的分析工具，不是自进化优化器；决策归因不能直接视为完整优化流程的因果加速。
+- **涉及平台**: NVIDIA GPU, CPU / Numba
+- **实现入口**: 公开仓库
+
+[论文](https://arxiv.org/abs/2605.26720v1) · [代码](https://github.com/yuxuan-z19/cudanalyst) · [出版页](https://proceedings.mlr.press/v306/chong26b.html)
+
+**来源定位**
+
+- [arXiv v1](https://arxiv.org/html/2605.26720v1) — §3.1–3.4 feedback intervention and attribution; §4 empirical study; §5.1–5.5 generalization; §6 limitations
+- [blob e42d9c70dc7ab1d7670de9a03767f514b8ac2053 · checked 2026-12-04](https://github.com/yuxuan-z19/cudanalyst/blob/master/readme.md) — CUDAnalyst paper, feedback interventions and experiment code
+
+来源审阅: 2026-12-04.
+
 <a id="inferencebench"></a>
 ### InferenceBench
 
 **InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents**
 
-2026-05 · 评测 · arXiv · arXiv v1
+2026-05 · 评测与集成 · arXiv · arXiv v1
 闭环评价 · 评价与集成
 
 - **Infra 对象**: 可运行的 LLM 推理服务
@@ -512,7 +1188,7 @@
 
 **FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems**
 
-2026-01 · 评测 · arXiv · arXiv v1
+2026-01 · 评测与集成 · arXiv · arXiv v1
 闭环评价 · 评价与集成
 
 - **Infra 对象**: 真实 Serving 轨迹上的算子与引擎集成

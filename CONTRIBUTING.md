@@ -9,7 +9,7 @@ Use the resource issue form or edit [data/resources.json](data/resources.json). 
 - The original paper, official technical article or authors' repository, with a version and section locator.
 - The actual Infra task and the feedback → retained-state update → subsequent-use mechanism.
 - Reported reuse scope, implementation availability and material limits.
-- For a project without a paper: public code, a technical blog explaining cases and mechanism, and verifiable industry or community visibility.
+- For a project without a paper: public code, a technical blog, report or case write-up explaining the mechanism and experiments, and verifiable industry or community visibility.
 
 A dedicated evaluation/integration entry must directly support the infrastructure-improvement loop. General resource lists and ordinary serving techniques do not qualify by possible applicability alone.
 
@@ -21,9 +21,9 @@ Keep stable IDs when titles or versions change. Copy a compatible existing entry
 - Use existing `mechanisms` and `reuse` labels. Distinguish within-task, cross-task, session, run and hardware reuse.
 - `sources` records a primary URL, specific locator and reviewed version.
 - Paper metadata includes the reviewed title, all authors, first-submission month, arXiv ID and version. Pin `links.paper` to that version.
-- `project_evidence` supplies the technical blog, bilingual visibility explanation and evidence URL for projects.
+- `project_evidence` supplies a `blog` or `writeup` URL, bilingual visibility explanation and evidence URL for projects. Link a `writeup` through `links.docs`; do not label a README or report as a blog.
 - `code_status` is `public`, `not-linked` or `artifacts`. A project page or prototype is not automatically the paper's full implementation.
-- Use `date_kind: "blog"` for article dates, or `date: null` when unconfirmed. Record actual `reviewed_on` and catalog `updated` dates.
+- Use `date_kind: "blog"` for article dates, `"release"` for an explicitly documented project release, or `date: null` when unconfirmed. Record actual `reviewed_on` and catalog `updated` dates.
 - Keep `reproduced: false` unless a real independent local `reproduction_report` is available.
 
 Do not infer performance, venue, code ownership or release dates. Record related resources and aliases without merging their experiments.

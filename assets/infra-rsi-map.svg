@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
   <title id="title">The Infra RSI loop</title>
-  <desc id="desc">An agent optimizes kernels, serving and training infrastructure. Evaluation feeds learned state, which the agent reuses in the next iteration.</desc>
+  <desc id="desc">An agent optimizes kernels, serving and training infrastructure. Evaluation updates retained state, which the agent reuses in the next iteration.</desc>
   <defs>
     <marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 9 5 1 9" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <marker id="teal-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 9 5 1 9" fill="none" stroke="#0f8b83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -26,7 +26,8 @@
   </g>
   <text x="150" y="207" class="node">Agent</text>
   <!-- Concrete infrastructure targets -->
-  <text x="800" y="71" class="node">Infrastructure</text>
+  <g transform="translate(-50 0)">
+<text x="800" y="71" class="node">Infrastructure</text>
   <g fill="#e9f8f4"><circle cx="690" cy="145" r="45"/><circle cx="800" cy="145" r="45"/><circle cx="910" cy="145" r="45"/></g>
   <g class="glyph" stroke="#0f8b83">
     <rect x="670" y="125" width="40" height="40" rx="5" fill="#ffffff"/>
@@ -43,28 +44,33 @@
   <text x="690" y="219" class="target">Kernels</text>
   <text x="800" y="219" class="target">Serving</text>
   <text x="910" y="219" class="target">Training</text>
+  </g>
   <!-- Evaluation -->
-  <circle cx="800" cy="300" r="43" fill="#fff7e6"/>
+  <g transform="translate(-50 0)">
+<circle cx="800" cy="300" r="43" fill="#fff7e6"/>
   <g class="glyph" stroke="#b67a15">
     <path d="M774 309a26 26 0 0 1 52 0m-26-25v5m-18 1 4 4m32-4-4 4m-14 14 15-16"/>
     <circle cx="800" cy="309" r="3" fill="#b67a15"/>
   </g>
   <text x="800" y="371" class="target">Feedback</text>
+  </g>
   <!-- Retained state -->
-  <circle cx="460" cy="300" r="48" fill="#f4effc"/>
+  <g transform="translate(-25 0)">
+<circle cx="460" cy="300" r="48" fill="#f4effc"/>
   <g class="glyph" stroke="#8055c8">
     <path d="M435 283q13-6 25 2 12-8 25-2v32q-13-5-25 2-12-7-25-2z" fill="#ffffff"/>
     <path d="M460 285v32m-18-24 10 2m-10 8 10 2m17-10 9-2m-9 12 9-2"/>
     <path d="m484 269 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f4effc"/>
   </g>
-  <text x="460" y="371" class="target">Learned state</text>
+  <text x="460" y="371" class="target">Retained state</text>
+  </g>
   <!-- Feedback and reuse are visual edges, not text blocks -->
-  <path d="M250 145h378" class="flow" stroke="#0f8b83" marker-end="url(#teal-arrow)"/>
-  <text x="435" y="126" class="action" fill="#0f8b83">Optimize</text>
-  <path d="M800 232v15" class="flow" stroke="#0f8b83" marker-end="url(#teal-arrow)"/>
-  <text x="862" y="251" class="action" fill="#64748b">Evaluate</text>
-  <path d="M744 300H525" class="flow" stroke="#8055c8" marker-end="url(#purple-arrow)"/>
-  <text x="632" y="281" class="action" fill="#8055c8">Learn</text>
-  <path d="M396 300H180q-30 0-30-30v-30" class="flow" stroke="#2563eb" marker-end="url(#blue-arrow)"/>
-  <text x="270" y="281" class="action" fill="#2563eb">Reuse</text>
+  <path d="M250 145h328" class="flow" stroke="#0f8b83" marker-end="url(#teal-arrow)"/>
+  <text x="410" y="126" class="action" fill="#0f8b83">Optimize</text>
+  <path d="M750 232v15" class="flow" stroke="#0f8b83" marker-end="url(#teal-arrow)"/>
+  <text x="812" y="251" class="action" fill="#64748b">Evaluate</text>
+  <path d="M694 300H500" class="flow" stroke="#8055c8" marker-end="url(#purple-arrow)"/>
+  <text x="597" y="281" class="action" fill="#8055c8">Update</text>
+  <path d="M371 300H180q-30 0-30-30v-30" class="flow" stroke="#2563eb" marker-end="url(#blue-arrow)"/>
+  <text x="260" y="281" class="action" fill="#2563eb">Reuse</text>
 </svg>
