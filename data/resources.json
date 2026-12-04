@@ -2,7 +2,7 @@
   "schema_version": 4,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "scope": {
     "zh": "收录直接关联递归自改进、实际优化或评价 AI 计算基础设施的工作，覆盖内核、编译、推理、训练和资源调度等方向。",
     "en": "Work on recursive self-improvement whose optimization or evaluation target is AI compute infrastructure, including kernels, compilers, inference and training systems, and resource scheduling."
@@ -4077,6 +4077,378 @@
         "en": "Evolves kernel-generator prompts through reflection, selection and combination using compilation and execution feedback. Kernel experiments target AMD NPU vector utilization and NVIDIA CUDA performance.",
         "zh": "利用编译与执行反馈反思、选择并组合高价值提示，更新内核生成代理的指令。论文的内核实验面向 AMD NPU 向量利用率与 NVIDIA CUDA 性能开展提示搜索。"
       }
+    },
+    {
+      "id": "kernelbench-m",
+      "name": "KernelBench-M",
+      "title": "Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles",
+      "kind": "study",
+      "date": "2026-09",
+      "category": "kernels",
+      "role": "evaluation",
+      "hardware": [
+        "NVIDIA GPU"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "GPU 算子基准正确性裁判的故障检测能力",
+        "en": "Fault-detection adequacy of GPU-kernel benchmark correctness oracles"
+      },
+      "state": {
+        "zh": "有独立失败见证的变异算子、有效输入和检测矩阵",
+        "en": "Mutated kernels with independent kill witnesses, validity-gated inputs and a detection matrix"
+      },
+      "update": {
+        "zh": "对已验证实现注入故障，以有效输入的独立见证筛选故障集，量化裁判漏检并据检测矩阵选择更有效的测试。",
+        "en": "Injects faults into verified implementations, admits faults with independent valid-input witnesses, measures oracle misses and selects stronger suites from the detection matrix."
+      },
+      "finding": {
+        "zh": "比较官方与加强测试，分析精度、边界等故障家族，并以留出变异体评价测试集选择。",
+        "en": "Compares official/hardened checks, analyzes fault families including precision/boundaries and evaluates suite selection on held-out mutants."
+      },
+      "limitation": {
+        "zh": "检测率相对于所构建的故障模型与见证集，不等于真实错误总体的覆盖率或形式验证；没有见证的变异体不能直接视为正确。",
+        "en": "Detection is relative to the constructed fault model and witnessed set, not population-wide error coverage or formal verification. Unwitnessed mutants are not thereby correct."
+      },
+      "summary": {
+        "zh": "对已验证 CUDA 实现注入故障，用独立的有效输入见证构建检测矩阵，量化基准裁判的漏检。基于矩阵选择测试，并在留出变异体上检查检测能力；精度故障比常规算术故障更容易逃过原始裁判。",
+        "en": "Injects faults into verified CUDA implementations and builds a detection matrix using independent, validity-gated kill witnesses. Measures oracle blind spots and selects tests evaluated on held-out mutants; precision faults escape the original checker more often than ordinary arithmetic faults."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2609.22220v1",
+        "artifact": "https://huggingface.co/datasets/Elfsong/KernelBench-M"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2609.22220v1",
+          "locator": "§3 mutation and validity-gated witnesses · §4–5 oracle adequacy · §6 suite synthesis and held-out mutants · §9 limitations",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-05",
+      "reproduced": false,
+      "arxiv": "2609.22220",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "artifacts",
+      "authors": [
+        "Mingzhe Du",
+        "Anh Tuan Luu",
+        "Dong Huang",
+        "See-Kiong Ng"
+      ]
+    },
+    {
+      "id": "rrsi",
+      "name": "RRSI",
+      "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+      "kind": "paper",
+      "date": "2026-09",
+      "category": "inference",
+      "role": "related-method",
+      "category_note": {
+        "zh": "按推理时 Agent 编排的相关机制放在推理系统类；不代表论文已验证 serving 引擎或缓存/请求调度优化。",
+        "en": "Placed under Inference Systems as a related mechanism for inference-time agent orchestration, not as evidence of serving-engine, cache or request-scheduling optimization."
+      },
+      "hardware": [
+        "LLM agent evaluation environments"
+      ],
+      "mechanisms": [
+        "harness",
+        "memory"
+      ],
+      "reuse": [
+        "cross-task"
+      ],
+      "target": {
+        "zh": "冻结基础模型的通用 Agent Harness 与跨任务泛化",
+        "en": "General agent harnesses and cross-task generalization with frozen backbone models"
+      },
+      "state": {
+        "zh": "已接受的 Harness、编辑历史、反证记录与复杂度约束",
+        "en": "Accepted harnesses, edit history, disconfirming evidence and complexity constraints"
+      },
+      "update": {
+        "zh": "限制每轮独立编辑数，依据历史证据分配探索，以 critic 筛除特定任务投机，再按噪声与成本门槛接受并剪除无效组件。",
+        "en": "Limits bundled edits, allocates exploration using historical evidence, screens benchmark-specific proposals with a critic, and accepts changes under noise/cost constraints while pruning unproductive components."
+      },
+      "finding": {
+        "zh": "在 coding、workspace 与工程设计任务上冻结演化后的 Harness 做留出及域外评价；组件消融、任务级配对 bootstrap 和重复演化检查泛化是否保持。",
+        "en": "Freezes evolved harnesses for held-out and out-of-distribution evaluation across coding, workspace and engineering tasks, with component ablations, task-paired bootstrapping and repeated evolution runs."
+      },
+      "limitation": {
+        "zh": "实证对象是通用 Agent，不是推理引擎。有限 benchmark 上的保留收益不证明开放任务的长期持续学习，正则化类比也不是泛化保证。",
+        "en": "Experiments concern general agents rather than inference engines. Retained gains on finite benchmarks do not establish long-term open-world learning, and regularization analogies are not generalization guarantees."
+      },
+      "summary": {
+        "zh": "以退火编辑预算、历史反证、critic 和 pruner 正则化通用 Agent Harness 的递归更新。留出与域外评价检验改动能否迁移，并约束执行成本；作为推理时编排的机制参考。",
+        "en": "Regularizes recursive agent-harness updates with annealed edit budgets, historical counterevidence, a critic and a pruner. Held-out and out-of-distribution evaluation tests transfer while controlling execution cost; a mechanism reference for inference-time orchestration."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2609.24972v3",
+        "code": "https://github.com/google-research/rrsi"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2609.24972v3",
+          "locator": "§3.1–3.3 proposal/selection regularization · §4 held-out and OOD evaluation · Appendix repeated evolution and task-paired uncertainty",
+          "version": "arXiv v3"
+        }
+      ],
+      "reviewed_on": "2026-12-05",
+      "reproduced": false,
+      "arxiv": "2609.24972",
+      "version": "v3",
+      "publication": "arXiv",
+      "code_status": "public",
+      "authors": [
+        "Peng Xia",
+        "Rujun Han",
+        "Zifeng Wang",
+        "Yanfei Chen",
+        "Yufan Zhuang",
+        "Yoonho Lee",
+        "Chengsong Huang",
+        "Han Yu",
+        "Zhongying CuiZhu",
+        "Yifei Ming",
+        "Huaxiu Yao",
+        "Burak Gokturk",
+        "Tomas Pfister",
+        "Chen-Yu Lee"
+      ]
+    },
+    {
+      "id": "harness2",
+      "name": "Harness²",
+      "title": "Harness²: Recursive Agent Harnessing for an Open World",
+      "kind": "paper",
+      "date": "2026-10",
+      "category": "inference",
+      "role": "related-method",
+      "category_note": {
+        "zh": "按冻结模型周围的运行时编排放在推理系统类，属于通用机制参考；职业/法律任务收益不等于 serving 性能收益。",
+        "en": "Placed under Inference Systems for runtime orchestration around frozen models as a general mechanism reference; professional/legal task gains are not serving-performance gains."
+      },
+      "hardware": [
+        "LLM agent evaluation environments"
+      ],
+      "mechanisms": [
+        "harness",
+        "memory"
+      ],
+      "reuse": [
+        "cross-task"
+      ],
+      "target": {
+        "zh": "开放任务中的通用 Agent 执行 Harness 与持续改进 Harness",
+        "en": "General agent execution harnesses and continual improvement harnesses for open-world tasks"
+      },
+      "state": {
+        "zh": "保留的执行组件、行为对照及带适用条件的改进经验库",
+        "en": "Retained execution components, behavioral contrasts and a library of conditional improvement experience"
+      },
+      "update": {
+        "zh": "用 Propose–Probe–Compose 对照候选行为并组合有依据的修改；任务级递归继续细化执行 Harness，改进器级递归将经验写回后续任务使用的库。",
+        "en": "Uses Propose–Probe–Compose to contrast candidate behavior and combine supported edits; task-level recursion refines execution harnesses while harnessing-level recursion retains experience for later tasks."
+      },
+      "finding": {
+        "zh": "在职业工作与法律任务中比较多个模型/Harness 组合，报告预算与成本曲线、库/角色/组合消融及跨 benchmark 库迁移。",
+        "en": "Compares model/harness configurations on professional and legal tasks, reporting budget/cost curves, library/role/composition ablations and cross-benchmark library transfer."
+      },
+      "limitation": {
+        "zh": "尚未展示推理引擎优化。部分任务依赖 LLM 评分；回顾性留一库检验可以使用后续任务经验，不能视为严格时间顺序下的在线持续学习。",
+        "en": "Does not demonstrate inference-engine optimization. Some tasks use LLM grading, and retrospective leave-one-out library tests can use later-task experience rather than establishing chronological online learning."
+      },
+      "summary": {
+        "zh": "以 Propose–Probe–Compose 比较并组合执行 Harness 修改，再把适用组件与经验保留到持续改进库。任务级与改进器级两层递归支持后续任务适配；作为推理时编排的机制参考。",
+        "en": "Contrasts and composes execution-harness edits with Propose–Probe–Compose, then retains reusable components and lessons in a continual improvement library. Task-level and harnessing-level recursion support later task adaptation; a mechanism reference for inference-time orchestration."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2610.14224v1",
+        "code": "https://github.com/google-research/harness2"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2610.14224v1",
+          "locator": "§2.1–2.3 two recursion levels and Propose–Probe–Compose · §4–5 cost, ablations and transfer · Appendix E retrospective reuse",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-05",
+      "reproduced": false,
+      "arxiv": "2610.14224",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "public",
+      "authors": [
+        "Ruiyao Xu",
+        "Yanfei Chen",
+        "Zhongying CuiZhu",
+        "Bhavana Dalvi Mishra",
+        "Yifei Ming",
+        "Han Yu",
+        "Rujun Han",
+        "Chen-Yu Lee",
+        "Tomas Pfister"
+      ]
+    },
+    {
+      "id": "evo2",
+      "name": "Evo²",
+      "title": "Evo²: Evolving the Evolver through Weight-Harness Co-Evolution",
+      "kind": "paper",
+      "date": "2026-10",
+      "category": "training",
+      "role": "related-method",
+      "category_note": {
+        "zh": "按模型与 Harness 协同训练机制放在训练系统类；不将其当作训练执行、通信、显存或吞吐优化的实证。",
+        "en": "Placed under Training Systems as a reference for model–harness co-training, not evidence of training-execution, communication, memory or throughput optimization."
+      },
+      "hardware": [
+        "LLM agent evaluation environments"
+      ],
+      "mechanisms": [
+        "harness",
+        "parameter-learning"
+      ],
+      "reuse": [
+        "cross-task"
+      ],
+      "target": {
+        "zh": "通用 Agent Harness 及负责演化它的 Proposer/Reflector 策略",
+        "en": "General agent harnesses and the Proposer/Reflector policy that evolves them"
+      },
+      "state": {
+        "zh": "候选 Harness 树、修改与反思轨迹，以及更新后的 evolver 权重",
+        "en": "A candidate-harness tree, edit/reflection trajectories and updated evolver weights"
+      },
+      "update": {
+        "zh": "共享策略分别提出和反思 Harness 修改，保留执行结果；EvoTIDE 从可用轨迹做 SFT 与交替角色 RL，更新后的策略继续提出后续修改，任务 executor 保持固定。",
+        "en": "A shared policy proposes and reflects on harness edits while retaining execution outcomes; EvoTIDE applies SFT and interleaved role RL to usable trajectories, and updated evolver weights drive later edits while the task executor remains fixed."
+      },
+      "finding": {
+        "zh": "在 coding 和 memory 任务上评价演化结果及跨 benchmark 迁移，并以冻结权重的专有模型搜索研究不训练时的 Harness 演化收益。",
+        "en": "Evaluates coding/memory evolution and cross-benchmark transfer, with frozen-weight proprietary-model search examining harness evolution without training the evolver."
+      },
+      "limitation": {
+        "zh": "权重更新训练的是通用改进器，不是训练执行系统。§4.4 中基线评价一个最高排名 Harness，Evo² 报告两个高排名候选的较好结果，候选选择口径需注意；完整训练实现的公开发布未确认。",
+        "en": "Weight updates train a general evolver, not a training-execution system. In §4.4 baselines evaluate one top-ranked harness while Evo² reports the better result of two candidates, so selection is not identical; release of a complete training implementation was not confirmed."
+      },
+      "summary": {
+        "zh": "共享 Proposer/Reflector 策略演化 Harness，并用修改轨迹经 EvoTIDE 的 SFT/RL 更新 evolver 权重。更新后的改进器继续搜索，在 coding 与 memory 任务上检验迁移；作为模型—Harness 协同进化参考。",
+        "en": "Evolves harnesses with a shared Proposer/Reflector policy and trains the evolver through EvoTIDE SFT/RL on edit trajectories. Updated weights drive further search, with coding/memory transfer evaluation; a reference for model–harness co-evolution."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2610.13025v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2610.13025v1",
+          "locator": "§3.1–3.3 dual-role harness search and EvoTIDE · §4.1–4.6 coding/memory transfer · §4.4 candidate-selection protocol",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-05",
+      "reproduced": false,
+      "arxiv": "2610.13025",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "authors": [
+        "Chejian Xu",
+        "Shujian Zhang",
+        "Wenxuan Zhou",
+        "John Lambert",
+        "Beck Chen",
+        "Bo Li",
+        "Andrew Hard",
+        "Rajiv Mathews"
+      ]
+    },
+    {
+      "id": "swarmrsi",
+      "name": "SwarmRSI",
+      "title": "SwarmRSI: Recursive Self-Improvement through Evolving Scientific Agent Swarm",
+      "kind": "paper",
+      "date": "2026-10",
+      "category": "inference",
+      "role": "related-method",
+      "category_note": {
+        "zh": "按多 Agent 运行时协作的相关机制放在推理系统类；科学任务改进不表示推理引擎、请求调度或集群资源分配已被优化。",
+        "en": "Placed under Inference Systems as a reference for multi-agent runtime coordination; scientific-task gains do not establish inference-engine, request-scheduling or cluster-allocation optimization."
+      },
+      "hardware": [
+        "LLM agent evaluation environments"
+      ],
+      "mechanisms": [
+        "search",
+        "memory",
+        "harness"
+      ],
+      "reuse": [
+        "cross-task"
+      ],
+      "target": {
+        "zh": "科学研究 Agent 群的假设、程序与协作研究过程",
+        "en": "Hypotheses, programs and collaborative research processes of scientific-agent swarms"
+      },
+      "state": {
+        "zh": "共享研究图中的假设/程序谱系、验证结果、重组组件与协作请求",
+        "en": "Hypothesis/program lineages, validated outcomes, recombinable components and collaboration requests in a shared research graph"
+      },
+      "update": {
+        "zh": "依据执行与审计反馈分别修改假设或程序，通过 rebase/crossover 复用其他分支，并将有效与失败尝试保留在共享图中以指导后续搜索。",
+        "en": "Uses execution/audit feedback to mutate hypotheses or programs separately, rebases/crosses over other branches, and retains successful and failed attempts in a shared graph for later search."
+      },
+      "finding": {
+        "zh": "在 OpenProblems、NatureBench 与 MLE-Bench Lite 上报告匹配配置、多种子与组件消融；留出任务比较冷启动和继承状态。",
+        "en": "Reports matched-configuration comparisons, multiple seeds and component ablations on OpenProblems, NatureBench and MLE-Bench Lite, with cold-start versus inherited-state evaluation on held-out tasks."
+      },
+      "limitation": {
+        "zh": "主实验是科学编码与机器学习工程，不是推理引擎。跨任务继承证据来自有限任务与一个后端模型，代际变化和已见源任务数耦合；公开代码链接不代表本仓库已复现。",
+        "en": "Main experiments concern scientific coding and ML engineering rather than inference engines. Cross-task inheritance covers limited tasks and one backbone, with generations confounded by source-task exposure; public code does not imply independent reproduction here."
+      },
+      "summary": {
+        "zh": "把假设、代码与实验反馈保存在共享研究图中，分开执行假设/程序修改，并用 rebase 与 crossover 重组同伴的有效组件。科学任务中的继承状态评价检验经验复用；作为多 Agent 运行时协作参考。",
+        "en": "Retains hypotheses, code and experimental feedback in a shared research graph, separates hypothesis/program mutation and recombines useful peer components through rebase/crossover. Inherited-state evaluation studies reuse on scientific tasks; a reference for multi-agent runtime coordination."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2610.20431v1",
+        "code": "https://github.com/EvoScientist/SwarmRSI"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2610.20431v1",
+          "locator": "§3.2–3.4 mutation, recombination and swarm evolution · §4–5 matched evaluation/ablations · Appendix B.7 statistics and held-out inheritance",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-05",
+      "reproduced": false,
+      "arxiv": "2610.20431",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "public",
+      "authors": [
+        "Qianru Meng",
+        "Xi Zhang",
+        "Konstantinos Papakostas",
+        "Congfeng Cao",
+        "Wenxiang Hu",
+        "Tianyi Lu",
+        "Xiao Zhang",
+        "Lun Zhou",
+        "Zaiqiao Meng",
+        "Zhaochun Ren",
+        "Xiaohui Yan",
+        "Yougang Lyu"
+      ]
     }
   ]
 }

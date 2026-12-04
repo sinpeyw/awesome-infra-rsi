@@ -4,7 +4,7 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib) · [机制索引](mechanisms.md)
 
-更新于 2026-12-04
+更新于 2026-12-05
 
 性能结果来自原作者，本仓库尚未独立复现。
 
@@ -34,6 +34,8 @@ arXiv v2 · 2026-11 · 搜索进化 · 任务内
 
 - [arXiv v2](https://arxiv.org/abs/2611.19230v2 "arXiv v2") — Abstract: per-problem archive, lineage and controller
 
+来源核对: 2026-12-04.
+
 <a id="forgekernel"></a>
 
 ### ForgeKernel
@@ -55,6 +57,8 @@ arXiv v1 · 2026-11 · 搜索进化 / 经验记忆 · 跨运行 / 跨任务
 - [arXiv v1](https://arxiv.org/html/2611.04998v1 "arXiv v1") — §3.4 Self-Evolution · §3.5 Knowledge Validation and Reuse · §4.3 experiments
 - [仓库文档](https://github.com/OpenBMB/ForgeKernel/blob/main/docs/design/v1-launch.md "checked 2026-12-04") — §11 The self-evolution script
 
+来源核对: 2026-12-04.
+
 <a id="kernelseek"></a>
 
 ### KernelSeek
@@ -75,6 +79,8 @@ arXiv v1 · 2026-11 · 搜索进化 · 任务内
 
 - [arXiv v1](https://arxiv.org/html/2611.03517v1 "arXiv v1") — §2.4–2.6 question bank and evolutionary variant · §5.5 Questions and Evolutionary Search · §5.6 Reuse
 - [仓库快照 9972a4f554](https://github.com/Snowflake-AI-Research/flash-cuda/blob/main/README.md "blob 9972a4f554b2ae904718acfa3d4a35e01b226e66 · checked 2026-12-04") — Dependency-free FlashAttention-3 CUDA/PTX implementation · generated-kernel release scope
+
+来源核对: 2026-12-04.
 
 <a id="modelblaster"></a>
 
@@ -98,6 +104,8 @@ arXiv v1 · 2026-11 · 经验记忆 · 跨任务 / 跨硬件
 - [arXiv v1](https://arxiv.org/html/2611.04104v1 "arXiv v1") — §3.1.3 Persistent Long-Term Memory · §3.1.4 Actor–Critic Textual Gradient Descent · §3.2 · §4.2–4.5
 - [仓库快照 e99b947780](https://github.com/ucb-bar/ModelBlaster/blob/main/README.md "blob e99b94778009a2bd6df23439e6b9643e25e702b5 · checked 2026-12-04") — Overview and Zephyr/RISC-V optimization workflow
 
+来源核对: 2026-12-04.
+
 <a id="areal-rsi-kernels"></a>
 
 ### AReaL-RSI · Kernel scope
@@ -119,6 +127,8 @@ arXiv v1 · 2026-10 · Harness 进化 / 经验记忆 · 跨运行
 - [arXiv v1](https://arxiv.org/html/2610.18083v1 "arXiv v1") — §3 Conditional Memory Sharing · §4 Experience-Driven Evolution of Researcher Harnesses · §5.1–5.3
 - [仓库快照 e5b4fe30ea](https://github.com/areal-project/AReaL-RSI/blob/main/README.md "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-04") — Paper identity · Highlights: persistent execution, reusable experience and auditable research · Research Examples
 
+来源核对: 2026-12-04.
+
 <a id="ascendevolve"></a>
 
 ### AscendEvolve
@@ -139,6 +149,8 @@ arXiv v1 · 2026-10 · 搜索进化 / 经验记忆 · 任务内
 
 - [arXiv v1](https://arxiv.org/html/2610.27588v1 "arXiv v1") — §3.2–3.5 knowledge, experience and evolutionary search · §4.3–4.6 ablations
 
+来源核对: 2026-12-04.
+
 <a id="cannbot-cake"></a>
 
 ### CANNBot-CAKE
@@ -158,6 +170,8 @@ arXiv v1 · 2026-10 · 经验记忆 / Harness 进化 · 跨运行
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2610.31034v1 "arXiv v1") — §3 Adaptive Routing · §4 Evolutionary Optimization · §5.1–5.4 CAKE Book and governance · §6.2
+
+来源核对: 2026-12-04.
 
 <a id="evolving-agent-teams"></a>
 
@@ -180,6 +194,8 @@ arXiv v1 · 2026-10 · Harness 进化 / 经验记忆 · 跨会话
 - [arXiv v1](https://arxiv.org/html/2610.36848v1 "arXiv v1") — §3.2 Evolving Agent Teams · §3.3 MLA Decode · §4.1–4.7
 - [仓库快照 a8b74be069](https://github.com/caoshiyi/EAT/blob/main/README.md "blob a8b74be069f8130673daf55c2c1875c61e9add7f · checked 2026-12-04") — Evolving teams, persistent shared knowledge and kernel experiments
 
+来源核对: 2026-12-04.
+
 <a id="rngd-kernel-loop"></a>
 
 ### RNGD Kernel Loop
@@ -200,6 +216,8 @@ arXiv v1 · 2026-10 · 经验记忆 / 搜索进化 · 跨会话
 
 - [arXiv v1](https://arxiv.org/html/2610.38329v1 "arXiv v1") — §III Experimental Setup · §IV Onboarding the Agent · §V Loop Architecture and Design Trees · §VI Results
 - [仓库快照 ebc95c6cc2](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop/blob/main/README.md "blob ebc95c6cc2eac8d6a6bc1024ce347e738fc6101d · checked 2026-12-04") — Public prompts, profiling and acceptance-test materials
+
+来源核对: 2026-12-04.
 
 <a id="areal-tik"></a>
 
@@ -222,6 +240,8 @@ arXiv v1 · 2026-09 · 搜索进化 · 任务内
 - [arXiv v1](https://arxiv.org/html/2609.35140v1 "arXiv v1") — §4.3 Persistent Search State · §5.2–5.4 · §6.1 End-to-End PPO and GRPO Training · §6.4–6.5
 - [仓库快照 6fcbdf9a4b](https://github.com/areal-project/AReaL-TIK/blob/main/README.md "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-04") — Optimization IR, persistent search and unified RL kernel workflow
 
+来源核对: 2026-12-04.
+
 <a id="kernelzero"></a>
 
 ### KernelZero
@@ -243,6 +263,8 @@ arXiv v2 · 2026-09 · 参数学习 · 跨任务 · 优化代理训练
 - [arXiv v2](https://arxiv.org/html/2609.33074v2 "arXiv v2") — §2.1 KernelZero Framework · §2.2 Proposer · §2.3 Coder · §3.2–3.3
 - [仓库快照 5c211f70be](https://github.com/kcxain/KernelZero/blob/master/README.md "blob 5c211f70be55c910336b31ca48fb149d8dd04b2e · checked 2026-12-04") — Co-evolving proposer/coder training and evaluation
 
+来源核对: 2026-12-04.
+
 <a id="sage"></a>
 
 ### SAGE
@@ -262,6 +284,8 @@ arXiv v1 · 2026-09 · 经验记忆 · 跨任务
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2609.35568v1 "arXiv v1") — §3.3 Adoption-Traced Utility Estimation · §3.4 Utility-Gated Consolidation · §4.4–4.6
+
+来源核对: 2026-12-04.
 
 <a id="kope"></a>
 
@@ -283,6 +307,8 @@ arXiv v1 · 2026-08 · 经验记忆 · 跨任务 / 跨硬件
 
 - [arXiv v1](https://arxiv.org/html/2608.25570v1 "arXiv v1") — Experience Graph Memory · Experimental Setup · Ablations · Appendix A cross-hardware transfer
 
+来源核对: 2026-12-04.
+
 <a id="agenticcann"></a>
 
 ### AgenticCANN
@@ -302,6 +328,8 @@ arXiv v3 · 2026-07 · 搜索进化 · 任务内
 **来源**
 
 - [arXiv v3](https://arxiv.org/html/2607.26661v3 "arXiv v3") — §3.1 Knowledge-Orchestrated Generation · §3.2 Stage-Adaptive Evolution · §4.1–4.4
+
+来源核对: 2026-12-04.
 
 <a id="atrex-aka"></a>
 
@@ -324,6 +352,8 @@ arXiv v1 · 2026-07 · 搜索进化 / 经验记忆 · 任务内
 - [arXiv v1](https://arxiv.org/html/2607.14541v1 "arXiv v1") — §3 Atrex-Bench · §4.3 correctness illusion · §5.2–5.3 retained run state and optimization dropout · §5.4–5.6 cases
 - [仓库快照 e0001584e8](https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md "blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-04") — AKA v0.4 accepted full-evaluation Git history, private runs and peer refs
 
+来源核对: 2026-12-04.
+
 <a id="davinci-kernel"></a>
 
 ### daVinci-kernel
@@ -345,6 +375,8 @@ arXiv v3 · 2026-06 · 参数学习 / 经验记忆 · 跨任务 · 优化代理�
 - [arXiv v3](https://arxiv.org/html/2606.16497v3 "arXiv v3") — §3.2 Skill Library · §3.3–3.5 agents · §3.7 Joint Reinforcement Learning · §4.3–4.5
 - [仓库快照 3f50853b9c](https://github.com/GAIR-NLP/daVinci-kernel/blob/main/README.md "blob 3f50853b9c99f1c91798d4d59f50435f2b2a7f87 · checked 2026-12-04") — Paper identity, skill-library and training workflow
 
+来源核对: 2026-12-04.
+
 <a id="mkevolve"></a>
 
 ### MKEvolve
@@ -364,6 +396,8 @@ arXiv v1 · 2026-06 · 搜索进化 · 任务内
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2607.20501v1 "arXiv v1") — §3 Methodology: LLMEvolveKernel, LLMSplit and fusion agents · §4 Experiments
+
+来源核对: 2026-12-04.
 
 <a id="ako4x"></a>
 
@@ -386,6 +420,8 @@ arXiv v1 · 2026-06 · 搜索进化 · 任务内
 - [仓库快照 b578a89681](https://github.com/TongmingLAIC/AKO4X/blob/main/README.md "blob b578a89681cde69e7d0c90eae543ad271367017f · checked 2026-12-04") — News 2026-05-31 release · comparison with AKO4ALL · Three Operating Modes · Results
 - [技术文章](https://tongminglaic.github.io/AKO/ "checked 2026-12-04") — AKO4ALL / AKO4X comparison, campaign workflow and technical report
 
+来源核对: 2026-12-04.
+
 <a id="htam"></a>
 
 ### HTAM
@@ -405,6 +441,8 @@ arXiv v2 · 2026-05 · 经验记忆 · 任务内
 **来源**
 
 - [arXiv v2](https://arxiv.org/html/2605.29734v2 "arXiv v2") — §4.1–4.3 Hierarchical Transition-Attended Memory · §5.4 Backend and Transfer Analysis · §5.5 Ablation Study
+
+来源核对: 2026-12-04.
 
 <a id="kernel-foundry-experts"></a>
 
@@ -427,6 +465,8 @@ arXiv v2 · 2026-05 · 搜索进化 / 经验记忆 · 任务内
 
 - [arXiv v2](https://arxiv.org/html/2605.30359v2 "arXiv v2") — §3.3.1 Evolution · §3.3.2 Diagnosis and Experience-Guided Feedback · §3.4 Domain Knowledge Collection · §4.3–4.4
 
+来源核对: 2026-12-04.
+
 <a id="autokernel"></a>
 
 ### AutoKernel
@@ -446,6 +486,8 @@ arXiv v1 · 2026-03 · 搜索进化 · 任务内
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2603.21331v1 "arXiv v1") — §3.1–3.4 model profiling and retained keep/revert state · §4 Five-Stage Correctness Verification · §7–§8 evaluation
+
+来源核对: 2026-12-04.
 
 <a id="avo"></a>
 
@@ -467,6 +509,8 @@ NeurIPS 2026 · 2026-03 · arXiv v2 · 搜索进化 · 任务内
 
 - [arXiv v2](https://arxiv.org/html/2603.24517v2 "arXiv v2") — §3.3 Continuous Evolution · Appendices E/F/G
 
+来源核对: 2026-12-04.
+
 <a id="evokernel"></a>
 
 ### EvoKernel
@@ -486,6 +530,8 @@ arXiv v1 · 2026-03 · 经验记忆 · 跨任务 / 任务内
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2603.10846v1 "arXiv v1") — §3.2–3.5 value-driven memory and verification · §4.3–4.5 generalization and ablations
+
+来源核对: 2026-12-04.
 
 <a id="kernel-smith"></a>
 
@@ -508,6 +554,8 @@ arXiv v2 · 2026-03 · 搜索进化 · 任务内
 
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — §3.2 Agent Framework · §4 Training Recipe · §5.1 metrics · §5.2–5.3 backends · §6 applications
 
+来源核对: 2026-12-04.
+
 <a id="kernelagent"></a>
 
 ### KernelAgent
@@ -529,6 +577,8 @@ arXiv v2 · 2026-03 · 搜索进化 · 任务内
 - [2026-03-06](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/ "2026-03-06") — Learn across rounds through shared memory · Orchestration · performance summary
 - [仓库文档](https://github.com/meta-pytorch/KernelAgent/blob/main/README.md "checked 2026-12-04") — Hardware-guided optimization pipeline
 
+来源核对: 2026-12-04.
+
 <a id="kernelclaw"></a>
 
 ### KernelClaw
@@ -549,6 +599,8 @@ arXiv v2 · 2026-03 · 经验记忆 · 任务内
 **来源**
 
 - [arXiv v2](https://arxiv.org/html/2603.10085v2 "arXiv v2") — §4.3 Dual-Memory · §5.6 Ablation · Appendices H/Q/R
+
+来源核对: 2026-12-04.
 
 <a id="kernelfoundry-isl"></a>
 
@@ -572,6 +624,8 @@ arXiv v2 · 2026-03 · 搜索进化 / Harness 进化 · 任务内
 - [arXiv v2](https://arxiv.org/html/2603.12440v2 "arXiv v2") — §3.2 MAP-Elites · §3.5 Meta-Prompting · §4 hardware and filtered benchmarks · §5.1–5.5
 - [仓库快照 571ff1677a](https://github.com/isl-org/kernelfoundry/blob/main/README.md "blob 571ff1677a69c35a1d890ca98ebb15bc2b65951c · checked 2026-12-04") — Hardware-aware evolutionary optimizer and supported languages
 
+来源核对: 2026-12-04.
+
 <a id="k-search"></a>
 
 ### K-Search
@@ -593,6 +647,8 @@ arXiv v2 · 2026-02 · 模型引导 / 搜索进化 · 任务内
 - [arXiv v2](https://arxiv.org/html/2602.19128v2 "arXiv v2") — Search via Co-Evolving World Model · experiments
 - [仓库文档](https://github.com/caoshiyi/K-Search/blob/main/README.md "checked 2026-12-04") — Overview · multi-backend task system
 
+来源核对: 2026-12-04.
+
 <a id="kernelblaster"></a>
 
 ### KernelBlaster
@@ -612,6 +668,8 @@ arXiv v1 · 2026-02 · 经验记忆 · 跨任务 / 跨硬件
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2602.14293v1 "arXiv v1") — §3 Methodology: knowledge-base construction and policy evaluation · §4 Evaluation
+
+来源核对: 2026-12-04.
 
 <a id="kernelevolve"></a>
 
@@ -634,6 +692,8 @@ ISCA 2026 · 2025-12 · arXiv v4 · 经验记忆 / 搜索进化 · 任务内 / �
 - [arXiv v4](https://arxiv.org/html/2512.23236v4 "arXiv v4") — §3.2.2 Context Memory Sub-Agent · §4–5 evaluation
 - [2026-04-02](https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/ "2026-04-02") — Retrieval-Augmented Knowledge Base
 
+来源核对: 2026-12-04.
+
 <a id="accelopt"></a>
 
 ### AccelOpt
@@ -655,6 +715,8 @@ MLSys 2026 · 2025-11 · arXiv v2 · 经验记忆 · 跨任务
 - [arXiv v2](https://arxiv.org/html/2511.15915v2 "arXiv v2") — Optimization memory · NKIBench evaluation
 - [仓库文档](https://github.com/zhang677/AccelOpt/blob/master/README.md "checked 2026-12-04") — Setup: AWS Trainium / NVIDIA GPU
 
+来源核对: 2026-12-04.
+
 <a id="evoengineer"></a>
 
 ### EvoEngineer
@@ -674,6 +736,8 @@ arXiv v1 · 2025-10 · 搜索进化 · 任务内
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2510.03760v1 "arXiv v1") — §4.1.1 Traverse Techniques · §4.1.2 Population Management · §4.3 implementation · §5.1–5.4
+
+来源核对: 2026-12-04.
 
 <a id="ai-cuda-engineer"></a>
 
@@ -696,6 +760,8 @@ arXiv v1 · 2025-09 · 搜索进化 · 任务内
 - [arXiv v1](https://arxiv.org/html/2509.14279v1 "arXiv v1") — §3 robust-kbench · §4 verification · §5 kernel discovery · §6 scaffolding ablations
 - [仓库快照 77aea670cc](https://github.com/SakanaAI/robust-kbench/blob/main/README.md "blob 77aea670ccc41dd40d07dbd831a359924514e458 · checked 2026-12-04") — Robust benchmark, verification and release scope
 
+来源核对: 2026-12-04.
+
 <a id="eok"></a>
 
 ### EoK
@@ -716,6 +782,8 @@ arXiv v1 · 2025-09 · 搜索进化 · 任务内
 
 - [arXiv v1](https://arxiv.org/html/2509.14265v1 "arXiv v1") — §3.3 Idea Pool · §3.4 Parallel Idea-Guided EoH Searches with RAG · §4.2–4.4
 - [仓库快照 d9f86f32d8](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/README.md "blob d9f86f32d84557980c45db27409a7aedc8ac187d · checked 2026-12-04") — Evolution of Kernels paper and RISC-V optimization workflow
+
+来源核对: 2026-12-04.
 
 <a id="gepa-kernels"></a>
 
@@ -740,6 +808,8 @@ ICLR 2026 (Oral) · 2025-07 · arXiv v2 · Harness 进化 · 任务内
 - [仓库快照 6e2438b1fa](https://github.com/gepa-ai/gepa-artifact/blob/main/README.md "blob 6e2438b1fac3184c38a9efa9dca93417e750b08d · checked 2026-12-04") — Research-artifact release scope · experiment data · configuration and citation
 - [仓库快照 eb3a815f6f](https://github.com/gepa-ai/gepa-artifact/blob/main/scripts/experiment_configs.py "blob eb3a815f6f11c779f3c14c3bd53b0008be113912 · checked 2026-12-04") — get_benchmarks(): released launch configuration lists six NLP/QA/math benchmark families
 
+来源核对: 2026-12-04.
+
 <a id="alphaevolve"></a>
 
 ### AlphaEvolve · Infra
@@ -759,6 +829,8 @@ arXiv v1 · 2025-06 · 搜索进化 · 反哺 AI 计算栈
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2506.13131v1 "arXiv v1") — §2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR
+
+来源核对: 2026-12-04.
 
 <a id="openevolve-metal"></a>
 
@@ -783,6 +855,8 @@ arXiv v1 · 2025-06 · 搜索进化 · 反哺 AI 计算栈
 - [仓库快照 e7fae54c6e](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/examples/mlx_metal_kernel_opt/README.md "blob e7fae54c6e6795772a3ed44f982f70a884b226ae · checked 2026-12-04") — Validity Fixes · Current Status · committed corrected run and Known Limitations
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — §3.2: Kernel-Smith explicitly instantiates OpenEvolve for GPU kernel search
 
+来源核对: 2026-12-04.
+
 <a id="aspl-agent"></a>
 
 ### ASPL Agent (V1)
@@ -804,6 +878,8 @@ ICML 2025 · 2025-02 · arXiv v2 · 经验记忆 · 跨任务
 
 - [arXiv v2](https://arxiv.org/html/2502.02534v2 "arXiv v2") — §3 Adaptive self-improvement learning · §6 Experiments
 - [仓库文档](https://github.com/zhang677/PCL-lite/blob/master/README.md "checked 2026-12-04") — Self-improvement agent experiment · Guide §3: only BMM tasks are public
+
+来源核对: 2026-12-04.
 
 <a id="compilers"></a>
 
@@ -828,6 +904,8 @@ arXiv v1 · 2026-08 · 搜索进化 / Harness 进化 · 跨任务
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2608.12629v1 "arXiv v1") — §2.1 Bottom-up IR evolution · §3.2 Compiler evolution · §4 Agent workflow · §5–6
+
+来源核对: 2026-12-04.
 
 <a id="systems"></a><a id="inference"></a>
 
@@ -855,6 +933,29 @@ arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 任务内
 - [arXiv v1](https://arxiv.org/html/2612.05815v1 "arXiv v1") — §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5
 - [仓库快照 9edc1cdd8c](https://github.com/open-agent-infra/RSInfer/blob/master/README.md "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04") — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
 
+来源核对: 2026-12-04.
+
+<a id="harness2"></a>
+
+### Harness²
+
+**Harness²: Recursive Agent Harnessing for an Open World**
+
+arXiv v1 · 2026-10 · Harness 进化 / 经验记忆 · 跨任务 · 通用机制参考
+
+- **分类说明**: 按冻结模型周围的运行时编排放在推理系统类，属于通用机制参考；职业/法律任务收益不等于 serving 性能收益。
+- **对象**: 开放任务中的通用 Agent 执行 Harness 与持续改进 Harness
+- **机制**: 用 Propose–Probe–Compose 对照候选行为并组合有依据的修改；任务级递归继续细化执行 Harness，改进器级递归将经验写回后续任务使用的库。
+- **证据**: 在职业工作与法律任务中比较多个模型/Harness 组合，报告预算与成本曲线、库/角色/组合消融及跨 benchmark 库迁移。
+- **限制**: 尚未展示推理引擎优化。部分任务依赖 LLM 评分；回顾性留一库检验可以使用后续任务经验，不能视为严格时间顺序下的在线持续学习。
+- **平台**: LLM agent evaluation environments
+
+[论文](https://arxiv.org/abs/2610.14224v1) · [代码](https://github.com/google-research/harness2)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2610.14224v1 "arXiv v1") — §2.1–2.3 two recursion levels and Propose–Probe–Compose · §4–5 cost, ablations and transfer · Appendix E retrospective reuse
+
 <a id="seis"></a>
 
 ### SEIS
@@ -876,6 +977,29 @@ arXiv v1 · 2026-10 · 搜索进化 / 经验记忆 · 跨会话
 - [arXiv v1](https://arxiv.org/html/2610.04646v1 "arXiv v1") — §3.2–3.4 gates and session protocols · §5 inherited work · §6 evaluation limits
 - [仓库文档](https://github.com/nehzux/SEIS/blob/main/README.md "checked 2026-12-04") — Engine code and reports pass between sessions
 - [仓库文档](https://github.com/smth-fun/self-evolving-inference-system/blob/main/README.md "checked 2026-12-04") — How it works · Results · Reproducing — linked public scaffold
+
+来源核对: 2026-12-04.
+
+<a id="swarmrsi"></a>
+
+### SwarmRSI
+
+**SwarmRSI: Recursive Self-Improvement through Evolving Scientific Agent Swarm**
+
+arXiv v1 · 2026-10 · 搜索进化 / 经验记忆 / Harness 进化 · 跨任务 · 通用机制参考
+
+- **分类说明**: 按多 Agent 运行时协作的相关机制放在推理系统类；科学任务改进不表示推理引擎、请求调度或集群资源分配已被优化。
+- **对象**: 科学研究 Agent 群的假设、程序与协作研究过程
+- **机制**: 依据执行与审计反馈分别修改假设或程序，通过 rebase/crossover 复用其他分支，并将有效与失败尝试保留在共享图中以指导后续搜索。
+- **证据**: 在 OpenProblems、NatureBench 与 MLE-Bench Lite 上报告匹配配置、多种子与组件消融；留出任务比较冷启动和继承状态。
+- **限制**: 主实验是科学编码与机器学习工程，不是推理引擎。跨任务继承证据来自有限任务与一个后端模型，代际变化和已见源任务数耦合；公开代码链接不代表本仓库已复现。
+- **平台**: LLM agent evaluation environments
+
+[论文](https://arxiv.org/abs/2610.20431v1) · [代码](https://github.com/EvoScientist/SwarmRSI)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2610.20431v1 "arXiv v1") — §3.2–3.4 mutation, recombination and swarm evolution · §4–5 matched evaluation/ablations · Appendix B.7 statistics and held-out inheritance
 
 <a id="hyperloom"></a>
 
@@ -899,6 +1023,29 @@ arXiv v1 · 2026-10 · 搜索进化 / 经验记忆 · 跨会话
 - [2026-09-21](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html "2026-09-21") — How Hyperloom Works · Self-Evolving Experience for Cumulative Optimization
 - [仓库文档](https://github.com/AMD-AGI/Hyperloom/blob/main/docs/conceptual/optimization-loop.md "checked 2026-12-04") — CLOSE · Feedback loops · artifacts
 
+来源核对: 2026-12-04.
+
+<a id="rrsi"></a>
+
+### RRSI
+
+**RRSI: Regularized Recursive Self-Improvement of Agent Harnesses**
+
+arXiv v3 · 2026-09 · Harness 进化 / 经验记忆 · 跨任务 · 通用机制参考
+
+- **分类说明**: 按推理时 Agent 编排的相关机制放在推理系统类；不代表论文已验证 serving 引擎或缓存/请求调度优化。
+- **对象**: 冻结基础模型的通用 Agent Harness 与跨任务泛化
+- **机制**: 限制每轮独立编辑数，依据历史证据分配探索，以 critic 筛除特定任务投机，再按噪声与成本门槛接受并剪除无效组件。
+- **证据**: 在 coding、workspace 与工程设计任务上冻结演化后的 Harness 做留出及域外评价；组件消融、任务级配对 bootstrap 和重复演化检查泛化是否保持。
+- **限制**: 实证对象是通用 Agent，不是推理引擎。有限 benchmark 上的保留收益不证明开放任务的长期持续学习，正则化类比也不是泛化保证。
+- **平台**: LLM agent evaluation environments
+
+[论文](https://arxiv.org/abs/2609.24972v3) · [代码](https://github.com/google-research/rrsi)
+
+**来源**
+
+- [arXiv v3](https://arxiv.org/html/2609.24972v3 "arXiv v3") — §3.1–3.3 proposal/selection regularization · §4 held-out and OOD evaluation · Appendix repeated evolution and task-paired uncertainty
+
 <a id="arbor"></a>
 
 ### Arbor
@@ -920,6 +1067,8 @@ arXiv v2 · 2026-06 · 经验记忆 / 搜索进化 · 任务内
 
 - [arXiv v2](https://arxiv.org/html/2606.12563v2 "arXiv v2") — §2.2 Optimization Tree and Knowledge Ledger · §2.3 validation · §4.2 policy comparison
 
+来源核对: 2026-12-04.
+
 <a id="geak"></a>
 
 ### GEAK v4
@@ -940,6 +1089,8 @@ arXiv v2 · 2026-06 · 经验记忆 / 搜索进化 · 任务内
 
 - [GEAK v4 report](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html "GEAK v4 report") — Evolution · kernel workflow · evidence-gated learning loop
 - [v4.0.0](https://github.com/AMD-AGI/GEAK/blob/v4.0.0/README.md "v4.0.0") — Cross-round memory · repository layout
+
+来源核对: 2026-12-04.
 
 <a id="inferrsi"></a>
 
@@ -964,6 +1115,8 @@ arXiv v2 · 2026-06 · 经验记忆 / 搜索进化 · 任务内
 - [仓库快照 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-04") — Paired knowledge-on/off campaigns · evidence and corpus boundaries
 - [仓库文档](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md "technical write-up · checked 2026-12-04") — InferRSI technical introduction and measured inference cases
 
+来源核对: 2026-12-04.
+
 <a id="kern"></a>
 
 ### kern
@@ -985,6 +1138,8 @@ arXiv v2 · 2026-06 · 经验记忆 / 搜索进化 · 任务内
 
 - [仓库快照 e55edaf260](https://github.com/pegainfer-project/kern/blob/master/README.md "blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04") — What agents have done with it · Architecture · Agents change the whole stack
 - [仓库快照 2a8cb2f02c](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-04") — How the loop turns §§3–5 · Results · What the loop learned · Limits
+
+来源核对: 2026-12-04.
 
 <a id="training"></a>
 
@@ -1010,6 +1165,29 @@ arXiv v1 · 2026-11 · 经验记忆 / 搜索进化 / 模型引导 · 任务内 /
 
 - [arXiv v1](https://arxiv.org/html/2611.11558v1 "arXiv v1") — Five-stage workflow · online prior revision · cross-hardware experience bank
 
+来源核对: 2026-12-04.
+
+<a id="evo2"></a>
+
+### Evo²
+
+**Evo²: Evolving the Evolver through Weight-Harness Co-Evolution**
+
+arXiv v1 · 2026-10 · Harness 进化 / 参数学习 · 跨任务 · 通用机制参考
+
+- **分类说明**: 按模型与 Harness 协同训练机制放在训练系统类；不将其当作训练执行、通信、显存或吞吐优化的实证。
+- **对象**: 通用 Agent Harness 及负责演化它的 Proposer/Reflector 策略
+- **机制**: 共享策略分别提出和反思 Harness 修改，保留执行结果；EvoTIDE 从可用轨迹做 SFT 与交替角色 RL，更新后的策略继续提出后续修改，任务 executor 保持固定。
+- **证据**: 在 coding 和 memory 任务上评价演化结果及跨 benchmark 迁移，并以冻结权重的专有模型搜索研究不训练时的 Harness 演化收益。
+- **限制**: 权重更新训练的是通用改进器，不是训练执行系统。§4.4 中基线评价一个最高排名 Harness，Evo² 报告两个高排名候选的较好结果，候选选择口径需注意；完整训练实现的公开发布未确认。
+- **平台**: LLM agent evaluation environments
+
+[论文](https://arxiv.org/abs/2610.13025v1)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2610.13025v1 "arXiv v1") — §3.1–3.3 dual-role harness search and EvoTIDE · §4.1–4.6 coding/memory transfer · §4.4 candidate-selection protocol
+
 <a id="researchboost-agent"></a>
 
 ### ResearchBoost-Agent
@@ -1032,6 +1210,8 @@ arXiv v1 · 2026-11 · 经验记忆 / 搜索进化 / 模型引导 · 任务内 /
 - [技术文章](https://ydove0324.github.io/hx_resume/blog/researchboost/ "checked 2026-12-04") — §3 Eval and actionable feedback · §4 frozen evaluation, single-hypothesis rounds and retained progress
 - [仓库快照 3b8b2f2359](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md "blob 3b8b2f2359caa1e98274295ef56de6e5587a6582 · checked 2026-12-04") — Goal mode · Layout: WORK_LOG.md, run evidence and FINAL.json · persistent session and external final check
 - [技术文章](https://ai4ai-for-anything.github.io/blog/ascend-910c/ "checked 2026-12-04") — Optimization cases on Ascend 910C · platform-specific measurements and toolchain/skill scope
+
+来源核对: 2026-12-04.
 
 <a id="scheduling"></a>
 
@@ -1063,6 +1243,28 @@ arXiv v2 · 2026-11 · 评测反馈
 
 - [arXiv v2](https://arxiv.org/abs/2611.24395v2 "arXiv v2") — Benchmark tasks · OCI submission protocol · independent evaluation
 
+来源核对: 2026-12-04.
+
+<a id="kernelbench-m"></a>
+
+### KernelBench-M
+
+**Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**
+
+arXiv v1 · 2026-09 · 分析研究 · 评测反馈
+
+- **对象**: GPU 算子基准正确性裁判的故障检测能力
+- **机制**: 对已验证实现注入故障，以有效输入的独立见证筛选故障集，量化裁判漏检并据检测矩阵选择更有效的测试。
+- **证据**: 比较官方与加强测试，分析精度、边界等故障家族，并以留出变异体评价测试集选择。
+- **限制**: 检测率相对于所构建的故障模型与见证集，不等于真实错误总体的覆盖率或形式验证；没有见证的变异体不能直接视为正确。
+- **平台**: NVIDIA GPU
+
+[论文](https://arxiv.org/abs/2609.22220v1) · [产物](https://huggingface.co/datasets/Elfsong/KernelBench-M)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2609.22220v1 "arXiv v1") — §3 mutation and validity-gated witnesses · §4–5 oracle adequacy · §6 suite synthesis and held-out mutants · §9 limitations
+
 <a id="cudanalyst"></a>
 
 ### CUDAnalyst
@@ -1083,6 +1285,8 @@ ICML 2026 · 2026-05 · arXiv v1 · 分析研究 · 评测反馈
 
 - [arXiv v1](https://arxiv.org/html/2605.26720v1 "arXiv v1") — §3.1–3.4 feedback intervention and attribution · §4 empirical study · §5.1–5.5 generalization · §6 limitations
 - [仓库快照 e42d9c70dc](https://github.com/yuxuan-z19/cudanalyst/blob/master/readme.md "blob e42d9c70dc7ab1d7670de9a03767f514b8ac2053 · checked 2026-12-04") — CUDAnalyst paper, feedback interventions and experiment code
+
+来源核对: 2026-12-04.
 
 <a id="inferencebench"></a>
 
@@ -1105,6 +1309,8 @@ arXiv v1 · 2026-05 · 评测反馈
 
 - [arXiv v1](https://arxiv.org/html/2607.20468v1 "arXiv v1") — §3.1–3.4 task, scenarios, quality/integrity gates · §4–5 results
 
+来源核对: 2026-12-04.
+
 <a id="flashinfer-bench"></a>
 
 ### FlashInfer-Bench
@@ -1124,3 +1330,5 @@ arXiv v1 · 2026-01 · 评测反馈
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2601.00227v1 "arXiv v1") — FlashInfer Trace · benchmarking · dynamic substitution / apply
+
+来源核对: 2026-12-04.

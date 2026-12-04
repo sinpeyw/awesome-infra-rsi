@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文与项目，覆盖内核优化、编译优化、推理系统、训练系统和资源调度，并收录用于评价这些方法的基准。这些方法依据执行反馈开展优化，将已验证的实现、经验或学到的策略复用于后续迭代。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-04
+更新于 2026-12-05
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -178,11 +178,20 @@
 - **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. *arXiv · 2026-12*. [[论文](https://arxiv.org/abs/2612.05815v1)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
   `搜索进化` `评测反馈` — 将可变服务逻辑与持久 GPU 状态分离，支持多 rank 事务更新和回退。候选经冷启动校验后晋级为后续优化基线，使引擎能够反复改进，并在更新时复用运行时状态。
 
+- **Harness²: Recursive Agent Harnessing for an Open World**. *arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.14224v1)] [[代码](https://github.com/google-research/harness2)] [[详注](docs/catalog.md#harness2)]<br>
+  `Harness 进化` `经验记忆` `通用机制参考` — 以 Propose–Probe–Compose 比较并组合执行 Harness 修改，再把适用组件与经验保留到持续改进库。任务级与改进器级两层递归支持后续任务适配；作为推理时编排的机制参考。
+
 - **SEIS: Self-Evolving Inference Systems**. *arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.04646v1)] [[项目](https://github.com/nehzux/SEIS)] [[产物](https://github.com/smth-fun/self-evolving-inference-system)] [[详注](docs/catalog.md#seis)]<br>
   `搜索进化` `经验记忆` — 将已验收的 mini-sglang 引擎代码、进度报告和评测结果传给后续会话，并在并行链间共享发现。通过继承式会话与独立尝试对照，检查整引擎改进及其数值和下游任务质量。
 
+- **SwarmRSI: Recursive Self-Improvement through Evolving Scientific Agent Swarm**. *arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.20431v1)] [[代码](https://github.com/EvoScientist/SwarmRSI)] [[详注](docs/catalog.md#swarmrsi)]<br>
+  `搜索进化` `经验记忆` `Harness 进化` `通用机制参考` — 把假设、代码与实验反馈保存在共享研究图中，分开执行假设/程序修改，并用 rebase 与 crossover 重组同伴的有效组件。科学任务中的继承状态评价检验经验复用；作为多 Agent 运行时协作参考。
+
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *项目 · 博客 2026-09*. [[代码](https://github.com/AMD-AGI/Hyperloom)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[详注](docs/catalog.md#hyperloom)]<br>
   `经验记忆` `搜索进化` — 跨会话重放已验证的 AMD 推理服务配方，回写配置、补丁、测量和失败经验。通过端到端验收与不同运行条件下的复测检查配方效果，供后续会话继续优化。
+
+- **RRSI: Regularized Recursive Self-Improvement of Agent Harnesses**. *arXiv · 2026-09*. [[论文](https://arxiv.org/abs/2609.24972v3)] [[代码](https://github.com/google-research/rrsi)] [[详注](docs/catalog.md#rrsi)]<br>
+  `Harness 进化` `经验记忆` `通用机制参考` — 以退火编辑预算、历史反证、critic 和 pruner 正则化通用 Agent Harness 的递归更新。留出与域外评价检验改动能否迁移，并约束执行成本；作为推理时编排的机制参考。
 
 - **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. *arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2606.12563v2)] [[详注](docs/catalog.md#arbor)]<br>
   `经验记忆` `搜索进化` — 将配置、框架和内核改动及其失败记录写入优化树与知识账本，据累计证据调整后续搜索顺序。固定代理、工具和评测条件，比较搜索策略如何影响探索路径与系统优化。
@@ -205,6 +214,9 @@
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.11558v1)] [[代码](https://github.com/TokenRhythm/InfraRSI)] [[详注](docs/catalog.md#infrarsi)]<br>
   `经验记忆` `搜索进化` `模型引导` — 联合搜索分布式训练的配置、算子和通信方案，用运行时间、OOM 与验证反馈修正在线先验及时间、内存模型。在冻结的工作负载协议下，结合跨硬件经验库指导后续试验。
 
+- **Evo²: Evolving the Evolver through Weight-Harness Co-Evolution**. *arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.13025v1)] [[详注](docs/catalog.md#evo2)]<br>
+  `Harness 进化` `参数学习` `通用机制参考` — 共享 Proposer/Reflector 策略演化 Harness，并用修改轨迹经 EvoTIDE 的 SFT/RL 更新 evolver 权重。更新后的改进器继续搜索，在 coding 与 memory 任务上检验迁移；作为模型—Harness 协同进化参考。
+
 - **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *项目 · 2026-10*. [[代码](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[博客](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[技术说明](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[详注](docs/catalog.md#researchboost-agent)]<br>
   `搜索进化` `评测反馈` — 从保留的最佳实现继续剖析并改写训练热点，以冻结裁判筛选改进。结合数值检查、独立终验与累积测量指导后续修改，在约定训练语义下优化热点算子和显存使用。
 
@@ -220,6 +232,9 @@
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.24395v2)] [[项目](https://rsibench-infra.github.io/)] [[详注](docs/catalog.md#rsibench-infra)]<br>
   `评测反馈` — 评测代理在训练与推理软件栈中对引擎、算子和指令层的改动。通过独立部署、质量约束及端到端计时，检验修改能否改善跨模型、跨加速器的生产规模工作负载。
+
+- **KernelBench-M — Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**. *arXiv · 2026-09*. [[论文](https://arxiv.org/abs/2609.22220v1)] [[产物](https://huggingface.co/datasets/Elfsong/KernelBench-M)] [[详注](docs/catalog.md#kernelbench-m)]<br>
+  `评测反馈` — 对已验证 CUDA 实现注入故障，用独立的有效输入见证构建检测矩阵，量化基准裁判的漏检。基于矩阵选择测试，并在留出变异体上检查检测能力；精度故障比常规算术故障更容易逃过原始裁判。
 
 - **CUDAnalyst — Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**. *ICML 2026 · 2026-05*. [[论文](https://arxiv.org/abs/2605.26720v1)] [[代码](https://github.com/yuxuan-z19/cudanalyst)] [[详注](docs/catalog.md#cudanalyst)]<br>
   `评测反馈` — 冻结 CUDA 算子状态，受控改变调试、分析与剖析反馈，观察摘要和下一步计划如何变化。通过这些干预将规划决策归因到具体工具信号，研究代理如何组合不同来源的反馈。

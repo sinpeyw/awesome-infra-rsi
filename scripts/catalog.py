@@ -62,6 +62,7 @@ ROLES = {
     "method": ("优化方法", "Optimization Method"),
     "optimizer-training": ("优化代理训练", "Optimizer Training"),
     "evaluation": ("评测与分析", "Evaluation / Analysis"),
+    "related-method": ("通用机制参考", "General RSI Reference"),
 }
 REUSE = {
     "task": ("任务内", "Within task"),
@@ -182,6 +183,10 @@ def read_catalog():
             require(item["role"] != "evaluation" and set(item["mechanisms"]) - {"evaluation"} and "evaluation" not in item["reuse"], f"{rid}: method needs an improvement mechanism and reuse scope")
         if item["role"] == "optimizer-training":
             require("parameter-learning" in item["mechanisms"], f"{rid}: optimizer training needs parameter learning")
+        if item["role"] == "related-method":
+            require(item["kind"] == "paper" and "category_note" in item,
+                    f"{rid}: a general RSI reference needs paper metadata and a bilingual category note")
+            require(not item.get("secondary_categories"), f"{rid}: reference categories are navigation, not demonstrated Infra applications")
         if "arxiv" in item:
             aid = item["arxiv"]
             require(single(aid) and re.fullmatch(r"\d{4}\.\d{4,5}", aid) and aid not in papers, f"{rid}: invalid or duplicate arXiv ID")
@@ -258,6 +263,8 @@ def ordered(catalog, category=None):
 def category_names(catalog, item, lang):
     names = {c["id"]: c["title"][lang] for c in catalog["categories"]}
     primary = names[item["category"]]
+    if item["role"] == "related-method":
+        primary += "（机制参考）" if lang == "zh" else " (mechanism reference)"
     if item.get("secondary_categories"):
         secondary = " / ".join(names[key] for key in item["secondary_categories"])
         primary += ("（兼及：" if lang == "zh" else " (also: ") + secondary + ("）" if lang == "zh" else ")")
@@ -286,7 +293,7 @@ def resource_entry(item, lang):
              for key in ("paper", "code", "blog", "docs", "project", "artifact") if key in item["links"]]
     links.append(f'[[{"详注" if lang == "zh" else "Notes"}]({detail}#{item["id"]})]')
     tags = [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
-    if item["role"] == "optimizer-training":
+    if item["role"] in {"optimizer-training", "related-method"}:
         tags.append(f'`{wording(ROLES, item["role"], lang)}`')
     tag_text = " ".join(tags)
     punctuation = "" if title.endswith((".", "?", "!")) else "."
@@ -404,7 +411,7 @@ def details(catalog, lang):
             tags = [labels(MECHANISMS, item["mechanisms"], lang)]
             if item["role"] != "evaluation":
                 tags.append(labels(REUSE, item["reuse"], lang))
-            if item["role"] == "optimizer-training":
+            if item["role"] in {"optimizer-training", "related-method"}:
                 tags.append(wording(ROLES, item["role"], lang))
             lines += [
                 f'<a id="{item["id"]}"></a>', "", f'### {item["name"]}', "",
@@ -418,6 +425,8 @@ def details(catalog, lang):
                 ("限制" if zh else "Limitations", item["limitation"][lang]),
                 ("平台" if zh else "Platforms", ", ".join(item["hardware"])),
             ]
+            if item["role"] == "related-method":
+                fields.insert(0, ("分类说明" if zh else "Category note", item["category_note"][lang]))
             lines += [f"- **{key}**: {value}" for key, value in fields]
             if item.get("aliases"):
                 lines.append(f'- **{"别名" if zh else "Aliases"}**: {", ".join(item["aliases"])}')
