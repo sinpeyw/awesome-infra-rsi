@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 import difflib
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
@@ -398,13 +399,32 @@ def markdown_anchors(text):
 
 
 def markdown_files():
-    return [p for p in ROOT.rglob("*.md") if ".git" not in p.relative_to(ROOT).parts]
+    excluded = {".git", ".cache", ".venv", "node_modules", "__pycache__"}
+    return [p for p in ROOT.rglob("*.md") if not excluded.intersection(p.relative_to(ROOT).parts)]
+
+
+class HTMLLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.targets = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        for key in ("href", "src"):
+            if attrs.get(key):
+                self.targets.append(attrs[key])
+        if tag == "source" and attrs.get("srcset"):
+            self.targets.extend(part.strip().split()[0] for part in attrs["srcset"].split(",") if part.strip())
 
 
 def local_link_errors():
     errors = []
     for path in markdown_files():
-        for raw in re.findall(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", without_fences(path.read_text(encoding="utf-8"))):
+        body = without_fences(path.read_text(encoding="utf-8"))
+        html = HTMLLinks()
+        html.feed(body)
+        targets = re.findall(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", body)
+        for raw in targets + html.targets:
             target = urlsplit(raw.strip("<>"))
             if target.scheme or target.netloc:
                 continue

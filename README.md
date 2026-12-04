@@ -1,17 +1,32 @@
-# Awesome Infra RSI
+<h1 align="center">Awesome Infra RSI</h1>
 
-**Recursive Self-Improvement for AI Infrastructure**
+<p align="center"><strong>Recursive Self-Improvement for AI Infrastructure</strong></p>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Annotated catalog](docs/catalog.en.md) · [BibTeX](references.bib)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="docs/catalog.en.md">Catalog</a> ·
+  <a href="references.bib">BibTeX</a>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2563eb?style=flat-square" alt="License: MIT"></a>
+  <a href="https://github.com/sinpeyw/awesome-infra-rsi/actions/workflows/validate.yml"><img src="https://github.com/sinpeyw/awesome-infra-rsi/actions/workflows/validate.yml/badge.svg" alt="Catalog validation"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8055c8?style=flat-square" alt="PRs welcome"></a>
+</p>
 
-A curated list of **papers, projects and benchmarks for Recursive Self-Improvement (RSI) in AI infrastructure**. Inference comes first: kernel development, inference engines, and the feedback loops that improve them. Training and compute-resource optimization are listed separately.
+A curated list of **papers, projects and benchmarks for self-improving AI infrastructure**. Inference first, with training and compute-resource work clearly marked.
 
 Methods must use execution feedback to update retained state for subsequent infrastructure optimization. [Inclusion criteria →](docs/taxonomy.md)
 
-![Infra RSI overview: retained memory, models and program archives guide infrastructure edits; execution feedback updates that state for the next iteration. Methods, projects and evaluation environments are listed separately.](assets/infra-rsi-map.svg)
+<p align="center">
+  <a href="assets/infra-rsi-map.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/infra-rsi-map-dark.svg">
+      <img src="assets/infra-rsi-map.svg" width="960" alt="Agent → infrastructure → feedback → learned state → next iteration.">
+    </picture>
+  </a>
+</p>
 
 <!-- BEGIN STATS -->
 **15 paper-backed methods · 3 projects · 3 evaluation/integration works** · Updated 2026-12-04

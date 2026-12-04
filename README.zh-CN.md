@@ -1,17 +1,32 @@
-# Awesome Infra RSI
+<h1 align="center">Awesome Infra RSI</h1>
 
-**面向 AI 基础设施的递归自改进**
+<p align="center"><strong>面向 AI 基础设施的递归自改进</strong></p>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [资源详录](docs/catalog.md) · [BibTeX](references.bib)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="docs/catalog.md">资源详录</a> ·
+  <a href="references.bib">BibTeX</a>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2563eb?style=flat-square" alt="License: MIT"></a>
+  <a href="https://github.com/sinpeyw/awesome-infra-rsi/actions/workflows/validate.yml"><img src="https://github.com/sinpeyw/awesome-infra-rsi/actions/workflows/validate.yml/badge.svg" alt="Catalog validation"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8055c8?style=flat-square" alt="PRs welcome"></a>
+</p>
 
-精选 **与 RSI 直接相关、且改进对象是 AI 计算基础设施** 的论文、项目与评测。以推理为主，关注算子开发、推理引擎及其自改进闭环；训练与计算资源优化单列。
+精选**直接面向 AI 计算基础设施自改进**的论文、项目与评测。以推理为主，训练与计算资源应用单列。
 
 方法需由执行反馈更新保留状态，并在后续 Infra 优化中使用。[收录标准 →](docs/taxonomy.md)
 
-![Infra RSI 总览：经验、模型和程序档案指导基础设施改动；执行反馈更新状态并进入下一轮。论文方法、项目和评测环境分区列出。](assets/infra-rsi-map.svg)
+<p align="center">
+  <a href="assets/infra-rsi-map.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/infra-rsi-map-dark.svg">
+      <img src="assets/infra-rsi-map.svg" width="960" alt="Agent 优化 Infra，反馈更新保留状态，并用于下一轮优化。">
+    </picture>
+  </a>
+</p>
 
 <!-- BEGIN STATS -->
 **15 项论文方法 · 3 个项目 · 3 项评测与集成工作** · 更新于 2026-12-04
