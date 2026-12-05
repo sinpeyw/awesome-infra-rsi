@@ -22,7 +22,7 @@
   </a>
 </p>
 
-本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。关注经验驱动的优化器学习、改进流程演化、计算栈反哺，以及专用的闭环支撑系统。
+本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
 更新于 2026-12-05
@@ -54,6 +54,9 @@
 - **ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents**. *Tsinghua / ModelBest · arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.04998v1)] [[代码](https://github.com/OpenBMB/ForgeKernel)] [[详注](docs/catalog.md#forgekernel)]<br>
   `搜索进化` `经验记忆` — 将已验证的 Attention、MoE 算子晋级为后续代际的参考，同时独立核验并积累硬件优化知识。结合运行内架构重规划与跨运行参考复用，让实现和优化经验共同演进。
 
+- **KernelSeek — Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization**. *Snowflake / CMU · arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.03517v1)] [[产物](https://github.com/Snowflake-AI-Research/flash-cuda)] [[详注](docs/catalog.md#kernelseek)]<br>
+  `搜索进化` `关键环节` — 在关键决策点用简短、可验证的优化问题引导编码代理。进化变体结合实现谱系和评测历史提出后续问题，驱动并行变异，并在 Hopper、Blackwell 的 FlashAttention 案例中研究其作用。
+
 - **ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends**. *NVIDIA / UC Berkeley · arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.04104v1)] [[代码](https://github.com/ucb-bar/ModelBlaster)] [[详注](docs/catalog.md#modelblaster)]<br>
   `经验记忆` — 通过 Actor–Critic 文本反馈，将性能状态、代码变换和实测结果写入长期知识库。经验被复用于内核、子图与整模型优化，并在 CUDA、OpenCL 和 RVV 后端研究跨目标迁移。
 
@@ -78,6 +81,9 @@
 - **Skill∞: Recursive Self-Improvement for Agent Skill Optimization**. *NUS / CityU · arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.35434v1)] [[产物](https://github.com/taowangcheng/Skill-Infinity)] [[详注](docs/catalog.md#skill-infinity)]<br>
   `经验记忆` `Harness 进化` — 把内核优化过程写成可更新技能，并让同一代理用该过程改进任务技能与元技能。执行轨迹、独立评审和自主预算分配共同驱动修订，再将改进的元技能复用于后续优化。
 
+- **AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**. *HKUST / Ant Group · arXiv · 2026-09*. [[论文](https://arxiv.org/abs/2609.35140v1)] [[代码](https://github.com/areal-project/AReaL-TIK)] [[详注](docs/catalog.md#areal-tik)]<br>
+  `搜索进化` `关键环节` — 以优化 IR 关联实现、改动和验证证据，联合优化 RL 的 rollout 与更新算子。保留中间实现供后续分支复用，按位级一致性和时延要求晋级候选，并通过 PPO/GRPO 端到端训练验证。
+
 - **Dream-RSI: Recursive Self-Improvement through Evolving Worlds**. *Google / UMD · arXiv · 2026-09*. [[论文](https://arxiv.org/abs/2609.14858v2)] [[代码](https://github.com/google-research/dream-rsi)] [[详注](docs/catalog.md#dream-rsi)]<br>
   `经验记忆` `搜索进化` `Harness 进化` — 把内核搜索留下的发现树作为可复用回放环境，在低成本历史回放中改进分支、并行度和停止策略，再部署到真实搜索。四项 KernelBench 实验分别比较内核性能与搜索所需生成次数。
 
@@ -90,8 +96,17 @@
 - **KOPE — Beyond Scaling: Self-Evolving LLM Agents for Hardware Kernel Optimization via an Experience-Driven Workflow and Experience Graph Memory**. *CityU / Huawei · arXiv · 2026-08*. [[论文](https://arxiv.org/abs/2608.25570v1)] [[详注](docs/catalog.md#kope)]<br>
   `经验记忆` — 将决策、执行结果和分支经验组织成图，在固定上下文预算下检索，指导后续优化步骤与任务。跨硬件实验表明，经验迁移可能扩大任务覆盖，却降低目标平台上的性能。
 
+- **AgenticCANN: Automated Ascend C Operator Generation via Knowledge-Augmented Agentic Evolution**. *CityU · arXiv · 2026-07*. [[论文](https://arxiv.org/abs/2607.26661v3)] [[详注](docs/catalog.md#agenticcann)]<br>
+  `搜索进化` `关键环节` — 以人工整理的六层知识体系建立可行的 Ascend C 实现，再随搜索阶段调整算法和实现变异方式。通过编译、精度与计时反馈筛选候选，衔接广泛探索和后续性能收敛。
+
 - **daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization**. *SII / SJTU · arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2606.16497v3)] [[代码](https://github.com/GAIR-NLP/daVinci-kernel)] [[详注](docs/catalog.md#davinci-kernel)]<br>
   `参数学习` `经验记忆` `优化代理训练` — 联合训练共享骨干的技能选择、CUDA/Triton 生成和总结代理。成功轨迹只有在执行验证可重复提速后才转为可复用技能，使模型能力与动态优化技能库共同演进。
+
+- **Kernel Forge: An Agent Harness for LLM-based Generation and Optimization of CUDA Kernels**. *UMich · arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2607.24762v1)] [[代码](https://github.com/TheJoshBrod/KernelForge)] [[详注](docs/catalog.md#kernel-forge)]<br>
+  `搜索进化` `支撑平台` — 从未经改写的 PyTorch 模型捕获算子形状、步长与真实输入，通过正确性门控的 MCTS 和父代谱系持续优化 CUDA 内核。按运行时签名分派已接受的替换实现，接回模型执行。
+
+- **MKEvolve: A Modular Multi-Agent Framework for Kernel Code Generation**. *AWS / UBC · arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2607.20501v1)] [[详注](docs/catalog.md#mkevolve)]<br>
+  `搜索进化` `关键环节` — 协同演化复杂 PyTorch 模块的拆分方式及各子模块内核。通过拆分、融合和性能束搜索复用独立验证的子程序，使组合实现可替换，并将正确性或性能变化追踪到具体子模块。
 
 - **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**. *TLAIC · 项目 · 2026-05*. [[代码](https://github.com/TongmingLAIC/AKO4X)] [[技术说明](https://tongminglaic.github.io/AKO/)] [[项目](https://github.com/TongmingLAIC/AKO4ALL)] [[详注](docs/catalog.md#ako4x)]<br>
   `搜索进化` `Harness 进化` `支撑平台` — 为持续的单内核优化提供隔离轮次，新子代理读取累积档案。可选的证据门控模式允许代理提出知识、模板与工具修订，经主控审核后在后续轮次启用。
@@ -108,14 +123,32 @@
 - **Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants**. *CausalFlow / HKUST · [SOSP ’26](https://doi.org/10.1145/3830418.3843902) · 2026-04*. [[论文](https://arxiv.org/abs/2604.18616v2)] [[详注](docs/catalog.md#ave)]<br>
   `搜索进化` `Harness 进化` `经验记忆` `评测反馈` — 将数据流不变量与可更新的规划提示词结合。每轮根据实测结果生成文本批评并修改下一轮提示词，静态检查约束语义错误。消融实验检验提示词自适应对内核优化的贡献。
 
+- **AutoKernel: Autonomous GPU Kernel Optimization via Iterative Agent-Driven Search**. *RightNow AI · arXiv · 2026-03*. [[论文](https://arxiv.org/abs/2603.21331v1)] [[代码](https://github.com/RightNow-AI/autokernel)] [[详注](docs/catalog.md#autokernel)]<br>
+  `搜索进化` `关键环节` — 剖析整模型热点，按耗时贡献安排优化预算，在测量、保留或回退循环中演进 Triton/CUDA 实现。五阶段正确性检查覆盖形状、数值稳定性、确定性和边界情况，通过后才记录候选加速。
+
+- **AVO: Agentic Variation Operators for Autonomous Evolutionary Search**. *NVIDIA · [NeurIPS ’26](https://nips.cc/virtual/2026/poster/153311) · 2026-03*. [[论文](https://arxiv.org/abs/2603.24517v2)] [[详注](docs/catalog.md#avo)]<br>
+  `搜索进化` `关键环节` — 读取实现谱系与执行反馈，持续进行高性能算子的变异、修复和验证。长程监督在搜索停滞时重定向探索，并初步研究跨谱系共享，让有价值的实现启发其他分支。
+
 - **EvoKernel — Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis**. *SJTU · [ICML ’26](https://proceedings.mlr.press/v306/zheng26h.html) · 2026-03*. [[论文](https://arxiv.org/abs/2603.10846v1)] [[项目](https://evokernel.zhuo.li/)] [[详注](docs/catalog.md#evokernel)]<br>
   `经验记忆` — 为冷启动起草和性能优化阶段分别学习记忆检索价值，用执行反馈更新 Q 值。经验在 Ascend C 算子任务间共享，使后续生成能够选择适合当前阶段的示例与策略。
+
+- **Kernel-Smith: A Unified Recipe for Evolutionary Kernel Optimization**. *Shanghai AI Lab / Fudan · arXiv · 2026-03*. [[论文](https://arxiv.org/abs/2603.28342v2)] [[产物](https://github.com/sgl-project/sglang/pull/20778)] [[详注](docs/catalog.md#kernel-smith)]<br>
+  `搜索进化` `参数学习` `优化代理训练` — 将质量—多样性算子搜索与编译、正确性及性能反馈结合。另以高收益且保持正确性的改动构建 SFT/RL 训练信号，增强进化循环中的局部改写，并分别评测 NVIDIA Triton 与 MetaX Maca 后端。
 
 - **KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration**. *Meta · 项目 · 博客 2026-03*. [[代码](https://github.com/meta-pytorch/KernelAgent)] [[博客](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/)] [[详注](docs/catalog.md#kernelagent)]<br>
   `经验记忆` — 通过硬件剖析和多代理协作优化 Triton 算子，将改动效果、性能诊断与失败原因写成结构化反思。任务内跨轮共享这些记录，供后续代理调整优化方向。
 
+- **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**. *Beihang / Zhejiang Lab · arXiv · 2026-03*. [[论文](https://arxiv.org/abs/2603.10085v2)] [[代码](https://github.com/0satan0/KernelMem)] [[详注](docs/catalog.md#kernelclaw)]<br>
+  `经验记忆` `关键环节` — 将静态专家知识与动态的修复、优化及失败记忆结合。规划代理跨轮读取任务内轨迹，减少重复失败和低收益尝试，协调 GPU 算子的正确性修复与性能调优。
+
 - **KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**. *Intel · [ICML ’26](https://proceedings.mlr.press/v306/wiedemann26a.html) · 2026-03*. [[论文](https://arxiv.org/abs/2603.12440v2)] [[代码](https://github.com/isl-org/kernelfoundry)] [[详注](docs/catalog.md#kernelfoundry-isl)]<br>
   `搜索进化` `Harness 进化` — 用算子行为维度构建 MAP-Elites 档案，从搜索轨迹协同演化生成提示，并按输入与硬件调节模板参数。在 Intel SYCL 和 NVIDIA CUDA 上评价，结合多样性保留与参数调优维持探索。
+
+- **CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation**. *ByteDance / Tsinghua AIR · arXiv · 2026-02*. [[论文](https://arxiv.org/abs/2602.24286v1)] [[项目](https://cuda-agent.github.io/)] [[产物](https://github.com/BytedTsinghua-SIA/CUDA-Agent)] [[详注](docs/catalog.md#cuda-agent)]<br>
+  `参数学习` `搜索进化` `优化代理训练` — 在技能引导的编译、验证与剖析环境中训练多轮 CUDA 优化代理。分阶段代理式 RL 通过反复工具交互学习改进策略，执行奖励分别检验相对 eager 与 torch.compile 的有效收益。
+
+- **Dr. Kernel: Reinforcement Learning Done Right for Triton Kernel Generations**. *HKUST / TikTok · arXiv · 2026-02*. [[论文](https://arxiv.org/abs/2602.05885v2)] [[代码](https://github.com/hkust-nlp/KernelGYM)] [[详注](docs/catalog.md#dr-kernel)]<br>
+  `参数学习` `评测反馈` `优化代理训练` — 在 KernelGYM 中训练多轮 Triton 优化策略，用 TRLOO 处理逐轮奖励归因，并以瓶颈剖析奖励和拒绝采样抑制低影响优化。消融实验分别检查裁判可靠性、训练稳定性和串行改进能力。
 
 - **K-Search: LLM Kernel Generation via Co-Evolving Intrinsic World Model**. *UC Berkeley · arXiv · 2026-02*. [[论文](https://arxiv.org/abs/2602.19128v2)] [[代码](https://github.com/caoshiyi/K-Search)] [[详注](docs/catalog.md#k-search)]<br>
   `模型引导` `搜索进化` — 根据内核执行结果校准任务内的内在世界模型，修订后续规划使用的判断与前沿优先级。通过分离算法计划和局部实现，在复杂 GQA、MLA 与 MoE 内核上支持非单调的结构探索。
@@ -124,31 +157,55 @@
   `经验记忆` — 将 CUDA 性能状态、代码变换和实测结果积累到长期知识库，供后续任务检索。代理据此在上下文中调整优化策略，研究经验在不同算子与 GPU 代际之间的复用。
 
 - **KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators at Meta**. *Meta · [ISCA ’26](https://ieeexplore.ieee.org/abstract/document/11617429) · 2025-12*. [[论文](https://arxiv.org/abs/2512.23236v4)] [[博客](https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/)] [[详注](docs/catalog.md#kernelevolve)]<br>
-  `经验记忆` `搜索进化` — 面向异构加速器上的推荐模型训练与推理算子，保留搜索节点和诊断报告指导后续探索。官方工作流将成功策略写回技能库，供后续会话复用，并在生产推荐模型中验证优化。
+  `经验记忆` `搜索进化` — 保留内核搜索节点与诊断报告，指导异构加速器上的后续优化。官方技术报告另描述将成功策略提炼为技能供后续会话复用，论文则评价算子及生产推荐工作负载。
 
 - **AccelOpt: A Self-Improving LLM Agentic System for AI Accelerator Kernel Optimization**. *Stanford / AWS · [MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html) · 2025-11*. [[论文](https://arxiv.org/abs/2511.15915v2)] [[代码](https://github.com/zhang677/AccelOpt)] [[项目](https://ppl.stanford.edu/accelopt.html)] [[详注](docs/catalog.md#accelopt)]<br>
   `经验记忆` — 从实测的慢快算子对中提炼可复用优化策略，写入长期记忆，供后续任务检索并指导候选生成。以 AWS Trainium 上的 NKIBench 研究跨任务经验累积的作用。
 
+- **CudaForge: An Agent Framework with Hardware Feedback for CUDA Kernel Optimization**. *UMN · arXiv · 2025-10*. [[论文](https://arxiv.org/abs/2511.01884v2)] [[代码](https://github.com/OptimAI-Lab/CudaForge)] [[详注](docs/catalog.md#cudaforge)]<br>
+  `搜索进化` `评测反馈` `关键环节` — 用 Coder 与 Judge 分离内核生成和性能诊断，先检查正确性，再将 Nsight Compute 指标归纳成一个主要瓶颈。后续轮次仅携带上一版代码和最新反馈，选择最快的正确候选。
+
+- **EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models**. *CityU · arXiv · 2025-10*. [[论文](https://arxiv.org/abs/2510.03760v1)] [[详注](docs/catalog.md#evoengineer)]<br>
+  `搜索进化` `关键环节` — 从预置 C++/CUDA 实现出发，按实测性能维护候选种群，通过分层遍历选择变异分支。在 91 个深度学习算子上控制每任务搜索预算，比较正确性、加速与 token 成本。
+
+- **STARK: Strategic Team of Agents for Refining Kernels**. *Meta / Duke · [ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html) · 2025-10*. [[论文](https://arxiv.org/abs/2510.16996v1)] [[详注](docs/catalog.md#stark)]<br>
+  `经验记忆` `搜索进化` `关键环节` — 用规划、编码、调试代理共同维护内核搜索树，将优化指令锚定到具体代码位置，并为各角色选择相关历史。探索策略限制根节点重复扩展、剪除失败分支，利用执行反馈选择后续候选。
+
 - **EoK — Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models**. *CityU · arXiv · 2025-09*. [[论文](https://arxiv.org/abs/2509.14265v1)] [[代码](https://github.com/Optima-CityU/Evolution_of_Kernels)] [[详注](docs/catalog.md#eok)]<br>
   `搜索进化` — 从算子库开发历史提炼可复用优化思路，再用性能反馈共同筛选、变异思路与 RISC-V 代码种群。结合检索到的 RISC-V 背景指导并行探索，面向参考实现稀缺的平台开展优化。
+
+- **CUDA-L1: Improving CUDA Optimization via Contrastive Reinforcement Learning**. *Ornith · [ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bbbef466ab1b2cfa100e41413b3a8-Abstract-Conference.html) · 2025-07*. [[论文](https://arxiv.org/abs/2507.14111v13)] [[产物](https://github.com/ornith-ai/CUDA-L1)] [[详注](docs/catalog.md#cuda-l1)]<br>
+  `经验记忆` `参数学习` `优化代理训练` — 将自生成且通过验证的代码用于对比式 RL，执行得分同时更新策略和后续提示的样例库。模型比较有效与无效变体形成优化假设，再生成并测试新实现，结果采用修订后的计时协议。
 
 - **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**. *UC Berkeley / Stanford · [ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html) · 2025-07*. [[论文](https://arxiv.org/abs/2507.19457v2)] [[项目](https://github.com/gepa-ai/gepa)] [[产物](https://github.com/gepa-ai/gepa-artifact)] [[详注](docs/catalog.md#gepa-kernels)]<br>
   `Harness 进化` — 利用编译与执行反馈反思、选择并组合高价值提示，更新内核生成代理的指令。论文的内核实验面向 AMD NPU 向量利用率与 NVIDIA CUDA 性能开展提示搜索。
 
+- **Kevin: Multi-Turn RL for Generating CUDA Kernels**. *Stanford / Cognition · [ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86ba836d4c5dd859d795a172911745e2-Abstract-Conference.html) · 2025-07*. [[论文](https://arxiv.org/abs/2507.11948v1)] [[博客](https://cognition.com/blog/kevin-32b)] [[产物](https://huggingface.co/cognition-ai/Kevin-32B)] [[详注](docs/catalog.md#kevin)]<br>
+  `参数学习` `搜索进化` `优化代理训练` — 将多轮内核改写训练为可复用策略，每轮保留候选代码、推理摘要和执行反馈，用后续收益为早期尝试分配奖励。对比实验检查这种训练能否提升串行自修正能力，而不只增加独立采样。
+
 - **AlphaEvolve: A coding agent for scientific and algorithmic discovery**. *Google DeepMind · arXiv · 2025-06*. [[论文](https://arxiv.org/abs/2506.13131v1)] [[博客](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)] [[详注](docs/catalog.md#alphaevolve)]<br>
   `搜索进化` — 将程序进化搜索用于 Gemini 训练内核、注意力 IR 与 Borg 调度。论文报告训练内核改进进入代理底层模型的训练计算栈，提供了计算栈反哺的实际应用与部署证据。
+
+- **OpenEvolve: Evolutionary Metal attention-kernel discovery**. *OpenEvolve · 项目 · 博客 2025-06*. [[代码](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt)] [[博客](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery)] [[项目](https://github.com/algorithmicsuperintelligence/openevolve)] [[详注](docs/catalog.md#openevolve-metal)]<br>
+  `搜索进化` `关键环节` — 通过候选档案和岛屿种群演化 Metal 注意力算子，用数值与性能反馈选择父代。修正评测后，文档记录的 25 轮示例中，最佳内核仍比 MLX 基线慢 3.2%。
 
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. *Stanford · [ICML ’25](https://proceedings.mlr.press/v267/zhang25at.html) · 2025-02*. [[论文](https://arxiv.org/abs/2502.02534v2)] [[代码](https://github.com/zhang677/PCL-lite)] [[博客](https://zhang677.github.io/blog_md/aspl.html)] [[详注](docs/catalog.md#aspl-agent)]<br>
   `经验记忆` — 面向架构专用机器学习算子库，用功能正确性筛选可复用实现，再去重、分层组织为示例。后续未解决或新增任务读取这些示例，逐轮积累成功经验。
 
-**相关应用：** [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [GEAK v4](docs/catalog.md#geak) · [kern](docs/catalog.md#kern)
+**相关应用：** [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [GEAK v4](docs/catalog.md#geak) · [kern](docs/catalog.md#kern)
 
 <a id="compilers"></a>
 
 ## 编译优化
 
+- **Conjugate Compilation: Self-Improving Agentic Co-Compilation for Speculative Decoding**. *UCSD / MIT · arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.25012v1)] [[详注](docs/catalog.md#conjugate-compilation)]<br>
+  `搜索进化` `评测反馈` `关键环节` — 围绕 Draft 与 Target 的共同执行搜索跨模型编译计划，用 MCTS 保留计划与奖励，并把编译诊断、局部内核门控和完整轮次配对计时反馈给后续提案，避免仅按孤立内核收益选计划。
+
 - **CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution**. *NVIDIA / CMU · arXiv · 2026-08*. [[论文](https://arxiv.org/abs/2608.12629v1)] [[产物](https://github.com/flashinfer-ai/flashinfer/pull/4262)] [[详注](docs/catalog.md#cake-compiler)]<br>
   `搜索进化` `Harness 进化` — 协同演化 GPU 算子、有类型 IR、编译支持与静态验证规则。新算子移植暴露缺失抽象或编译失败，推动编译器改动，经算子集回归检查后再支撑后续内核搜索。
+
+- **REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**. *UCSD · [NeurIPS ’25](https://nips.cc/virtual/2025/poster/120162) · 2025-06*. [[论文](https://arxiv.org/abs/2506.01374v5)] [[代码](https://github.com/Anna-Bele/REASONING_COMPILER)] [[详注](docs/catalog.md#reasoning-compiler)]<br>
+  `搜索进化` `关键环节` — 让 LLM 根据程序及祖先变换记录提出 TVM 调度，用成本模型引导的 MCTS 复用搜索前缀。选中候选进入实际编译测量，结果保留在调优状态和数据库中，用于后续搜索与停止判断。
 
 <a id="systems"></a><a id="inference"></a>
 
@@ -172,10 +229,13 @@
 - **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. *AMD · arXiv · 2026-06*. [[论文](https://arxiv.org/abs/2606.12563v2)] [[详注](docs/catalog.md#arbor)]<br>
   `经验记忆` `搜索进化` — 将配置、框架和内核改动及其失败记录写入优化树与知识账本，据累计证据调整后续搜索顺序。固定代理、工具和评测条件，比较搜索策略如何影响探索路径与系统优化。
 
+- **Autopoiesis: A Self-Evolving System Paradigm for LLM Serving Under Runtime Dynamics**. *HKUST / SJTU · arXiv · 2026-04*. [[论文](https://arxiv.org/abs/2604.07144v1)] [[详注](docs/catalog.md#autopoiesis)]<br>
+  `搜索进化` `支撑平台` — 把服务策略作为可持续演化的代码，在异步控制平面依据最新运行轨迹改写调度与重调度函数。上一轮策略种群用于热启动，回放选出的改进通过热替换进入服务数据平面。
+
 - **GEAK v4**. *AMD · 项目*. [[代码](https://github.com/AMD-AGI/GEAK/tree/v4.0.0)] [[博客](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[详注](docs/catalog.md#geak)]<br>
   `经验记忆` `搜索进化` — 先剖析整模型服务并按端到端吞吐影响排序瓶颈，再调用内核优化。验收后的运行结果更新工作流记忆、洞察和经验卡片，供后续轮次与后续运行检索并继续改进。
 
-- **InferRSI: Evidence-driven inference optimization with reusable knowledge**. *InferMatrixLab · 项目*. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md)] [[详注](docs/catalog.md#inferrsi)]<br>
+- **InferRSI: Evidence-driven inference optimization with reusable knowledge**. *InferMatrixLab · 项目*. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[详注](docs/catalog.md#inferrsi)]<br>
   `经验记忆` `搜索进化` `支撑平台` — 提供冻结质量与性能协议、知识审核晋级及全新进程复验的推理优化流程。代理在后续运行中复用已接受改动与带来源的经验，并通过知识库开启和关闭的配对流程研究其作用。
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. *PegaInfer · 项目*. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
@@ -192,6 +252,9 @@
 
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. *InfraRSI Team · arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.11558v1)] [[代码](https://github.com/TokenRhythm/InfraRSI)] [[详注](docs/catalog.md#infrarsi)]<br>
   `经验记忆` `搜索进化` `模型引导` — 联合搜索分布式训练的配置、算子和通信方案，用运行时间、OOM 与验证反馈修正在线先验及时间、内存模型。在冻结的工作负载协议下，结合跨硬件经验库指导后续试验。
+
+- **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. *DAGroup-PKU · 项目 · 2026-10*. [[代码](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[博客](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[技术说明](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[详注](docs/catalog.md#researchboost-agent)]<br>
+  `搜索进化` `评测反馈` `支撑平台` — 在冻结裁判下支撑持续的训练代码优化。代理剖析热点、从保留的最佳实现继续改写，并独立复验最终候选。提供持久运行证据、会话恢复及多个真实训练工作负载的社区集成。
 
 <a id="scheduling"></a>
 
@@ -212,17 +275,38 @@
 - **MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code**. *Westlake / SJTU · arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.05014v1)] [[代码](https://github.com/YIGE24/MetaKernelBench)] [[项目](https://yige24.github.io/MetaKernelBench)] [[详注](docs/catalog.md#metakernelbench)]<br>
   `评测反馈` — 用同一问题的 CuTe DSL 与 TIRx 变体测量经验迁移，只传递自然语言技能并隐藏源实现。与相同预算的独立尝试配对比较，直接检验记忆和技能复用带来的收益与负迁移。
 
+- **KernelBench-M — Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**. *NUS / NTU · arXiv · 2026-09*. [[论文](https://arxiv.org/abs/2609.22220v1)] [[产物](https://huggingface.co/datasets/Elfsong/KernelBench-M)] [[详注](docs/catalog.md#kernelbench-m)]<br>
+  `评测反馈` — 对已验证 CUDA 实现注入故障，用独立的有效输入见证构建检测矩阵，量化优化奖励所依赖裁判的漏检。基于矩阵选择测试，并在留出变异体上检验检测能力，发现精度故障更易逃过原始裁判。
+
 - **OpenRSI Index: Infra Optimization Tasks**. *OpenRSI Foundation · 评测基准 · 2026-09*. [[代码](https://github.com/OpenRSI-Foundation/OpenRSI-Index)] [[技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md)] [[详注](docs/catalog.md#openrsi-index-infra)]<br>
   `评测反馈` — 提供 GEMM、融合交叉熵和稀疏 Prefill 的可执行内核优化任务。RSI-Harness 组织候选提交、独立裁判反馈与逐轮日志，在任务规定的正确性、负载和计时约束下评价代理的持续优化。
+
+- **Atrex-Bench — Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent**. *Alibaba · arXiv · 2026-07*. [[论文](https://arxiv.org/abs/2607.14541v1)] [[代码](https://github.com/alibaba/atrex-kernel-agent)] [[项目](https://github.com/alibaba/atrex-bench)] [[详注](docs/catalog.md#atrex-aka)]<br>
+  `评测反馈` — 以生产轨迹构建覆盖 30 个算子、440 个形状的基准，按服务耗时加权，并用 Roofline 上限衡量性能差距。配套 AKA 代理结合剖析与迭代记忆，在搜索停滞时选择性遮蔽历史。
 
 - **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**. *AMD · [NeurIPS ’26](https://neurips.cc/virtual/2026/poster/139376) · 2026-05*. [[论文](https://arxiv.org/abs/2605.16819v1)] [[代码](https://github.com/AMD-AGI/AgentKernelArena)] [[详注](docs/catalog.md#agentkernelarena)]<br>
   `评测反馈` — 在隔离工作区评价完整的工具交互式内核优化代理，允许编译、测试、剖析与连续改写。独立门控评分和未见输入配置检验优化结果能否在可见配置之外保持正确性与性能。
 
+- **CUDAnalyst — Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**. *Tsinghua · [ICML ’26](https://proceedings.mlr.press/v306/chong26b.html) · 2026-05*. [[论文](https://arxiv.org/abs/2605.26720v1)] [[代码](https://github.com/yuxuan-z19/cudanalyst)] [[详注](docs/catalog.md#cudanalyst)]<br>
+  `评测反馈` — 冻结 CUDA 内核状态，选择性改变调试、分析与剖析反馈，定位下一步规划依据。通过代际受控干预分离信号作用与轨迹漂移，研究自演化代理如何把执行证据转为修改计划。
+
 - **InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents**. *ELLIS Tübingen / MPI-IS · [ICML AIWILD Workshop ’26](https://jeybird248.github.io/) · 2026-05*. [[论文](https://arxiv.org/abs/2607.20468v1)] [[代码](https://github.com/aisa-group/InferenceBench)] [[详注](docs/catalog.md#inferencebench)]<br>
   `评测反馈` — 给代理固定时间预算，优化可运行 LLM 服务的 Prefill、Decode 和并发等目标，并检查质量与完整性。以同预算简单搜索为对照，分析方案探索、部署及系统化测量的差异。
 
+- **KernelBenchX: A Comprehensive Benchmark for Evaluating LLM-Generated GPU Kernels**. *Tsinghua · arXiv · 2026-05*. [[论文](https://arxiv.org/abs/2605.04956v2)] [[代码](https://github.com/BonnieW05/KernelBenchX)] [[详注](docs/catalog.md#kernelbenchx)]<br>
+  `评测反馈` — 按运算类别拆分 Triton 内核评价，将调用、执行和性能检查分阶段记录，并使用匹配 GPU 的计时基线。逐轮分析 GEAK 的修复与速度变化，揭示正确率上升却性能下降的优化失败模式。
+
+- **SOL-ExecBench: Speed-of-Light Benchmarking for Real-World GPU Kernels Against Hardware Limits**. *NVIDIA · [NeurIPS ’26](https://nips.cc/virtual/2026/poster/139395) · 2026-03*. [[论文](https://arxiv.org/abs/2603.19173v1)] [[代码](https://github.com/NVIDIA/SOL-ExecBench)] [[项目](https://research.nvidia.com/benchmarks/sol-execbench)] [[详注](docs/catalog.md#sol-execbench)]<br>
+  `评测反馈` — 把候选内核的收益放到软件基线与硬件 SOL 上界之间评价，为代理优化提供固定目标。真实模型工作负载结合隔离执行、缓存控制和抗作弊检查，区分击败较弱基线与接近硬件效率上限。
+
 - **FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems**. *UW / CMU · [MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html) · 2026-01*. [[论文](https://arxiv.org/abs/2601.00227v1)] [[代码](https://github.com/flashinfer-ai/flashinfer-bench)] [[详注](docs/catalog.md#flashinfer-bench)]<br>
   `评测反馈` — 以 Trace 格式统一工作负载、候选实现和评价记录，按真实服务轨迹检查生成内核的正确性与性能。动态替换机制将选定内核接回推理引擎，连接生成、评测和部署。
+
+- **robust-kbench — Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization**. *Sakana AI · arXiv · 2025-09*. [[论文](https://arxiv.org/abs/2509.14279v1)] [[博客](https://sakana.ai/ai-cuda-engineer/)] [[项目](https://github.com/SakanaAI/robust-kbench)] [[产物](https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive)] [[详注](docs/catalog.md#ai-cuda-engineer)]<br>
+  `评测反馈` — 通过 robust-kbench 和代理式验证检查不同条件下的 CUDA 正确性，揭露无效加速。配套进化搜索与脚手架消融研究可靠反馈如何改变内核筛选，修正早期评测中的漏洞。
+
+- **KernelBench: Can LLMs Write Efficient GPU Kernels?** *Stanford · [ICML ’25](https://proceedings.mlr.press/v267/ouyang25a.html) · 2025-02*. [[论文](https://arxiv.org/abs/2502.10517v1)] [[代码](https://github.com/ScalingIntelligence/KernelBench)] [[详注](docs/catalog.md#kernelbench)]<br>
+  `评测反馈` — 提供 250 项 PyTorch 工作负载，以正确性检查和 fast_p 衡量内核有效加速。比较并行采样与执行、剖析反馈驱动的串行改进，检验逐轮修改能否改善内核质量。
 <!-- END CATALOG -->
 
 <a id="contributing"></a>

@@ -12,7 +12,7 @@ Mechanism labels describe how a work operates. Inclusion follows the [RSI and In
 
 ## Memory
 
-Use execution experience to update reusable knowledge, skills or retrieval strategies for later optimization.
+Retain and retrieve execution experience, verified implementations or optimization knowledge to guide later decisions.
 
 | Work | Infra Target | Role |
 | --- | --- | --- |
@@ -36,9 +36,12 @@ Use execution experience to update reusable knowledge, skills or retrieval strat
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Optimization Method |
 | [EvoKernel](catalog.en.md#evokernel) | Kernel Optimization | Optimization Method |
 | [KernelAgent](catalog.en.md#kernelagent) | Kernel Optimization | Optimization Method |
+| [KernelClaw](catalog.en.md#kernelclaw) | Kernel Optimization | Optimization Method |
 | [KernelBlaster](catalog.en.md#kernelblaster) | Kernel Optimization | Optimization Method |
 | [KernelEvolve](catalog.en.md#kernelevolve) | Kernel Optimization | Optimization Method |
 | [AccelOpt](catalog.en.md#accelopt) | Kernel Optimization | Optimization Method |
+| [STARK](catalog.en.md#stark) | Kernel Optimization | Optimization Method |
+| [CUDA-L1](catalog.en.md#cuda-l1) | Kernel Optimization | Optimizer Training |
 | [ASPL Agent (V1)](catalog.en.md#aspl-agent) | Kernel Optimization | Optimization Method |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platform |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platform |
@@ -60,29 +63,47 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | --- | --- | --- |
 | [CompoundingKernel](catalog.en.md#compoundingkernel) | Kernel Optimization | Optimization Method |
 | [ForgeKernel](catalog.en.md#forgekernel) | Kernel Optimization | Optimization Method |
+| [KernelSeek](catalog.en.md#kernelseek) | Kernel Optimization | Optimization Method |
 | [AscendEvolve](catalog.en.md#ascendevolve) | Kernel Optimization | Optimization Method |
 | [Organon · Kernel scope](catalog.en.md#organon) | Kernel Optimization | Optimization Method |
 | [RNGD Kernel Loop](catalog.en.md#rngd-kernel-loop) | Kernel Optimization | Optimization Method |
+| [AReaL-TIK](catalog.en.md#areal-tik) | Kernel Optimization | Optimization Method |
 | [Dream-RSI · Kernel scope](catalog.en.md#dream-rsi) | Kernel Optimization | Optimization Method |
+| [AgenticCANN](catalog.en.md#agenticcann) | Kernel Optimization | Optimization Method |
+| [Kernel Forge](catalog.en.md#kernel-forge) | Kernel Optimization | Platform |
+| [MKEvolve](catalog.en.md#mkevolve) | Kernel Optimization | Optimization Method |
 | [AKO4X](catalog.en.md#ako4x) | Kernel Optimization | Platform |
 | [Kernel Foundry · Multi-expert](catalog.en.md#kernel-foundry-experts) | Kernel Optimization | Optimization Method |
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Optimization Method |
+| [AutoKernel](catalog.en.md#autokernel) | Kernel Optimization | Optimization Method |
+| [AVO](catalog.en.md#avo) | Kernel Optimization | Optimization Method |
+| [Kernel-Smith](catalog.en.md#kernel-smith) | Kernel Optimization | Optimizer Training |
 | [KernelFoundry · ISL](catalog.en.md#kernelfoundry-isl) | Kernel Optimization | Optimization Method |
+| [CUDA Agent](catalog.en.md#cuda-agent) | Kernel Optimization | Optimizer Training |
 | [K-Search](catalog.en.md#k-search) | Kernel Optimization | Optimization Method |
 | [KernelEvolve](catalog.en.md#kernelevolve) | Kernel Optimization | Optimization Method |
+| [CudaForge](catalog.en.md#cudaforge) | Kernel Optimization | Optimization Method |
+| [EvoEngineer](catalog.en.md#evoengineer) | Kernel Optimization | Optimization Method |
+| [STARK](catalog.en.md#stark) | Kernel Optimization | Optimization Method |
 | [EoK](catalog.en.md#eok) | Kernel Optimization | Optimization Method |
+| [Kevin](catalog.en.md#kevin) | Kernel Optimization | Optimizer Training |
 | [AlphaEvolve · Infra](catalog.en.md#alphaevolve) | Kernel Optimization (also: Resource Scheduling) | Optimization Method |
+| [OpenEvolve · Metal case](catalog.en.md#openevolve-metal) | Kernel Optimization | Optimization Method |
+| [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Optimization Method |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Optimization Method |
+| [Reasoning Compiler](catalog.en.md#reasoning-compiler) | Compiler Optimization | Optimization Method |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platform |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platform |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platform |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Optimization Method |
 | [Arbor](catalog.en.md#arbor) | Inference Systems (also: Kernel Optimization) | Optimization Method |
+| [Autopoiesis](catalog.en.md#autopoiesis) | Inference Systems | Platform |
 | [GEAK v4](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platform |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platform |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Optimization Method |
+| [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platform |
 
 <a id="model-guidance"></a>
 
@@ -130,6 +151,11 @@ Use execution feedback to update the parameters of agents that generate or optim
 | --- | --- | --- |
 | [KernelZero](catalog.en.md#kernelzero) | Kernel Optimization | Optimizer Training |
 | [daVinci-kernel](catalog.en.md#davinci-kernel) | Kernel Optimization | Optimizer Training |
+| [Kernel-Smith](catalog.en.md#kernel-smith) | Kernel Optimization | Optimizer Training |
+| [CUDA Agent](catalog.en.md#cuda-agent) | Kernel Optimization | Optimizer Training |
+| [Dr. Kernel](catalog.en.md#dr-kernel) | Kernel Optimization | Optimizer Training |
+| [CUDA-L1](catalog.en.md#cuda-l1) | Kernel Optimization | Optimizer Training |
+| [Kevin](catalog.en.md#kevin) | Kernel Optimization | Optimizer Training |
 
 <a id="evaluation"></a>
 
@@ -140,13 +166,24 @@ Select improvements through correctness checks, reliable timing and independent 
 | Work | Infra Target | Role |
 | --- | --- | --- |
 | [MetaKernelBench](catalog.en.md#metakernelbench) | Kernel Optimization | Evaluation / Analysis |
+| [KernelBench-M](catalog.en.md#kernelbench-m) | Kernel Optimization | Evaluation / Analysis |
 | [OpenRSI Index · Infra Tasks](catalog.en.md#openrsi-index-infra) | Kernel Optimization | Evaluation / Analysis |
+| [Atrex-Bench · AKA](catalog.en.md#atrex-aka) | Kernel Optimization | Evaluation / Analysis |
 | [AgentKernelArena](catalog.en.md#agentkernelarena) | Kernel Optimization (also: Inference Systems) | Evaluation / Analysis |
+| [CUDAnalyst](catalog.en.md#cudanalyst) | Kernel Optimization | Evaluation / Analysis |
+| [KernelBenchX](catalog.en.md#kernelbenchx) | Kernel Optimization | Evaluation / Analysis |
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Optimization Method |
+| [SOL-ExecBench](catalog.en.md#sol-execbench) | Kernel Optimization | Evaluation / Analysis |
+| [Dr. Kernel](catalog.en.md#dr-kernel) | Kernel Optimization | Optimizer Training |
 | [FlashInfer-Bench](catalog.en.md#flashinfer-bench) | Kernel Optimization (also: Inference Systems) | Evaluation / Analysis |
+| [CudaForge](catalog.en.md#cudaforge) | Kernel Optimization | Optimization Method |
+| [robust-kbench · AI CUDA Engineer](catalog.en.md#ai-cuda-engineer) | Kernel Optimization | Evaluation / Analysis |
+| [KernelBench](catalog.en.md#kernelbench) | Kernel Optimization | Evaluation / Analysis |
+| [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Optimization Method |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platform |
 | [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
 | [RSIBench-Infra](catalog.en.md#rsibench-infra) | Inference Systems (also: Training Systems / Kernel Optimization) | Evaluation / Analysis |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Optimization Method |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Optimization Method |
+| [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platform |

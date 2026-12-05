@@ -34,8 +34,8 @@ MECHANISMS = {
 }
 MECHANISM_NOTES = {
     "memory": (
-        "从执行经验中更新后续优化使用的可复用知识、技能或检索策略。",
-        "Use execution experience to update reusable knowledge, skills or retrieval strategies for later optimization.",
+        "保留并检索执行经验、已验证实现或优化知识，指导后续决策。",
+        "Retain and retrieve execution experience, verified implementations or optimization knowledge to guide later decisions.",
     ),
     "search": (
         "依据实测结果选择和演化候选程序，保留实现谱系或搜索树。",
@@ -68,6 +68,7 @@ RSI_RELATIONS = {
     "optimizer-learning": ("优化器学习", "Optimizer Learning"),
     "process-evolution": ("改进流程演化", "Improvement-Process Evolution"),
     "compute-feedback": ("计算栈反哺", "Compute Feedback"),
+    "loop-component": ("关键环节", "Loop Component"),
     "platform": ("闭环支撑", "Loop Infrastructure"),
     "evaluation": ("闭环评测", "Loop Evaluation"),
 }
@@ -128,7 +129,7 @@ def require(condition, message):
 
 def read_catalog():
     catalog = json.loads(DATA.read_text(encoding="utf-8"))
-    require(isinstance(catalog, dict) and catalog.get("schema_version") == 6, "Expected schema_version=6")
+    require(isinstance(catalog, dict) and catalog.get("schema_version") == 7, "Expected schema_version=7")
     require(set(catalog) == {"schema_version", "repository_name", "title", "updated", "scope", "categories", "entries"}, "Unknown or missing catalog fields")
     require(catalog["repository_name"] == "awesome-infra-rsi", "Unexpected repository name")
     require(single(catalog["title"]) and bilingual(catalog["scope"]), "Missing title or bilingual scope")
@@ -327,6 +328,8 @@ def resource_entry(item, lang):
     tags = [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
     if item["role"] in {"optimizer-training", "platform"}:
         tags.append(f'`{wording(ROLES, item["role"], lang)}`')
+    elif item["rsi_relation"] == "loop-component":
+        tags.append(f'`{"关键环节" if lang == "zh" else "Component"}`')
     tag_text = " ".join(tags)
     punctuation = "" if title.endswith((".", "?", "!")) else "."
     return [

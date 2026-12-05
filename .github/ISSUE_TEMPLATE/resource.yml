@@ -34,8 +34,8 @@ body:
   - type: textarea
     id: mechanism
     attributes:
-      label: 自改进机制 / Improvement mechanism
-      description: 定位执行反馈、保留改动和后续启用。说明它如何影响后续改进决策或 AI 自身计算条件。平台与评测说明支撑或评价的完整闭环。RL、MCTS 或记忆标签不单独决定收录
+      label: 与 RSI for Infra 的联系 / Connection to RSI for Infra
+      description: 说明实际 Infra 对象及直接研究的改进环节，提供实现或实验证据。关键环节工作不必独立构成完整系统，不能仅以潜在用途说明相关性
     validations:
       required: true
   - type: dropdown
@@ -65,6 +65,7 @@ body:
         - 优化器学习 / Optimizer Learning
         - 改进流程演化 / Improvement-Process Evolution
         - 计算栈反哺 / Compute Feedback
+        - 关键环节 / Loop Component
         - 闭环支撑 / Loop Infrastructure
         - 闭环评测 / Loop Evaluation
     validations:
@@ -85,4 +86,4 @@ body:
     id: limits
     attributes:
       label: 适用边界 / Limitations
-      description: 区分任务收益、继承机制和改进能力的证据。注明固定组件、人工参与、复用范围与代码公开边界
+      description: 注明已验证的能力、固定组件、人工参与及代码公开范围，避免从局部加速推断完整 RSI 能力
