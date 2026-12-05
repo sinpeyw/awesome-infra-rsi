@@ -27,10 +27,15 @@ body:
     validations:
       required: true
   - type: textarea
+    id: affiliation_venue
+    attributes:
+      label: 单位与录用信息 / Institutions and venue
+      description: 最核心的 1–2 个单位简称，以及已确认录用的会议或期刊和年份。提供作者单位、正式出版或录用来源，Workshop 请明确标出
+  - type: textarea
     id: mechanism
     attributes:
       label: 自改进机制 / Improvement mechanism
-      description: 说明执行反馈、保留状态及后续使用方式。评测条目说明被研究或支撑的闭环
+      description: 说明优化器的经验、技能、提示词、工具或引导机制如何更新并复用。仅有固定 RL 训练、候选搜索或尝试记录不足以收录。评测条目说明直接评价的改进过程
     validations:
       required: true
   - type: dropdown

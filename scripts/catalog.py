@@ -22,7 +22,7 @@ TOKEN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 LANGS = {"zh", "en"}
 KINDS = {
     "paper": ("论文方法", "Paper-backed method"), "project": ("项目", "Project"),
-    "benchmark": ("评测与集成", "Benchmark / integration"), "study": ("分析研究", "Analysis"),
+    "benchmark": ("评测基准", "Benchmark"), "study": ("分析研究", "Analysis"),
 }
 MECHANISMS = {
     "memory": ("经验记忆", "Memory"),
@@ -50,8 +50,8 @@ MECHANISM_NOTES = {
         "Adapt prompts, tools, verification rules or agent coordination from feedback.",
     ),
     "parameter-learning": (
-        "用执行反馈训练负责生成或优化 Infra 的代理。",
-        "Train agents that generate or optimize infrastructure using execution feedback.",
+        "在经验库、课程或协作机制的共同演化中更新 Infra 优化代理的参数。",
+        "Update Infra optimizer parameters alongside evolving experience, curricula or coordination mechanisms.",
     ),
     "evaluation": (
         "通过正确性检查、可信计时和独立复验筛选改进。",
@@ -62,7 +62,6 @@ ROLES = {
     "method": ("优化方法", "Optimization Method"),
     "optimizer-training": ("优化代理训练", "Optimizer Training"),
     "evaluation": ("评测与分析", "Evaluation / Analysis"),
-    "related-method": ("通用机制参考", "General RSI Reference"),
 }
 REUSE = {
     "task": ("任务内", "Within task"),
@@ -83,11 +82,11 @@ CODE_STATUSES = {"public", "not-linked", "artifacts"}
 REQUIRED = {
     "id", "name", "title", "kind", "date", "category", "role", "hardware", "mechanisms",
     "reuse", "target", "state", "update", "finding", "limitation", "links", "sources",
-    "reviewed_on", "reproduced", "publication", "code_status",
+    "reviewed_on", "reproduced", "publication", "code_status", "institutions",
 }
 OPTIONAL = {
     "arxiv", "version", "authors", "aliases", "related", "date_kind", "date_note",
-    "project_evidence", "reproduction_report", "secondary_categories", "category_note", "summary",
+    "project_evidence", "reproduction_report", "secondary_categories", "category_note", "summary", "venue",
 }
 
 
@@ -121,7 +120,7 @@ def require(condition, message):
 
 def read_catalog():
     catalog = json.loads(DATA.read_text(encoding="utf-8"))
-    require(isinstance(catalog, dict) and catalog.get("schema_version") == 4, "Expected schema_version=4")
+    require(isinstance(catalog, dict) and catalog.get("schema_version") == 5, "Expected schema_version=5")
     require(set(catalog) == {"schema_version", "repository_name", "title", "updated", "scope", "categories", "entries"}, "Unknown or missing catalog fields")
     require(catalog["repository_name"] == "awesome-infra-rsi", "Unexpected repository name")
     require(single(catalog["title"]) and bilingual(catalog["scope"]), "Missing title or bilingual scope")
@@ -145,6 +144,8 @@ def read_catalog():
         ids.add(rid)
         for field in ("name", "title", "publication", "code_status"):
             require(single(item[field]), f"{rid}: missing {field}")
+        require(string_list(item["institutions"]) and len(item["institutions"]) <= 2,
+                f"{rid}: list one or two source-verified institutions or publishing teams")
         require(item["category"] in category_ids and item["kind"] in KINDS, f"{rid}: unknown category or kind")
         require(item["role"] in ROLES, f"{rid}: unknown resource role")
         if "secondary_categories" in item:
@@ -177,16 +178,22 @@ def read_catalog():
             require(isinstance(source, dict) and set(source) == {"url", "locator", "version"}, f"{rid}: invalid source fields")
             require(is_url(source["url"]) and single(source["locator"]) and single(source["version"]), f"{rid}: source requires URL, locator and version")
         require(len({s["url"] for s in sources}) == len(sources), f"{rid}: duplicate evidence source")
+        if "venue" in item:
+            venue = item["venue"]
+            require(isinstance(venue, dict) and set(venue) == {"name", "year", "url"}, f"{rid}: invalid venue fields")
+            require(single(venue["name"]) and type(venue["year"]) is int and 1900 <= venue["year"] <= checked.year + 1,
+                    f"{rid}: venue requires a short name and conference or publication year")
+            require(is_url(venue["url"]) and venue["url"] in {s["url"] for s in sources},
+                    f"{rid}: venue requires a located acceptance or publication source")
+            require(item["publication"] == f'{venue["name"]} {venue["year"]}', f"{rid}: publication and venue disagree")
+        elif item.get("arxiv"):
+            require(item["publication"] == "arXiv", f"{rid}: a named venue requires verified venue metadata")
         if item["kind"] in {"benchmark", "study"}:
             require(item["role"] == "evaluation" and item["mechanisms"] == ["evaluation"] and item["reuse"] == ["evaluation"], f"{rid}: evaluation and analysis need an evaluation role and labels")
         else:
             require(item["role"] != "evaluation" and set(item["mechanisms"]) - {"evaluation"} and "evaluation" not in item["reuse"], f"{rid}: method needs an improvement mechanism and reuse scope")
         if item["role"] == "optimizer-training":
             require("parameter-learning" in item["mechanisms"], f"{rid}: optimizer training needs parameter learning")
-        if item["role"] == "related-method":
-            require(item["kind"] == "paper" and "category_note" in item,
-                    f"{rid}: a general RSI reference needs paper metadata and a bilingual category note")
-            require(not item.get("secondary_categories"), f"{rid}: reference categories are navigation, not demonstrated Infra applications")
         if "arxiv" in item:
             aid = item["arxiv"]
             require(single(aid) and re.fullmatch(r"\d{4}\.\d{4,5}", aid) and aid not in papers, f"{rid}: invalid or duplicate arXiv ID")
@@ -263,8 +270,6 @@ def ordered(catalog, category=None):
 def category_names(catalog, item, lang):
     names = {c["id"]: c["title"][lang] for c in catalog["categories"]}
     primary = names[item["category"]]
-    if item["role"] == "related-method":
-        primary += "（机制参考）" if lang == "zh" else " (mechanism reference)"
     if item.get("secondary_categories"):
         secondary = " / ".join(names[key] for key in item["secondary_categories"])
         primary += ("（兼及：" if lang == "zh" else " (also: ") + secondary + ("）" if lang == "zh" else ")")
@@ -275,6 +280,25 @@ def updated_label(catalog, lang):
     return ("更新于 " if lang == "zh" else "Updated ") + catalog["updated"]
 
 
+def metadata_line(item, lang, detailed=False):
+    parts = [" / ".join(item["institutions"])]
+    if "venue" in item:
+        venue = item["venue"]
+        parts.append(f'[{venue["name"]} ’{venue["year"] % 100:02d}]({venue["url"]})')
+    elif item["kind"] == "project":
+        parts.append("项目" if lang == "zh" else "Project")
+    elif not item.get("arxiv"):
+        parts.append(wording(KINDS, item["kind"], lang))
+    elif not detailed:
+        parts.append(item["publication"])
+    if detailed and item.get("arxiv"):
+        parts.append("arXiv " + item["version"])
+    if item["date"]:
+        prefix = ("博客 " if lang == "zh" else "Blog ") if item.get("date_kind") == "blog" else ""
+        parts.append(prefix + item["date"])
+    return " · ".join(parts)
+
+
 def resource_entry(item, lang):
     detail = "docs/catalog.md" if lang == "zh" else "docs/catalog.en.md"
     title = item["title"]
@@ -282,18 +306,12 @@ def resource_entry(item, lang):
     short_name = item["name"].partition(" · ")[0]
     if short_name.casefold() not in title.casefold():
         title = short_name + " — " + title
-    if item["kind"] == "project":
-        publication = ("项目" if lang == "zh" else "Project")
-        if item["date"]:
-            date_label = ("博客 " if lang == "zh" else "Blog ") if item.get("date_kind") == "blog" else ""
-            publication += " · " + date_label + item["date"]
-    else:
-        publication = item["publication"] + " · " + item["date"]
+    publication = metadata_line(item, lang)
     links = [f'[[{wording(LINKS, key, lang)}]({item["links"][key]})]'
              for key in ("paper", "code", "blog", "docs", "project", "artifact") if key in item["links"]]
     links.append(f'[[{"详注" if lang == "zh" else "Notes"}]({detail}#{item["id"]})]')
     tags = [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
-    if item["role"] in {"optimizer-training", "related-method"}:
+    if item["role"] == "optimizer-training":
         tags.append(f'`{wording(ROLES, item["role"], lang)}`')
     tag_text = " ".join(tags)
     punctuation = "" if title.endswith((".", "?", "!")) else "."
@@ -352,6 +370,8 @@ def mechanism_index(catalog, lang):
         "# " + ("机制索引" if zh else "Mechanism Index"), "",
         "<!-- Generated by scripts/catalog.py from data/resources.json. -->", "",
         f'[{"首页" if zh else "Home"}]({home}) · [{"详录" if zh else "Catalog"}]({detail}) · [{"English" if zh else "中文"}]({other}) · [{"收录与分类" if zh else "Scope"}](../CONTRIBUTING.md#{"scope-zh" if zh else "scope"})', "",
+        ("标签描述机制，收录仍须满足直接关联 RSI 与 Infra 的[规则](../CONTRIBUTING.md#scope-zh)。" if zh else
+         "Mechanism labels describe how a work operates. Inclusion follows the [RSI and Infra scope](../CONTRIBUTING.md#scope)."), "",
         " · ".join(f'[{wording(MECHANISMS, key, lang)}](#{key})' for key in MECHANISMS), "",
     ]
     for mechanism in MECHANISMS:
@@ -397,21 +417,13 @@ def details(catalog, lang):
             refs = " · ".join(f'[{e["name"]}](#{e["id"]})' for e in related)
             lines += [("相关应用：" if zh else "Related applications: ") + refs, ""]
         for item in items:
-            version = f" · arXiv {item['version']}" if item.get("arxiv") else ""
-            if item["kind"] == "project":
-                publication = "项目" if zh else "Project"
-                if item["date"]:
-                    prefix = ("博客 " if zh else "Blog ") if item.get("date_kind") == "blog" else ""
-                    publication += " · " + prefix + item["date"]
-            else:
-                publication = (f'arXiv {item["version"]} · {item["date"]}' if item["publication"] == "arXiv" else
-                               f'{item["publication"]} · {item["date"]}{version}')
-                if item["kind"] == "study":
-                    publication += " · " + wording(KINDS, "study", lang)
+            publication = metadata_line(item, lang, detailed=True)
+            if item["kind"] == "study":
+                publication += " · " + wording(KINDS, "study", lang)
             tags = [labels(MECHANISMS, item["mechanisms"], lang)]
             if item["role"] != "evaluation":
                 tags.append(labels(REUSE, item["reuse"], lang))
-            if item["role"] in {"optimizer-training", "related-method"}:
+            if item["role"] == "optimizer-training":
                 tags.append(wording(ROLES, item["role"], lang))
             lines += [
                 f'<a id="{item["id"]}"></a>', "", f'### {item["name"]}', "",
@@ -425,8 +437,6 @@ def details(catalog, lang):
                 ("限制" if zh else "Limitations", item["limitation"][lang]),
                 ("平台" if zh else "Platforms", ", ".join(item["hardware"])),
             ]
-            if item["role"] == "related-method":
-                fields.insert(0, ("分类说明" if zh else "Category note", item["category_note"][lang]))
             lines += [f"- **{key}**: {value}" for key, value in fields]
             if item.get("aliases"):
                 lines.append(f'- **{"别名" if zh else "Aliases"}**: {", ".join(item["aliases"])}')
@@ -457,8 +467,8 @@ def bibliography(catalog):
     for item in sorted((e for e in catalog["entries"] if e.get("arxiv")), key=lambda e: e["id"]):
         authors = ["{" + a + "}" if a.endswith(" Team") else a for a in item["authors"]]
         note = f"arXiv {item['version']}"
-        if item["publication"] != "arXiv":
-            note += "; " + item["publication"]
+        if "venue" in item:
+            note += " · " + item["venue"]["name"] + " " + str(item["venue"]["year"])
         fields = {
             "title": "{" + bib_escape(item["title"]) + "}",
             "author": bib_escape(" and ".join(authors)),
