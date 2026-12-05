@@ -180,7 +180,7 @@ Huawei · arXiv v1 · 2026-10 · 经验记忆 / Harness 进化 · 跨运行
 
 **Evolving Agent Teams**
 
-UC Berkeley · **[NeurIPS ’26](https://neurips.cc/virtual/2026/poster/153181)** · arXiv v1 · 2026-10 · Harness 进化 / 经验记忆 · 跨会话
+UC Berkeley · [![NeurIPS ’26](../assets/venues/neurips-2026.svg)](https://neurips.cc/virtual/2026/poster/153181) · arXiv v1 · 2026-10 · Harness 进化 / 经验记忆 · 跨会话
 
 - **主要贡献**: 方法与系统
 - **对象**: 专家级 GPU 算子实现，团队与协调流程作为优化机制
@@ -502,7 +502,7 @@ TLAIC · 项目 · 2026-05 · 搜索进化 / Harness 进化 · 跨运行
 
 **HTAM: Hierarchical Transition-Attended Memory for Operator Optimization**
 
-ZGC Academy / CAS · **[EMNLP ’26](https://aclanthology.org/2026.emnlp-main.531/)** · arXiv v2 · 2026-05 · 经验记忆 · 任务内
+ZGC Academy / CAS · [![EMNLP ’26](../assets/venues/emnlp-2026.svg)](https://aclanthology.org/2026.emnlp-main.531/) · arXiv v2 · 2026-05 · 经验记忆 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: GPU 算子优化
@@ -571,7 +571,7 @@ BJTU / Tsinghua · arXiv v1 · 2026-05 · 经验记忆 / Harness 进化 · 任�
 
 **Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants**
 
-CausalFlow / HKUST · **[SOSP ’26](https://doi.org/10.1145/3830418.3843902)** · arXiv v2 · 2026-04 · 搜索进化 / Harness 进化 / 经验记忆 / 评测反馈 · 任务内
+CausalFlow / HKUST · [![SOSP ’26](../assets/venues/sosp-2026.svg)](https://doi.org/10.1145/3830418.3843902) · arXiv v2 · 2026-04 · 搜索进化 / Harness 进化 / 经验记忆 / 评测反馈 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: GEMM、FlashAttention 与 MoE 内核
@@ -618,7 +618,7 @@ RightNow AI · arXiv v1 · 2026-03 · 搜索进化 · 任务内
 
 **AVO: Agentic Variation Operators for Autonomous Evolutionary Search**
 
-NVIDIA · **[NeurIPS ’26](https://nips.cc/virtual/2026/poster/153311)** · arXiv v2 · 2026-03 · 搜索进化 · 任务内
+NVIDIA · [![NeurIPS ’26](../assets/venues/neurips-2026.svg)](https://nips.cc/virtual/2026/poster/153311) · arXiv v2 · 2026-03 · 搜索进化 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: 高性能 Attention 等算子
@@ -641,7 +641,7 @@ NVIDIA · **[NeurIPS ’26](https://nips.cc/virtual/2026/poster/153311)** · arX
 
 **Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis**
 
-SJTU · **[ICML ’26](https://proceedings.mlr.press/v306/zheng26h.html)** · arXiv v1 · 2026-03 · 经验记忆 · 跨任务 / 任务内
+SJTU · [![ICML ’26](../assets/venues/icml-2026.svg)](https://proceedings.mlr.press/v306/zheng26h.html) · arXiv v1 · 2026-03 · 经验记忆 · 跨任务 / 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: 以 Ascend C 为主的 NPU 算子合成
@@ -735,7 +735,7 @@ Beihang / Zhejiang Lab · arXiv v2 · 2026-03 · 经验记忆 · 任务内
 
 **KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**
 
-Intel · **[ICML ’26](https://proceedings.mlr.press/v306/wiedemann26a.html)** · arXiv v2 · 2026-03 · 搜索进化 / Harness 进化 · 任务内
+Intel · [![ICML ’26](../assets/venues/icml-2026.svg)](https://proceedings.mlr.press/v306/wiedemann26a.html) · arXiv v2 · 2026-03 · 搜索进化 / Harness 进化 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: 以 Intel SYCL 为重点的硬件感知算子优化
@@ -852,7 +852,7 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-02 · 经验记忆 · 跨任务 / 跨�
 
 **KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators at Meta**
 
-Meta · **[ISCA ’26](https://ieeexplore.ieee.org/abstract/document/11617429)** · arXiv v4 · 2025-12 · 经验记忆 / 搜索进化 · 任务内 / 跨会话
+Meta · [![ISCA ’26](../assets/venues/isca-2026.svg)](https://ieeexplore.ieee.org/abstract/document/11617429) · arXiv v4 · 2025-12 · 经验记忆 / 搜索进化 · 任务内 / 跨会话
 
 - **主要贡献**: 方法与系统
 - **对象**: 推荐模型的训练与推理算子
@@ -876,7 +876,7 @@ Meta · **[ISCA ’26](https://ieeexplore.ieee.org/abstract/document/11617429)**
 
 **AccelOpt: A Self-Improving LLM Agentic System for AI Accelerator Kernel Optimization**
 
-Stanford / AWS · **[MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html)** · arXiv v2 · 2025-11 · 经验记忆 · 跨任务
+Stanford / AWS · [![MLSys ’26](../assets/venues/mlsys-2026.svg)](https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html) · arXiv v2 · 2025-11 · 经验记忆 · 跨任务
 
 - **主要贡献**: 方法与系统
 - **对象**: AI 加速器算子
@@ -946,7 +946,7 @@ CityU · arXiv v1 · 2025-10 · 搜索进化 · 任务内
 
 **STARK: Strategic Team of Agents for Refining Kernels**
 
-Meta / Duke · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html)** · arXiv v1 · 2025-10 · 经验记忆 / 搜索进化 · 任务内
+Meta / Duke · [![ICLR ’26](../assets/venues/iclr-2026.svg)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html) · arXiv v1 · 2025-10 · 经验记忆 / 搜索进化 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: KernelBench CUDA 内核
@@ -992,7 +992,7 @@ CityU · arXiv v1 · 2025-09 · 搜索进化 · 任务内
 
 **CUDA-L1: Improving CUDA Optimization via Contrastive Reinforcement Learning**
 
-Ornith · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bbbef466ab1b2cfa100e41413b3a8-Abstract-Conference.html)** · arXiv v13 · 2025-07 · 经验记忆 / 参数学习 · 任务内 / 跨任务 / 跨硬件
+Ornith · [![ICLR ’26](../assets/venues/iclr-2026.svg)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bbbef466ab1b2cfa100e41413b3a8-Abstract-Conference.html) · arXiv v13 · 2025-07 · 经验记忆 / 参数学习 · 任务内 / 跨任务 / 跨硬件
 
 - **主要贡献**: 方法与系统
 - **对象**: CUDA 优化模型与用于后续比较的高性能代码样例
@@ -1016,7 +1016,7 @@ Ornith · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash
 
 **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**
 
-UC Berkeley / Stanford · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html)** · arXiv v2 · 2025-07 · Harness 进化 · 任务内
+UC Berkeley / Stanford · [![ICLR ’26](../assets/venues/iclr-2026.svg)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html) · arXiv v2 · 2025-07 · Harness 进化 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: AMD NPU 与 NVIDIA CUDA 算子生成及性能优化
@@ -1042,7 +1042,7 @@ UC Berkeley / Stanford · **[ICLR ’26](https://proceedings.iclr.cc/paper_files
 
 **Kevin: Multi-Turn RL for Generating CUDA Kernels**
 
-Stanford / Cognition · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86ba836d4c5dd859d795a172911745e2-Abstract-Conference.html)** · arXiv v1 · 2025-07 · 参数学习 / 搜索进化 · 任务内 / 跨任务
+Stanford / Cognition · [![ICLR ’26](../assets/venues/iclr-2026.svg)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86ba836d4c5dd859d795a172911745e2-Abstract-Conference.html) · arXiv v1 · 2025-07 · 参数学习 / 搜索进化 · 任务内 / 跨任务
 
 - **主要贡献**: 方法与系统
 - **对象**: 能依据执行反馈继续改进 CUDA 内核的生成模型
@@ -1113,7 +1113,7 @@ OpenEvolve · 项目 · 博客 2025-06 · 搜索进化 · 任务内
 
 **Adaptive Self-improvement LLM Agentic System for ML Library Development**
 
-Stanford · **[ICML ’25](https://proceedings.mlr.press/v267/zhang25at.html)** · arXiv v2 · 2025-02 · 经验记忆 · 跨任务
+Stanford · [![ICML ’25](../assets/venues/icml-2025.svg)](https://proceedings.mlr.press/v267/zhang25at.html) · arXiv v2 · 2025-02 · 经验记忆 · 跨任务
 
 - **主要贡献**: 方法与系统
 - **对象**: 架构专用机器学习算子库
@@ -1187,7 +1187,7 @@ NVIDIA / CMU · arXiv v1 · 2026-08 · 搜索进化 / Harness 进化 · 跨任�
 
 **REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**
 
-UCSD · **[NeurIPS ’25](https://nips.cc/virtual/2025/poster/120162)** · arXiv v5 · 2025-06 · 搜索进化 · 任务内
+UCSD · [![NeurIPS ’25](../assets/venues/neurips-2025.svg)](https://nips.cc/virtual/2025/poster/120162) · arXiv v5 · 2025-06 · 搜索进化 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: TVM 张量程序的变换序列与调度
@@ -1315,7 +1315,7 @@ AMD · 项目 · 博客 2026-09 · 经验记忆 / 搜索进化 · 跨会话
 
 **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**
 
-Xidian / ZGC Academy · **[EMNLP ’26](https://aclanthology.org/2026.emnlp-main.859/)** · arXiv v1 · 2026-08 · 经验记忆 / 搜索进化 / 评测反馈 · 任务内
+Xidian / ZGC Academy · [![EMNLP ’26](../assets/venues/emnlp-2026.svg)](https://aclanthology.org/2026.emnlp-main.859/) · arXiv v1 · 2026-08 · 经验记忆 / 搜索进化 / 评测反馈 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: 真实语言模型推理脚本的模块与端到端时延
@@ -1682,7 +1682,7 @@ Alibaba · arXiv v1 · 2026-07 · 评测反馈
 
 **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**
 
-AMD · **[NeurIPS ’26](https://neurips.cc/virtual/2026/poster/139376)** · arXiv v1 · 2026-05 · 评测反馈
+AMD · [![NeurIPS ’26](../assets/venues/neurips-2026.svg)](https://neurips.cc/virtual/2026/poster/139376) · arXiv v1 · 2026-05 · 评测反馈
 
 - **主要贡献**: 评测与分析
 - **对象**: 完整内核代理流程的性能与未见输入泛化
@@ -1708,7 +1708,7 @@ AMD · **[NeurIPS ’26](https://neurips.cc/virtual/2026/poster/139376)** · arX
 
 **Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**
 
-Tsinghua · **[ICML ’26](https://proceedings.mlr.press/v306/chong26b.html)** · arXiv v1 · 2026-05 · 评测反馈
+Tsinghua · [![ICML ’26](../assets/venues/icml-2026.svg)](https://proceedings.mlr.press/v306/chong26b.html) · arXiv v1 · 2026-05 · 评测反馈
 
 - **主要贡献**: 评测与分析
 - **对象**: 算子优化代理从工具反馈到执行计划的决策
@@ -1731,7 +1731,7 @@ Tsinghua · **[ICML ’26](https://proceedings.mlr.press/v306/chong26b.html)** �
 
 **InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents**
 
-ELLIS Tübingen / MPI-IS · **[ICML AIWILD Workshop ’26](https://jeybird248.github.io/)** · arXiv v1 · 2026-05 · 评测反馈
+ELLIS Tübingen / MPI-IS · [![ICML AIWILD Workshop ’26](../assets/venues/icml-aiwild-workshop-2026.svg)](https://jeybird248.github.io/) · arXiv v1 · 2026-05 · 评测反馈
 
 - **主要贡献**: 评测与分析
 - **对象**: 可运行的 LLM 推理服务
@@ -1779,7 +1779,7 @@ Tsinghua · arXiv v2 · 2026-05 · 评测反馈
 
 **SOL-ExecBench: Speed-of-Light Benchmarking for Real-World GPU Kernels Against Hardware Limits**
 
-NVIDIA · **[NeurIPS ’26](https://nips.cc/virtual/2026/poster/139395)** · arXiv v1 · 2026-03 · 评测反馈
+NVIDIA · [![NeurIPS ’26](../assets/venues/neurips-2026.svg)](https://nips.cc/virtual/2026/poster/139395) · arXiv v1 · 2026-03 · 评测反馈
 
 - **主要贡献**: 评测与分析
 - **对象**: 真实 AI 工作负载内核距离硬件效率上界的差距
@@ -1803,7 +1803,7 @@ NVIDIA · **[NeurIPS ’26](https://nips.cc/virtual/2026/poster/139395)** · arX
 
 **FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems**
 
-UW / CMU · **[MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html)** · arXiv v1 · 2026-01 · 评测反馈
+UW / CMU · [![MLSys ’26](../assets/venues/mlsys-2026.svg)](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html) · arXiv v1 · 2026-01 · 评测反馈
 
 - **主要贡献**: 评测与分析
 - **对象**: 真实 Serving 轨迹上的算子与引擎集成
@@ -1847,7 +1847,7 @@ Sakana AI · arXiv v1 · 2025-09 · 评测反馈
 
 **KernelBench: Can LLMs Write Efficient GPU Kernels?**
 
-Stanford · **[ICML ’25](https://proceedings.mlr.press/v267/ouyang25a.html)** · arXiv v1 · 2025-02 · 评测反馈
+Stanford · [![ICML ’25](../assets/venues/icml-2025.svg)](https://proceedings.mlr.press/v267/ouyang25a.html) · arXiv v1 · 2025-02 · 评测反馈
 
 - **主要贡献**: 评测与分析
 - **对象**: LLM 生成内核的正确性与相对参考实现的速度

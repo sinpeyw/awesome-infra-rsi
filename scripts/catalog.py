@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 import difflib
 import json
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -271,12 +272,29 @@ def updated_label(catalog, lang):
     return ("更新于 " if lang == "zh" else "Updated ") + catalog["updated"]
 
 
+def venue_badge(venue):
+    label = f'{venue["name"]} ’{venue["year"] % 100:02d}'
+    slug = re.sub(r"[^a-z0-9]+", "-", venue["name"].lower()).strip("-")
+    path = Path("assets") / "venues" / f'{slug}-{venue["year"]}.svg'
+    text_width = round(len(label) * 6.6)
+    width = text_width + 12
+    text = escape(label)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" viewBox="0 0 {width} 20" role="img" aria-label="{text}">'
+        f'<rect width="{width}" height="20" fill="#0969da"/>'
+        f'<text x="{width / 2:g}" y="14" text-anchor="middle" textLength="{text_width}" lengthAdjust="spacingAndGlyphs" '
+        f'font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" font-weight="700" fill="#fff">{text}</text></svg>\n'
+    )
+    return path, label, svg
+
+
 def metadata_line(item, lang, detailed=False):
     parts = [" / ".join(item["institutions"])]
     if "venue" in item:
         venue = item["venue"]
-        label = f'{venue["name"]} ’{venue["year"] % 100:02d}'
-        parts.append(f'**[{label}]({venue["url"]})**')
+        path, label, _ = venue_badge(venue)
+        image = ("../" if detailed else "") + path.as_posix()
+        parts.append(f'[![{label}]({image})]({venue["url"]})')
     elif not item.get("arxiv"):
         parts.append("项目" if lang == "zh" else "Project")
     elif not detailed:
@@ -490,6 +508,10 @@ def outputs(catalog):
         result[ROOT / "docs" / ("catalog.md" if lang == "zh" else "catalog.en.md")] = details(catalog, lang)
         result[ROOT / "docs" / ("mechanisms.md" if lang == "zh" else "mechanisms.en.md")] = mechanism_index(catalog, lang)
     result[ROOT / "references.bib"] = bibliography(catalog)
+    for item in catalog["entries"]:
+        if "venue" in item:
+            path, _, svg = venue_badge(item["venue"])
+            result[ROOT / path] = svg
     return result
 
 
