@@ -294,9 +294,10 @@ def metadata_line(item, lang, detailed=False):
         venue = item["venue"]
         path, label, _ = venue_badge(venue)
         image = ("../" if detailed else "") + path.as_posix()
+        # HTML "middle" centers on the baseline. "absmiddle" uses CSS middle.
         parts.append(
             f'<a href="{escape(venue["url"])}">'
-            f'<img src="{escape(image)}" alt="{escape(label)}" height="20" align="middle"></a>'
+            f'<img src="{escape(image)}" alt="{escape(label)}" height="20" align="absmiddle"></a>'
         )
     elif not item.get("arxiv"):
         parts.append("项目" if lang == "zh" else "Project")
