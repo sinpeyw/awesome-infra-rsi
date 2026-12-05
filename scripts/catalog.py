@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import sys
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -275,7 +275,11 @@ def metadata_line(item, lang, detailed=False):
     parts = [" / ".join(item["institutions"])]
     if "venue" in item:
         venue = item["venue"]
-        parts.append(f'[{venue["name"]} ’{venue["year"] % 100:02d}]({venue["url"]})')
+        label = f'{venue["name"]} ’{venue["year"] % 100:02d}'
+        color = "6b7280" if "workshop" in venue["name"].casefold() else "0969da"
+        badge_text = quote(label.replace("_", "__").replace("-", "--"), safe="")
+        badge = f"https://img.shields.io/badge/{badge_text}-{color}?style=flat-square"
+        parts.append(f'[![{label}]({badge})]({venue["url"]})')
     elif not item.get("arxiv"):
         parts.append("项目" if lang == "zh" else "Project")
     elif not detailed:
