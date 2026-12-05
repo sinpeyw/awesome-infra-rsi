@@ -60,7 +60,7 @@ Edit [data/resources.json](data/resources.json), using an existing entry as a te
 | `sources` | Primary URLs with specific section locators and reviewed versions |
 | Paper metadata | Exact title, authors, first-submission month, arXiv ID and reviewed version. Pin `links.paper` to that version |
 | `institutions` | One or two core affiliations in common short form, verified from the author block or an official author record. For projects, use the verified publishing team |
-| `venue` | Optional `{name, year, url}` for confirmed acceptance or publication, rendered as a colored `ICML ’26` badge linking to the official source. Identify workshops explicitly and locate confirmation in `sources`. Review status does not qualify |
+| `venue` | Optional `{name, year, url}` for confirmed acceptance or publication, rendered as a bold `ICML ’26` link to the official source. Identify workshops explicitly and locate confirmation in `sources`. Review status does not qualify |
 | `project_evidence` | Public code, a technical article or report, and verifiable use or release evidence |
 | `code_status` | `public`, `not-linked` or `artifacts`. Note partial releases and missing agent implementations in `limitation` |
 | Dates | `date_kind` identifies paper, blog or release dates. Use `date: null` when unconfirmed and explain exceptions in `date_note` |
@@ -116,7 +116,7 @@ RL、MCTS、固定基座模型、人工审核和负面结果都不单独决定�
 
 机制沿用已有标签。优化代理训练使用 **参数学习** 标签，局部工作在机制和证据中说明其具体作用。
 
-每条列最核心的 1–2 个单位简称，项目使用经核实的发布团队名称。会议或期刊仅标注已确认录用或发表的结果，以 `ICML ’26` 等彩色徽章链接到官方来源。Workshop 明确标出，投稿或在审状态不作为录用标注。
+每条列最核心的 1–2 个单位简称，项目使用经核实的发布团队名称。会议或期刊仅标注已确认录用或发表的结果，以加粗的 `ICML ’26` 等文字链接到官方来源。Workshop 明确标出，投稿或在审状态不作为录用标注。
 
 [机制定义](docs/mechanisms.md) · [数据字段](#metadata) · [生成与校验](#build-and-check)
 

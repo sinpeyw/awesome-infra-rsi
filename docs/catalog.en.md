@@ -180,7 +180,7 @@ Huawei · arXiv v1 · 2026-10 · Memory / Harness Evolution · Across runs
 
 **Evolving Agent Teams**
 
-UC Berkeley · [![NeurIPS ’26](https://img.shields.io/badge/NeurIPS%20%E2%80%9926-0969da?style=flat-square)](https://neurips.cc/virtual/2026/poster/153181) · arXiv v1 · 2026-10 · Harness Evolution / Memory · Across sessions
+UC Berkeley · **[NeurIPS ’26](https://neurips.cc/virtual/2026/poster/153181)** · arXiv v1 · 2026-10 · Harness Evolution / Memory · Across sessions
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Expert-level GPU kernel implementations, with teams and coordination as the optimization mechanism
@@ -502,7 +502,7 @@ TLAIC · Project · 2026-05 · Search & Evolution / Harness Evolution · Across 
 
 **HTAM: Hierarchical Transition-Attended Memory for Operator Optimization**
 
-ZGC Academy / CAS · [![EMNLP ’26](https://img.shields.io/badge/EMNLP%20%E2%80%9926-0969da?style=flat-square)](https://aclanthology.org/2026.emnlp-main.531/) · arXiv v2 · 2026-05 · Memory · Within task
+ZGC Academy / CAS · **[EMNLP ’26](https://aclanthology.org/2026.emnlp-main.531/)** · arXiv v2 · 2026-05 · Memory · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: GPU operator optimization
@@ -571,7 +571,7 @@ BJTU / Tsinghua · arXiv v1 · 2026-05 · Memory / Harness Evolution · Within t
 
 **Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants**
 
-CausalFlow / HKUST · [![SOSP ’26](https://img.shields.io/badge/SOSP%20%E2%80%9926-0969da?style=flat-square)](https://doi.org/10.1145/3830418.3843902) · arXiv v2 · 2026-04 · Search & Evolution / Harness Evolution / Memory / Evaluation Feedback · Within task
+CausalFlow / HKUST · **[SOSP ’26](https://doi.org/10.1145/3830418.3843902)** · arXiv v2 · 2026-04 · Search & Evolution / Harness Evolution / Memory / Evaluation Feedback · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: GEMM, FlashAttention and MoE kernels
@@ -618,7 +618,7 @@ RightNow AI · arXiv v1 · 2026-03 · Search & Evolution · Within task
 
 **AVO: Agentic Variation Operators for Autonomous Evolutionary Search**
 
-NVIDIA · [![NeurIPS ’26](https://img.shields.io/badge/NeurIPS%20%E2%80%9926-0969da?style=flat-square)](https://nips.cc/virtual/2026/poster/153311) · arXiv v2 · 2026-03 · Search & Evolution · Within task
+NVIDIA · **[NeurIPS ’26](https://nips.cc/virtual/2026/poster/153311)** · arXiv v2 · 2026-03 · Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: High-performance attention and related kernels
@@ -641,7 +641,7 @@ NVIDIA · [![NeurIPS ’26](https://img.shields.io/badge/NeurIPS%20%E2%80%9926-0
 
 **Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis**
 
-SJTU · [![ICML ’26](https://img.shields.io/badge/ICML%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.mlr.press/v306/zheng26h.html) · arXiv v1 · 2026-03 · Memory · Across tasks / Within task
+SJTU · **[ICML ’26](https://proceedings.mlr.press/v306/zheng26h.html)** · arXiv v1 · 2026-03 · Memory · Across tasks / Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: NPU kernel synthesis, primarily in Ascend C
@@ -735,7 +735,7 @@ Beihang / Zhejiang Lab · arXiv v2 · 2026-03 · Memory · Within task
 
 **KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**
 
-Intel · [![ICML ’26](https://img.shields.io/badge/ICML%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.mlr.press/v306/wiedemann26a.html) · arXiv v2 · 2026-03 · Search & Evolution / Harness Evolution · Within task
+Intel · **[ICML ’26](https://proceedings.mlr.press/v306/wiedemann26a.html)** · arXiv v2 · 2026-03 · Search & Evolution / Harness Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Hardware-aware kernel optimization with an Intel SYCL focus
@@ -852,7 +852,7 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-02 · Memory · Across tasks / Across h
 
 **KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators at Meta**
 
-Meta · [![ISCA ’26](https://img.shields.io/badge/ISCA%20%E2%80%9926-0969da?style=flat-square)](https://ieeexplore.ieee.org/abstract/document/11617429) · arXiv v4 · 2025-12 · Memory / Search & Evolution · Within task / Across sessions
+Meta · **[ISCA ’26](https://ieeexplore.ieee.org/abstract/document/11617429)** · arXiv v4 · 2025-12 · Memory / Search & Evolution · Within task / Across sessions
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Training and inference kernels for recommendation models
@@ -876,7 +876,7 @@ Meta · [![ISCA ’26](https://img.shields.io/badge/ISCA%20%E2%80%9926-0969da?st
 
 **AccelOpt: A Self-Improving LLM Agentic System for AI Accelerator Kernel Optimization**
 
-Stanford / AWS · [![MLSys ’26](https://img.shields.io/badge/MLSys%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html) · arXiv v2 · 2025-11 · Memory · Across tasks
+Stanford / AWS · **[MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html)** · arXiv v2 · 2025-11 · Memory · Across tasks
 
 - **Main Contribution**: Methods & Systems
 - **Target**: AI accelerator kernels
@@ -946,7 +946,7 @@ CityU · arXiv v1 · 2025-10 · Search & Evolution · Within task
 
 **STARK: Strategic Team of Agents for Refining Kernels**
 
-Meta / Duke · [![ICLR ’26](https://img.shields.io/badge/ICLR%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html) · arXiv v1 · 2025-10 · Memory / Search & Evolution · Within task
+Meta / Duke · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html)** · arXiv v1 · 2025-10 · Memory / Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: CUDA kernels on KernelBench
@@ -992,7 +992,7 @@ CityU · arXiv v1 · 2025-09 · Search & Evolution · Within task
 
 **CUDA-L1: Improving CUDA Optimization via Contrastive Reinforcement Learning**
 
-Ornith · [![ICLR ’26](https://img.shields.io/badge/ICLR%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bbbef466ab1b2cfa100e41413b3a8-Abstract-Conference.html) · arXiv v13 · 2025-07 · Memory / Parameter Learning · Within task / Across tasks / Across hardware
+Ornith · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bbbef466ab1b2cfa100e41413b3a8-Abstract-Conference.html)** · arXiv v13 · 2025-07 · Memory / Parameter Learning · Within task / Across tasks / Across hardware
 
 - **Main Contribution**: Methods & Systems
 - **Target**: A CUDA optimizer model and scored code exemplars used for subsequent comparisons
@@ -1016,7 +1016,7 @@ Ornith · [![ICLR ’26](https://img.shields.io/badge/ICLR%20%E2%80%9926-0969da?
 
 **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning**
 
-UC Berkeley / Stanford · [![ICLR ’26](https://img.shields.io/badge/ICLR%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html) · arXiv v2 · 2025-07 · Harness Evolution · Within task
+UC Berkeley / Stanford · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html)** · arXiv v2 · 2025-07 · Harness Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: AMD NPU and NVIDIA CUDA kernel generation and performance optimization
@@ -1042,7 +1042,7 @@ UC Berkeley / Stanford · [![ICLR ’26](https://img.shields.io/badge/ICLR%20%E2
 
 **Kevin: Multi-Turn RL for Generating CUDA Kernels**
 
-Stanford / Cognition · [![ICLR ’26](https://img.shields.io/badge/ICLR%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86ba836d4c5dd859d795a172911745e2-Abstract-Conference.html) · arXiv v1 · 2025-07 · Parameter Learning / Search & Evolution · Within task / Across tasks
+Stanford / Cognition · **[ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86ba836d4c5dd859d795a172911745e2-Abstract-Conference.html)** · arXiv v1 · 2025-07 · Parameter Learning / Search & Evolution · Within task / Across tasks
 
 - **Main Contribution**: Methods & Systems
 - **Target**: A model that refines CUDA kernels using execution feedback
@@ -1113,7 +1113,7 @@ OpenEvolve · Project · Blog 2025-06 · Search & Evolution · Within task
 
 **Adaptive Self-improvement LLM Agentic System for ML Library Development**
 
-Stanford · [![ICML ’25](https://img.shields.io/badge/ICML%20%E2%80%9925-0969da?style=flat-square)](https://proceedings.mlr.press/v267/zhang25at.html) · arXiv v2 · 2025-02 · Memory · Across tasks
+Stanford · **[ICML ’25](https://proceedings.mlr.press/v267/zhang25at.html)** · arXiv v2 · 2025-02 · Memory · Across tasks
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Architecture-specific ML libraries
@@ -1187,7 +1187,7 @@ NVIDIA / CMU · arXiv v1 · 2026-08 · Search & Evolution / Harness Evolution ·
 
 **REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**
 
-UCSD · [![NeurIPS ’25](https://img.shields.io/badge/NeurIPS%20%E2%80%9925-0969da?style=flat-square)](https://nips.cc/virtual/2025/poster/120162) · arXiv v5 · 2025-06 · Search & Evolution · Within task
+UCSD · **[NeurIPS ’25](https://nips.cc/virtual/2025/poster/120162)** · arXiv v5 · 2025-06 · Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Transformation sequences and schedules for TVM tensor programs
@@ -1315,7 +1315,7 @@ AMD · Project · Blog 2026-09 · Memory / Search & Evolution · Across sessions
 
 **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**
 
-Xidian / ZGC Academy · [![EMNLP ’26](https://img.shields.io/badge/EMNLP%20%E2%80%9926-0969da?style=flat-square)](https://aclanthology.org/2026.emnlp-main.859/) · arXiv v1 · 2026-08 · Memory / Search & Evolution / Evaluation Feedback · Within task
+Xidian / ZGC Academy · **[EMNLP ’26](https://aclanthology.org/2026.emnlp-main.859/)** · arXiv v1 · 2026-08 · Memory / Search & Evolution / Evaluation Feedback · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Modules and end-to-end latency of actual language-model inference scripts
@@ -1682,7 +1682,7 @@ Alibaba · arXiv v1 · 2026-07 · Evaluation Feedback
 
 **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**
 
-AMD · [![NeurIPS ’26](https://img.shields.io/badge/NeurIPS%20%E2%80%9926-0969da?style=flat-square)](https://neurips.cc/virtual/2026/poster/139376) · arXiv v1 · 2026-05 · Evaluation Feedback
+AMD · **[NeurIPS ’26](https://neurips.cc/virtual/2026/poster/139376)** · arXiv v1 · 2026-05 · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Performance and unseen-input generalization of complete kernel-agent workflows
@@ -1708,7 +1708,7 @@ AMD · [![NeurIPS ’26](https://img.shields.io/badge/NeurIPS%20%E2%80%9926-0969
 
 **Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**
 
-Tsinghua · [![ICML ’26](https://img.shields.io/badge/ICML%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.mlr.press/v306/chong26b.html) · arXiv v1 · 2026-05 · Evaluation Feedback
+Tsinghua · **[ICML ’26](https://proceedings.mlr.press/v306/chong26b.html)** · arXiv v1 · 2026-05 · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Tool-feedback-to-plan decisions in kernel-optimization agents
@@ -1731,7 +1731,7 @@ Tsinghua · [![ICML ’26](https://img.shields.io/badge/ICML%20%E2%80%9926-0969d
 
 **InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents**
 
-ELLIS Tübingen / MPI-IS · [![ICML AIWILD Workshop ’26](https://img.shields.io/badge/ICML%20AIWILD%20Workshop%20%E2%80%9926-6b7280?style=flat-square)](https://jeybird248.github.io/) · arXiv v1 · 2026-05 · Evaluation Feedback
+ELLIS Tübingen / MPI-IS · **[ICML AIWILD Workshop ’26](https://jeybird248.github.io/)** · arXiv v1 · 2026-05 · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: A deployable LLM inference server
@@ -1779,7 +1779,7 @@ Tsinghua · arXiv v2 · 2026-05 · Evaluation Feedback
 
 **SOL-ExecBench: Speed-of-Light Benchmarking for Real-World GPU Kernels Against Hardware Limits**
 
-NVIDIA · [![NeurIPS ’26](https://img.shields.io/badge/NeurIPS%20%E2%80%9926-0969da?style=flat-square)](https://nips.cc/virtual/2026/poster/139395) · arXiv v1 · 2026-03 · Evaluation Feedback
+NVIDIA · **[NeurIPS ’26](https://nips.cc/virtual/2026/poster/139395)** · arXiv v1 · 2026-03 · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: The gap between real AI workload kernels and hardware efficiency bounds
@@ -1803,7 +1803,7 @@ NVIDIA · [![NeurIPS ’26](https://img.shields.io/badge/NeurIPS%20%E2%80%9926-0
 
 **FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems**
 
-UW / CMU · [![MLSys ’26](https://img.shields.io/badge/MLSys%20%E2%80%9926-0969da?style=flat-square)](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html) · arXiv v1 · 2026-01 · Evaluation Feedback
+UW / CMU · **[MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html)** · arXiv v1 · 2026-01 · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Kernels and engine integration under real serving traces
@@ -1847,7 +1847,7 @@ Sakana AI · arXiv v1 · 2025-09 · Evaluation Feedback
 
 **KernelBench: Can LLMs Write Efficient GPU Kernels?**
 
-Stanford · [![ICML ’25](https://img.shields.io/badge/ICML%20%E2%80%9925-0969da?style=flat-square)](https://proceedings.mlr.press/v267/ouyang25a.html) · arXiv v1 · 2025-02 · Evaluation Feedback
+Stanford · **[ICML ’25](https://proceedings.mlr.press/v267/ouyang25a.html)** · arXiv v1 · 2025-02 · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Correctness and reference-relative speed of LLM-generated kernels

@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import sys
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -276,10 +276,7 @@ def metadata_line(item, lang, detailed=False):
     if "venue" in item:
         venue = item["venue"]
         label = f'{venue["name"]} ’{venue["year"] % 100:02d}'
-        color = "6b7280" if "workshop" in venue["name"].casefold() else "0969da"
-        badge_text = quote(label.replace("_", "__").replace("-", "--"), safe="")
-        badge = f"https://img.shields.io/badge/{badge_text}-{color}?style=flat-square"
-        parts.append(f'[![{label}]({badge})]({venue["url"]})')
+        parts.append(f'**[{label}]({venue["url"]})**')
     elif not item.get("arxiv"):
         parts.append("项目" if lang == "zh" else "Project")
     elif not detailed:
@@ -307,7 +304,7 @@ def resource_entry(item, lang):
     tag_text = " ".join(tags)
     punctuation = "" if title.endswith((".", "?", "!")) else "."
     return [
-        f'- **{title}**{punctuation} *{publication}*. ' + " ".join(links) + "<br>",
+        f'- **{title}**{punctuation} {publication}. ' + " ".join(links) + "<br>",
         f'  {tag_text} — {item.get("summary", item["update"])[lang]}', "",
     ]
 
