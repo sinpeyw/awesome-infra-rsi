@@ -22,7 +22,7 @@
   </a>
 </p>
 
-本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文与项目，覆盖内核优化、编译优化、推理系统、训练系统、资源调度及评测基准。关注执行反馈驱动的经验与技能积累、优化流程的自适应，以及优化器和引导机制或课程的共同演化。
+本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。关注经验驱动的优化器学习、改进流程演化、计算栈反哺，以及专用的闭环支撑系统。
 
 <!-- BEGIN UPDATED -->
 更新于 2026-12-05
@@ -94,7 +94,7 @@
   `参数学习` `经验记忆` `优化代理训练` — 联合训练共享骨干的技能选择、CUDA/Triton 生成和总结代理。成功轨迹只有在执行验证可重复提速后才转为可复用技能，使模型能力与动态优化技能库共同演进。
 
 - **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**. *TLAIC · 项目 · 2026-05*. [[代码](https://github.com/TongmingLAIC/AKO4X)] [[技术说明](https://tongminglaic.github.io/AKO/)] [[项目](https://github.com/TongmingLAIC/AKO4ALL)] [[详注](docs/catalog.md#ako4x)]<br>
-  `搜索进化` `Harness 进化` — 将单算子优化组织成多轮任务，继承已验收变体作为下一轮搜索起点。可选的 Harness 协同进化模式依据结果回顾，审阅并更新知识、模板与工具。
+  `搜索进化` `Harness 进化` `支撑平台` — 为持续的单内核优化提供隔离轮次，新子代理读取累积档案。可选的证据门控模式允许代理提出知识、模板与工具修订，经主控审核后在后续轮次启用。
 
 - **HTAM: Hierarchical Transition-Attended Memory for Operator Optimization**. *ZGC Academy / CAS · [EMNLP ’26](https://aclanthology.org/2026.emnlp-main.531/) · 2026-05*. [[论文](https://arxiv.org/abs/2605.29734v2)] [[详注](docs/catalog.md#htam)]<br>
   `经验记忆` — 用两层经验图连接全局优化方向、局部具体策略与算子状态转移。执行反馈更新图中的节点和边，结合当前状态与优化历史，从粗到细选择动作并指导 CUDA 代码改写。
@@ -118,7 +118,7 @@
   `搜索进化` `Harness 进化` — 用算子行为维度构建 MAP-Elites 档案，从搜索轨迹协同演化生成提示，并按输入与硬件调节模板参数。在 Intel SYCL 和 NVIDIA CUDA 上评价，结合多样性保留与参数调优维持探索。
 
 - **K-Search: LLM Kernel Generation via Co-Evolving Intrinsic World Model**. *UC Berkeley · arXiv · 2026-02*. [[论文](https://arxiv.org/abs/2602.19128v2)] [[代码](https://github.com/caoshiyi/K-Search)] [[详注](docs/catalog.md#k-search)]<br>
-  `模型引导` `搜索进化` — 将高层算法规划与局部内核改写结合，用执行反馈更新任务内搜索树、前沿行动及优先级。搜索保留非单调优化路径，以探索 GQA、MLA、MoE 等复杂算子的结构性改进。
+  `模型引导` `搜索进化` — 根据内核执行结果校准任务内的内在世界模型，修订后续规划使用的判断与前沿优先级。通过分离算法计划和局部实现，在复杂 GQA、MLA 与 MoE 内核上支持非单调的结构探索。
 
 - **KernelBlaster: Continual Cross-Task CUDA Optimization via Memory-Augmented In-Context Reinforcement Learning**. *NVIDIA / UC Berkeley · arXiv · 2026-02*. [[论文](https://arxiv.org/abs/2602.14293v1)] [[代码](https://github.com/NVlabs/KernelBlaster)] [[详注](docs/catalog.md#kernelblaster)]<br>
   `经验记忆` — 将 CUDA 性能状态、代码变换和实测结果积累到长期知识库，供后续任务检索。代理据此在上下文中调整优化策略，研究经验在不同算子与 GPU 代际之间的复用。
@@ -136,7 +136,7 @@
   `Harness 进化` — 利用编译与执行反馈反思、选择并组合高价值提示，更新内核生成代理的指令。论文的内核实验面向 AMD NPU 向量利用率与 NVIDIA CUDA 性能开展提示搜索。
 
 - **AlphaEvolve: A coding agent for scientific and algorithmic discovery**. *Google DeepMind · arXiv · 2025-06*. [[论文](https://arxiv.org/abs/2506.13131v1)] [[博客](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)] [[详注](docs/catalog.md#alphaevolve)]<br>
-  `搜索进化` — 从已评价程序库中选择父代，用执行结果引导后续变异与筛选。基础设施应用包括 Gemini GEMM 分块、编译后的 Attention 代码和 Borg 调度，并提供真实负载或生产部署结果。
+  `搜索进化` — 将程序进化搜索用于 Gemini 训练内核、注意力 IR 与 Borg 调度。论文报告训练内核改进进入代理底层模型的训练计算栈，提供了计算栈反哺的实际应用与部署证据。
 
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. *Stanford · [ICML ’25](https://proceedings.mlr.press/v267/zhang25at.html) · 2025-02*. [[论文](https://arxiv.org/abs/2502.02534v2)] [[代码](https://github.com/zhang677/PCL-lite)] [[博客](https://zhang677.github.io/blog_md/aspl.html)] [[详注](docs/catalog.md#aspl-agent)]<br>
   `经验记忆` — 面向架构专用机器学习算子库，用功能正确性筛选可复用实现，再去重、分层组织为示例。后续未解决或新增任务读取这些示例，逐轮积累成功经验。
@@ -155,13 +155,13 @@
 ## 推理系统
 
 - **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. *HKUST / Alibaba · arXiv · 2026-12*. [[论文](https://arxiv.org/abs/2612.05815v1)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
-  `搜索进化` `评测反馈` — 将可变服务逻辑与持久 GPU 状态分离，支持多 rank 事务更新和回退。候选经冷启动校验后晋级为后续优化基线，使引擎能够反复改进，并在更新时复用运行时状态。
+  `搜索进化` `评测反馈` `支撑平台` — 分离可变服务逻辑与持久 GPU 状态，支撑代理反复修改运行中的推理栈。事务式多 Rank 更新、回滚与冷启动复验降低迭代开销，已接受的引擎版本用于后续优化活动。
 
 - **ARSI: Infra Optimization**. *ARSI-LAB · 项目 · 2026-11*. [[代码](https://github.com/ARSI-LAB/ARSI)] [[技术说明](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[详注](docs/catalog.md#arsi-infra)]<br>
-  `经验记忆` `搜索进化` `Harness 进化` — 将 vLLM 参数搜索和 Triton-Ascend 算子改进接入同一实验流程。运行时事件更新版本化记忆，并修订提案代理的提示词与资源，使后续候选基于新的执行经验和指导继续优化。
+  `经验记忆` `搜索进化` `Harness 进化` `支撑平台` — 以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索与 Triton-Ascend 算子优化。运行证据可用于修订提案提示词与插件资源，由后续调用启用并复用。
 
 - **SEIS: Self-Evolving Inference Systems**. *UChicago · arXiv · 2026-10*. [[论文](https://arxiv.org/abs/2610.04646v1)] [[项目](https://github.com/nehzux/SEIS)] [[产物](https://github.com/smth-fun/self-evolving-inference-system)] [[详注](docs/catalog.md#seis)]<br>
-  `搜索进化` `经验记忆` — 将已验收的 mini-sglang 引擎代码、进度报告和评测结果传给后续会话，并在并行链间共享发现。通过继承式会话与独立尝试对照，检查整引擎改进及其数值和下游任务质量。
+  `搜索进化` `经验记忆` `支撑平台` — 为整推理引擎优化提供数值与下游质量验收。新会话继承已接受的 mini-sglang 代码、进展报告与评价，并通过继承式会话和独立尝试的比较，检验继续已有工作的价值。
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *AMD · 项目 · 博客 2026-09*. [[代码](https://github.com/AMD-AGI/Hyperloom)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[详注](docs/catalog.md#hyperloom)]<br>
   `经验记忆` `搜索进化` — 跨会话重放已验证的 AMD 推理服务配方，回写配置、补丁、测量和失败经验。通过端到端验收与不同运行条件下的复测检查配方效果，供后续会话继续优化。
@@ -176,10 +176,10 @@
   `经验记忆` `搜索进化` — 先剖析整模型服务并按端到端吞吐影响排序瓶颈，再调用内核优化。验收后的运行结果更新工作流记忆、洞察和经验卡片，供后续轮次与后续运行检索并继续改进。
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. *InferMatrixLab · 项目*. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md)] [[详注](docs/catalog.md#inferrsi)]<br>
-  `经验记忆` `搜索进化` — 在冻结的质量与性能协议下优化推理引擎和多模态执行路径，保留验收改动并将审阅过的发现写入知识库。用知识开关成对实验检查经验复用，在独立进程中终测候选。
+  `经验记忆` `搜索进化` `支撑平台` — 提供冻结质量与性能协议、知识审核晋级及全新进程复验的推理优化流程。代理在后续运行中复用已接受改动与带来源的经验，并通过知识库开启和关闭的配对流程研究其作用。
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. *PegaInfer · 项目*. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
-  `搜索进化` `Harness 进化` — 用 Manifest 控制模型执行与内核分派，跨服务优化轮次继承已验收改动，并依据测量修订优化简报和回归门槛。GB300 上的 Qwen3.8-27B 案例区分前向执行提速与服务尾延迟。
+  `搜索进化` `Harness 进化` `支撑平台` — 以可验证的 Manifest 暴露推理执行与内核分派，支撑多轮代理式服务优化。已接受实现和实测结果通过修订后的优化简报与回归门槛进入后续轮次，并分别评价前向执行与端到端服务。
 
 **相关应用：** [ModelBlaster](docs/catalog.md#modelblaster)
 
@@ -214,6 +214,9 @@
 
 - **OpenRSI Index: Infra Optimization Tasks**. *OpenRSI Foundation · 评测基准 · 2026-09*. [[代码](https://github.com/OpenRSI-Foundation/OpenRSI-Index)] [[技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md)] [[详注](docs/catalog.md#openrsi-index-infra)]<br>
   `评测反馈` — 提供 GEMM、融合交叉熵和稀疏 Prefill 的可执行内核优化任务。RSI-Harness 组织候选提交、独立裁判反馈与逐轮日志，在任务规定的正确性、负载和计时约束下评价代理的持续优化。
+
+- **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**. *AMD · [NeurIPS ’26](https://neurips.cc/virtual/2026/poster/139376) · 2026-05*. [[论文](https://arxiv.org/abs/2605.16819v1)] [[代码](https://github.com/AMD-AGI/AgentKernelArena)] [[详注](docs/catalog.md#agentkernelarena)]<br>
+  `评测反馈` — 在隔离工作区评价完整的工具交互式内核优化代理，允许编译、测试、剖析与连续改写。独立门控评分和未见输入配置检验优化结果能否在可见配置之外保持正确性与性能。
 
 - **InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents**. *ELLIS Tübingen / MPI-IS · [ICML AIWILD Workshop ’26](https://jeybird248.github.io/) · 2026-05*. [[论文](https://arxiv.org/abs/2607.20468v1)] [[代码](https://github.com/aisa-group/InferenceBench)] [[详注](docs/catalog.md#inferencebench)]<br>
   `评测反馈` — 给代理固定时间预算，优化可运行 LLM 服务的 Prefill、Decode 和并发等目标，并检查质量与完整性。以同预算简单搜索为对照，分析方案探索、部署及系统化测量的差异。

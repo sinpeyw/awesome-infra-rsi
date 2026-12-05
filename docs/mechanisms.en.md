@@ -12,7 +12,7 @@ Mechanism labels describe how a work operates. Inclusion follows the [RSI and In
 
 ## Memory
 
-Accumulate execution experience and update the skills and retrieval policies used in later optimization.
+Use execution experience to update reusable knowledge, skills or retrieval strategies for later optimization.
 
 | Work | Infra Target | Role |
 | --- | --- | --- |
@@ -40,13 +40,13 @@ Accumulate execution experience and update the skills and retrieval policies use
 | [KernelEvolve](catalog.en.md#kernelevolve) | Kernel Optimization | Optimization Method |
 | [AccelOpt](catalog.en.md#accelopt) | Kernel Optimization | Optimization Method |
 | [ASPL Agent (V1)](catalog.en.md#aspl-agent) | Kernel Optimization | Optimization Method |
-| [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Optimization Method |
-| [SEIS](catalog.en.md#seis) | Inference Systems | Optimization Method |
+| [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platform |
+| [SEIS](catalog.en.md#seis) | Inference Systems | Platform |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Optimization Method |
 | [Arbor](catalog.en.md#arbor) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [GEAK v4](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Optimization Method |
-| [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Optimization Method |
+| [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platform |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Optimization Method |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Optimization Method |
 
@@ -64,7 +64,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [Organon · Kernel scope](catalog.en.md#organon) | Kernel Optimization | Optimization Method |
 | [RNGD Kernel Loop](catalog.en.md#rngd-kernel-loop) | Kernel Optimization | Optimization Method |
 | [Dream-RSI · Kernel scope](catalog.en.md#dream-rsi) | Kernel Optimization | Optimization Method |
-| [AKO4X](catalog.en.md#ako4x) | Kernel Optimization | Optimization Method |
+| [AKO4X](catalog.en.md#ako4x) | Kernel Optimization | Platform |
 | [Kernel Foundry · Multi-expert](catalog.en.md#kernel-foundry-experts) | Kernel Optimization | Optimization Method |
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Optimization Method |
 | [KernelFoundry · ISL](catalog.en.md#kernelfoundry-isl) | Kernel Optimization | Optimization Method |
@@ -73,15 +73,15 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [EoK](catalog.en.md#eok) | Kernel Optimization | Optimization Method |
 | [AlphaEvolve · Infra](catalog.en.md#alphaevolve) | Kernel Optimization (also: Resource Scheduling) | Optimization Method |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Optimization Method |
-| [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Optimization Method |
-| [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Optimization Method |
-| [SEIS](catalog.en.md#seis) | Inference Systems | Optimization Method |
+| [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platform |
+| [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platform |
+| [SEIS](catalog.en.md#seis) | Inference Systems | Platform |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Optimization Method |
 | [Arbor](catalog.en.md#arbor) | Inference Systems (also: Kernel Optimization) | Optimization Method |
 | [GEAK v4](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Optimization Method |
-| [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Optimization Method |
-| [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Optimization Method |
+| [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platform |
+| [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platform |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Optimization Method |
 
 <a id="model-guidance"></a>
@@ -110,21 +110,21 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | [Organon · Kernel scope](catalog.en.md#organon) | Kernel Optimization | Optimization Method |
 | [Skill∞ · Kernel scope](catalog.en.md#skill-infinity) | Kernel Optimization | Optimization Method |
 | [Dream-RSI · Kernel scope](catalog.en.md#dream-rsi) | Kernel Optimization | Optimization Method |
-| [AKO4X](catalog.en.md#ako4x) | Kernel Optimization | Optimization Method |
+| [AKO4X](catalog.en.md#ako4x) | Kernel Optimization | Platform |
 | [SkillEvolver · Kernel scope](catalog.en.md#skillevolver) | Kernel Optimization | Optimization Method |
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Optimization Method |
 | [KernelFoundry · ISL](catalog.en.md#kernelfoundry-isl) | Kernel Optimization | Optimization Method |
 | [GEPA · Kernel scope](catalog.en.md#gepa-kernels) | Kernel Optimization | Optimization Method |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Optimization Method |
-| [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Optimization Method |
-| [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Optimization Method |
+| [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platform |
+| [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platform |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Optimization Method |
 
 <a id="parameter-learning"></a>
 
 ## Parameter Learning
 
-Update Infra optimizer parameters alongside evolving experience, curricula or coordination mechanisms.
+Use execution feedback to update the parameters of agents that generate or optimize infrastructure.
 
 | Work | Infra Target | Role |
 | --- | --- | --- |
@@ -141,9 +141,10 @@ Select improvements through correctness checks, reliable timing and independent 
 | --- | --- | --- |
 | [MetaKernelBench](catalog.en.md#metakernelbench) | Kernel Optimization | Evaluation / Analysis |
 | [OpenRSI Index · Infra Tasks](catalog.en.md#openrsi-index-infra) | Kernel Optimization | Evaluation / Analysis |
+| [AgentKernelArena](catalog.en.md#agentkernelarena) | Kernel Optimization (also: Inference Systems) | Evaluation / Analysis |
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Optimization Method |
 | [FlashInfer-Bench](catalog.en.md#flashinfer-bench) | Kernel Optimization (also: Inference Systems) | Evaluation / Analysis |
-| [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Optimization Method |
+| [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platform |
 | [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
 | [RSIBench-Infra](catalog.en.md#rsibench-infra) | Inference Systems (also: Training Systems / Kernel Optimization) | Evaluation / Analysis |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Optimization Method |

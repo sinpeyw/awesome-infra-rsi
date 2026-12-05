@@ -21,7 +21,7 @@ DATA = ROOT / "data" / "resources.json"
 TOKEN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 LANGS = {"zh", "en"}
 KINDS = {
-    "paper": ("论文方法", "Paper-backed method"), "project": ("项目", "Project"),
+    "paper": ("论文", "Paper"), "project": ("项目", "Project"),
     "benchmark": ("评测基准", "Benchmark"), "study": ("分析研究", "Analysis"),
 }
 MECHANISMS = {
@@ -34,8 +34,8 @@ MECHANISMS = {
 }
 MECHANISM_NOTES = {
     "memory": (
-        "积累执行经验，并更新后续优化使用的技能与检索策略。",
-        "Accumulate execution experience and update the skills and retrieval policies used in later optimization.",
+        "从执行经验中更新后续优化使用的可复用知识、技能或检索策略。",
+        "Use execution experience to update reusable knowledge, skills or retrieval strategies for later optimization.",
     ),
     "search": (
         "依据实测结果选择和演化候选程序，保留实现谱系或搜索树。",
@@ -50,8 +50,8 @@ MECHANISM_NOTES = {
         "Adapt prompts, tools, verification rules or agent coordination from feedback.",
     ),
     "parameter-learning": (
-        "在经验库、课程或协作机制的共同演化中更新 Infra 优化代理的参数。",
-        "Update Infra optimizer parameters alongside evolving experience, curricula or coordination mechanisms.",
+        "用执行反馈更新负责生成或优化 Infra 的代理参数。",
+        "Use execution feedback to update the parameters of agents that generate or optimize infrastructure.",
     ),
     "evaluation": (
         "通过正确性检查、可信计时和独立复验筛选改进。",
@@ -61,7 +61,15 @@ MECHANISM_NOTES = {
 ROLES = {
     "method": ("优化方法", "Optimization Method"),
     "optimizer-training": ("优化代理训练", "Optimizer Training"),
+    "platform": ("支撑平台", "Platform"),
     "evaluation": ("评测与分析", "Evaluation / Analysis"),
+}
+RSI_RELATIONS = {
+    "optimizer-learning": ("优化器学习", "Optimizer Learning"),
+    "process-evolution": ("改进流程演化", "Improvement-Process Evolution"),
+    "compute-feedback": ("计算栈反哺", "Compute Feedback"),
+    "platform": ("闭环支撑", "Loop Infrastructure"),
+    "evaluation": ("闭环评测", "Loop Evaluation"),
 }
 REUSE = {
     "task": ("任务内", "Within task"),
@@ -82,7 +90,7 @@ CODE_STATUSES = {"public", "not-linked", "artifacts"}
 REQUIRED = {
     "id", "name", "title", "kind", "date", "category", "role", "hardware", "mechanisms",
     "reuse", "target", "state", "update", "finding", "limitation", "links", "sources",
-    "reviewed_on", "reproduced", "publication", "code_status", "institutions",
+    "reviewed_on", "reproduced", "publication", "code_status", "institutions", "rsi_relation",
 }
 OPTIONAL = {
     "arxiv", "version", "authors", "aliases", "related", "date_kind", "date_note",
@@ -120,7 +128,7 @@ def require(condition, message):
 
 def read_catalog():
     catalog = json.loads(DATA.read_text(encoding="utf-8"))
-    require(isinstance(catalog, dict) and catalog.get("schema_version") == 5, "Expected schema_version=5")
+    require(isinstance(catalog, dict) and catalog.get("schema_version") == 6, "Expected schema_version=6")
     require(set(catalog) == {"schema_version", "repository_name", "title", "updated", "scope", "categories", "entries"}, "Unknown or missing catalog fields")
     require(catalog["repository_name"] == "awesome-infra-rsi", "Unexpected repository name")
     require(single(catalog["title"]) and bilingual(catalog["scope"]), "Missing title or bilingual scope")
@@ -148,6 +156,12 @@ def read_catalog():
                 f"{rid}: list one or two source-verified institutions or publishing teams")
         require(item["category"] in category_ids and item["kind"] in KINDS, f"{rid}: unknown category or kind")
         require(item["role"] in ROLES, f"{rid}: unknown resource role")
+        relation = item["rsi_relation"]
+        require(single(relation) and relation in RSI_RELATIONS, f"{rid}: unknown RSI relationship")
+        require((item["role"] == "platform") == (relation == "platform"), f"{rid}: platform role and relationship disagree")
+        require((item["role"] == "evaluation") == (relation == "evaluation"), f"{rid}: evaluation role and relationship disagree")
+        if relation == "compute-feedback":
+            require(item["role"] == "method" and "system-bootstrap" in item["reuse"], f"{rid}: compute feedback requires a documented AI-compute return path")
         if "secondary_categories" in item:
             secondary = item["secondary_categories"]
             require(string_list(secondary) and set(secondary) <= set(category_ids) - {item["category"]}, f"{rid}: invalid secondary categories")
@@ -311,7 +325,7 @@ def resource_entry(item, lang):
              for key in ("paper", "code", "blog", "docs", "project", "artifact") if key in item["links"]]
     links.append(f'[[{"详注" if lang == "zh" else "Notes"}]({detail}#{item["id"]})]')
     tags = [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
-    if item["role"] == "optimizer-training":
+    if item["role"] in {"optimizer-training", "platform"}:
         tags.append(f'`{wording(ROLES, item["role"], lang)}`')
     tag_text = " ".join(tags)
     punctuation = "" if title.endswith((".", "?", "!")) else "."
@@ -423,7 +437,7 @@ def details(catalog, lang):
             tags = [labels(MECHANISMS, item["mechanisms"], lang)]
             if item["role"] != "evaluation":
                 tags.append(labels(REUSE, item["reuse"], lang))
-            if item["role"] == "optimizer-training":
+            if item["role"] in {"optimizer-training", "platform"}:
                 tags.append(wording(ROLES, item["role"], lang))
             lines += [
                 f'<a id="{item["id"]}"></a>', "", f'### {item["name"]}', "",
@@ -431,12 +445,15 @@ def details(catalog, lang):
                 publication + " · " + " · ".join(tags), "",
             ]
             fields = [
+                ("RSI 关联" if zh else "RSI Relationship", wording(RSI_RELATIONS, item["rsi_relation"], lang)),
                 ("对象" if zh else "Target", item["target"][lang]),
                 ("机制" if zh else "Mechanism", item["update"][lang]),
                 ("证据" if zh else "Evidence", item["finding"][lang]),
                 ("限制" if zh else "Limitations", item["limitation"][lang]),
                 ("平台" if zh else "Platforms", ", ".join(item["hardware"])),
             ]
+            if item["role"] != "evaluation":
+                fields.insert(2, ("继承状态" if zh else "Inherited State", item["state"][lang]))
             lines += [f"- **{key}**: {value}" for key, value in fields]
             if item.get("aliases"):
                 lines.append(f'- **{"别名" if zh else "Aliases"}**: {", ".join(item["aliases"])}')

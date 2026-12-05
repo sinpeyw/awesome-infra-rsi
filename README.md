@@ -22,7 +22,7 @@
   </a>
 </p>
 
-A curated collection of papers and projects on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, resource scheduling, and benchmarks. It includes feedback-driven experience and skill accumulation, adaptation of optimization procedures, and co-evolution of optimizers with their guidance or curricula.
+A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It includes learning from optimization experience, evolving improvement procedures, and feeding infrastructure gains back into AI's compute stack, alongside dedicated loop infrastructure.
 
 <!-- BEGIN UPDATED -->
 Updated 2026-12-05
@@ -94,7 +94,7 @@ Updated 2026-12-05
   `Parameter Learning` `Memory` `Optimizer Training` — Jointly trains skill selection, CUDA/Triton generation and summarization agents sharing one backbone. Successful trajectories become reusable skills only after execution confirms repeatable speedups, coupling model improvement with a dynamically evolving optimization library.
 
 - **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**. *TLAIC · Project · 2026-05*. [[Code](https://github.com/TongmingLAIC/AKO4X)] [[Write-up](https://tongminglaic.github.io/AKO/)] [[Project](https://github.com/TongmingLAIC/AKO4ALL)] [[Notes](docs/catalog.en.md#ako4x)]<br>
-  `Search & Evolution` `Harness Evolution` — Runs multi-round single-kernel campaigns, inheriting accepted variants as later search starting points. An optional harness co-evolution mode reviews outcomes to update knowledge, templates and tools.
+  `Search & Evolution` `Harness Evolution` `Platform` — Provides isolated rounds for sustained single-kernel campaigns, passing an accumulated archive to fresh child agents. An optional, evidence-gated mode lets agents propose knowledge, template and tool revisions for master review before activation in later rounds.
 
 - **HTAM: Hierarchical Transition-Attended Memory for Operator Optimization**. *ZGC Academy / CAS · [EMNLP ’26](https://aclanthology.org/2026.emnlp-main.531/) · 2026-05*. [[Paper](https://arxiv.org/abs/2605.29734v2)] [[Notes](docs/catalog.en.md#htam)]<br>
   `Memory` — Uses a two-level experience graph to connect coarse optimization directions, detailed local strategies and transitions between kernel states. Execution feedback updates the graph, guiding coarse-to-fine action selection and concrete CUDA edits from the current optimization history.
@@ -118,7 +118,7 @@ Updated 2026-12-05
   `Search & Evolution` `Harness Evolution` — Combines MAP-Elites diversity search, prompt evolution from search trajectories and template-parameter tuning. Intel SYCL and NVIDIA CUDA experiments adapt candidates to inputs and hardware while preserving diverse implementations.
 
 - **K-Search: LLM Kernel Generation via Co-Evolving Intrinsic World Model**. *UC Berkeley · arXiv · 2026-02*. [[Paper](https://arxiv.org/abs/2602.19128v2)] [[Code](https://github.com/caoshiyi/K-Search)] [[Notes](docs/catalog.en.md#k-search)]<br>
-  `Model Guidance` `Search & Evolution` — Couples high-level algorithm planning with local kernel refinement, updating a task-local search tree and frontier priorities from execution feedback. Retaining non-monotonic paths supports structural exploration of complex GQA, MLA and MoE kernels.
+  `Model Guidance` `Search & Evolution` — Calibrates a task-local intrinsic world model from executed kernels, revising beliefs and frontier priorities used by subsequent planning. Separating algorithmic plans from local implementation supports non-monotonic exploration on complex GQA, MLA and MoE kernels.
 
 - **KernelBlaster: Continual Cross-Task CUDA Optimization via Memory-Augmented In-Context Reinforcement Learning**. *NVIDIA / UC Berkeley · arXiv · 2026-02*. [[Paper](https://arxiv.org/abs/2602.14293v1)] [[Code](https://github.com/NVlabs/KernelBlaster)] [[Notes](docs/catalog.en.md#kernelblaster)]<br>
   `Memory` — Accumulates CUDA performance states, code transformations and measured outcomes in a persistent knowledge base. Later tasks retrieve these records to update optimization strategies in context, enabling experience reuse across kernels and GPU generations.
@@ -136,7 +136,7 @@ Updated 2026-12-05
   `Harness Evolution` — Evolves kernel-generator prompts through reflection, selection and combination using compilation and execution feedback. Kernel experiments target AMD NPU vector utilization and NVIDIA CUDA performance.
 
 - **AlphaEvolve: A coding agent for scientific and algorithmic discovery**. *Google DeepMind · arXiv · 2025-06*. [[Paper](https://arxiv.org/abs/2506.13131v1)] [[Blog](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)] [[Notes](docs/catalog.en.md#alphaevolve)]<br>
-  `Search & Evolution` — Evolves a database of evaluated programs by selecting parents and feeding execution results into further mutations. Infrastructure applications include Gemini GEMM tiling, compiler-generated attention code and Borg scheduling, with real-workload and production-deployment results.
+  `Search & Evolution` — Applies evolutionary program search to Gemini training kernels, attention IR and Borg scheduling. The reported training integration links generated improvements back to the model underpinning the agent, providing a compute-feedback application with production evidence.
 
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. *Stanford · [ICML ’25](https://proceedings.mlr.press/v267/zhang25at.html) · 2025-02*. [[Paper](https://arxiv.org/abs/2502.02534v2)] [[Code](https://github.com/zhang677/PCL-lite)] [[Blog](https://zhang677.github.io/blog_md/aspl.html)] [[Notes](docs/catalog.en.md#aspl-agent)]<br>
   `Memory` — Builds architecture-specific ML operator libraries by selecting, deduplicating and stratifying verified implementations into demonstrations for unsolved or new tasks, using functional correctness to screen reusable experience.
@@ -155,13 +155,13 @@ Updated 2026-12-05
 ## Inference Systems
 
 - **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. *HKUST / Alibaba · arXiv · 2026-12*. [[Paper](https://arxiv.org/abs/2612.05815v1)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
-  `Search & Evolution` `Evaluation Feedback` — Separates mutable serving logic from persistent GPU state to support transactional multi-rank updates and rollback. Cold-start checks validate candidates, and accepted engine versions seed later optimization rounds without rebuilding all runtime state.
+  `Search & Evolution` `Evaluation Feedback` `Platform` — Supports repeated agent edits to live inference stacks by separating mutable serving logic from persistent GPU state. Transactional multi-rank updates, rollback and cold-start verification reduce iteration overhead, with accepted engine versions retained for subsequent optimization campaigns.
 
 - **ARSI: Infra Optimization**. *ARSI-LAB · Project · 2026-11*. [[Code](https://github.com/ARSI-LAB/ARSI)] [[Write-up](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[Notes](docs/catalog.en.md#arsi-infra)]<br>
-  `Memory` `Search & Evolution` `Harness Evolution` — Connects vLLM parameter search and Triton-Ascend operator refinement to a common experiment loop. Runtime events update versioned memory and revise proposer prompts and resources, so later candidates use newly consolidated execution experience and optimization guidance.
+  `Memory` `Search & Evolution` `Harness Evolution` `Platform` — Provides an experiment framework with versioned Memory and Reflection for vLLM setting search and Triton-Ascend operator refinement. Runtime evidence can revise proposer prompts and plugin resources, which later calls activate and reuse.
 
 - **SEIS: Self-Evolving Inference Systems**. *UChicago · arXiv · 2026-10*. [[Paper](https://arxiv.org/abs/2610.04646v1)] [[Project](https://github.com/nehzux/SEIS)] [[Artifacts](https://github.com/smth-fun/self-evolving-inference-system)] [[Notes](docs/catalog.en.md#seis)]<br>
-  `Search & Evolution` `Memory` — Carries accepted mini-sglang engine code, progress reports and evaluations into later sessions, with parallel chains sharing discoveries. Inherited-session experiments compare against independent attempts, enforcing numerical and downstream-quality checks on whole-engine improvements.
+  `Search & Evolution` `Memory` `Platform` — Provides whole-engine optimization campaigns with numerical and downstream-quality gates. Fresh sessions inherit accepted mini-sglang code, progress reports and evaluations, while inherited-session comparisons test the value of continuing prior work rather than starting independent attempts.
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. *AMD · Project · Blog 2026-09*. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
   `Memory` `Search & Evolution` — Replays validated AMD inference-serving recipes across sessions, writing back configurations, patches, measurements and failure experience. End-to-end checks retest recipes across operating points before reuse.
@@ -176,10 +176,10 @@ Updated 2026-12-05
   `Memory` `Search & Evolution` — Profiles whole-model serving to prioritize bottlenecks, then invokes kernel optimization according to their impact on end-to-end throughput. Accepted runs update workflow memory, insights and experience cards that guide later rounds and subsequent runs.
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. *InferMatrixLab · Project*. [[Code](https://github.com/InferMatrixLab/InferRSI)] [[Write-up](https://github.com/InferMatrixLab/infermatrix.github.io/blob/main/INFERRSI.md)] [[Notes](docs/catalog.en.md#inferrsi)]<br>
-  `Memory` `Search & Evolution` — Optimizes inference engines and multimodal execution paths under frozen quality and performance protocols. Accepted changes and reviewed knowledge-base findings guide later runs, with paired knowledge-on/off campaigns and fresh-process checks testing reuse and final candidate performance.
+  `Memory` `Search & Evolution` `Platform` — Provides inference-optimization campaigns with frozen quality and performance protocols, reviewed knowledge promotion and fresh-process retests. Agents can reuse accepted changes and source-linked findings in later runs, while paired knowledge-on/off workflows examine the contribution of the library.
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. *PegaInfer · Project*. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Notes](docs/catalog.en.md#kern)]<br>
-  `Search & Evolution` `Harness Evolution` — Uses a manifest to control model execution and kernel dispatch, carrying accepted changes across serving rounds. Measured outcomes revise optimization briefs and regression gates, with a GB300 Qwen3.8-27B case exposing differences between forward speed and serving tail latency.
+  `Search & Evolution` `Harness Evolution` `Platform` — Exposes inference execution and kernel dispatch through verifiable manifests, supporting repeated agent-driven serving optimization. Accepted implementations and measured outcomes carry into later rounds through revised optimization briefs and regression gates, with separate forward and end-to-end measurements.
 
 **Related applications:** [ModelBlaster](docs/catalog.en.md#modelblaster)
 
@@ -214,6 +214,9 @@ Updated 2026-12-05
 
 - **OpenRSI Index: Infra Optimization Tasks**. *OpenRSI Foundation · Benchmark · 2026-09*. [[Code](https://github.com/OpenRSI-Foundation/OpenRSI-Index)] [[Write-up](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md)] [[Notes](docs/catalog.en.md#openrsi-index-infra)]<br>
   `Evaluation Feedback` — Provides executable GEMM, fused cross-entropy and sparse-prefill tasks for agent-driven kernel optimization. RSI-Harness links candidate submissions, independent verifier feedback and round logs, enabling repeated optimization under task-specific correctness, workload and timing constraints.
+
+- **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**. *AMD · [NeurIPS ’26](https://neurips.cc/virtual/2026/poster/139376) · 2026-05*. [[Paper](https://arxiv.org/abs/2605.16819v1)] [[Code](https://github.com/AMD-AGI/AgentKernelArena)] [[Notes](docs/catalog.en.md#agentkernelarena)]<br>
+  `Evaluation Feedback` — Evaluates complete tool-using kernel-optimization agents in isolated workspaces, allowing compilation, testing, profiling and successive edits. Independent gated scoring and unseen input configurations assess whether campaign outputs remain correct and fast beyond the configurations available during optimization.
 
 - **InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents**. *ELLIS Tübingen / MPI-IS · [ICML AIWILD Workshop ’26](https://jeybird248.github.io/) · 2026-05*. [[Paper](https://arxiv.org/abs/2607.20468v1)] [[Code](https://github.com/aisa-group/InferenceBench)] [[Notes](docs/catalog.en.md#inferencebench)]<br>
   `Evaluation Feedback` — Gives agents fixed time budgets to optimize runnable LLM serving across prefill, decode and concurrency objectives. Quality and integrity checks accompany end-to-end evaluation, while equal-budget simple-search baselines expose differences in exploration, deployment and measurement.

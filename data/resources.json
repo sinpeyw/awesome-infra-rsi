@@ -1,11 +1,11 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
   "updated": "2026-12-05",
   "scope": {
-    "zh": "收录直接关联递归自改进、实际优化或评价 AI 计算基础设施的工作，覆盖内核、编译、推理、训练和资源调度等方向。",
-    "en": "Work on recursive self-improvement whose optimization or evaluation target is AI compute infrastructure, including kernels, compilers, inference and training systems, and resource scheduling."
+    "en": "Direct mechanisms, dedicated platforms and evaluations for feedback that carries verified Infra improvements into later optimization decisions or the AI's own compute stack.",
+    "zh": "收录将已验证的 Infra 改进反馈到后续优化决策或 AI 自身计算栈中的直接机制、专用平台与评测。"
   },
   "categories": [
     {
@@ -152,7 +152,8 @@
         "name": "ICML",
         "year": 2025,
         "url": "https://proceedings.mlr.press/v267/zhang25at.html"
-      }
+      },
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "accelopt",
@@ -244,7 +245,8 @@
         "name": "MLSys",
         "year": 2026,
         "url": "https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html"
-      }
+      },
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "kernelevolve",
@@ -367,7 +369,8 @@
         "name": "ISCA",
         "year": 2026,
         "url": "https://ieeexplore.ieee.org/abstract/document/11617429"
-      }
+      },
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "kernelblaster",
@@ -440,7 +443,8 @@
       "institutions": [
         "NVIDIA",
         "UC Berkeley"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "k-search",
@@ -509,12 +513,13 @@
         "Ion Stoica"
       ],
       "summary": {
-        "en": "Couples high-level algorithm planning with local kernel refinement, updating a task-local search tree and frontier priorities from execution feedback. Retaining non-monotonic paths supports structural exploration of complex GQA, MLA and MoE kernels.",
-        "zh": "将高层算法规划与局部内核改写结合，用执行反馈更新任务内搜索树、前沿行动及优先级。搜索保留非单调优化路径，以探索 GQA、MLA、MoE 等复杂算子的结构性改进。"
+        "en": "Calibrates a task-local intrinsic world model from executed kernels, revising beliefs and frontier priorities used by subsequent planning. Separating algorithmic plans from local implementation supports non-monotonic exploration on complex GQA, MLA and MoE kernels.",
+        "zh": "根据内核执行结果校准任务内的内在世界模型，修订后续规划使用的判断与前沿优先级。通过分离算法计划和局部实现，在复杂 GQA、MLA 与 MoE 内核上支持非单调的结构探索。"
       },
       "institutions": [
         "UC Berkeley"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "kernelagent",
@@ -593,7 +598,8 @@
       },
       "institutions": [
         "Meta"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "evokernel",
@@ -681,7 +687,8 @@
         "name": "ICML",
         "year": 2026,
         "url": "https://proceedings.mlr.press/v306/zheng26h.html"
-      }
+      },
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "kope",
@@ -757,7 +764,8 @@
       "institutions": [
         "CityU",
         "Huawei"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "forgekernel",
@@ -846,7 +854,8 @@
       "institutions": [
         "Tsinghua",
         "ModelBest"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "compoundingkernel",
@@ -925,7 +934,8 @@
       },
       "institutions": [
         "Amazon"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "seis",
@@ -934,7 +944,7 @@
       "kind": "paper",
       "date": "2026-10",
       "category": "inference",
-      "role": "method",
+      "role": "platform",
       "hardware": [
         "NVIDIA H100 (paper)",
         "NVIDIA RTX PRO 6000 (linked scaffold)"
@@ -1002,12 +1012,13 @@
         "Ce Zhang"
       ],
       "summary": {
-        "en": "Carries accepted mini-sglang engine code, progress reports and evaluations into later sessions, with parallel chains sharing discoveries. Inherited-session experiments compare against independent attempts, enforcing numerical and downstream-quality checks on whole-engine improvements.",
-        "zh": "将已验收的 mini-sglang 引擎代码、进度报告和评测结果传给后续会话，并在并行链间共享发现。通过继承式会话与独立尝试对照，检查整引擎改进及其数值和下游任务质量。"
+        "en": "Provides whole-engine optimization campaigns with numerical and downstream-quality gates. Fresh sessions inherit accepted mini-sglang code, progress reports and evaluations, while inherited-session comparisons test the value of continuing prior work rather than starting independent attempts.",
+        "zh": "为整推理引擎优化提供数值与下游质量验收。新会话继承已接受的 mini-sglang 代码、进展报告与评价，并通过继承式会话和独立尝试的比较，检验继续已有工作的价值。"
       },
       "institutions": [
         "UChicago"
-      ]
+      ],
+      "rsi_relation": "platform"
     },
     {
       "id": "arbor",
@@ -1090,7 +1101,8 @@
       },
       "institutions": [
         "AMD"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "hyperloom",
@@ -1176,7 +1188,8 @@
       },
       "institutions": [
         "AMD"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "geak",
@@ -1258,7 +1271,8 @@
       },
       "institutions": [
         "AMD"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "infrarsi",
@@ -1343,7 +1357,8 @@
       },
       "institutions": [
         "InfraRSI Team"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "alphaevolve",
@@ -1375,20 +1390,20 @@
         "en": "GEMM tiling heuristics, compiler-generated attention code and datacenter scheduling"
       },
       "state": {
-        "zh": "已评价程序库与被选作后续父代的基础设施实现",
-        "en": "Evaluated program archives and infrastructure implementations selected as later parents"
+        "en": "AI-generated kernel and compiler changes adopted for Gemini training, alongside evaluated program archives",
+        "zh": "已用于 Gemini 训练的 AI 生成内核与编译改动，以及已评测程序档案"
       },
       "update": {
-        "zh": "候选代码经自动评价进入程序库，再作为后续进化的父代。这里只收录论文中的基础设施应用。",
-        "en": "Evaluated programs enter a population and seed later evolution. This entry is limited to the paper's infrastructure applications."
+        "en": "Evolves candidate programs from measured feedback. Its Gemini training-kernel application returns generated improvements to the compute stack used to train the model underpinning the coding agent.",
+        "zh": "依据实测反馈演化候选程序。Gemini 训练内核案例将生成的改进用于训练编码代理底层模型的计算栈。"
       },
       "finding": {
         "zh": "§3.3 给出 Gemini 训练内核、推理 Attention 与 Borg 调度的实测或部署案例。",
         "en": "Section 3.3 reports measured or deployed applications in Gemini training kernels, inference attention and Borg scheduling."
       },
       "limitation": {
-        "zh": "仅收录 §3.3 的基础设施应用，官方实现入口未确认。",
-        "en": "Limited to the infrastructure applications in Section 3.3. An official implementation link is not confirmed."
+        "en": "Limited to the Infra applications in §3.3. Deployment and training efficiency do not isolate gains in the optimizer's own improving ability or establish repeated model–infrastructure feedback cycles. An official implementation is not confirmed.",
+        "zh": "限于 §3.3 的 Infra 应用。部署与训练效率结果未隔离验证优化器自身的改进能力，也未证明模型与基础设施经过多代反馈持续提升。官方实现未确认。"
       },
       "links": {
         "paper": "https://arxiv.org/abs/2506.13131v1",
@@ -1428,12 +1443,13 @@
         "Matej Balog"
       ],
       "summary": {
-        "en": "Evolves a database of evaluated programs by selecting parents and feeding execution results into further mutations. Infrastructure applications include Gemini GEMM tiling, compiler-generated attention code and Borg scheduling, with real-workload and production-deployment results.",
-        "zh": "从已评价程序库中选择父代，用执行结果引导后续变异与筛选。基础设施应用包括 Gemini GEMM 分块、编译后的 Attention 代码和 Borg 调度，并提供真实负载或生产部署结果。"
+        "en": "Applies evolutionary program search to Gemini training kernels, attention IR and Borg scheduling. The reported training integration links generated improvements back to the model underpinning the agent, providing a compute-feedback application with production evidence.",
+        "zh": "将程序进化搜索用于 Gemini 训练内核、注意力 IR 与 Borg 调度。论文报告训练内核改进进入代理底层模型的训练计算栈，提供了计算栈反哺的实际应用与部署证据。"
       },
       "institutions": [
         "Google DeepMind"
-      ]
+      ],
+      "rsi_relation": "compute-feedback"
     },
     {
       "id": "rsibench-infra",
@@ -1517,7 +1533,8 @@
       "institutions": [
         "ByteDance",
         "Tsinghua AIR"
-      ]
+      ],
+      "rsi_relation": "evaluation"
     },
     {
       "id": "inferencebench",
@@ -1600,7 +1617,8 @@
         "name": "ICML AIWILD Workshop",
         "year": 2026,
         "url": "https://jeybird248.github.io/"
-      }
+      },
+      "rsi_relation": "evaluation"
     },
     {
       "id": "flashinfer-bench",
@@ -1696,7 +1714,8 @@
         "name": "MLSys",
         "year": 2026,
         "url": "https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html"
-      }
+      },
+      "rsi_relation": "evaluation"
     },
     {
       "id": "sage",
@@ -1768,7 +1787,8 @@
       "institutions": [
         "Fudan",
         "Huawei"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "htam",
@@ -1851,7 +1871,8 @@
         "name": "EMNLP",
         "year": 2026,
         "url": "https://aclanthology.org/2026.emnlp-main.531/"
-      }
+      },
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "modelblaster",
@@ -1941,7 +1962,8 @@
       "institutions": [
         "NVIDIA",
         "UC Berkeley"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "rngd-kernel-loop",
@@ -2012,7 +2034,8 @@
       },
       "institutions": [
         "Fluidstack"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "davinci-kernel",
@@ -2095,7 +2118,8 @@
       "institutions": [
         "SII",
         "SJTU"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "kernelzero",
@@ -2178,7 +2202,8 @@
       "institutions": [
         "ICT CAS",
         "UCAS"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "evolving-agent-teams",
@@ -2264,7 +2289,8 @@
         "name": "NeurIPS",
         "year": 2026,
         "url": "https://neurips.cc/virtual/2026/poster/153181"
-      }
+      },
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "areal-rsi-kernels",
@@ -2349,7 +2375,8 @@
       "institutions": [
         "Ant Group",
         "ZJU"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "cannbot-cake",
@@ -2426,7 +2453,8 @@
       },
       "institutions": [
         "Huawei"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "ascendevolve",
@@ -2495,7 +2523,8 @@
       },
       "institutions": [
         "SLAI"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "kernel-foundry-experts",
@@ -2571,7 +2600,8 @@
       "institutions": [
         "CUHK",
         "Huawei"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "kernelfoundry-isl",
@@ -2662,7 +2692,8 @@
         "name": "ICML",
         "year": 2026,
         "url": "https://proceedings.mlr.press/v306/wiedemann26a.html"
-      }
+      },
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "eok",
@@ -2734,7 +2765,8 @@
       },
       "institutions": [
         "CityU"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "cake-compiler",
@@ -2821,7 +2853,8 @@
       "institutions": [
         "NVIDIA",
         "CMU"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "rsinfer",
@@ -2830,7 +2863,7 @@
       "kind": "paper",
       "date": "2026-12",
       "category": "inference",
-      "role": "method",
+      "role": "platform",
       "hardware": [
         "NVIDIA SM100 GPU",
         "NVIDIA SM103 GPU"
@@ -2895,13 +2928,14 @@
       "publication": "arXiv",
       "code_status": "public",
       "summary": {
-        "en": "Separates mutable serving logic from persistent GPU state to support transactional multi-rank updates and rollback. Cold-start checks validate candidates, and accepted engine versions seed later optimization rounds without rebuilding all runtime state.",
-        "zh": "将可变服务逻辑与持久 GPU 状态分离，支持多 rank 事务更新和回退。候选经冷启动校验后晋级为后续优化基线，使引擎能够反复改进，并在更新时复用运行时状态。"
+        "en": "Supports repeated agent edits to live inference stacks by separating mutable serving logic from persistent GPU state. Transactional multi-rank updates, rollback and cold-start verification reduce iteration overhead, with accepted engine versions retained for subsequent optimization campaigns.",
+        "zh": "分离可变服务逻辑与持久 GPU 状态，支撑代理反复修改运行中的推理栈。事务式多 Rank 更新、回滚与冷启动复验降低迭代开销，已接受的引擎版本用于后续优化活动。"
       },
       "institutions": [
         "HKUST",
         "Alibaba"
-      ]
+      ],
+      "rsi_relation": "platform"
     },
     {
       "id": "inferrsi",
@@ -2910,7 +2944,7 @@
       "kind": "project",
       "date": null,
       "category": "inference",
-      "role": "method",
+      "role": "platform",
       "hardware": [
         "Ascend NPU",
         "NVIDIA GPU"
@@ -2981,12 +3015,13 @@
         "source": "https://github.com/InferMatrixLab/InferRSI"
       },
       "summary": {
-        "en": "Optimizes inference engines and multimodal execution paths under frozen quality and performance protocols. Accepted changes and reviewed knowledge-base findings guide later runs, with paired knowledge-on/off campaigns and fresh-process checks testing reuse and final candidate performance.",
-        "zh": "在冻结的质量与性能协议下优化推理引擎和多模态执行路径，保留验收改动并将审阅过的发现写入知识库。用知识开关成对实验检查经验复用，在独立进程中终测候选。"
+        "en": "Provides inference-optimization campaigns with frozen quality and performance protocols, reviewed knowledge promotion and fresh-process retests. Agents can reuse accepted changes and source-linked findings in later runs, while paired knowledge-on/off workflows examine the contribution of the library.",
+        "zh": "提供冻结质量与性能协议、知识审核晋级及全新进程复验的推理优化流程。代理在后续运行中复用已接受改动与带来源的经验，并通过知识库开启和关闭的配对流程研究其作用。"
       },
       "institutions": [
         "InferMatrixLab"
-      ]
+      ],
+      "rsi_relation": "platform"
     },
     {
       "id": "ako4x",
@@ -2995,7 +3030,7 @@
       "kind": "project",
       "date": "2026-05",
       "category": "kernels",
-      "role": "method",
+      "role": "platform",
       "hardware": [
         "NVIDIA B200"
       ],
@@ -3057,12 +3092,13 @@
       },
       "date_kind": "release",
       "summary": {
-        "en": "Runs multi-round single-kernel campaigns, inheriting accepted variants as later search starting points. An optional harness co-evolution mode reviews outcomes to update knowledge, templates and tools.",
-        "zh": "将单算子优化组织成多轮任务，继承已验收变体作为下一轮搜索起点。可选的 Harness 协同进化模式依据结果回顾，审阅并更新知识、模板与工具。"
+        "en": "Provides isolated rounds for sustained single-kernel campaigns, passing an accumulated archive to fresh child agents. An optional, evidence-gated mode lets agents propose knowledge, template and tool revisions for master review before activation in later rounds.",
+        "zh": "为持续的单内核优化提供隔离轮次，新子代理读取累积档案。可选的证据门控模式允许代理提出知识、模板与工具修订，经主控审核后在后续轮次启用。"
       },
       "institutions": [
         "TLAIC"
-      ]
+      ],
+      "rsi_relation": "platform"
     },
     {
       "id": "kern",
@@ -3071,7 +3107,7 @@
       "kind": "project",
       "date": null,
       "category": "inference",
-      "role": "method",
+      "role": "platform",
       "secondary_categories": [
         "kernels"
       ],
@@ -3142,12 +3178,13 @@
         "en": "The campaign ran on 2026-09-25–26. The first project release date is unconfirmed."
       },
       "summary": {
-        "en": "Uses a manifest to control model execution and kernel dispatch, carrying accepted changes across serving rounds. Measured outcomes revise optimization briefs and regression gates, with a GB300 Qwen3.8-27B case exposing differences between forward speed and serving tail latency.",
-        "zh": "用 Manifest 控制模型执行与内核分派，跨服务优化轮次继承已验收改动，并依据测量修订优化简报和回归门槛。GB300 上的 Qwen3.8-27B 案例区分前向执行提速与服务尾延迟。"
+        "en": "Exposes inference execution and kernel dispatch through verifiable manifests, supporting repeated agent-driven serving optimization. Accepted implementations and measured outcomes carry into later rounds through revised optimization briefs and regression gates, with separate forward and end-to-end measurements.",
+        "zh": "以可验证的 Manifest 暴露推理执行与内核分派，支撑多轮代理式服务优化。已接受实现和实测结果通过修订后的优化简报与回归门槛进入后续轮次，并分别评价前向执行与端到端服务。"
       },
       "institutions": [
         "PegaInfer"
-      ]
+      ],
+      "rsi_relation": "platform"
     },
     {
       "id": "gepa-kernels",
@@ -3260,7 +3297,8 @@
         "name": "ICLR",
         "year": 2026,
         "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html"
-      }
+      },
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "openrsi-index-infra",
@@ -3360,7 +3398,8 @@
       },
       "institutions": [
         "OpenRSI Foundation"
-      ]
+      ],
+      "rsi_relation": "evaluation"
     },
     {
       "id": "openrsi-ai-infra-bench",
@@ -3462,7 +3501,8 @@
       },
       "institutions": [
         "OpenRSI Foundation"
-      ]
+      ],
+      "rsi_relation": "evaluation"
     },
     {
       "id": "metakernelbench",
@@ -3542,7 +3582,8 @@
       "institutions": [
         "Westlake",
         "SJTU"
-      ]
+      ],
+      "rsi_relation": "evaluation"
     },
     {
       "id": "dream-rsi",
@@ -3636,7 +3677,8 @@
       "institutions": [
         "Google",
         "UMD"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "organon",
@@ -3717,7 +3759,8 @@
       ],
       "institutions": [
         "Huawei"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "skill-infinity",
@@ -3798,7 +3841,8 @@
       "institutions": [
         "NUS",
         "CityU"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "skillevolver",
@@ -3880,7 +3924,8 @@
       "institutions": [
         "BJTU",
         "Tsinghua"
-      ]
+      ],
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "ave",
@@ -3977,7 +4022,8 @@
         "name": "SOSP",
         "year": 2026,
         "url": "https://doi.org/10.1145/3830418.3843902"
-      }
+      },
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "llm4llm",
@@ -4067,7 +4113,8 @@
         "name": "EMNLP",
         "year": 2026,
         "url": "https://aclanthology.org/2026.emnlp-main.859/"
-      }
+      },
+      "rsi_relation": "optimizer-learning"
     },
     {
       "id": "hyperinfrarsi",
@@ -4156,7 +4203,8 @@
       "institutions": [
         "PCL",
         "Huawei"
-      ]
+      ],
+      "rsi_relation": "process-evolution"
     },
     {
       "id": "arsi-infra",
@@ -4166,7 +4214,7 @@
         "Triton-Ascend and vLLM environments"
       ],
       "kind": "project",
-      "role": "method",
+      "role": "platform",
       "mechanisms": [
         "memory",
         "search",
@@ -4200,8 +4248,8 @@
         "en": "README scores select the better baseline or candidate. One serving case does not establish cross-workload transfer or a causal gain from Reflection alone, and general harness results have separate scope."
       },
       "summary": {
-        "zh": "将 vLLM 参数搜索和 Triton-Ascend 算子改进接入同一实验流程。运行时事件更新版本化记忆，并修订提案代理的提示词与资源，使后续候选基于新的执行经验和指导继续优化。",
-        "en": "Connects vLLM parameter search and Triton-Ascend operator refinement to a common experiment loop. Runtime events update versioned memory and revise proposer prompts and resources, so later candidates use newly consolidated execution experience and optimization guidance."
+        "en": "Provides an experiment framework with versioned Memory and Reflection for vLLM setting search and Triton-Ascend operator refinement. Runtime evidence can revise proposer prompts and plugin resources, which later calls activate and reuse.",
+        "zh": "以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索与 Triton-Ascend 算子优化。运行证据可用于修订提案提示词与插件资源，由后续调用启用并复用。"
       },
       "category_note": {
         "zh": "按公开的 vLLM 服务优化用例归推理系统，并交叉引用 Triton-Ascend 算子实验。通用 Harness 的任务通过率不作为 Infra 证据。",
@@ -4258,6 +4306,123 @@
       ],
       "institutions": [
         "ARSI-LAB"
+      ],
+      "rsi_relation": "platform"
+    },
+    {
+      "id": "agentkernelarena",
+      "name": "AgentKernelArena",
+      "category": "kernels",
+      "hardware": [
+        "AMD Instinct GPUs"
+      ],
+      "kind": "benchmark",
+      "role": "evaluation",
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "reviewed_on": "2026-12-05",
+      "reproduced": false,
+      "publication": "NeurIPS 2026",
+      "code_status": "public",
+      "target": {
+        "zh": "完整内核代理流程的性能与未见输入泛化",
+        "en": "Performance and unseen-input generalization of complete kernel-agent workflows"
+      },
+      "state": {
+        "zh": "任务工作区、候选源码、独立裁判报告和留出配置",
+        "en": "Task workspaces, candidate sources, independent evaluation reports and held-out configurations"
+      },
+      "update": {
+        "zh": "让代理在受控任务中编译、剖析并改写内核，由独立评测器给出正确性和性能信号，再在代理未见的输入配置上复验。当前版本还提供外部 RL 可消费的奖励。",
+        "en": "Agents compile, profile and revise kernels in controlled tasks. An independent evaluator supplies correctness/performance signals and rechecks unseen input configurations. Current releases also expose rewards for external RL systems."
+      },
+      "finding": {
+        "zh": "论文评测 196 项 HIP/Triton/翻译任务及未见形状。当前 v1.0.0 已重建为 schema-v3 生产场景任务，并引入冷缓存计时和独立基线重测。",
+        "en": "The paper evaluates 196 HIP/Triton/translation tasks and unseen shapes. Current v1.0.0 rebuilds the suite as schema-v3 production scenarios with cold-cache timing and independent baseline remeasurement."
+      },
+      "limitation": {
+        "en": "Evaluates optimization campaigns and output generalization, not recursive growth in the improver. Runs are isolated from other tasks and prior runs. The frozen paper artifact and current repository protocol differ and their results must be kept separate.",
+        "zh": "评价优化活动及输出泛化，不检验改进器能力的递归增长。各次运行无法读取其他任务或先前运行。论文冻结产物与当前仓库协议不同，结果须分开记录。"
+      },
+      "summary": {
+        "en": "Evaluates complete tool-using kernel-optimization agents in isolated workspaces, allowing compilation, testing, profiling and successive edits. Independent gated scoring and unseen input configurations assess whether campaign outputs remain correct and fast beyond the configurations available during optimization.",
+        "zh": "在隔离工作区评价完整的工具交互式内核优化代理，允许编译、测试、剖析与连续改写。独立门控评分和未见输入配置检验优化结果能否在可见配置之外保持正确性与性能。"
+      },
+      "category_note": {
+        "zh": "主要评价内核代理，归内核优化。当前套件另提供固定模型权重与服务配置的端到端任务，作为推理系统交叉引用，不能从任务目录推断所有任务已获硬件验证。",
+        "en": "Primarily evaluates kernel agents. The current suite also supplies end-to-end tasks with fixed weights and serving settings, cross-referenced under inference without assuming every catalog task is GPU-qualified."
+      },
+      "secondary_categories": [
+        "inference"
+      ],
+      "arxiv": "2605.16819",
+      "version": "v1",
+      "authors": [
+        "Sharareh Younesian",
+        "Wenwen Ouyang",
+        "Sina Rafati",
+        "Mehdi Rezagholizadeh",
+        "Sharon Zhou",
+        "Ji Liu",
+        "Yue Liu",
+        "Yuchen Yang",
+        "Hao Li",
+        "Ziqiong Liu",
+        "Dong Li",
+        "Vikram Appia",
+        "Zhenyu Gu",
+        "Emad Barsoum"
+      ],
+      "title": "AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents",
+      "date": "2026-05",
+      "date_kind": "paper",
+      "links": {
+        "paper": "https://arxiv.org/abs/2605.16819v1",
+        "code": "https://github.com/AMD-AGI/AgentKernelArena",
+        "publication": "https://neurips.cc/virtual/2026/poster/139376"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2605.16819v1",
+          "locator": "Author affiliations (p. 1) · §3.1 full tool-using agent workflow and isolated runs · §3.3–3.4 evaluation and unseen configurations",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/blob/4a3326724f283142a3bef852750ca9adc01482ff/README.md",
+          "locator": "Choose what to evaluate · Independent rewards · End-to-end task qualification",
+          "version": "blob 253257a58dd0b9bdbfdd6dd5caefbb2babd2cb0e · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v0.0-neurips2026",
+          "locator": "Frozen 196-task paper artifact · Held-out configuration protocol",
+          "version": "v0.0-neurips2026 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v1.0.0",
+          "locator": "Schema-v3 suite · Cold-cache timing · Interleaved baseline measurement",
+          "version": "v1.0.0 · 2026-12-01 · checked 2026-12-05"
+        },
+        {
+          "url": "https://neurips.cc/virtual/2026/poster/139376",
+          "locator": "NeurIPS 2026 main-conference poster · accepted title and matching authors",
+          "version": "checked 2026-12-05"
+        }
+      ],
+      "rsi_relation": "evaluation",
+      "institutions": [
+        "AMD"
+      ],
+      "venue": {
+        "name": "NeurIPS",
+        "year": 2026,
+        "url": "https://neurips.cc/virtual/2026/poster/139376"
+      },
+      "aliases": [
+        "AgentKernelArena: Benchmarking Performance and Generalization of AI Coding Agents on GPU Kernels Optimization"
       ]
     }
   ]

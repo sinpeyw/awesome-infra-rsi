@@ -22,7 +22,9 @@ Performance results are author-reported and have not been independently reproduc
 
 Amazon · arXiv v2 · 2026-11 · Search & Evolution / Memory / Harness Evolution · Within task
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: GPU kernel implementations
+- **Inherited State**: Per-problem kernel archives and agent-proposed harness repairs activated at warm restarts
 - **Mechanism**: Child and controller agents evolve kernels from a shared archive. Lead and helper agents diagnose and repair the harness, with human approval at warm restarts preserving the archive for subsequent search.
 - **Evidence**: Studies reliable evaluation throughput, search control and reuse of an implementation archive.
 - **Limitations**: Harness repairs require human approval, and people choose public submissions. Cold starts do not inherit earlier-run knowledge. These bounded changes do not establish autonomous cross-task capability growth.
@@ -42,7 +44,9 @@ Amazon · arXiv v2 · 2026-11 · Search & Evolution / Memory / Harness Evolution
 
 Tsinghua / ModelBest · arXiv v1 · 2026-11 · Search & Evolution / Memory · Across runs / Across tasks
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Hardware kernels including attention and MoE
+- **Inherited State**: Accepted kernel lineage and independently validated hardware-mechanism knowledge
 - **Mechanism**: Promotes validated kernels into next-generation references while accumulating independently tested hardware mechanisms as reusable cross-run knowledge.
 - **Evidence**: Distinguishes within-run architectural replanning from cross-run reference promotion and reports multi-generation experiments.
 - **Limitations**: The paper's multi-hardware results differ from public implementation coverage. The launch design limits the self-evolution script to CuTe DSL tasks.
@@ -63,7 +67,9 @@ Tsinghua / ModelBest · arXiv v1 · 2026-11 · Search & Evolution / Memory · Ac
 
 NVIDIA / UC Berkeley · arXiv v1 · 2026-11 · Memory · Across tasks / Across hardware
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Kernels, subgraphs and whole-model execution across backends
+- **Inherited State**: A long-term performance knowledge base and textual optimization policy (model weights stay fixed)
 - **Mechanism**: Accumulates performance states, transformations and outcomes in long-term memory, using actor–critic textual feedback for later kernel and model optimization.
 - **Evidence**: Evaluates CUDA, OpenCL and RVV, with cross-target transfer, model-level optimization and analysis of learned memory.
 - **Limitations**: Uses inference-time contextual learning with fixed weights. The current repository emphasizes Zephyr/RISC-V and does not establish release of every paper backend.
@@ -85,7 +91,9 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-11 · Memory · Across tasks / Across h
 
 Ant Group / ZJU · arXiv v1 · 2026-10 · Harness Evolution / Memory · Across runs
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: Actual GPU kernel optimization tasks, with research roles, experience and procedures as the optimization mechanism
+- **Inherited State**: Research roles, experience, skills and procedures for subsequent research runs
 - **Mechanism**: Shares experience with provenance and applicability conditions, then reviews and revises researcher orientations, knowledge and skills for later campaigns.
 - **Evidence**: Includes seven KernelBench tasks and parallel-coordination comparisons, with fixed-seed final reevaluation on an exclusively allocated GPU.
 - **Limitations**: Matched-compute scaling and causal benefits from cross-campaign harness evolution remain unestablished. The aggregate mixes correctness and speed. The public repository is the general framework. Release coverage of every paper task and reevaluation script has not been confirmed.
@@ -106,7 +114,9 @@ Ant Group / ZJU · arXiv v1 · 2026-10 · Harness Evolution / Memory · Across r
 
 SLAI · arXiv v1 · 2026-10 · Search & Evolution / Memory · Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Ascend NPU kernel synthesis and optimization
+- **Inherited State**: Evaluated kernel candidates and task-local empirical lessons about retrieved hardware mechanisms
 - **Mechanism**: Tests retrieved, version-checked hardware mechanisms and records contextual empirical verdicts and short lessons. Later retrieval uses these lessons to filter evidence and guide two-stage evolutionary search.
 - **Evidence**: Separately ablates external knowledge, experience and mechanism-level synthesis, analyzing their effects on exploration.
 - **Limitations**: The platform knowledge base is immutable during search. Candidates and experience evolve, not the platform knowledge itself. Official code is not confirmed.
@@ -126,7 +136,9 @@ SLAI · arXiv v1 · 2026-10 · Search & Evolution / Memory · Within task
 
 Huawei · arXiv v1 · 2026-10 · Memory / Harness Evolution · Across runs
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: Ascend kernel generation, DSL routing and optimization tooling
+- **Inherited State**: The versioned, source-linked CAKE Book and reviewed routing, skill and repair updates
 - **Mechanism**: CAKE Book records versioned run experience. A persistent agent proposes routing, skill and repair updates from CI evidence for human-reviewed reuse.
 - **Evidence**: Reports routing observations, operator-evolution cases and operational experience, distinguishing task-local evolution from system-level improvement.
 - **Limitations**: The evaluation does not isolate CAKE Book’s causal benefit. The paper points to GitCode. The public GitHub plugin is CAKE2 and does not establish a complete paper-code release.
@@ -146,7 +158,9 @@ Huawei · arXiv v1 · 2026-10 · Memory / Harness Evolution · Across runs
 
 UC Berkeley · [NeurIPS ’26](https://neurips.cc/virtual/2026/poster/153181) · arXiv v1 · 2026-10 · Harness Evolution / Memory · Across sessions
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: Expert-level GPU kernel implementations, with teams and coordination as the optimization mechanism
+- **Inherited State**: Team roles, coordination rules, knowledge organization and persistent kernel artifacts
 - **Mechanism**: A supervisor revises roles, coordination and knowledge management from outcomes, passing findings and kernel versions to later teams through persistent files.
 - **Evidence**: Reports budget-controlled progress curves, team-mechanism ablations and expert comparisons on tasks including FlashInfer kernels.
 - **Limitations**: The experiments do not separately establish continual cross-task gains from evolving team configurations.
@@ -168,7 +182,9 @@ UC Berkeley · [NeurIPS ’26](https://neurips.cc/virtual/2026/poster/153181) ·
 
 Huawei · arXiv v1 · 2026-10 · Memory / Search & Evolution / Harness Evolution · Within task
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: KernelBench implementations and the search procedures that generate them
+- **Inherited State**: Candidate populations, lineages, feedback, worker findings and revision history
 - **Mechanism**: A continuing agent revises selection, variation, diagnostics, memory and worker coordination between bounded search calls. Runtime replacement preserves the population and history while official task scoring stays fixed.
 - **Evidence**: Outperforms compared search frameworks on three of four kernel workloads. Trajectories document new diagnostic tools and corrections or reversals of earlier revisions.
 - **Limitations**: Kernel experiments cover four workloads. They demonstrate adaptation within a run rather than validated cross-task inheritance, and aggregate general-task results are not Infra gains.
@@ -189,7 +205,9 @@ Huawei · arXiv v1 · 2026-10 · Memory / Search & Evolution / Harness Evolution
 
 Fluidstack · arXiv v1 · 2026-10 · Memory / Search & Evolution · Across sessions
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Three RNGD NPU kernels for Gemma decoding
+- **Inherited State**: A target-hardware knowledge base, Design Tree and accepted kernel implementations
 - **Mechanism**: Builds and revises target knowledge from checked documentation, microbenchmarks and compiler errors, retaining design trees and accepted kernels across agents.
 - **Evidence**: Reports a 12-day shared-device case with public prompts, profiling and acceptance tools, including knowledge revalidation after toolchain changes.
 - **Limitations**: A three-kernel competition case, not general NPU transfer evidence. Public material centers on prompts and measurement tools. Complete experiment artifacts are not confirmed.
@@ -210,7 +228,9 @@ Fluidstack · arXiv v1 · 2026-10 · Memory / Search & Evolution · Across sessi
 
 NUS / CityU · arXiv v1 · 2026-10 · Memory / Harness Evolution · Within task / Across tasks
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: GPU-kernel optimization skills and the meta-skill that improves them
+- **Inherited State**: Task skills, a meta-skill, execution traces, candidate reviews and budget decisions
 - **Mechanism**: The agent diagnoses traces, revises task skills and requests independent reviews under a meta-skill. The same procedure improves the meta-skill, which is reused for subsequent skill optimization.
 - **Evidence**: Reports a correctness-weighted mean speedup of 1.62 versus 1.18 for SkillEvolver over five trials on three Level-3 kernel tasks.
 - **Limitations**: Kernel evidence covers three tasks and depends on the fixed model following skills and review instructions. The public repository still marks implementation code as forthcoming.
@@ -231,7 +251,9 @@ NUS / CityU · arXiv v1 · 2026-10 · Memory / Harness Evolution · Within task 
 
 Google / UMD · arXiv v2 · 2026-09 · Memory / Search & Evolution / Harness Evolution · Within task
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: GPU implementations and search efficiency on four KernelBench workloads
+- **Inherited State**: Discovery trees, execution outcomes, workspace snapshots and exploration-policy code
 - **Mechanism**: Builds replay worlds from executed discovery trees, revises exploration policies against stored outcomes, then redeploys the selected policy for further kernel search and history collection.
 - **Evidence**: Evaluates VGG16, LayerNorm, ConvDiv and ConvMax on L40S, comparing kernel quality at matched budgets and generations needed to reach comparable performance.
 - **Limitations**: Replay covers recorded branches rather than unseen program outcomes. Kernel evidence is limited to four tasks. The official release includes these kernel tasks but omits the harness-optimization experiment and the Current History Only ablation.
@@ -252,7 +274,9 @@ Google / UMD · arXiv v2 · 2026-09 · Memory / Search & Evolution / Harness Evo
 
 ICT CAS / UCAS · arXiv v2 · 2026-09 · Parameter Learning · Across tasks · Optimizer Training
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: GPU kernel generation and performance optimization
+- **Inherited State**: Proposer/Coder weights and a task curriculum driven by the coder's capability frontier
 - **Mechanism**: Alternates updates to a task proposer and kernel coder, using correctness and performance rewards to co-evolve the curriculum and model capabilities.
 - **Evidence**: Compares co-training, fixed-task alternatives and component ablations, evaluating generalization on kernel-generation benchmarks.
 - **Limitations**: Self-play takes place while training the kernel optimizer.
@@ -273,7 +297,9 @@ ICT CAS / UCAS · arXiv v2 · 2026-09 · Parameter Learning · Across tasks · O
 
 Fudan / Huawei · arXiv v1 · 2026-09 · Memory · Across tasks
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Data-scarce Ascend kernel synthesis
+- **Inherited State**: Experience-utility estimates, retrieval choices and capacity-limited resident memory
 - **Mechanism**: Updates retrieval utility from adopted experience and execution outcomes, then consolidates useful rules into bounded resident memory.
 - **Evidence**: Studies task order, memory transfer across generator backbones and ablations, distinguishing retrieval from actual adoption.
 - **Limitations**: Generator weights stay fixed. Memory transfer is not hardware transfer. Functional success and speed are separate outcomes. Official code is not confirmed.
@@ -293,7 +319,9 @@ Fudan / Huawei · arXiv v1 · 2026-09 · Memory · Across tasks
 
 CityU / Huawei · arXiv v1 · 2026-08 · Memory · Across tasks / Across hardware
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Kernel optimization on Ascend and other accelerators
+- **Inherited State**: An experience graph of decisions, branches and execution outcomes
 - **Mechanism**: Records decisions, execution outcomes and branches in an experience graph, retrieving them under a fixed context budget for later steps and tasks.
 - **Evidence**: Provides memory and context-management ablations and separates cross-hardware coverage from performance.
 - **Limitations**: Source-hardware memory can improve coverage while hurting target performance. Inspect fixed-intersection timing and full-suite coverage together. An official code link was not confirmed.
@@ -313,7 +341,9 @@ CityU / Huawei · arXiv v1 · 2026-08 · Memory · Across tasks / Across hardwar
 
 SII / SJTU · arXiv v3 · 2026-06 · Parameter Learning / Memory · Across tasks · Optimizer Training
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: CUDA and Triton kernel generation and optimization
+- **Inherited State**: A feedback-filtered skill library and the weights of selection, generation and summarization agents
 - **Mechanism**: Summarizes verified trajectories into skills, admits them through feedback checks, and jointly trains skill-selection, generation and summarization agents.
 - **Evidence**: Provides complementary skill-library and joint-RL ablations, training dynamics and test-time scaling experiments.
 - **Limitations**: Training-stage co-evolution and test-time skill use are distinct. The results do not establish online model updates in production serving.
@@ -332,9 +362,11 @@ SII / SJTU · arXiv v3 · 2026-06 · Parameter Learning / Memory · Across tasks
 
 **AKO4X: Campaign-based kernel optimization with optional harness co-evolution**
 
-TLAIC · Project · 2026-05 · Search & Evolution / Harness Evolution · Across runs
+TLAIC · Project · 2026-05 · Search & Evolution / Harness Evolution · Across runs · Platform
 
+- **RSI Relationship**: Loop Infrastructure
 - **Target**: Multi-round search and optimization harnesses for individual kernels
+- **Inherited State**: Cross-round candidate archives, with optional reviewed knowledge, template and tool updates
 - **Mechanism**: A master seeds successive rounds from accepted variant archives. An optional mode also gates retrospective changes to knowledge, templates and tools.
 - **Evidence**: Publishes multi-round workflows, a technical report and FlashInfer contest cases on B200, distinguishing three operating modes.
 - **Limitations**: Archives support rounds for one operator, not automatic cross-task learning. Harness co-evolution is opt-in. AKO4ALL’s static skill protocol does not provide that mechanism.
@@ -355,7 +387,9 @@ TLAIC · Project · 2026-05 · Search & Evolution / Harness Evolution · Across 
 
 ZGC Academy / CAS · [EMNLP ’26](https://aclanthology.org/2026.emnlp-main.531/) · arXiv v2 · 2026-05 · Memory · Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: GPU operator optimization
+- **Inherited State**: Feedback-revised hierarchical experience-graph nodes, edges and state transitions
 - **Mechanism**: Organizes directions, local strategies and transitions in a hierarchical memory graph, updating it from execution feedback for later action selection.
 - **Evidence**: Reports operator experiments, backend and benchmark transfer analysis, and memory-structure and action-selection ablations.
 - **Limitations**: Backend-transfer experiments do not establish continual memory learning across tasks. An official implementation is not confirmed.
@@ -376,7 +410,9 @@ ZGC Academy / CAS · [EMNLP ’26](https://aclanthology.org/2026.emnlp-main.531/
 
 CUHK / Huawei · arXiv v2 · 2026-05 · Search & Evolution / Memory · Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Diagnosis-driven GPU kernel optimization
+- **Inherited State**: Multi-island candidate archives and retrievable experience generated from diagnoses
 - **Mechanism**: Combines multi-island candidate evolution with diagnosis, collecting optimization experience for retrieval in later candidate generation.
 - **Evidence**: Reports KernelBench experiments and ablations of multi-expert diagnosis, experience feedback and search components.
 - **Limitations**: Distinct from ISL’s KernelFoundry. An official implementation is not confirmed.
@@ -397,7 +433,9 @@ CUHK / Huawei · arXiv v2 · 2026-05 · Search & Evolution / Memory · Within ta
 
 BJTU / Tsinghua · arXiv v1 · 2026-05 · Memory / Harness Evolution · Within task / Across sessions
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Domain skills loaded by GPU-kernel generation agents
+- **Inherited State**: Versioned skill text and scripts, deployment trajectories and audit results
 - **Mechanism**: Authors and deploys a skill, then revises it by contrasting high- and low-reward deployment traces. Fresh-agent audits check leakage, misleading guidance and silent failure to load the skill.
 - **Evidence**: Evaluates correctness-weighted speed on MLP, ShuffleNet and GRU kernel tasks, reporting mean speedup increasing from 1.16 to 1.51.
 - **Limitations**: Domain skills are optimized per task while the meta-skill and backbone stay fixed. Three kernel tasks do not establish broad cross-kernel transfer or recursive evolution of the meta-optimizer.
@@ -418,7 +456,9 @@ BJTU / Tsinghua · arXiv v1 · 2026-05 · Memory / Harness Evolution · Within t
 
 CausalFlow / HKUST · [SOSP ’26](https://doi.org/10.1145/3830418.3843902) · arXiv v2 · 2026-04 · Search & Evolution / Harness Evolution / Memory / Evaluation Feedback · Within task
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: GEMM, FlashAttention and MoE kernels
+- **Inherited State**: Benchmark-local planner prompts updated by textual gradients and the evaluated candidate history
 - **Mechanism**: After each measured optimization round, the planner critiques its outcome and edits the prompt used in the next round through constrained textual-gradient updates. Data-flow invariants and a fixed expert knowledge base constrain kernel transformations.
 - **Evidence**: The revision evaluates MI300X GEMM, attention and MoE throughput and tests coverage on 200 KernelBench tasks with in-context DSL examples.
 - **Limitations**: Prompt adaptation is local to a benchmark task. The LLM weights and expert knowledge base stay fixed. Cross-task optimizer improvement is not established.
@@ -441,7 +481,9 @@ CausalFlow / HKUST · [SOSP ’26](https://doi.org/10.1145/3830418.3843902) · a
 
 SJTU · [ICML ’26](https://proceedings.mlr.press/v306/zheng26h.html) · arXiv v1 · 2026-03 · Memory · Across tasks / Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: NPU kernel synthesis, primarily in Ascend C
+- **Inherited State**: Cross-task experience and stage-specific retrieval values / Q-values
 - **Mechanism**: Learns stage-specific memory values for drafting and refinement, updates retrieval Q-values from feedback and shares experience across operators.
 - **Evidence**: Includes retrieval-policy and multi-task-memory ablations, with experiments on additional backends.
 - **Limitations**: Correctness and speedup over initial drafts are distinct outcomes. An unrelated same-name Triton repository is not treated as this paper's implementation. An official implementation link is not confirmed.
@@ -462,7 +504,9 @@ SJTU · [ICML ’26](https://proceedings.mlr.press/v306/zheng26h.html) · arXiv 
 
 Meta · Project · Blog 2026-03 · Memory · Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Triton inference kernels
+- **Inherited State**: Shared cross-round reflections, hardware diagnoses and change outcomes
 - **Mechanism**: Shares structured reflections on hardware diagnosis, edits and failures across rounds to guide subsequent optimization.
 - **Evidence**: The official blog reports H100 KernelBench L1 experiments and links the public optimization workflow.
 - **Limitations**: Cross-round reflection is task-local. Repository support is broader than the platform actually evaluated in the blog.
@@ -484,7 +528,9 @@ Meta · Project · Blog 2026-03 · Memory · Within task
 
 Intel · [ICML ’26](https://proceedings.mlr.press/v306/wiedemann26a.html) · arXiv v2 · 2026-03 · Search & Evolution / Harness Evolution · Within task
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: Hardware-aware kernel optimization with an Intel SYCL focus
+- **Inherited State**: MAP-Elites archives and trajectory-revised prompt components
 - **Mechanism**: Retains a MAP-Elites archive to guide mutations and revises prompt components from search trajectories to reduce long-context degradation.
 - **Evidence**: Covers Intel SYCL and NVIDIA CUDA, with prompt-evolution, parameter-optimization and hardware-awareness ablations.
 - **Limitations**: Main experiments use filtered task subsets, not the full KernelBench. Prompt evolution is not model training. This is distinct from the multi-expert Kernel Foundry.
@@ -507,7 +553,9 @@ Intel · [ICML ’26](https://proceedings.mlr.press/v306/wiedemann26a.html) · a
 
 UC Berkeley · arXiv v2 · 2026-02 · Model Guidance / Search & Evolution · Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Complex GQA, MLA and MoE kernels
+- **Inherited State**: Task-local search trees, frontier actions and priorities, without a claim of weight updates
 - **Mechanism**: Execution feedback revises the search tree, frontier actions and priorities. Model-guided planning and local code refinement continue exploration, including non-monotonic paths.
 - **Evidence**: Evaluates complex FlashInfer kernels and a GPU Mode task, with emphasis on structural planning.
 - **Limitations**: Evidence primarily concerns search within a problem, not demonstrated continual cross-task learning or serving gains.
@@ -528,7 +576,9 @@ UC Berkeley · arXiv v2 · 2026-02 · Model Guidance / Search & Evolution · Wit
 
 NVIDIA / UC Berkeley · arXiv v1 · 2026-02 · Memory · Across tasks / Across hardware
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: CUDA optimization across GPU generations
+- **Inherited State**: A persistent CUDA knowledge base of performance states, actions and outcomes
 - **Mechanism**: Stores performance states, transformations and outcomes in a persistent CUDA knowledge base, then retrieves and updates them for future tasks.
 - **Evidence**: Separates in-context policy learning from parameter fine-tuning and provides verification, profiling and evaluation components.
 - **Limitations**: Cross-hardware claims remain bounded by the evaluated platforms and knowledge-base construction protocol.
@@ -548,7 +598,9 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-02 · Memory · Across tasks / Across h
 
 Meta · [ISCA ’26](https://ieeexplore.ieee.org/abstract/document/11617429) · arXiv v4 · 2025-12 · Memory / Search & Evolution · Within task / Across sessions
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Training and inference kernels for recommendation models
+- **Inherited State**: Search nodes, diagnostic reports and written-back successful strategies
 - **Mechanism**: Persists search nodes and diagnostic reports to guide later context. The official report also describes writing successful strategies back into skills.
 - **Evidence**: Combines heterogeneous operator tests with production recommendation cases. The official blog explains skill accumulation.
 - **Limitations**: Cross-session skills are described in the official report. A complete public agent implementation was not confirmed.
@@ -570,7 +622,9 @@ Meta · [ISCA ’26](https://ieeexplore.ieee.org/abstract/document/11617429) · 
 
 Stanford / AWS · [MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html) · arXiv v2 · 2025-11 · Memory · Across tasks
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: AI accelerator kernels
+- **Inherited State**: Optimization-strategy memory distilled from slow–fast kernel pairs
 - **Mechanism**: Distils reusable strategies from executed slow–fast kernel pairs into an optimization memory for later tasks.
 - **Evidence**: NKIBench experiments study accumulated memory benefits. The repository also contains an NVIDIA workflow.
 - **Limitations**: Keep the paper's Trainium evaluation separate from the repository's later GPU workflow.
@@ -592,7 +646,9 @@ Stanford / AWS · [MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/
 
 CityU · arXiv v1 · 2025-09 · Search & Evolution · Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: RISC-V vector compute kernels
+- **Inherited State**: Optimization ideas and co-evolving kernel-code populations
 - **Mechanism**: Uses ideas distilled from library history as priors, jointly selecting and varying optimization ideas and code populations through performance evaluation.
 - **Evidence**: Provides RISC-V kernel experiments, a Mish case study and idea-guidance ablations.
 - **Limitations**: Historical commits seed priors rather than online cross-task memory. Inferring individual commit value from periodic performance uses approximate attribution.
@@ -613,7 +669,9 @@ CityU · arXiv v1 · 2025-09 · Search & Evolution · Within task
 
 UC Berkeley / Stanford · [ICLR ’26](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html) · arXiv v2 · 2025-07 · Harness Evolution · Within task
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: AMD NPU and NVIDIA CUDA kernel generation and performance optimization
+- **Inherited State**: Generator prompts selected, reflected on and combined using compilation and execution feedback
 - **Mechanism**: Reflects on compilation, profiling and execution feedback, retaining and combining useful prompts to update instructions used by the kernel-generation agent.
 - **Evidence**: Section 5.1 evaluates an early NPUEval and 35 representative KernelBench tasks, measuring NPU vector utilization and CUDA performance against PyTorch eager. Appendix M shows evolved prompts.
 - **Limitations**: In the kernel experiments, search and selection use the full target task set. Held-out-task generalization is not established. Generic algorithm code and paper artifacts are public, but release of the full kernel experiment pipeline is not confirmed.
@@ -637,10 +695,12 @@ UC Berkeley / Stanford · [ICLR ’26](https://proceedings.iclr.cc/paper_files/p
 
 Google DeepMind · arXiv v1 · 2025-06 · Search & Evolution · Deployed in the AI compute stack
 
+- **RSI Relationship**: Compute Feedback
 - **Target**: GEMM tiling heuristics, compiler-generated attention code and datacenter scheduling
-- **Mechanism**: Evaluated programs enter a population and seed later evolution. This entry is limited to the paper's infrastructure applications.
+- **Inherited State**: AI-generated kernel and compiler changes adopted for Gemini training, alongside evaluated program archives
+- **Mechanism**: Evolves candidate programs from measured feedback. Its Gemini training-kernel application returns generated improvements to the compute stack used to train the model underpinning the coding agent.
 - **Evidence**: Section 3.3 reports measured or deployed applications in Gemini training kernels, inference attention and Borg scheduling.
-- **Limitations**: Limited to the infrastructure applications in Section 3.3. An official implementation link is not confirmed.
+- **Limitations**: Limited to the Infra applications in §3.3. Deployment and training efficiency do not isolate gains in the optimizer's own improving ability or establish repeated model–infrastructure feedback cycles. An official implementation is not confirmed.
 - **Platforms**: Google TPU, Datacenter
 
 [Paper](https://arxiv.org/abs/2506.13131v1) · [Blog](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
@@ -657,7 +717,9 @@ Google DeepMind · arXiv v1 · 2025-06 · Search & Evolution · Deployed in the 
 
 Stanford · [ICML ’25](https://proceedings.mlr.press/v267/zhang25at.html) · arXiv v2 · 2025-02 · Memory · Across tasks
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Architecture-specific ML libraries
+- **Inherited State**: Selected verified examples and stratified demonstration sets
 - **Mechanism**: Filters and stratifies verified solutions into demonstrations for subsequent unsolved or newly introduced operator tasks.
 - **Evidence**: Provides an experience-selection algorithm and system ablations. The main outcome is functional library construction.
 - **Limitations**: This entry covers the 2025 V1 work. It measures functional construction rather than serving speed. Only the BMM benchmark subset is public. In-context experience does not imply weight training.
@@ -684,7 +746,9 @@ Stanford · [ICML ’25](https://proceedings.mlr.press/v267/zhang25at.html) · a
 
 NVIDIA / CMU · arXiv v1 · 2026-08 · Search & Evolution / Harness Evolution · Across tasks
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: GPU kernels, IR and compiler validation capabilities
+- **Inherited State**: CAKE IR, compiler support, static verification rules and validated kernel implementations
 - **Mechanism**: Evolves IR, lowering and static checks from new kernel requirements and failure reports, validating changes on a corpus before subsequent kernel-family search.
 - **Evidence**: Describes compiler–kernel co-evolution, evaluates frontier synthesis and known-kernel reproduction, and links FlashInfer integration artifacts.
 - **Limitations**: Distinct from Ascend’s CANNBot-CAKE. Public PRs establish integration artifacts, not release of the complete compiler and agent.
@@ -706,9 +770,11 @@ NVIDIA / CMU · arXiv v1 · 2026-08 · Search & Evolution / Harness Evolution ·
 
 **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**
 
-HKUST / Alibaba · arXiv v1 · 2026-12 · Search & Evolution / Evaluation Feedback · Within task
+HKUST / Alibaba · arXiv v1 · 2026-12 · Search & Evolution / Evaluation Feedback · Within task · Platform
 
+- **RSI Relationship**: Loop Infrastructure
 - **Target**: An LLM serving engine supporting continued updates and rollback
+- **Inherited State**: Independently verified engine versions, state identities and reversible update records
 - **Mechanism**: Agents modify isolated engine units transactionally, promoting identified system versions after cold verification as baselines for further optimization.
 - **Evidence**: Reports autonomous RSI campaigns across models, update latency, safe rollback and contract checks across configurations.
 - **Limitations**: The external optimization agent is fixed. Safe mutation and engine evolution do not establish recursively growing optimizer capability. Evaluation centers on the stated Blackwell workloads.
@@ -727,9 +793,11 @@ HKUST / Alibaba · arXiv v1 · 2026-12 · Search & Evolution / Evaluation Feedba
 
 **ARSI: Infra Optimization**
 
-ARSI-LAB · Project · 2026-11 · Memory / Search & Evolution / Harness Evolution · Within task
+ARSI-LAB · Project · 2026-11 · Memory / Search & Evolution / Harness Evolution · Within task · Platform
 
+- **RSI Relationship**: Loop Infrastructure
 - **Target**: vLLM serving parameters and Triton-Ascend operators
+- **Inherited State**: Candidates, evaluation records, immutable memory versions and plugin-resource revisions
 - **Mechanism**: Policies organize proposal, evaluation and selection. Runtime events trigger Memory consolidation and Reflection revisions to scoped prompts or plugin resources, activating validated versions for subsequent calls.
 - **Evidence**: Publishes a five-operator Reflection comparison and a vLLM parameter-optimization case with fixed lengths and concurrency, alongside Memory, Reflection and policy configurations.
 - **Limitations**: README scores select the better baseline or candidate. One serving case does not establish cross-workload transfer or a causal gain from Reflection alone, and general harness results have separate scope.
@@ -752,9 +820,11 @@ ARSI-LAB · Project · 2026-11 · Memory / Search & Evolution / Harness Evolutio
 
 **SEIS: Self-Evolving Inference Systems**
 
-UChicago · arXiv v1 · 2026-10 · Search & Evolution / Memory · Across sessions
+UChicago · arXiv v1 · 2026-10 · Search & Evolution / Memory · Across sessions · Platform
 
+- **RSI Relationship**: Loop Infrastructure
 - **Target**: The complete mini-sglang inference engine
+- **Inherited State**: Accepted engine code, progress reports and evaluation results
 - **Mechanism**: Later sessions inherit accepted engine code, progress reports and evaluation results. Parallel chains can exchange discoveries.
 - **Evidence**: Compares independent attempts with inherited sessions and checks engine changes through numerical and downstream-task gates.
 - **Limitations**: The agent is fixed. The paper's main results use Qwen3-0.6B on H100 with single-request inference. The project page links a public scaffold reporting RTX PRO 6000 runs, not a confirmed complete reproduction of the paper.
@@ -776,7 +846,9 @@ UChicago · arXiv v1 · 2026-10 · Search & Evolution / Memory · Across session
 
 AMD · Project · Blog 2026-09 · Memory / Search & Evolution · Across sessions
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Serving configuration, framework source and kernels
+- **Inherited State**: Replayable configuration/patch recipes, measurements and failure experience
 - **Mechanism**: Sessions replay validated recipes and write back configuration, patches, measurements and failure lessons for later sessions.
 - **Evidence**: The official report describes end-to-end acceptance, recipe memory and operating-point sweeps. The repository lists upstream optimization records.
 - **Limitations**: Related to Arbor, with project features and paper experiments recorded separately.
@@ -798,7 +870,9 @@ AMD · Project · Blog 2026-09 · Memory / Search & Evolution · Across sessions
 
 Xidian / ZGC Academy · [EMNLP ’26](https://aclanthology.org/2026.emnlp-main.859/) · arXiv v1 · 2026-08 · Memory / Search & Evolution / Evaluation Feedback · Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Modules and end-to-end latency of actual language-model inference scripts
+- **Inherited State**: Candidate implementations, phase constraints, failure signatures, validated experience and best candidate families
 - **Mechanism**: Extracts phase-aware tasks from model hotspots, distills multi-turn validation evidence and restarts with compact experience. Candidates must be patched into the model and pass inference-path correctness and latency checks.
 - **Evidence**: Reports end-to-end latency on ten inference workloads across A100/H100, with separate scope-matched comparisons against strong attention and state-space deployment baselines.
 - **Limitations**: Headline end-to-end ratios use eager execution rather than mature serving engines. Experiments cover single-GPU observed shape/phase regimes, and changed traffic requires profiling and acceptance checks again.
@@ -820,7 +894,9 @@ Xidian / ZGC Academy · [EMNLP ’26](https://aclanthology.org/2026.emnlp-main.8
 
 AMD · arXiv v2 · 2026-06 · Memory / Search & Evolution · Within task
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: System optimization across framework, configuration and kernels
+- **Inherited State**: System optimization trees, a knowledge ledger and evidence-adjusted search ordering
 - **Mechanism**: Writes accepted and failed outcomes into an optimization tree and knowledge ledger. Search policies re-rank and expand targets from accumulated evidence.
 - **Evidence**: Compares search policies with the same agent, tree, tools and evaluator, distinguishing framework fixes from kernel rewrites.
 - **Limitations**: Hyperloom’s Recipe KB and production features are not established as Arbor’s evaluated implementation. An official implementation of the paper is not confirmed.
@@ -841,7 +917,9 @@ AMD · arXiv v2 · 2026-06 · Memory / Search & Evolution · Within task
 
 AMD · Project · Memory / Search & Evolution · Within task / Across runs
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: GPU kernels and whole-model inference serving
+- **Inherited State**: Workflow memory, insights and experience cards after hardware acceptance checks
 - **Mechanism**: Updates workflow memory, insights and learned cards after independent acceptance, then reuses them in later rounds or runs with on-device validation.
 - **Evidence**: The official article distinguishes kernel and end-to-end workflows. A public v4.0.0 tag pins an implementation version.
 - **Limitations**: Cross-run learning is documented by the authors. Read-only perf_knowledge is not an automatically updated memory. The first v4 release date was not verified.
@@ -860,9 +938,11 @@ AMD · Project · Memory / Search & Evolution · Within task / Across runs
 
 **InferRSI: Evidence-driven inference optimization with reusable knowledge**
 
-InferMatrixLab · Project · Memory / Search & Evolution · Across runs
+InferMatrixLab · Project · Memory / Search & Evolution · Across runs · Platform
 
+- **RSI Relationship**: Loop Infrastructure
 - **Target**: Inference engines, model bring-up and multimodal execution paths
+- **Inherited State**: Accepted engine changes, round-by-round evidence and reviewed knowledge-base findings
 - **Mechanism**: Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
 - **Evidence**: Provides real-model cases, a paired knowledge-on/off workflow and fresh-process final tests, explicitly marking quality failures and inconclusive results.
 - **Limitations**: Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains. Bring-up and quality-qualified speedups are distinct.
@@ -883,9 +963,11 @@ InferMatrixLab · Project · Memory / Search & Evolution · Across runs
 
 **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**
 
-PegaInfer · Project · Search & Evolution / Harness Evolution · Across runs
+PegaInfer · Project · Search & Evolution / Harness Evolution · Across runs · Platform
 
+- **RSI Relationship**: Loop Infrastructure
 - **Target**: Model forward execution, manifests and GPU kernels under serving workloads
+- **Inherited State**: Accepted manifests/kernels and run-evidence-driven revisions to briefs and regression gates
 - **Mechanism**: Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates.
 - **Evidence**: Publishes a three-round Qwen3.8-27B campaign on GB300 with AgentX replay, comparing initial and optimized manifests with stock vLLM and recording changes to the optimization loop.
 - **Limitations**: The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution. Stock vLLM retains better tail latency. A human set the budget and stopped the run. Cross-task learning is not established.
@@ -911,7 +993,9 @@ PegaInfer · Project · Search & Evolution / Harness Evolution · Across runs
 
 PCL / Huawei · arXiv v1 · 2026-12 · Memory / Harness Evolution / Evaluation Feedback · Within task / Across tasks
 
+- **RSI Relationship**: Improvement-Process Evolution
 - **Target**: Code, configuration and reusable verification procedures for HyperParallel distributed training
+- **Inherited State**: Trial ledgers, numerical and dispatch checks, timing records and versioned experience rules
 - **Mechanism**: A planner proposes trace-guided interventions. A controller verifies numerical behavior, actual dispatch and unprofiled complete-update timing before retaining gains. Versioned procedures and executable checks are revised and reused across workloads.
 - **Evidence**: Reports seven fixed-work implementation pairs and compares two repository versions on an unchanged four-model bring-up suite, improving correct verdicts from 2/8 to 8/8.
 - **Limitations**: Short numerical trajectories do not establish long-run convergence. Workload changes in the 256-die campaign require separate baselines, and chronological model bring-ups are confounded by growing operator experience.
@@ -931,7 +1015,9 @@ PCL / Huawei · arXiv v1 · 2026-12 · Memory / Harness Evolution / Evaluation F
 
 InfraRSI Team · arXiv v1 · 2026-11 · Memory / Search & Evolution / Model Guidance · Within task / Across hardware
 
+- **RSI Relationship**: Optimizer Learning
 - **Target**: Distributed training execution, kernels and launch configuration
+- **Inherited State**: Candidate configurations/code, online priors, time/memory prediction models and cross-hardware experience
 - **Mechanism**: Uses runtime, OOM and verification feedback to revise priors and time/memory models, retaining cross-hardware experience for later search.
 - **Evidence**: Co-optimizes configuration and code, records failed-trial cost and separates within-run prior updates from cross-environment experience.
 - **Limitations**: The original experiments concern training, not serving. Pin public implementation and paper evaluation separately.
@@ -961,6 +1047,7 @@ Related applications: [AlphaEvolve · Infra](#alphaevolve)
 
 OpenRSI Foundation · Benchmark · 2026-11 · Evaluation Feedback
 
+- **RSI Relationship**: Loop Evaluation
 - **Target**: SGLang-Omni serving stacks for TTS, ASR and diarization
 - **Mechanism**: Fixes model weights, resources and the initial scoring baseline B₀ while agents revise runtime code. An independent clean-image Judge returns feedback from three measurements per mode plus quality, latency and streaming-continuity checks. Agents continue from verified changes, and every submission is scored against the same B₀.
 - **Evidence**: Provides eight rebuildable tasks, public single-agent trajectories and a strict first-24-hour scoring window. The upstream collaboration reports 14 merged PRs, 11 covering this suite's seven model families and three addressing Ming3-TTS outside the suite.
@@ -989,6 +1076,7 @@ OpenRSI Foundation · Benchmark · 2026-11 · Evaluation Feedback
 
 ByteDance / Tsinghua AIR · arXiv v2 · 2026-11 · Evaluation Feedback
 
+- **RSI Relationship**: Loop Evaluation
 - **Target**: Production-scale training and inference stacks
 - **Mechanism**: Evaluates agent changes across engine, kernel and instruction levels through independent deployment, quality constraints and end-to-end timing.
 - **Evidence**: Covers multiple model families, modalities and accelerators, directly evaluating the infrastructure-improvement component.
@@ -1009,6 +1097,7 @@ ByteDance / Tsinghua AIR · arXiv v2 · 2026-11 · Evaluation Feedback
 
 Westlake / SJTU · arXiv v1 · 2026-10 · Evaluation Feedback
 
+- **RSI Relationship**: Loop Evaluation
 - **Target**: Reuse value of kernel optimization experience across DSLs for the same problem
 - **Mechanism**: Runs CuTe DSL and TIRx variants solo, then transfers only the source skill to a fresh opposite-DSL attempt, withholding source code and trajectories. Matched-budget comparisons measure correctness and end-to-end runtime.
 - **Evidence**: Paired experiments on 74 problems and six models observe both improvements and regressions, relating outcomes to source standing against the target's solo attempt rather than source success alone.
@@ -1030,6 +1119,7 @@ Westlake / SJTU · arXiv v1 · 2026-10 · Evaluation Feedback
 
 OpenRSI Foundation · Benchmark · 2026-09 · Evaluation Feedback
 
+- **RSI Relationship**: Loop Evaluation
 - **Target**: FP16 GEMM, tied-weight fused linear cross-entropy and sparse-prefill kernels on H100
 - **Mechanism**: RSI-Harness keeps the agent's Work environment across attempts, pausing and snapshotting it for evaluation in a fresh Judge. Task-specific feedback returns to Work for further revisions, and the best valid submission becomes the final result.
 - **Evidence**: The tasks measure median GEMM TFLOP/s, combined cross-entropy operator and fixed-Qwen3 SFT throughput gains, and sparse-prefill latency ratios against a fallback. GEMM and prefill use one H100, while Liger validates a two-H100 FSDP training step.
@@ -1050,6 +1140,32 @@ OpenRSI Foundation · Benchmark · 2026-09 · Evaluation Feedback
 - [Snapshot 075b652c8f](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/minference-sparse-prefill/instruction.md "blob 075b652c8fc1a3e53ff4bb4745fa23a94a6499c0 · checked 2026-12-05") — Research loop · Fixed sparse-attention contract · Reference baseline · Paired timing and feedback
 - [Snapshot 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-09-23 OpenRSI Index v0.1 launch · 2026-11-23 standalone AI-Infra-Bench announcement
 
+<a id="agentkernelarena"></a>
+
+### AgentKernelArena
+
+**AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**
+
+AMD · [NeurIPS ’26](https://neurips.cc/virtual/2026/poster/139376) · arXiv v1 · 2026-05 · Evaluation Feedback
+
+- **RSI Relationship**: Loop Evaluation
+- **Target**: Performance and unseen-input generalization of complete kernel-agent workflows
+- **Mechanism**: Agents compile, profile and revise kernels in controlled tasks. An independent evaluator supplies correctness/performance signals and rechecks unseen input configurations. Current releases also expose rewards for external RL systems.
+- **Evidence**: The paper evaluates 196 HIP/Triton/translation tasks and unseen shapes. Current v1.0.0 rebuilds the suite as schema-v3 production scenarios with cold-cache timing and independent baseline remeasurement.
+- **Limitations**: Evaluates optimization campaigns and output generalization, not recursive growth in the improver. Runs are isolated from other tasks and prior runs. The frozen paper artifact and current repository protocol differ and their results must be kept separate.
+- **Platforms**: AMD Instinct GPUs
+- **Aliases**: AgentKernelArena: Benchmarking Performance and Generalization of AI Coding Agents on GPU Kernels Optimization
+
+[Paper](https://arxiv.org/abs/2605.16819v1) · [Code](https://github.com/AMD-AGI/AgentKernelArena) · [Proceedings](https://neurips.cc/virtual/2026/poster/139376)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/pdf/2605.16819v1 "arXiv v1") — Author affiliations (p. 1) · §3.1 full tool-using agent workflow and isolated runs · §3.3–3.4 evaluation and unseen configurations
+- [Snapshot 253257a58d](https://github.com/AMD-AGI/AgentKernelArena/blob/4a3326724f283142a3bef852750ca9adc01482ff/README.md "blob 253257a58dd0b9bdbfdd6dd5caefbb2babd2cb0e · checked 2026-12-05") — Choose what to evaluate · Independent rewards · End-to-end task qualification
+- [Repository docs](https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v0.0-neurips2026 "v0.0-neurips2026 · checked 2026-12-05") — Frozen 196-task paper artifact · Held-out configuration protocol
+- [Repository docs](https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v1.0.0 "v1.0.0 · 2026-12-01 · checked 2026-12-05") — Schema-v3 suite · Cold-cache timing · Interleaved baseline measurement
+- [Technical article](https://neurips.cc/virtual/2026/poster/139376 "checked 2026-12-05") — NeurIPS 2026 main-conference poster · accepted title and matching authors
+
 <a id="inferencebench"></a>
 
 ### InferenceBench
@@ -1058,6 +1174,7 @@ OpenRSI Foundation · Benchmark · 2026-09 · Evaluation Feedback
 
 ELLIS Tübingen / MPI-IS · [ICML AIWILD Workshop ’26](https://jeybird248.github.io/) · arXiv v1 · 2026-05 · Evaluation Feedback
 
+- **RSI Relationship**: Loop Evaluation
 - **Target**: A deployable LLM inference server
 - **Mechanism**: Gives agents a fixed budget to optimize prefill, decode, concurrency or a combined objective, retaining trajectories and checking quality and integrity.
 - **Evidence**: Compares agents with equal-budget simple search and exposes differences in exploration, deployment and systematic evaluation.
@@ -1080,6 +1197,7 @@ ELLIS Tübingen / MPI-IS · [ICML AIWILD Workshop ’26](https://jeybird248.gith
 
 UW / CMU · [MLSys ’26](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html) · arXiv v1 · 2026-01 · Evaluation Feedback
 
+- **RSI Relationship**: Loop Evaluation
 - **Target**: Kernels and engine integration under real serving traces
 - **Mechanism**: Unifies workloads, candidate implementations and evaluation records, with substitution back into inference engines to connect generation, evaluation and deployment.
 - **Evidence**: Provides interfaces and real workloads for the AI-to-inference-kernel improvement loop, rather than merely a kernel library.
