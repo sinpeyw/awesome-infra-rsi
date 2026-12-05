@@ -1,5 +1,5 @@
 name: 补充或修正工作 / Resource
-description: 提供直接关联 RSI 与 Infra 的论文、项目或闭环评测
+description: 补充 RSI for Infra 相关工作或修正已有条目
 title: "[Resource] "
 body:
   - type: input
@@ -8,34 +8,28 @@ body:
       label: 工作标题或已有条目 ID / Title or existing ID
     validations:
       required: true
-  - type: dropdown
-    id: kind
-    attributes:
-      label: 工作类型 / Type
-      options:
-        - 论文 / Paper
-        - 项目 / Project
-        - 闭环评测、分析与集成 / Evaluation, analysis or integration
-        - 修正已有条目 / Correction
-    validations:
-      required: true
   - type: textarea
     id: sources
     attributes:
       label: 一手来源与版本 / Primary sources and versions
-      description: 论文、官方技术博客或作者仓库，并注明章节、版本或代码标签
+      description: 提供论文、官方技术文章或作者仓库链接，并注明版本
     validations:
       required: true
   - type: textarea
-    id: affiliation_venue
+    id: relevance
     attributes:
-      label: 单位与录用信息 / Institutions and venue
-      description: 最核心的 1–2 个单位简称，以及已确认录用的会议或期刊和年份。提供作者单位、正式出版或录用来源，Workshop 请明确标出
-  - type: textarea
-    id: mechanism
+      label: 主题关联说明 / Relevance
+      description: 说明优化哪部分 Infra、研究哪个改进环节，以及证据所在的章节或实现
+    validations:
+      required: true
+  - type: dropdown
+    id: contribution
     attributes:
-      label: 与 RSI for Infra 的联系 / Connection to RSI for Infra
-      description: 说明实际 Infra 对象及直接研究的改进环节，提供实现或实验证据。关键环节工作不必独立构成完整系统，不能仅以潜在用途说明相关性
+      label: 主要贡献 / Main contribution
+      options:
+        - 方法与系统 / Methods and systems
+        - 平台与工具 / Platforms and tools
+        - 评测与分析 / Evaluation and analysis
     validations:
       required: true
   - type: dropdown
@@ -48,42 +42,18 @@ body:
         - 推理系统 / Inference Systems
         - 训练系统 / Training Systems
         - 资源调度 / Resource Scheduling
-  - type: dropdown
-    id: role
-    attributes:
-      label: 资源角色 / Resource role
-      options:
-        - 优化方法 / Optimization Method
-        - 优化代理训练 / Optimizer Training
-        - 支撑平台 / Platform
-        - 评测与分析 / Evaluation or Analysis
-  - type: dropdown
-    id: rsi_relation
-    attributes:
-      label: RSI 关联 / RSI relationship
-      options:
-        - 优化器学习 / Optimizer Learning
-        - 改进流程演化 / Improvement-Process Evolution
-        - 计算栈反哺 / Compute Feedback
-        - 关键环节 / Loop Component
-        - 闭环支撑 / Loop Infrastructure
-        - 闭环评测 / Loop Evaluation
-    validations:
-      required: true
   - type: textarea
-    id: target
+    id: affiliation_venue
     attributes:
-      label: 实际 Infra 对象 / Actual Infra target
-      description: 实际改进或评价的 Infra 对象，以及相关实验
-    validations:
-      required: true
+      label: 单位与录用信息 / Institutions and venue
+      description: 最核心的 1–2 个单位简称，以及已确认录用的会议或期刊和年份。提供确认来源，Workshop 请明确标出
   - type: textarea
     id: project
     attributes:
-      label: 项目证据 / Project evidence
-      description: 公开代码、技术文章及可核查的使用或发布记录
+      label: 项目发布与使用记录 / Project release and usage
+      description: 无论文项目请补充技术说明，以及可核查的使用或发布记录
   - type: textarea
     id: limits
     attributes:
       label: 适用边界 / Limitations
-      description: 注明已验证的能力、固定组件、人工参与及代码公开范围，避免从局部加速推断完整 RSI 能力
+      description: 注明已验证的能力、固定组件、人工参与及代码公开范围

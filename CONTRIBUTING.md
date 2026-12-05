@@ -14,19 +14,6 @@ A work need not implement the whole loop or demonstrate growing recursive capabi
 2. **Direct loop contribution.** It develops or evaluates a specific part of iterative improvement, such as experience reuse, search control, training a multi-turn improver, verification, feedback, or activating accepted changes. This connection must be a main contribution or evaluated design, not merely a possible future use.
 3. **Primary evidence.** Locate the relevant design, implementation or experiment in a paper, official technical article or author repository. Projects without papers need public code, a technical write-up and verifiable use or release records.
 
-### What belongs
-
-Record the work's main connection in `rsi_relation`:
-
-| Connection | What the evidence shows |
-| --- | --- |
-| Optimizer Learning | Experience updates knowledge, skills, predictions, parameters or a curriculum used in later optimization |
-| Improvement-Process Evolution | Feedback revises prompts, search procedures, tools, verification or coordination used in later rounds |
-| Compute Feedback | AI-generated Infra improvements feed back into the training or operation of the AI behind the loop |
-| Loop Component | A concrete contribution to search, memory, feedback or training an iterative improver, without independently demonstrating a complete RSI system |
-| Loop Infrastructure | A platform for repeated Infra edits, evaluation, acceptance, deployment or inheritance |
-| Loop Evaluation | Measures iterative improvement, feedback quality, verification reliability, experience reuse or the integration of generated changes |
-
 For example, multi-turn optimizer training can qualify as a component, and feedback attribution can qualify as evaluation. Training a one-shot generator or reporting static generation scores alone does not establish either connection. Ordinary AI-for-Infra methods and general RSI work without an actual Infra application remain outside scope.
 
 RL, MCTS, a frozen base model, human review and negative results do not decide eligibility on their own. Describe what the work actually contributes. A faster kernel does not by itself show that the optimizer has learned to improve better.
@@ -49,6 +36,16 @@ Choose the primary category from the work's overall objective, distinctive contr
 
 Benchmarks and analysis are grouped under **Benchmarks**, with their Infra target retained in the catalog. Training a kernel optimizer belongs to Kernel Optimization. Weight updates and world models describe mechanisms, not Infra categories. See the [mechanism index](docs/mechanisms.en.md).
 
+The submission form asks for a **relevance explanation** covering the Infra target, the improvement step studied and its evidence. Choose one **main contribution**:
+
+| Main contribution | Value | Main purpose |
+| --- | --- | --- |
+| Methods & Systems | `method` | Develop an optimization method or system design, including optimizer training |
+| Platforms & Tools | `platform` | Provide reusable infrastructure for running, verifying or deploying iterative improvements |
+| Evaluation / Analysis | `evaluation` | Benchmark or analyze improvement processes, feedback or verification |
+
+Choose by the central contribution. Mechanism tags describe how the work operates. Optimizer training uses the **Parameter Learning** tag. Explain the specific role of a partial contribution in its mechanism and evidence notes.
+
 ## Metadata
 
 Edit [data/resources.json](data/resources.json), using an existing entry as a template. Keep IDs stable when names or versions change.
@@ -59,8 +56,7 @@ Edit [data/resources.json](data/resources.json), using an existing entry as a te
 | `target`, `state`, `update`, `finding`, `limitation` | Bilingual notes on the actual target, retained state, mechanism, evidence and limits |
 | `category`, `secondary_categories` | Primary Infra target and other demonstrated applications, explained in `category_note` |
 | `mechanisms`, `reuse` | Existing labels with source-supported reuse scope |
-| `role` | `method`, `optimizer-training`, `platform` or `evaluation`. Optimizer training requires `parameter-learning` |
-| `rsi_relation` | `optimizer-learning`, `process-evolution`, `compute-feedback`, `loop-component`, `platform` or `evaluation`, supported by `sources` |
+| `contribution` | One main contribution from the table above |
 | `sources` | Primary URLs with specific section locators and reviewed versions |
 | Paper metadata | Exact title, authors, first-submission month, arXiv ID and reviewed version. Pin `links.paper` to that version |
 | `institutions` | One or two core affiliations in common short form, verified from the author block or an official author record. For projects, use the verified publishing team |
@@ -104,13 +100,21 @@ Exit codes: `0` reachable, `1` HTTP 404/410 found, `2` unresolved responses. Ins
 2. **直接研究改进环节。** 例如经验复用、搜索控制、多轮优化代理训练、验证、反馈或改动启用。这一联系须是主要贡献或被检验的设计，仅有潜在用途不足以收录。
 3. **有一手证据。** 能从论文、官方技术文章或作者仓库定位相关设计、实现或实验。无论文项目需有公开代码、技术说明及可核查的使用或发布记录。
 
-按主要贡献标明关联：**优化器学习、改进流程演化、计算栈反哺、关键环节、闭环支撑、闭环评测**。完整系统与局部机制分别描述，不能把关键环节包装成已经实现完整 RSI。
-
 例如，训练多轮改进策略可以作为关键环节，分析反馈如何影响下一步规划可以作为评测。仅训练一次性代码生成器，或只报告静态生成分数，还不足以说明直接关联。普通 AI for Infra 方法、没有实际 Infra 应用的通用 RSI 工作不收录。
 
 RL、MCTS、固定基座模型、人工审核和负面结果都不单独决定收录。简介写清 **Infra 对象、具体机制和有价值的发现或实验范围**。详注说明保留状态、反馈、后续使用及限制。区分任务提速、机制已实现与改进能力增强，不由局部加速推断更强结论。
 
 主类依据整体目标、特色贡献和主要实验确定。其他已验证应用保留交叉引用。评测与分析集中放在 **Benchmarks**，详注保留其 Infra 对象。训练内核优化代理归内核优化，权重更新和世界模型属于机制，不直接决定主类。
+
+提交时填写一段 **主题关联说明**，写清 Infra 对象、所研究的改进环节和对应证据。再按工作的核心贡献选择：
+
+| 主要贡献 | 主要目的 |
+| --- | --- |
+| 方法与系统 | 提出优化方法或系统设计，包括优化代理训练 |
+| 平台与工具 | 提供可复用的迭代运行、验证或部署能力 |
+| 评测与分析 | 评价或分析改进过程、反馈和验证机制 |
+
+机制沿用已有标签。优化代理训练使用 **参数学习** 标签，局部工作在机制和证据中说明其具体作用。
 
 每条列最核心的 1–2 个单位简称，项目使用经核实的发布团队名称。会议或期刊仅标注已确认录用或发表的结果，采用 `ICML ’26` 等格式。Workshop 明确标出，投稿或在审状态不作为录用标注。
 

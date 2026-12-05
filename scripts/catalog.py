@@ -20,10 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "resources.json"
 TOKEN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 LANGS = {"zh", "en"}
-KINDS = {
-    "paper": ("论文", "Paper"), "project": ("项目", "Project"),
-    "benchmark": ("评测基准", "Benchmark"), "study": ("分析研究", "Analysis"),
-}
 MECHANISMS = {
     "memory": ("经验记忆", "Memory"),
     "search": ("搜索进化", "Search & Evolution"),
@@ -58,19 +54,10 @@ MECHANISM_NOTES = {
         "Select improvements through correctness checks, reliable timing and independent verification.",
     ),
 }
-ROLES = {
-    "method": ("优化方法", "Optimization Method"),
-    "optimizer-training": ("优化代理训练", "Optimizer Training"),
-    "platform": ("支撑平台", "Platform"),
+CONTRIBUTIONS = {
+    "method": ("方法与系统", "Methods & Systems"),
+    "platform": ("平台与工具", "Platforms & Tools"),
     "evaluation": ("评测与分析", "Evaluation / Analysis"),
-}
-RSI_RELATIONS = {
-    "optimizer-learning": ("优化器学习", "Optimizer Learning"),
-    "process-evolution": ("改进流程演化", "Improvement-Process Evolution"),
-    "compute-feedback": ("计算栈反哺", "Compute Feedback"),
-    "loop-component": ("关键环节", "Loop Component"),
-    "platform": ("闭环支撑", "Loop Infrastructure"),
-    "evaluation": ("闭环评测", "Loop Evaluation"),
 }
 REUSE = {
     "task": ("任务内", "Within task"),
@@ -89,9 +76,9 @@ LINKS = {
 }
 CODE_STATUSES = {"public", "not-linked", "artifacts"}
 REQUIRED = {
-    "id", "name", "title", "kind", "date", "category", "role", "hardware", "mechanisms",
+    "id", "name", "title", "date", "category", "contribution", "hardware", "mechanisms",
     "reuse", "target", "state", "update", "finding", "limitation", "links", "sources",
-    "reviewed_on", "reproduced", "publication", "code_status", "institutions", "rsi_relation",
+    "reviewed_on", "reproduced", "publication", "code_status", "institutions",
 }
 OPTIONAL = {
     "arxiv", "version", "authors", "aliases", "related", "date_kind", "date_note",
@@ -129,7 +116,7 @@ def require(condition, message):
 
 def read_catalog():
     catalog = json.loads(DATA.read_text(encoding="utf-8"))
-    require(isinstance(catalog, dict) and catalog.get("schema_version") == 7, "Expected schema_version=7")
+    require(isinstance(catalog, dict) and catalog.get("schema_version") == 8, "Expected schema_version=8")
     require(set(catalog) == {"schema_version", "repository_name", "title", "updated", "scope", "categories", "entries"}, "Unknown or missing catalog fields")
     require(catalog["repository_name"] == "awesome-infra-rsi", "Unexpected repository name")
     require(single(catalog["title"]) and bilingual(catalog["scope"]), "Missing title or bilingual scope")
@@ -155,14 +142,8 @@ def read_catalog():
             require(single(item[field]), f"{rid}: missing {field}")
         require(string_list(item["institutions"]) and len(item["institutions"]) <= 2,
                 f"{rid}: list one or two source-verified institutions or publishing teams")
-        require(item["category"] in category_ids and item["kind"] in KINDS, f"{rid}: unknown category or kind")
-        require(item["role"] in ROLES, f"{rid}: unknown resource role")
-        relation = item["rsi_relation"]
-        require(single(relation) and relation in RSI_RELATIONS, f"{rid}: unknown RSI relationship")
-        require((item["role"] == "platform") == (relation == "platform"), f"{rid}: platform role and relationship disagree")
-        require((item["role"] == "evaluation") == (relation == "evaluation"), f"{rid}: evaluation role and relationship disagree")
-        if relation == "compute-feedback":
-            require(item["role"] == "method" and "system-bootstrap" in item["reuse"], f"{rid}: compute feedback requires a documented AI-compute return path")
+        require(item["category"] in category_ids, f"{rid}: unknown Infra category")
+        require(single(item["contribution"]) and item["contribution"] in CONTRIBUTIONS, f"{rid}: unknown main contribution")
         if "secondary_categories" in item:
             secondary = item["secondary_categories"]
             require(string_list(secondary) and set(secondary) <= set(category_ids) - {item["category"]}, f"{rid}: invalid secondary categories")
@@ -203,12 +184,10 @@ def read_catalog():
             require(item["publication"] == f'{venue["name"]} {venue["year"]}', f"{rid}: publication and venue disagree")
         elif item.get("arxiv"):
             require(item["publication"] == "arXiv", f"{rid}: a named venue requires verified venue metadata")
-        if item["kind"] in {"benchmark", "study"}:
-            require(item["role"] == "evaluation" and item["mechanisms"] == ["evaluation"] and item["reuse"] == ["evaluation"], f"{rid}: evaluation and analysis need an evaluation role and labels")
+        if item["contribution"] == "evaluation":
+            require(item["mechanisms"] == ["evaluation"] and item["reuse"] == ["evaluation"], f"{rid}: evaluation and analysis need evaluation labels")
         else:
-            require(item["role"] != "evaluation" and set(item["mechanisms"]) - {"evaluation"} and "evaluation" not in item["reuse"], f"{rid}: method needs an improvement mechanism and reuse scope")
-        if item["role"] == "optimizer-training":
-            require("parameter-learning" in item["mechanisms"], f"{rid}: optimizer training needs parameter learning")
+            require(set(item["mechanisms"]) - {"evaluation"} and "evaluation" not in item["reuse"], f"{rid}: method or platform needs an improvement mechanism and reuse scope")
         if "arxiv" in item:
             aid = item["arxiv"]
             require(single(aid) and re.fullmatch(r"\d{4}\.\d{4,5}", aid) and aid not in papers, f"{rid}: invalid or duplicate arXiv ID")
@@ -216,10 +195,9 @@ def read_catalog():
             require(single(item.get("version")) and re.fullmatch(r"v[1-9]\d*", item["version"]), f"{rid}: pin the reviewed paper version")
             require(links.get("paper") == f"https://arxiv.org/abs/{aid}{item['version']}", f"{rid}: paper link must match the reviewed version")
             require(published is not None and string_list(item.get("authors")), f"{rid}: paper needs publication month and authors")
+            require("project_evidence" not in item, f"{rid}: unexpected project-only evidence")
         else:
             require(not ({"version", "authors"} & item.keys()), f"{rid}: paper metadata without an arXiv ID")
-        require(item["kind"] not in {"paper", "study"} or "arxiv" in item, f"{rid}: paper or study requires bibliographic metadata")
-        if item["kind"] == "project":
             evidence = item.get("project_evidence")
             require(isinstance(evidence, dict) and set(evidence) in ({"blog", "visibility", "source"}, {"writeup", "visibility", "source"}), f"{rid}: project needs a technical write-up and visibility evidence")
             evidence_key = "blog" if "blog" in evidence else "writeup"
@@ -227,8 +205,6 @@ def read_catalog():
             require(evidence[evidence_key] == links.get(link_key) and "code" in links, f"{rid}: project needs public code and a linked technical write-up")
             evidence_urls = set(links.values()) | {s["url"] for s in sources}
             require(bilingual(evidence["visibility"]) and is_url(evidence["source"]) and evidence["source"] in evidence_urls, f"{rid}: invalid project visibility evidence")
-        else:
-            require("project_evidence" not in item, f"{rid}: unexpected project-only evidence")
         require(item.get("date_kind", "paper") in {"paper", "blog", "release"}, f"{rid}: unknown date kind")
         for field in ("aliases", "related"):
             if field in item:
@@ -300,10 +276,8 @@ def metadata_line(item, lang, detailed=False):
     if "venue" in item:
         venue = item["venue"]
         parts.append(f'[{venue["name"]} ’{venue["year"] % 100:02d}]({venue["url"]})')
-    elif item["kind"] == "project":
-        parts.append("项目" if lang == "zh" else "Project")
     elif not item.get("arxiv"):
-        parts.append(wording(KINDS, item["kind"], lang))
+        parts.append("项目" if lang == "zh" else "Project")
     elif not detailed:
         parts.append(item["publication"])
     if detailed and item.get("arxiv"):
@@ -326,10 +300,6 @@ def resource_entry(item, lang):
              for key in ("paper", "code", "blog", "docs", "project", "artifact") if key in item["links"]]
     links.append(f'[[{"详注" if lang == "zh" else "Notes"}]({detail}#{item["id"]})]')
     tags = [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
-    if item["role"] in {"optimizer-training", "platform"}:
-        tags.append(f'`{wording(ROLES, item["role"], lang)}`')
-    elif item["rsi_relation"] == "loop-component":
-        tags.append(f'`{"关键环节" if lang == "zh" else "Component"}`')
     tag_text = " ".join(tags)
     punctuation = "" if title.endswith((".", "?", "!")) else "."
     return [
@@ -358,8 +328,8 @@ def resource_list(catalog, lang):
         '<a id="resources"></a><a id="papers"></a><a id="projects"></a>', "",
     ]
     for category in catalog["categories"]:
-        items = [e for e in ordered(catalog, category["id"]) if e["role"] != "evaluation"]
-        related = [e for e in ordered(catalog) if e["role"] != "evaluation" and category["id"] in e.get("secondary_categories", [])]
+        items = [e for e in ordered(catalog, category["id"]) if e["contribution"] != "evaluation"]
+        related = [e for e in ordered(catalog) if e["contribution"] != "evaluation" and category["id"] in e.get("secondary_categories", [])]
         if not items and not related:
             continue
         aliases = '<a id="systems"></a>' if category["id"] == "inference" else ""
@@ -372,7 +342,7 @@ def resource_list(catalog, lang):
             lines += [("**相关应用：** " if zh else "**Related applications:** ") + refs, ""]
     lines += ['<a id="evaluation"></a>', "", "## " + ("评测基准" if zh else "Benchmarks"), ""]
     for item in ordered(catalog):
-        if item["role"] != "evaluation":
+        if item["contribution"] != "evaluation":
             continue
         lines += resource_entry(item, lang)
     return "\n".join(lines).rstrip()
@@ -393,12 +363,12 @@ def mechanism_index(catalog, lang):
     ]
     for mechanism in MECHANISMS:
         lines += [f'<a id="{mechanism}"></a>', "", f'## {wording(MECHANISMS, mechanism, lang)}', "", wording(MECHANISM_NOTES, mechanism, lang), ""]
-        lines += [("| 工作 | Infra 优化对象 | 资源角色 |" if zh else "| Work | Infra Target | Role |"), "| --- | --- | --- |"]
+        lines += [("| 工作 | Infra 优化对象 | 主要贡献 |" if zh else "| Work | Infra Target | Main Contribution |"), "| --- | --- | --- |"]
         for category in catalog["categories"]:
             for item in ordered(catalog, category["id"]):
                 if mechanism not in item["mechanisms"]:
                     continue
-                lines.append(f'| [{safe(item["name"])}]({detail}#{item["id"]}) | {safe(category_names(catalog, item, lang))} | {wording(ROLES, item["role"], lang)} |')
+                lines.append(f'| [{safe(item["name"])}]({detail}#{item["id"]}) | {safe(category_names(catalog, item, lang))} | {wording(CONTRIBUTIONS, item["contribution"], lang)} |')
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -420,8 +390,8 @@ def details(catalog, lang):
         " · ".join(f'[{c["title"][lang]}](#{c["id"]})' for c in catalog["categories"]) + (" · [评测基准](#evaluation)" if zh else " · [Benchmarks](#evaluation)"), "",
     ]
     by_id = {e["id"]: e for e in catalog["entries"]}
-    groups = [(c["id"], c["title"][lang], [e for e in ordered(catalog, c["id"]) if e["role"] != "evaluation"]) for c in catalog["categories"]]
-    groups.append(("evaluation", "评测基准" if zh else "Benchmarks", [e for e in ordered(catalog) if e["role"] == "evaluation"]))
+    groups = [(c["id"], c["title"][lang], [e for e in ordered(catalog, c["id"]) if e["contribution"] != "evaluation"]) for c in catalog["categories"]]
+    groups.append(("evaluation", "评测基准" if zh else "Benchmarks", [e for e in ordered(catalog) if e["contribution"] == "evaluation"]))
     for category_id, title, items in groups:
         aliases = ""
         if category_id == "kernels":
@@ -430,32 +400,28 @@ def details(catalog, lang):
             aliases = '<a id="systems"></a>'
         lines += [aliases + f'<a id="{category_id}"></a>', "", f'## {title}', ""]
         if not items:
-            related = [e for e in ordered(catalog) if e["role"] != "evaluation" and category_id in e.get("secondary_categories", [])]
+            related = [e for e in ordered(catalog) if e["contribution"] != "evaluation" and category_id in e.get("secondary_categories", [])]
             refs = " · ".join(f'[{e["name"]}](#{e["id"]})' for e in related)
             lines += [("相关应用：" if zh else "Related applications: ") + refs, ""]
         for item in items:
             publication = metadata_line(item, lang, detailed=True)
-            if item["kind"] == "study":
-                publication += " · " + wording(KINDS, "study", lang)
             tags = [labels(MECHANISMS, item["mechanisms"], lang)]
-            if item["role"] != "evaluation":
+            if item["contribution"] != "evaluation":
                 tags.append(labels(REUSE, item["reuse"], lang))
-            if item["role"] in {"optimizer-training", "platform"}:
-                tags.append(wording(ROLES, item["role"], lang))
             lines += [
                 f'<a id="{item["id"]}"></a>', "", f'### {item["name"]}', "",
                 f'**{item["title"]}**', "",
                 publication + " · " + " · ".join(tags), "",
             ]
             fields = [
-                ("RSI 关联" if zh else "RSI Relationship", wording(RSI_RELATIONS, item["rsi_relation"], lang)),
+                ("主要贡献" if zh else "Main Contribution", wording(CONTRIBUTIONS, item["contribution"], lang)),
                 ("对象" if zh else "Target", item["target"][lang]),
                 ("机制" if zh else "Mechanism", item["update"][lang]),
                 ("证据" if zh else "Evidence", item["finding"][lang]),
                 ("限制" if zh else "Limitations", item["limitation"][lang]),
                 ("平台" if zh else "Platforms", ", ".join(item["hardware"])),
             ]
-            if item["role"] != "evaluation":
+            if item["contribution"] != "evaluation":
                 fields.insert(2, ("继承状态" if zh else "Inherited State", item["state"][lang]))
             lines += [f"- **{key}**: {value}" for key, value in fields]
             if item.get("aliases"):

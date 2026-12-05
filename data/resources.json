@@ -1,5 +1,5 @@
 {
-  "schema_version": 7,
+  "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
   "updated": "2026-12-05",
@@ -69,10 +69,9 @@
       "id": "aspl-agent",
       "name": "ASPL Agent (V1)",
       "title": "Adaptive Self-improvement LLM Agentic System for ML Library Development",
-      "kind": "paper",
       "date": "2025-02",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Reconfigurable accelerator"
       ],
@@ -152,17 +151,15 @@
         "name": "ICML",
         "year": 2025,
         "url": "https://proceedings.mlr.press/v267/zhang25at.html"
-      },
-      "rsi_relation": "optimizer-learning"
+      }
     },
     {
       "id": "accelopt",
       "name": "AccelOpt",
       "title": "AccelOpt: A Self-Improving LLM Agentic System for AI Accelerator Kernel Optimization",
-      "kind": "paper",
       "date": "2025-11",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "AWS Trainium",
         "NVIDIA GPU"
@@ -245,17 +242,15 @@
         "name": "MLSys",
         "year": 2026,
         "url": "https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html"
-      },
-      "rsi_relation": "optimizer-learning"
+      }
     },
     {
       "id": "kernelevolve",
       "name": "KernelEvolve",
       "title": "KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators at Meta",
-      "kind": "paper",
       "date": "2025-12",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU",
         "AMD GPU",
@@ -369,17 +364,15 @@
         "name": "ISCA",
         "year": 2026,
         "url": "https://ieeexplore.ieee.org/abstract/document/11617429"
-      },
-      "rsi_relation": "optimizer-learning"
+      }
     },
     {
       "id": "kernelblaster",
       "name": "KernelBlaster",
       "title": "KernelBlaster: Continual Cross-Task CUDA Optimization via Memory-Augmented In-Context Reinforcement Learning",
-      "kind": "paper",
       "date": "2026-02",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -443,17 +436,15 @@
       "institutions": [
         "NVIDIA",
         "UC Berkeley"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "k-search",
       "name": "K-Search",
       "title": "K-Search: LLM Kernel Generation via Co-Evolving Intrinsic World Model",
-      "kind": "paper",
       "date": "2026-02",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -518,17 +509,15 @@
       },
       "institutions": [
         "UC Berkeley"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "kernelagent",
       "name": "KernelAgent",
       "title": "KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration",
-      "kind": "project",
       "date": "2026-03",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -598,17 +587,15 @@
       },
       "institutions": [
         "Meta"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "evokernel",
       "name": "EvoKernel",
       "title": "Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis",
-      "kind": "paper",
       "date": "2026-03",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Ascend NPU",
         "NVIDIA GPU"
@@ -687,17 +674,15 @@
         "name": "ICML",
         "year": 2026,
         "url": "https://proceedings.mlr.press/v306/zheng26h.html"
-      },
-      "rsi_relation": "optimizer-learning"
+      }
     },
     {
       "id": "kope",
       "name": "KOPE",
       "title": "Beyond Scaling: Self-Evolving LLM Agents for Hardware Kernel Optimization via an Experience-Driven Workflow and Experience Graph Memory",
-      "kind": "paper",
       "date": "2026-08",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Ascend 910C",
         "K3 accelerator"
@@ -764,17 +749,15 @@
       "institutions": [
         "CityU",
         "Huawei"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "forgekernel",
       "name": "ForgeKernel",
       "title": "ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents",
-      "kind": "paper",
       "date": "2026-11",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU",
         "Ascend NPU"
@@ -854,17 +837,15 @@
       "institutions": [
         "Tsinghua",
         "ModelBest"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "compoundingkernel",
       "name": "CompoundingKernel",
       "title": "CompoundingKernel: Self-Improving from Zero to First",
-      "kind": "paper",
       "date": "2026-11",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA B200"
       ],
@@ -934,17 +915,15 @@
       },
       "institutions": [
         "Amazon"
-      ],
-      "rsi_relation": "process-evolution"
+      ]
     },
     {
       "id": "seis",
       "name": "SEIS",
       "title": "SEIS: Self-Evolving Inference Systems",
-      "kind": "paper",
       "date": "2026-10",
       "category": "inference",
-      "role": "platform",
+      "contribution": "platform",
       "hardware": [
         "NVIDIA H100 (paper)",
         "NVIDIA RTX PRO 6000 (linked scaffold)"
@@ -1017,17 +996,15 @@
       },
       "institutions": [
         "UChicago"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "arbor",
       "name": "Arbor",
       "title": "Arbor: How Search Policy Shapes Agent Behavior in System Optimization",
-      "kind": "paper",
       "date": "2026-06",
       "category": "inference",
-      "role": "method",
+      "contribution": "method",
       "secondary_categories": [
         "kernels"
       ],
@@ -1101,17 +1078,15 @@
       },
       "institutions": [
         "AMD"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "hyperloom",
       "name": "Hyperloom",
       "title": "Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs",
-      "kind": "project",
       "date": "2026-09",
       "category": "inference",
-      "role": "method",
+      "contribution": "method",
       "secondary_categories": [
         "kernels"
       ],
@@ -1188,17 +1163,15 @@
       },
       "institutions": [
         "AMD"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "geak",
       "name": "GEAK v4",
       "title": "GEAK v4",
-      "kind": "project",
       "date": null,
       "category": "inference",
-      "role": "method",
+      "contribution": "method",
       "secondary_categories": [
         "kernels"
       ],
@@ -1271,17 +1244,15 @@
       },
       "institutions": [
         "AMD"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "infrarsi",
       "name": "InfraRSI",
       "title": "InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure",
-      "kind": "paper",
       "date": "2026-11",
       "category": "training",
-      "role": "method",
+      "contribution": "method",
       "secondary_categories": [
         "kernels"
       ],
@@ -1357,17 +1328,15 @@
       },
       "institutions": [
         "InfraRSI Team"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "alphaevolve",
       "name": "AlphaEvolve · Infra",
       "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
-      "kind": "paper",
       "date": "2025-06",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "secondary_categories": [
         "scheduling"
       ],
@@ -1448,17 +1417,15 @@
       },
       "institutions": [
         "Google DeepMind"
-      ],
-      "rsi_relation": "compute-feedback"
+      ]
     },
     {
       "id": "rsibench-infra",
       "name": "RSIBench-Infra",
       "title": "RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?",
-      "kind": "benchmark",
       "date": "2026-11",
       "category": "inference",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "secondary_categories": [
         "training",
         "kernels"
@@ -1533,17 +1500,15 @@
       "institutions": [
         "ByteDance",
         "Tsinghua AIR"
-      ],
-      "rsi_relation": "evaluation"
+      ]
     },
     {
       "id": "inferencebench",
       "name": "InferenceBench",
       "title": "InferenceBench: A Benchmark for Open-Ended LLM Inference Optimization by AI Agents",
-      "kind": "benchmark",
       "date": "2026-05",
       "category": "inference",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "hardware": [
         "NVIDIA H100"
       ],
@@ -1617,17 +1582,15 @@
         "name": "ICML AIWILD Workshop",
         "year": 2026,
         "url": "https://jeybird248.github.io/"
-      },
-      "rsi_relation": "evaluation"
+      }
     },
     {
       "id": "flashinfer-bench",
       "name": "FlashInfer-Bench",
       "title": "FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems",
-      "kind": "benchmark",
       "date": "2026-01",
       "category": "kernels",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "secondary_categories": [
         "inference"
       ],
@@ -1714,17 +1677,15 @@
         "name": "MLSys",
         "year": 2026,
         "url": "https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html"
-      },
-      "rsi_relation": "evaluation"
+      }
     },
     {
       "id": "sage",
       "name": "SAGE",
       "title": "From Experience to Expertise: Adoption-Aware Memory Learning for Data-Scarce NPU Kernel Synthesis",
-      "kind": "paper",
       "date": "2026-09",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Ascend NPU"
       ],
@@ -1787,17 +1748,15 @@
       "institutions": [
         "Fudan",
         "Huawei"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "htam",
       "name": "HTAM",
       "title": "HTAM: Hierarchical Transition-Attended Memory for Operator Optimization",
-      "kind": "paper",
       "date": "2026-05",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -1871,17 +1830,15 @@
         "name": "EMNLP",
         "year": 2026,
         "url": "https://aclanthology.org/2026.emnlp-main.531/"
-      },
-      "rsi_relation": "optimizer-learning"
+      }
     },
     {
       "id": "modelblaster",
       "name": "ModelBlaster",
       "title": "ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends",
-      "kind": "paper",
       "date": "2026-11",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "secondary_categories": [
         "inference"
       ],
@@ -1962,17 +1919,15 @@
       "institutions": [
         "NVIDIA",
         "UC Berkeley"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "rngd-kernel-loop",
       "name": "RNGD Kernel Loop",
       "title": "A Case Study of a Multi-Agent Kernel-Optimization Loop That Learns a New AI Accelerator",
-      "kind": "paper",
       "date": "2026-10",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "FuriosaAI RNGD NPU"
       ],
@@ -2034,17 +1989,15 @@
       },
       "institutions": [
         "Fluidstack"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "davinci-kernel",
       "name": "daVinci-kernel",
       "title": "daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization",
-      "kind": "paper",
       "date": "2026-06",
       "category": "kernels",
-      "role": "optimizer-training",
+      "contribution": "method",
       "category_note": {
         "zh": "最终对象是 CUDA／Triton 内核。技能与代理权重属于优化器状态。训练阶段的优化器学习不代表部署引擎在线训练。",
         "en": "CUDA/Triton kernels are the final target. Skills and agent weights are optimizer state. Training-phase optimizer learning does not imply online training inside a deployed engine."
@@ -2118,20 +2071,18 @@
       "institutions": [
         "SII",
         "SJTU"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "kernelzero",
       "name": "KernelZero",
       "title": "KernelZero: Co-Evolving Proposer and Coder for Continuously Improved GPU Kernel Generation",
-      "kind": "paper",
       "date": "2026-09",
       "category": "kernels",
-      "role": "optimizer-training",
+      "contribution": "method",
       "category_note": {
-        "zh": "优化对象是 GPU 内核。Proposer／Coder 的权重与课程是改进机制。资源角色为优化代理训练，不归训练系统。",
-        "en": "GPU kernels are the optimization target. Proposer/Coder weights and curriculum are the improvement mechanism. Its role is optimizer training, not training-system optimization."
+        "zh": "优化对象是 GPU 内核，Proposer／Coder 的权重与课程更新用于训练内核优化代理，因此归内核优化。",
+        "en": "Targets GPU kernels. Proposer/Coder weight and curriculum updates train the kernel optimizer, so the work belongs to Kernel Optimization."
       },
       "hardware": [
         "NVIDIA GPU"
@@ -2202,17 +2153,15 @@
       "institutions": [
         "ICT CAS",
         "UCAS"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "evolving-agent-teams",
       "name": "EAT · Kernel scope",
       "title": "Evolving Agent Teams",
-      "kind": "paper",
       "date": "2026-10",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -2289,17 +2238,15 @@
         "name": "NeurIPS",
         "year": 2026,
         "url": "https://neurips.cc/virtual/2026/poster/153181"
-      },
-      "rsi_relation": "process-evolution"
+      }
     },
     {
       "id": "areal-rsi-kernels",
       "name": "AReaL-RSI · Kernel scope",
       "title": "AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement",
-      "kind": "paper",
       "date": "2026-10",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -2375,17 +2322,15 @@
       "institutions": [
         "Ant Group",
         "ZJU"
-      ],
-      "rsi_relation": "process-evolution"
+      ]
     },
     {
       "id": "cannbot-cake",
       "name": "CANNBot-CAKE",
       "title": "CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU",
-      "kind": "paper",
       "date": "2026-10",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Ascend 950PR NPU"
       ],
@@ -2453,17 +2398,15 @@
       },
       "institutions": [
         "Huawei"
-      ],
-      "rsi_relation": "process-evolution"
+      ]
     },
     {
       "id": "ascendevolve",
       "name": "AscendEvolve",
       "title": "Beyond Experience: Knowledge-Guided Evolution for NPU Kernel Generation",
-      "kind": "paper",
       "date": "2026-10",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Ascend NPU"
       ],
@@ -2523,17 +2466,15 @@
       },
       "institutions": [
         "SLAI"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "kernel-foundry-experts",
       "name": "Kernel Foundry · Multi-expert",
       "title": "Kernel Foundry: A Diagnosis-driven Evolutionary Kernel Optimizer with Multi-Experts",
-      "kind": "paper",
       "date": "2026-05",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -2600,17 +2541,15 @@
       "institutions": [
         "CUHK",
         "Huawei"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "kernelfoundry-isl",
       "name": "KernelFoundry · ISL",
       "title": "KernelFoundry: Hardware-aware evolutionary GPU kernel optimization",
-      "kind": "paper",
       "date": "2026-03",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Intel Arc 140V",
         "Intel Arc B580",
@@ -2692,17 +2631,15 @@
         "name": "ICML",
         "year": 2026,
         "url": "https://proceedings.mlr.press/v306/wiedemann26a.html"
-      },
-      "rsi_relation": "process-evolution"
+      }
     },
     {
       "id": "eok",
       "name": "EoK",
       "title": "Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models",
-      "kind": "paper",
       "date": "2025-09",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "RISC-V RVV"
       ],
@@ -2765,17 +2702,15 @@
       },
       "institutions": [
         "CityU"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "cake-compiler",
       "name": "CAKE · Compiler–Agent",
       "title": "CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution",
-      "kind": "paper",
       "date": "2026-08",
       "category": "compilers",
-      "role": "method",
+      "contribution": "method",
       "secondary_categories": [
         "kernels"
       ],
@@ -2853,17 +2788,15 @@
       "institutions": [
         "NVIDIA",
         "CMU"
-      ],
-      "rsi_relation": "process-evolution"
+      ]
     },
     {
       "id": "rsinfer",
       "name": "RSInfer",
       "title": "RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement",
-      "kind": "paper",
       "date": "2026-12",
       "category": "inference",
-      "role": "platform",
+      "contribution": "platform",
       "hardware": [
         "NVIDIA SM100 GPU",
         "NVIDIA SM103 GPU"
@@ -2934,17 +2867,15 @@
       "institutions": [
         "HKUST",
         "Alibaba"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "inferrsi",
       "name": "InferRSI",
       "title": "InferRSI: Evidence-driven inference optimization with reusable knowledge",
-      "kind": "project",
       "date": null,
       "category": "inference",
-      "role": "platform",
+      "contribution": "platform",
       "hardware": [
         "Ascend NPU",
         "NVIDIA GPU"
@@ -3015,17 +2946,15 @@
       },
       "institutions": [
         "InferMatrixLab"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "ako4x",
       "name": "AKO4X",
       "title": "AKO4X: Campaign-based kernel optimization with optional harness co-evolution",
-      "kind": "project",
       "date": "2026-05",
       "category": "kernels",
-      "role": "platform",
+      "contribution": "platform",
       "hardware": [
         "NVIDIA B200"
       ],
@@ -3092,17 +3021,15 @@
       },
       "institutions": [
         "TLAIC"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "kern",
       "name": "kern",
       "title": "kern: Manifest-Based Inference Execution and Agent-Driven Optimization",
-      "kind": "project",
       "date": null,
       "category": "inference",
-      "role": "platform",
+      "contribution": "platform",
       "secondary_categories": [
         "kernels"
       ],
@@ -3178,17 +3105,15 @@
       },
       "institutions": [
         "PegaInfer"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "gepa-kernels",
       "name": "GEPA · Kernel scope",
       "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
-      "kind": "paper",
       "date": "2025-07",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "category_note": {
         "zh": "只收录原文的 AMD NPU／NVIDIA 内核实验。进化的是生成代理提示，不能据此将通用 GEPA 全部应用视作 Infra。",
         "en": "Limited to the paper's AMD NPU/NVIDIA kernel experiments. Generator prompts evolve. Generic GEPA applications are not all infrastructure work."
@@ -3292,18 +3217,16 @@
         "name": "ICLR",
         "year": 2026,
         "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html"
-      },
-      "rsi_relation": "process-evolution"
+      }
     },
     {
       "id": "openrsi-index-infra",
       "name": "OpenRSI Index · Infra Tasks",
       "title": "OpenRSI Index: Infra Optimization Tasks",
-      "kind": "benchmark",
       "date": "2026-09",
       "date_kind": "release",
       "category": "kernels",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "category_note": {
         "zh": "限定为 GEMM、Liger 绑定权重融合线性交叉熵和 MInference 稀疏 Prefill 三项内核优化任务。Liger 的 SFT 整步验证评价内核收益，按内核优化归类。SGLang-Omni 服务任务由独立的 AI-Infra-Bench 条目记录。",
         "en": "Scoped to GEMM, Liger tied-weight fused linear cross-entropy and MInference sparse-prefill kernel tasks. Liger's SFT-step checks validate kernel gains, so the primary target remains kernels. SGLang-Omni serving tasks are recorded in the separate AI-Infra-Bench entry."
@@ -3394,17 +3317,23 @@
       "institutions": [
         "OpenRSI Foundation"
       ],
-      "rsi_relation": "evaluation"
+      "project_evidence": {
+        "writeup": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md",
+        "visibility": {
+          "zh": "OpenRSI Foundation 发布 Index v0.1，提供公开任务协议、RSI-Harness 实现和可核查的发布公告。",
+          "en": "OpenRSI Foundation released Index v0.1 with public task protocols, an RSI-Harness implementation and a verifiable release announcement."
+        },
+        "source": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md"
+      }
     },
     {
       "id": "openrsi-ai-infra-bench",
       "name": "OpenRSI-AI-Infra-Bench",
       "title": "OpenRSI-AI-Infra-Bench",
-      "kind": "benchmark",
       "date": "2026-11",
       "date_kind": "release",
       "category": "inference",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "category_note": {
         "zh": "以 SGLang-Omni 的端到端语音服务吞吐为评价对象，归推理系统。该独立套件包含八项服务任务，与 Index 条目限定的三项内核任务分开记录。",
         "en": "Evaluates end-to-end SGLang-Omni speech-serving throughput, so its primary target is inference systems. This standalone suite's eight serving tasks are recorded separately from the three kernel tasks scoped in the Index entry."
@@ -3497,7 +3426,14 @@
       "institutions": [
         "OpenRSI Foundation"
       ],
-      "rsi_relation": "evaluation"
+      "project_evidence": {
+        "writeup": "https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md",
+        "visibility": {
+          "zh": "提供独立基准的发布公告、公开任务包和单代理轨迹，并记录上游集成。",
+          "en": "Provides a standalone benchmark release announcement, public task packages and single-agent trajectories, with documented upstream integration."
+        },
+        "source": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md"
+      }
     },
     {
       "id": "metakernelbench",
@@ -3506,8 +3442,7 @@
       "hardware": [
         "NVIDIA B200"
       ],
-      "kind": "benchmark",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "mechanisms": [
         "evaluation"
       ],
@@ -3577,8 +3512,7 @@
       "institutions": [
         "Westlake",
         "SJTU"
-      ],
-      "rsi_relation": "evaluation"
+      ]
     },
     {
       "id": "dream-rsi",
@@ -3587,8 +3521,7 @@
       "hardware": [
         "NVIDIA L40S"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "memory",
         "search",
@@ -3672,8 +3605,7 @@
       "institutions": [
         "Google",
         "UMD"
-      ],
-      "rsi_relation": "process-evolution"
+      ]
     },
     {
       "id": "organon",
@@ -3682,8 +3614,7 @@
       "hardware": [
         "NVIDIA GPUs via Modal"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "memory",
         "search",
@@ -3754,8 +3685,7 @@
       ],
       "institutions": [
         "Huawei"
-      ],
-      "rsi_relation": "process-evolution"
+      ]
     },
     {
       "id": "skill-infinity",
@@ -3764,8 +3694,7 @@
       "hardware": [
         "NVIDIA A100"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "memory",
         "harness"
@@ -3836,8 +3765,7 @@
       "institutions": [
         "NUS",
         "CityU"
-      ],
-      "rsi_relation": "process-evolution"
+      ]
     },
     {
       "id": "skillevolver",
@@ -3846,8 +3774,7 @@
       "hardware": [
         "NVIDIA H100"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "memory",
         "harness"
@@ -3919,8 +3846,7 @@
       "institutions": [
         "BJTU",
         "Tsinghua"
-      ],
-      "rsi_relation": "optimizer-learning"
+      ]
     },
     {
       "id": "ave",
@@ -3929,8 +3855,7 @@
       "hardware": [
         "AMD MI300X"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "search",
         "harness",
@@ -4017,8 +3942,7 @@
         "name": "SOSP",
         "year": 2026,
         "url": "https://doi.org/10.1145/3830418.3843902"
-      },
-      "rsi_relation": "process-evolution"
+      }
     },
     {
       "id": "llm4llm",
@@ -4028,8 +3952,7 @@
         "NVIDIA A100",
         "NVIDIA H100"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "memory",
         "search",
@@ -4108,8 +4031,7 @@
         "name": "EMNLP",
         "year": 2026,
         "url": "https://aclanthology.org/2026.emnlp-main.859/"
-      },
-      "rsi_relation": "optimizer-learning"
+      }
     },
     {
       "id": "hyperinfrarsi",
@@ -4118,8 +4040,7 @@
       "hardware": [
         "Ascend NPUs"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "memory",
         "harness",
@@ -4198,8 +4119,7 @@
       "institutions": [
         "PCL",
         "Huawei"
-      ],
-      "rsi_relation": "process-evolution"
+      ]
     },
     {
       "id": "arsi-infra",
@@ -4208,8 +4128,7 @@
       "hardware": [
         "Triton-Ascend and vLLM environments"
       ],
-      "kind": "project",
-      "role": "platform",
+      "contribution": "platform",
       "mechanisms": [
         "memory",
         "search",
@@ -4301,8 +4220,7 @@
       ],
       "institutions": [
         "ARSI-LAB"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "agentkernelarena",
@@ -4311,8 +4229,7 @@
       "hardware": [
         "AMD Instinct GPUs"
       ],
-      "kind": "benchmark",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "mechanisms": [
         "evaluation"
       ],
@@ -4407,7 +4324,6 @@
           "version": "checked 2026-12-05"
         }
       ],
-      "rsi_relation": "evaluation",
       "institutions": [
         "AMD"
       ],
@@ -4424,10 +4340,9 @@
       "id": "kernelclaw",
       "name": "KernelClaw",
       "title": "KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms",
-      "kind": "paper",
       "date": "2026-03",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -4501,17 +4416,15 @@
       "institutions": [
         "Beihang",
         "Zhejiang Lab"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "avo",
       "name": "AVO",
       "title": "AVO: Agentic Variation Operators for Autonomous Evolutionary Search",
-      "kind": "paper",
       "date": "2026-03",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -4598,7 +4511,6 @@
       "institutions": [
         "NVIDIA"
       ],
-      "rsi_relation": "loop-component",
       "venue": {
         "name": "NeurIPS",
         "year": 2026,
@@ -4609,10 +4521,9 @@
       "id": "areal-tik",
       "name": "AReaL-TIK",
       "title": "AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR",
-      "kind": "paper",
       "date": "2026-09",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "category_note": {
         "zh": "主要修改 rollout 与更新阶段的耦合算子，因此归内核优化。训练是应用场景，优化 IR 是搜索与证据表示，不能仅凭名称归编译优化。",
         "en": "Primarily changes coupled rollout/update kernels, so the target is kernel optimization. Training is the application context. Its optimization IR represents search and evidence, not by itself compiler optimization."
@@ -4687,17 +4598,15 @@
       "institutions": [
         "HKUST",
         "Ant Group"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "agenticcann",
       "name": "AgenticCANN",
       "title": "AgenticCANN: Automated Ascend C Operator Generation via Knowledge-Augmented Agentic Evolution",
-      "kind": "paper",
       "date": "2026-07",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Ascend 910B NPU"
       ],
@@ -4762,17 +4671,15 @@
       },
       "institutions": [
         "CityU"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "autokernel",
       "name": "AutoKernel",
       "title": "AutoKernel: Autonomous GPU Kernel Optimization via Iterative Agent-Driven Search",
-      "kind": "paper",
       "date": "2026-03",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA H100",
         "NVIDIA A100",
@@ -4831,17 +4738,15 @@
       },
       "institutions": [
         "RightNow AI"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "ai-cuda-engineer",
       "name": "robust-kbench · AI CUDA Engineer",
       "title": "Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization",
-      "kind": "benchmark",
       "date": "2025-09",
       "category": "kernels",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -4910,7 +4815,6 @@
       "institutions": [
         "Sakana AI"
       ],
-      "rsi_relation": "evaluation",
       "category_note": {
         "zh": "稳健修订版以基准、验证和脚手架分析为主要贡献，内核搜索用于检验这些机制，因此集中放在评测基准。",
         "en": "The robust revision centers on benchmarking, verification and scaffolding analysis, using kernel discovery to examine these mechanisms, so it is grouped under Benchmarks."
@@ -4920,10 +4824,9 @@
       "id": "evoengineer",
       "name": "EvoEngineer",
       "title": "EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models",
-      "kind": "paper",
       "date": "2025-10",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA RTX 4090"
       ],
@@ -4984,17 +4887,15 @@
       },
       "institutions": [
         "CityU"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "kernel-smith",
       "name": "Kernel-Smith",
       "title": "Kernel-Smith: A Unified Recipe for Evolutionary Kernel Optimization",
-      "kind": "paper",
       "date": "2026-03",
       "category": "kernels",
-      "role": "optimizer-training",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU",
         "MetaX GPU"
@@ -5077,17 +4978,15 @@
       "institutions": [
         "Shanghai AI Lab",
         "Fudan"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "mkevolve",
       "name": "MKEvolve",
       "title": "MKEvolve: A Modular Multi-Agent Framework for Kernel Code Generation",
-      "kind": "paper",
       "date": "2026-06",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -5148,17 +5047,15 @@
       "institutions": [
         "AWS",
         "UBC"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "atrex-aka",
       "name": "Atrex-Bench · AKA",
       "title": "Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent",
-      "kind": "benchmark",
       "date": "2026-07",
       "category": "kernels",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "hardware": [
         "NVIDIA H20",
         "XPU-A (anonymized)"
@@ -5232,7 +5129,6 @@
       "institutions": [
         "Alibaba"
       ],
-      "rsi_relation": "evaluation",
       "category_note": {
         "zh": "主要贡献是面向生产工作负载的内核基准及评测分析，AKA 是配套优化代理，因此集中放在评测基准。",
         "en": "The main contribution is a production-workload kernel benchmark and its analysis, with AKA as a companion optimization agent, so the work is grouped under Benchmarks."
@@ -5242,10 +5138,9 @@
       "id": "kernelseek",
       "name": "KernelSeek",
       "title": "Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization",
-      "kind": "paper",
       "date": "2026-11",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "NVIDIA Hopper GPU",
         "NVIDIA Blackwell GPU"
@@ -5318,17 +5213,15 @@
       "institutions": [
         "Snowflake",
         "CMU"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "cudanalyst",
       "name": "CUDAnalyst",
       "title": "Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation",
-      "kind": "study",
       "date": "2026-05",
       "category": "kernels",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "hardware": [
         "NVIDIA GPU",
         "CPU / Numba"
@@ -5400,7 +5293,6 @@
       "institutions": [
         "Tsinghua"
       ],
-      "rsi_relation": "evaluation",
       "venue": {
         "name": "ICML",
         "year": 2026,
@@ -5411,10 +5303,9 @@
       "id": "openevolve-metal",
       "name": "OpenEvolve · Metal case",
       "title": "OpenEvolve: Evolutionary Metal attention-kernel discovery",
-      "kind": "project",
       "date": "2025-06",
       "category": "kernels",
-      "role": "method",
+      "contribution": "method",
       "hardware": [
         "Apple Silicon GPU"
       ],
@@ -5488,18 +5379,16 @@
       },
       "institutions": [
         "OpenEvolve"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "researchboost-agent",
       "name": "ResearchBoost-Agent",
       "title": "ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation",
-      "kind": "project",
       "date": "2026-10",
       "date_kind": "release",
       "category": "training",
-      "role": "platform",
+      "contribution": "platform",
       "secondary_categories": [
         "kernels"
       ],
@@ -5583,17 +5472,15 @@
       },
       "institutions": [
         "DAGroup-PKU"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "kernelbench-m",
       "name": "KernelBench-M",
       "title": "Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles",
-      "kind": "study",
       "date": "2026-09",
       "category": "kernels",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -5653,8 +5540,7 @@
       "institutions": [
         "NUS",
         "NTU"
-      ],
-      "rsi_relation": "evaluation"
+      ]
     },
     {
       "id": "kernelbench",
@@ -5663,8 +5549,7 @@
       "hardware": [
         "NVIDIA GPUs"
       ],
-      "kind": "benchmark",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "mechanisms": [
         "evaluation"
       ],
@@ -5742,7 +5627,6 @@
       "institutions": [
         "Stanford"
       ],
-      "rsi_relation": "evaluation",
       "venue": {
         "name": "ICML",
         "year": 2025,
@@ -5756,8 +5640,7 @@
       "hardware": [
         "NVIDIA Blackwell GPUs"
       ],
-      "kind": "benchmark",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "mechanisms": [
         "evaluation"
       ],
@@ -5861,7 +5744,6 @@
       "institutions": [
         "NVIDIA"
       ],
-      "rsi_relation": "evaluation",
       "venue": {
         "name": "NeurIPS",
         "year": 2026,
@@ -5875,8 +5757,7 @@
       "hardware": [
         "NVIDIA GPUs"
       ],
-      "kind": "benchmark",
-      "role": "evaluation",
+      "contribution": "evaluation",
       "mechanisms": [
         "evaluation"
       ],
@@ -5954,8 +5835,7 @@
       ],
       "institutions": [
         "Tsinghua"
-      ],
-      "rsi_relation": "evaluation"
+      ]
     },
     {
       "id": "cudaforge",
@@ -5964,8 +5844,7 @@
       "hardware": [
         "NVIDIA GPUs"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "search",
         "evaluation"
@@ -6036,8 +5915,7 @@
       ],
       "institutions": [
         "UMN"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "kernel-forge",
@@ -6046,8 +5924,7 @@
       "hardware": [
         "NVIDIA GB10 (DGX Spark)"
       ],
-      "kind": "paper",
-      "role": "platform",
+      "contribution": "platform",
       "mechanisms": [
         "search"
       ],
@@ -6121,8 +5998,7 @@
       ],
       "institutions": [
         "UMich"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "stark",
@@ -6131,8 +6007,7 @@
       "hardware": [
         "NVIDIA GPUs"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "memory",
         "search"
@@ -6203,7 +6078,6 @@
         "Meta",
         "Duke"
       ],
-      "rsi_relation": "loop-component",
       "venue": {
         "name": "ICLR",
         "year": 2026,
@@ -6218,8 +6092,7 @@
         "NVIDIA B300",
         "NVIDIA RTX 5090"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "search",
         "evaluation"
@@ -6285,8 +6158,7 @@
       "institutions": [
         "UCSD",
         "MIT"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "reasoning-compiler",
@@ -6299,8 +6171,7 @@
         "Intel Core i9",
         "Intel Xeon E3"
       ],
-      "kind": "paper",
-      "role": "method",
+      "contribution": "method",
       "mechanisms": [
         "search"
       ],
@@ -6380,7 +6251,6 @@
       "institutions": [
         "UCSD"
       ],
-      "rsi_relation": "loop-component",
       "venue": {
         "name": "NeurIPS",
         "year": 2025,
@@ -6396,8 +6266,7 @@
         "NVIDIA A100",
         "NVIDIA H20"
       ],
-      "kind": "paper",
-      "role": "platform",
+      "contribution": "platform",
       "mechanisms": [
         "search"
       ],
@@ -6459,8 +6328,7 @@
       "institutions": [
         "HKUST",
         "SJTU"
-      ],
-      "rsi_relation": "platform"
+      ]
     },
     {
       "id": "kevin",
@@ -6469,8 +6337,7 @@
       "hardware": [
         "NVIDIA GPUs"
       ],
-      "kind": "paper",
-      "role": "optimizer-training",
+      "contribution": "method",
       "mechanisms": [
         "parameter-learning",
         "search"
@@ -6546,7 +6413,6 @@
         "Stanford",
         "Cognition"
       ],
-      "rsi_relation": "loop-component",
       "venue": {
         "name": "ICLR",
         "year": 2026,
@@ -6560,8 +6426,7 @@
       "hardware": [
         "NVIDIA GPUs"
       ],
-      "kind": "paper",
-      "role": "optimizer-training",
+      "contribution": "method",
       "mechanisms": [
         "parameter-learning",
         "search"
@@ -6641,8 +6506,7 @@
       "institutions": [
         "ByteDance",
         "Tsinghua AIR"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     },
     {
       "id": "cuda-l1",
@@ -6655,8 +6519,7 @@
         "NVIDIA H20",
         "NVIDIA RTX 3090"
       ],
-      "kind": "paper",
-      "role": "optimizer-training",
+      "contribution": "method",
       "mechanisms": [
         "memory",
         "parameter-learning"
@@ -6731,7 +6594,6 @@
       "institutions": [
         "Ornith"
       ],
-      "rsi_relation": "loop-component",
       "venue": {
         "name": "ICLR",
         "year": 2026,
@@ -6745,8 +6607,7 @@
       "hardware": [
         "NVIDIA GPUs"
       ],
-      "kind": "paper",
-      "role": "optimizer-training",
+      "contribution": "method",
       "mechanisms": [
         "parameter-learning",
         "evaluation"
@@ -6820,8 +6681,7 @@
       "institutions": [
         "HKUST",
         "TikTok"
-      ],
-      "rsi_relation": "loop-component"
+      ]
     }
   ]
 }
