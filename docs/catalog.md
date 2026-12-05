@@ -196,6 +196,27 @@ arXiv v1 · 2026-10 · Harness 进化 / 经验记忆 · 跨会话
 
 来源核对: 2026-12-04.
 
+<a id="organon"></a>
+
+### Organon · Kernel scope
+
+**Organon : From Evolutionary Search to Recursive Self-Improving Agents for Scientific Discovery**
+
+arXiv v1 · 2026-10 · 经验记忆 / 搜索进化 / Harness 进化 · 任务内
+
+- **对象**: KernelBench 内核及生成这些内核的搜索流程
+- **机制**: 同一持续运行的代理在有限搜索轮次之间修改选择、变异、诊断、记忆和协作组件。组件热替换保留种群与历史，任务正式裁判保持固定。
+- **证据**: 四项内核实验中有三项优于所比较搜索框架。轨迹展示了代理增加诊断工具，以及纠正或撤销先前修订的过程。
+- **限制**: 内核实验仅覆盖四个工作负载。研究展示任务内流程适应，不证明跨任务继承有效，也不能由通用任务的总体结果推断 Infra 收益。
+- **平台**: NVIDIA GPUs via Modal
+
+[论文](https://arxiv.org/abs/2610.33046v1) · [代码](https://github.com/cheikh025/Organon)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2610.33046v1 "arXiv v1") — §3 persistent composition and runtime revision · §4.3 KernelBench · §5 trajectory analysis
+- [仓库快照 fe94d7979b](https://github.com/cheikh025/Organon/blob/fcd1e501ee589d363766136aceb60527a0f06b12/README.md "blob fe94d7979bd95b44b1847c6052a654425151d226 · checked 2026-12-05") — How it works · Runtime revision · Tasks and evaluator layout
+
 <a id="rngd-kernel-loop"></a>
 
 ### RNGD Kernel Loop
@@ -219,6 +240,27 @@ arXiv v1 · 2026-10 · 经验记忆 / 搜索进化 · 跨会话
 
 来源核对: 2026-12-04.
 
+<a id="skill-infinity"></a>
+
+### Skill∞ · Kernel scope
+
+**Skill∞: Recursive Self-Improvement for Agent Skill Optimization**
+
+arXiv v1 · 2026-10 · 经验记忆 / Harness 进化 · 任务内 / 跨任务
+
+- **对象**: GPU 内核优化技能及改进这些技能的元技能
+- **机制**: 代理依据元技能诊断轨迹、修改任务技能并请求独立评审，再用同一过程改进元技能。改进后的元技能复用于后续技能优化。
+- **证据**: 在三项 Level-3 内核任务上进行五次独立试验，报告平均正确性加权加速比 1.62，对照 SkillEvolver 为 1.18。
+- **限制**: 内核证据仅含三项任务，收益依赖固定模型遵循技能和评审要求。公开仓库仍待发布代码，不代表已有可运行的完整实现。
+- **平台**: NVIDIA A100
+
+[论文](https://arxiv.org/abs/2610.35434v1) · [产物](https://github.com/taowangcheng/Skill-Infinity)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2610.35434v1 "arXiv v1") — §3 meta-skill optimization and independent review · §4 KernelBench · Limitations
+- [仓库快照 7c02231385](https://github.com/taowangcheng/Skill-Infinity/blob/78197d69784665d38a74a327940783c48c8b4897/README.md "blob 7c022313855e6604098665f46b7a5a948a65f05c · checked 2026-12-05") — How It Works · Status: implementation release pending
+
 <a id="areal-tik"></a>
 
 ### AReaL-TIK
@@ -241,6 +283,27 @@ arXiv v1 · 2026-09 · 搜索进化 · 任务内
 - [仓库快照 6fcbdf9a4b](https://github.com/areal-project/AReaL-TIK/blob/main/README.md "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-04") — Optimization IR, persistent search and unified RL kernel workflow
 
 来源核对: 2026-12-04.
+
+<a id="dream-rsi"></a>
+
+### Dream-RSI · Kernel scope
+
+**Dream-RSI: Recursive Self-Improvement through Evolving Worlds**
+
+arXiv v2 · 2026-09 · 经验记忆 / 搜索进化 / Harness 进化 · 任务内
+
+- **对象**: 四项 KernelBench 工作负载的 GPU 实现与搜索效率
+- **机制**: 将已执行发现树构造成回放池，在历史结果上比较和修改探索策略，再部署到下一轮真实内核搜索，继续扩充回放池。
+- **证据**: 在 L40S 上评价 VGG16、LayerNorm、ConvDiv 与 ConvMax，比较相同预算下的内核性能和达到相近性能所需的生成次数。
+- **限制**: 回放只能揭示历史树已有的分支结果，不等于预测未执行程序。内核证据限于四项任务，公开仓库仍未发布完整代码。
+- **平台**: NVIDIA L40S
+
+[论文](https://arxiv.org/abs/2609.14858v2) · [产物](https://github.com/kudoej/dream-rsi)
+
+**来源**
+
+- [arXiv v2](https://arxiv.org/html/2609.14858v2 "arXiv v2") — §3 replay-based policy revision · §4 GPU kernel engineering · Appendix B.1–B.3
+- [仓库快照 1aee7a34a9](https://github.com/kudoej/dream-rsi/blob/4149ea9181ab1db80f85717ffda2c9f0f130e85b/README.md "blob 1aee7a34a9040cc2b4bcbf729ead44aeed5f02f5 · checked 2026-12-05") — Overview · Release plan · Full-code and reproduction-script status
 
 <a id="kernelzero"></a>
 
@@ -377,6 +440,29 @@ arXiv v3 · 2026-06 · 参数学习 / 经验记忆 · 跨任务 · 优化代理�
 
 来源核对: 2026-12-04.
 
+<a id="kernel-forge"></a>
+
+### Kernel Forge
+
+**Kernel Forge: An Agent Harness for LLM-based Generation and Optimization of CUDA Kernels**
+
+arXiv v1 · 2026-06 · 搜索进化 · 任务内
+
+- **对象**: 从真实 PyTorch 模型执行中捕获的算子变体
+- **机制**: 捕获真实形状、步长和输入，将验证过的候选放入 MCTS。生成器继承所选父内核和谱系继续优化，导出时按运行时签名进行受保护分派。
+- **证据**: 在 GB10 上对四类模型开展每内核 50 轮搜索，报告 14 个优于 eager 基线的生成内核，并区分生成实现、包装器与回退路径。
+- **限制**: 验证针对捕获到的具体算子调用，不能保证任意输入正确。报告的算子加速不等于整模型收益，跨后端和跨硬件迁移尚未建立。
+- **平台**: NVIDIA GB10 (DGX Spark)
+- **别名**: KernelForge
+- **日期**: 按来源记录的首次提交日期 2026-06-02 编目，不从 arXiv 编号前缀推断月份。
+
+[论文](https://arxiv.org/abs/2607.24762v1) · [代码](https://github.com/TheJoshBrod/KernelForge)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2607.24762v1 "arXiv v1") — §3 captured operator variants, MCTS and guarded dispatch · §4 opt50 operator evaluation
+- [仓库快照 db84e9dea7](https://github.com/TheJoshBrod/KernelForge/blob/c4706eebb52dc0482f63984aef5cb7d8af884176/README.md "blob db84e9dea7bd89a907419390d42f9387e375694d · checked 2026-12-05") — Features · Benchmark Snapshot · CLI and further reading
+
 <a id="mkevolve"></a>
 
 ### MKEvolve
@@ -466,6 +552,48 @@ arXiv v2 · 2026-05 · 搜索进化 / 经验记忆 · 任务内
 - [arXiv v2](https://arxiv.org/html/2605.30359v2 "arXiv v2") — §3.3.1 Evolution · §3.3.2 Diagnosis and Experience-Guided Feedback · §3.4 Domain Knowledge Collection · §4.3–4.4
 
 来源核对: 2026-12-04.
+
+<a id="skillevolver"></a>
+
+### SkillEvolver · Kernel scope
+
+**SkillEvolver: Skill Learning as a Meta-Skill**
+
+arXiv v1 · 2026-05 · 经验记忆 / Harness 进化 · 任务内 / 跨会话
+
+- **对象**: 供内核生成代理加载的领域技能
+- **机制**: 先编写并部署技能，再比较使用该技能的高低奖励轨迹来修订。通过新代理审计检查泄漏、技能误导和未实际加载的问题。
+- **证据**: 在 MLP、ShuffleNet 与 GRU 三项内核任务上，以正确性加权速度评价技能。公开报告平均加速比由 1.16 提升到 1.51。
+- **限制**: 领域技能按任务优化，元技能和基础模型固定。三项内核实验不证明广泛跨内核迁移，也不表示元优化程序自身已递归进化。
+- **平台**: NVIDIA H100
+
+[论文](https://arxiv.org/abs/2605.10500v1) · [代码](https://github.com/THU-AICosmos/skillevolver)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2605.10500v1 "arXiv v1") — §3 deployment-driven skill refinement and fresh-agent audit · §4 KernelBench · Appendix A
+- [仓库快照 ad21e2996a](https://github.com/THU-AICosmos/skillevolver/blob/16f3cc6392a5bb296231fc352ed0654312caab4e/README.md "blob ad21e2996a8162658e787c4a01ad8cca4aebdddf · checked 2026-12-05") — Headline results · How it works · KernelBench pipeline
+
+<a id="ave"></a>
+
+### Ave
+
+**Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants**
+
+arXiv v2 · 2026-04 · 经验记忆 / 搜索进化 / 评测反馈 · 任务内
+
+- **对象**: GEMM、FlashAttention 与 MoE 内核
+- **机制**: 规划代理提出优化，选择器组合计划，Lowering 代理在专用 DSL 中实现并实例化不变量。编译期反例与运行结果返回基准内 ICRL 规划器，指导后续选择。
+- **证据**: 新版在 MI300X 的 GEMM、注意力和 MoE 上比较吞吐，并在带 DSL 示例的 200 项 KernelBench 测试中检查覆盖率。
+- **限制**: 静态分析验证选定数据流不变量，不是完整数值正确性证明。规划状态限于基准内，未验证跨任务继承，跨 GPU 全局缓冲区也不在当前分析范围内。
+- **平台**: AMD MI300X
+- **别名**: ARGUS
+
+[论文](https://arxiv.org/abs/2604.18616v2)
+
+**来源**
+
+- [arXiv v2](https://arxiv.org/pdf/2604.18616v2 "arXiv v2") — §3 overview · §5 invariant analysis · §6 benchmark-local ICRL planner · §7 evaluation
 
 <a id="autokernel"></a>
 
@@ -626,6 +754,49 @@ arXiv v2 · 2026-03 · 搜索进化 / Harness 进化 · 任务内
 
 来源核对: 2026-12-04.
 
+<a id="cuda-agent"></a>
+
+### CUDA Agent
+
+**CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation**
+
+arXiv v1 · 2026-02 · 参数学习 / 搜索进化 · 任务内 / 跨任务 · 优化代理训练
+
+- **对象**: 使用编译、验证与性能工具优化 CUDA 的代理策略
+- **机制**: 合成并过滤融合算子任务，在带固定技能的环境中采集反复编译、验证和测速的轨迹。经单轮预热和轨迹初始化后，用代理式 RL 更新策略。
+- **证据**: 发布 6,000 项训练任务，在 KernelBench 三个层级报告相对 torch.compile 的有效加速覆盖率，并消融技能环境、奖励和分阶段训练。
+- **限制**: 公开仓库包含任务数据入口、技能和示例开发环境，未提供完整 RL 训练管线与训练后模型。基准成绩不证明生产推理系统的端到端收益。
+- **平台**: NVIDIA GPUs
+
+[论文](https://arxiv.org/abs/2602.24286v1) · [产物](https://github.com/BytedTsinghua-SIA/CUDA-Agent) · [项目](https://cuda-agent.github.io/)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/pdf/2602.24286v1 "arXiv v1") — §3 synthesized tasks, skill-integrated agent loop and staged RL · §4 KernelBench and ablations
+- [仓库快照 7b1e672893](https://github.com/BytedTsinghua-SIA/CUDA-Agent/blob/473025c8af7878e928525138b5cb327d6bcdf9dd/README.md "blob 7b1e6728934355ba6db09b959fe696e8416e9087 · checked 2026-12-05") — Project Overview · Dataset Release · agent_workdir Overview
+
+<a id="dr-kernel"></a>
+
+### Dr. Kernel
+
+**Dr. Kernel: Reinforcement Learning Done Right for Triton Kernel Generations**
+
+arXiv v2 · 2026-02 · 参数学习 / 评测反馈 · 任务内 / 跨任务 · 优化代理训练
+
+- **对象**: 具备多轮反馈利用能力的 Triton 内核生成策略
+- **机制**: KernelGYM 提供独立检查与剖析，TRLOO 为各轮分配无自身混入的优势估计。按瓶颈设计奖励并进行拒绝采样，减少只优化轻量算子的训练样本。
+- **证据**: 在 KernelBench 比较多轮训练、作弊检查、优势估计与剖析奖励，并研究增加串行改进轮次后的速度覆盖率。
+- **限制**: 奖励仍依赖任务裁判及剖析边界，不能把通过检查当作任意输入正确。固定训练流程中的策略学习不证明优化器自主重写训练算法。
+- **平台**: NVIDIA GPUs
+- **别名**: Dr Kernel, KernelGYM
+
+[论文](https://arxiv.org/abs/2602.05885v2) · [代码](https://github.com/hkust-nlp/KernelGYM)
+
+**来源**
+
+- [arXiv v2](https://arxiv.org/html/2602.05885v2 "arXiv v2") — §2 reward hacking and lazy optimization · §3 TRLOO · §4 profiling rewards and rejection sampling · §5 evaluation
+- [仓库快照 89acfcfef6](https://github.com/hkust-nlp/KernelGYM/blob/3a84417f8c0efaadb215ef638b37d12e71ed20f3/README.md "blob 89acfcfef6e56bb383df9946eb6547390e433461 · checked 2026-12-05") — Long-Horizon RL Training · Hacking detection · Training Recipe
+
 <a id="k-search"></a>
 
 ### K-Search
@@ -717,6 +888,28 @@ MLSys 2026 · 2025-11 · arXiv v2 · 经验记忆 · 跨任务
 
 来源核对: 2026-12-04.
 
+<a id="cudaforge"></a>
+
+### CudaForge
+
+**CudaForge: An Agent Framework with Hardware Feedback for CUDA Kernel Optimization**
+
+arXiv v2 · 2025-10 · 搜索进化 / 评测反馈 · 任务内
+
+- **对象**: 由 PyTorch 参考实现生成的 CUDA 内核
+- **机制**: 候选先通过编译和数值检查，再采集 Nsight Compute 指标。Judge 给出一个主要问题或优化建议，Coder 用上一版代码和最新反馈继续修改。
+- **证据**: 在分层抽取的 25 项 KernelBench 任务上比较自修正、纠错与性能反馈，并补充跨 GPU 和基础模型实验。
+- **限制**: 两个代理不保留完整历史，也不更新优化策略或模型参数。证据是任务内内核迭代，不是跨任务经验积累，子集成绩不能当作完整 KernelBench 成绩。
+- **平台**: NVIDIA GPUs
+- **日期**: 采用 arXiv 提交历史中的首次提交日期 2025-10-23，不从编号前缀推断月份。
+
+[论文](https://arxiv.org/abs/2511.01884v2) · [代码](https://github.com/OptimAI-Lab/CudaForge)
+
+**来源**
+
+- [arXiv v2](https://arxiv.org/html/2511.01884v2 "arXiv v2") — §2 Coder/Judge loop and Nsight feedback · §3 experiments · Appendix D stratified subset
+- [仓库快照 fd960926ce](https://github.com/OptimAI-Lab/CudaForge/blob/eaba693fa01bdafc9848334cada2d789e240ce3f/README.md "blob fd960926ce909b5b7d50a0dc7a472e5842e4ff4c · checked 2026-12-05") — Training-free workflow · Build Environment · Run
+
 <a id="evoengineer"></a>
 
 ### EvoEngineer
@@ -738,6 +931,46 @@ arXiv v1 · 2025-10 · 搜索进化 · 任务内
 - [arXiv v1](https://arxiv.org/html/2510.03760v1 "arXiv v1") — §4.1.1 Traverse Techniques · §4.1.2 Population Management · §4.3 implementation · §5.1–5.4
 
 来源核对: 2026-12-04.
+
+<a id="stark"></a>
+
+### STARK
+
+**STARK: Strategic Team of Agents for Refining Kernels**
+
+arXiv v1 · 2025-10 · 经验记忆 / 搜索进化 · 任务内
+
+- **对象**: KernelBench CUDA 内核
+- **机制**: 规划、编码和调试代理分工协作。规划指令锚定代码片段，动态上下文选择历史，带根节点限制和死分支剪枝的搜索策略选择后续父候选。
+- **证据**: 在 KernelBench 上分别消融角色分工、指令定位、动态上下文和搜索策略，比较单次预算与多次尝试下的效果。
+- **限制**: 角色和搜索规则由人工固定，执行历史的复用发生在当前任务内。内核结果不证明跨任务学习或代理协调流程自身进化。
+- **平台**: NVIDIA GPUs
+
+[论文](https://arxiv.org/abs/2510.16996v1)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2510.16996v1 "arXiv v1") — §4 multi-agent roles, strategic tree search and context windows · §5 evaluation and ablations
+
+<a id="tritonrl"></a>
+
+### TritonRL
+
+**TritonRL: Training LLMs to Think and Code Triton Without Cheating**
+
+arXiv v2 · 2025-10 · 参数学习 / 评测反馈 · 跨任务 · 优化代理训练
+
+- **对象**: 兼顾正确性与运行效率的 Triton 生成策略
+- **机制**: 对 Triton 语法、实际内核调用、功能和执行进行分层检查。RL 为规划 token 分配速度奖励，为编码 token 分配正确性奖励，分别改进策略和实现。
+- **证据**: 在 KernelBench Level 1/2 比较统一奖励与分层奖励，检查无效 Triton、绕过计算和内核速度，并与专用及通用模型对照。
+- **限制**: 这是固定训练配方下的优化代理训练，不是运行中自修改 Harness。验证含启发式和 LLM 判断，存在漏检边界，完整代码与数据在所审阅版本中仍标为待发布。
+- **平台**: NVIDIA GPUs
+
+[论文](https://arxiv.org/abs/2510.17891v2)
+
+**来源**
+
+- [arXiv v2](https://arxiv.org/html/2510.17891v2 "arXiv v2") — §3 layered verification and hierarchical reward decomposition · §4 KernelBench · Appendix F reward ablations
 
 <a id="ai-cuda-engineer"></a>
 
@@ -785,6 +1018,27 @@ arXiv v1 · 2025-09 · 搜索进化 · 任务内
 
 来源核对: 2026-12-04.
 
+<a id="cuda-l1"></a>
+
+### CUDA-L1
+
+**CUDA-L1: Improving CUDA Optimization via Contrastive Reinforcement Learning**
+
+arXiv v13 · 2025-07 · 经验记忆 / 参数学习 · 任务内 / 跨任务 / 跨硬件 · 优化代理训练
+
+- **对象**: CUDA 优化模型与用于后续比较的高性能代码样例
+- **机制**: 先以自生成且通过检查的代码迭代训练，再让模型对比多个代码版本与速度得分。新得分既用于参数更新，也加入后续训练提示中的样例集合。
+- **证据**: 修订版在 250 项 KernelBench 任务上区分均值、中位数及不同软件基线，并重测 A100 优化实现跨多个 GPU 的可移植性。
+- **限制**: 公开内容主要是优化内核和评测代码，未提供完整训练器与模型。跨硬件证据是已有实现的重测，不表示优化器在各平台重新学习。
+- **平台**: NVIDIA A100, NVIDIA H100, NVIDIA L40, NVIDIA H20, NVIDIA RTX 3090
+
+[论文](https://arxiv.org/abs/2507.14111v13) · [产物](https://github.com/ornith-ai/CUDA-L1)
+
+**来源**
+
+- [arXiv v13](https://arxiv.org/pdf/2507.14111v13 "arXiv v13") — §2.2 self-generated code filtering · §2.3 dual-use contrastive feedback · §3 revised evaluation
+- [仓库快照 0c6ae844fc](https://github.com/ornith-ai/CUDA-L1/blob/51e8356bf844101cab2aeeca4bdff47ebb1953b8/README.md "blob 0c6ae844fc0a4e8845c37a97abd03c39159bed49 · checked 2026-12-05") — To-do List · Evaluation Results · Structure of Release Code
+
 <a id="gepa-kernels"></a>
 
 ### GEPA · Kernel scope
@@ -809,6 +1063,27 @@ ICLR 2026 (Oral) · 2025-07 · arXiv v2 · Harness 进化 · 任务内
 - [仓库快照 eb3a815f6f](https://github.com/gepa-ai/gepa-artifact/blob/main/scripts/experiment_configs.py "blob eb3a815f6f11c779f3c14c3bd53b0008be113912 · checked 2026-12-04") — get_benchmarks(): released launch configuration lists six NLP/QA/math benchmark families
 
 来源核对: 2026-12-04.
+
+<a id="kevin"></a>
+
+### Kevin
+
+**Kevin: Multi-Turn RL for Generating CUDA Kernels**
+
+arXiv v1 · 2025-07 · 参数学习 / 搜索进化 · 任务内 / 跨任务 · 优化代理训练
+
+- **对象**: 能依据执行反馈继续改进 CUDA 内核的生成模型
+- **机制**: 多轮轨迹中的每次内核改写都成为训练样本，用折扣后的后续得分分配奖励并更新策略。后续轮次保留内核和推理摘要，丢弃冗长思维链。
+- **证据**: 论文在 100 项评测任务上使用 16 条并行轨迹和 8 轮改进，比较多轮与单轮 RL，并研究串行改进和并行采样。
+- **限制**: 论文与较早博客采用不同任务划分和汇总口径，成绩不能混用。训练仅到 80 步，公开权重不等于公开完整训练实现，也不证明无限持续自改进。
+- **平台**: NVIDIA GPUs
+
+[论文](https://arxiv.org/abs/2507.11948v1) · [产物](https://huggingface.co/cognition-ai/Kevin-32B) · [博客](https://cognition.com/blog/kevin-32b)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2507.11948v1 "arXiv v1") — §3–4 multi-turn training and credit assignment · §5 100-task evaluation · §6 reward hacking and limitations
+- [技术文章](https://cognition.com/blog/kevin-32b "2025-05-06 · checked 2026-12-05") — Multi-Turn Training Method · Earlier 200-task protocol and 20-task holdout
 
 <a id="alphaevolve"></a>
 
@@ -885,6 +1160,27 @@ ICML 2025 · 2025-02 · arXiv v2 · 经验记忆 · 跨任务
 
 ## 编译优化
 
+<a id="conjugate-compilation"></a>
+
+### Conjugate Compilation
+
+**Conjugate Compilation: Self-Improving Agentic Co-Compilation for Speculative Decoding**
+
+arXiv v1 · 2026-10 · 搜索进化 / 评测反馈 · 任务内
+
+- **对象**: 推测解码中 Draft 与 Target 的跨模型编译计划
+- **机制**: LLM 修改跨模型算子分组与放置，编译器生成并调优共享执行。内核门控和完整轮次的配对计时反馈共同更新 MCTS，并进入后续提案上下文。
+- **证据**: 在 B300 与 RTX 5090 的六组模型配置上比较共同调度、共同编译与交错内核，分开计量完整轮次和单个内核。
+- **限制**: 结论限定于单 GPU 的推测解码轮次，不能直接解释为服务吞吐或请求时延收益。模型、数学计算和提案动作空间固定，未展示跨任务优化器学习。
+- **平台**: NVIDIA B300, NVIDIA RTX 5090
+- **相关工作**: [Reasoning Compiler](#reasoning-compiler)
+
+[论文](https://arxiv.org/abs/2610.25012v1)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2610.25012v1 "arXiv v1") — §2 joint compilation plans · §3 MCTS and paired feedback · §4 six configurations · Appendix A final acceptance
+
 <a id="cake-compiler"></a>
 
 ### CAKE · Compiler–Agent
@@ -906,6 +1202,29 @@ arXiv v1 · 2026-08 · 搜索进化 / Harness 进化 · 跨任务
 - [arXiv v1](https://arxiv.org/html/2608.12629v1 "arXiv v1") — §2.1 Bottom-up IR evolution · §3.2 Compiler evolution · §4 Agent workflow · §5–6
 
 来源核对: 2026-12-04.
+
+<a id="reasoning-compiler"></a>
+
+### Reasoning Compiler
+
+**REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**
+
+NeurIPS 2025 · 2025-06 · arXiv v5 · 搜索进化 · 任务内
+
+- **对象**: TVM 张量程序的变换序列与调度
+- **机制**: LLM 比较当前程序及父、祖父程序的变换历史，提出后续调度。MCTS 用成本模型进行廉价回放，MetaSchedule 实测选中的候选，并更新测量记录和搜索状态。
+- **证据**: 在五个 CPU 平台上评价五类模型层与整模型 Llama-3-8B，对照纯 MCTS 和 MetaSchedule 进化搜索的质量与采样效率。
+- **限制**: 树内回报主要是成本模型预测，不是每个节点都经过硬件实测。证据是单任务调优与前缀复用，不涉及模型权重、Harness 或跨任务策略的自进化。
+- **平台**: Amazon Graviton2, AMD EPYC 7R13, Apple M2 Pro, Intel Core i9, Intel Xeon E3
+- **相关工作**: [Conjugate Compilation](#conjugate-compilation)
+
+[论文](https://arxiv.org/abs/2506.01374v5) · [代码](https://github.com/Anna-Bele/REASONING_COMPILER)
+
+**来源**
+
+- [arXiv v5](https://arxiv.org/html/2506.01374v5 "arXiv v5") — §3 contextual proposals and proxy-guided MCTS · §4 CPU evaluation · Appendix tuning details
+- [仓库快照 85f0b2400e](https://github.com/Anna-Bele/REASONING_COMPILER/blob/1390945b77c878d7255e092e41391585c33db885/README.md "blob 85f0b2400e1e6ff4de70823df7bea6d241538b51 · checked 2026-12-05") — Quick Start · MCTSSearchPyFull · MetaSchedule tune_tir integration
+- [仓库快照 90dcaae55e](https://github.com/Anna-Bele/REASONING_COMPILER/blob/1390945b77c878d7255e092e41391585c33db885/python/tvm/meta_schedule/search_strategy/mcts_search.py "blob 90dcaae55ea34836a6004bb67b7cf6815cf0d4af · checked 2026-12-05") — notify_runner_results · measured-workload records, score history and database-seeded population
 
 <a id="systems"></a><a id="inference"></a>
 
@@ -934,6 +1253,31 @@ arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 任务内
 - [仓库快照 9edc1cdd8c](https://github.com/open-agent-infra/RSInfer/blob/master/README.md "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04") — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
 
 来源核对: 2026-12-04.
+
+<a id="arsi-infra"></a>
+
+### ARSI · Infra
+
+**ARSI: Infra Optimization**
+
+项目 · 2026-11 · 经验记忆 / 搜索进化 / Harness 进化 · 任务内
+
+- **对象**: vLLM 服务参数与 Triton-Ascend 算子
+- **机制**: 策略组织提案、评测和选择。运行时事件触发 Memory 整理执行经验，Reflection 修订被授权的提示词或插件资源，通过验证后让后续调用加载新版本。
+- **证据**: 公开报告五类算子的 Reflection 开关对比，以及固定输入输出长度和并发的 vLLM 参数优化用例，并提供 Memory、Reflection 和策略配置。
+- **限制**: README 得分采用基线与候选择优值。单个服务用例不证明跨工作负载迁移，也不能单独归因于 Reflection，通用 Harness 结果须另行理解。
+- **平台**: Triton-Ascend and vLLM environments
+- **日期**: 日期对应首个公开 release 0.0.1（2026-11-10），机制与结果按本次审阅的 12 月仓库快照记录。
+
+[代码](https://github.com/ARSI-LAB/ARSI) · [技术说明](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)
+
+**来源**
+
+- [仓库快照 53232cb12f](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md "blob 53232cb12f43e8c930dc862e7bf0370ac0b3f29e · checked 2026-12-05") — Experiment results · Architecture · Runtime Memory and Reflection
+- [仓库快照 c6847539d9](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/docs/users/guides/memory.md "blob c6847539d9197d3e02c263ff85f99de19b686a7e · checked 2026-12-05") — Versioned memory snapshots · Runtime triggers · Activation and resume
+- [仓库快照 1e489027a7](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/docs/users/guides/reflection.md "blob 1e489027a759ff1d40e15173c3b7629f334b2d41 · checked 2026-12-05") — Scoped resource revisions · Validation and activation for subsequent calls
+- [仓库文档](https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.2 "0.0.2 · 2026-12-01 · checked 2026-12-05") — Runtime Memory/Reflection unification and public release record
+- [仓库文档](https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.1 "0.0.1 · 2026-11-10 · checked 2026-12-05") — First tagged public release
 
 <a id="harness2"></a>
 
@@ -1046,6 +1390,27 @@ arXiv v3 · 2026-09 · Harness 进化 / 经验记忆 · 跨任务 · 通用机�
 
 - [arXiv v3](https://arxiv.org/html/2609.24972v3 "arXiv v3") — §3.1–3.3 proposal/selection regularization · §4 held-out and OOD evaluation · Appendix repeated evolution and task-paired uncertainty
 
+<a id="llm4llm"></a>
+
+### LLM4LLM
+
+**LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**
+
+arXiv v1 · 2026-08 · 经验记忆 / 搜索进化 / 评测反馈 · 任务内
+
+- **对象**: 真实语言模型推理脚本的模块与端到端时延
+- **机制**: 从模型执行中提取热点与阶段任务，在生成、验证和计时的多轮搜索后压缩经验并重启上下文。候选必须插回模型，通过实际推理路径的正确性与时延检查。
+- **证据**: 在 A100/H100 的十个推理工作负载上报告端到端时延，并分别比较注意力和状态空间模块的强部署基线。
+- **限制**: 主要端到端倍数相对 eager 路径，不应当作相对成熟服务引擎的收益。实验限于单 GPU 和观测到的形状、阶段，新流量需要重新剖析与验收。
+- **平台**: NVIDIA A100, NVIDIA H100
+
+[论文](https://arxiv.org/abs/2608.21836v1) · [代码](https://github.com/hzeng2000/LLM4LLM)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2608.21836v1 "arXiv v1") — §2 benchmark-to-deployment gap · §3 phase-aware extraction, episodic memory and in-model acceptance · §4 evaluation · Limitations
+- [仓库快照 3b653f9fc1](https://github.com/hzeng2000/LLM4LLM/blob/4e51e82cc3a242f3f76f29645fcfb5d66335c518/README.md "blob 3b653f9fc1e2f1eb034071cf6de7120310ec1ca8 · checked 2026-12-05") — Workflow · Tested Environment · Quick Start and model patching
+
 <a id="arbor"></a>
 
 ### Arbor
@@ -1068,6 +1433,26 @@ arXiv v2 · 2026-06 · 经验记忆 / 搜索进化 · 任务内
 - [arXiv v2](https://arxiv.org/html/2606.12563v2 "arXiv v2") — §2.2 Optimization Tree and Knowledge Ledger · §2.3 validation · §4.2 policy comparison
 
 来源核对: 2026-12-04.
+
+<a id="autopoiesis"></a>
+
+### Autopoiesis
+
+**Autopoiesis: A Self-Evolving System Paradigm for LLM Serving Under Runtime Dynamics**
+
+arXiv v1 · 2026-04 · 搜索进化 · 任务内
+
+- **对象**: 动态负载下的 LLM 服务调度与重调度策略代码
+- **机制**: 从服务数据平面获取新轨迹，异步变异 schedule 与 should_reschedule 函数。以轨迹回放评价策略，保留上一轮优胜种群热启动，再将更优策略热替换到数据平面。
+- **证据**: 分别研究同构、异构和弹性集群下的 Llama 服务，评价总轨迹完成时间，并分析策略随负载变化的修订过程。
+- **限制**: 候选评分使用服务模拟器和轨迹回放，依赖成本估计精度。所用轨迹包含合成波动，结果不等于任意生产流量上的收益或优化器跨任务能力提升。
+- **平台**: NVIDIA H100, NVIDIA A100, NVIDIA H20
+
+[论文](https://arxiv.org/abs/2604.07144v1)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2604.07144v1 "arXiv v1") — §4 two-plane architecture · §5 policy synthesis and trace replay · §6 warm starts and hot swap · §7 evaluation
 
 <a id="geak"></a>
 
@@ -1144,6 +1529,26 @@ arXiv v2 · 2026-06 · 经验记忆 / 搜索进化 · 任务内
 <a id="training"></a>
 
 ## 训练系统
+
+<a id="hyperinfrarsi"></a>
+
+### HyperInfraRSI
+
+**HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training**
+
+arXiv v1 · 2026-12 · 经验记忆 / Harness 进化 / 评测反馈 · 任务内 / 跨任务
+
+- **对象**: HyperParallel 分布式训练的代码、配置与可复用验证流程
+- **机制**: 规划代理依据时间线提出干预，控制器检查数值、实际执行路径及无剖析完整更新计时，保留确认有效的改动。跨工作负载修订经验规则和可执行检查，后续试验复用这些版本。
+- **证据**: 报告七个固定工作量实现对，并在四个模型的固定 Bring-up 检查集上比较两个经验库版本，正确判定由 2/8 变为 8/8。
+- **限制**: 短数值轨迹不代表长期收敛验证。256-die 案例中的工作量变更必须另设基线，跨模型推进过程也受人工经验增长影响，不能把全部收益归因于 RSI。
+- **平台**: Ascend NPUs
+
+[论文](https://arxiv.org/abs/2612.05885v1)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2612.05885v1 "arXiv v1") — §2 fixed useful work · §3 verified trials · §4 versioned procedures · §5.8 frozen-repository comparison · §6 scope
 
 <a id="infrarsi"></a>
 
@@ -1273,6 +1678,28 @@ arXiv v2 · 2026-11 · 评测反馈
 
 来源核对: 2026-12-04.
 
+<a id="metakernelbench"></a>
+
+### MetaKernelBench
+
+**MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code**
+
+arXiv v1 · 2026-10 · 评测反馈
+
+- **对象**: 内核优化经验在同一问题不同 DSL 之间的复用价值
+- **机制**: 先独立求解 CuTe DSL 与 TIRx 变体，再只向新的另一 DSL 尝试提供源技能，隐藏源码和完整轨迹。在相同预算下比较正确性与端到端运行时。
+- **证据**: 74 项问题和六个模型的配对实验同时观察到提升与退化。比较源尝试相对目标独立尝试的水平，而不只检查源代码是否通过。
+- **限制**: 同题跨 DSL 设计不证明新任务泛化或多轮经验积累。42 项问题须从 SOL-ExecBench 本地组装，公开仓库仅直接附带其余 32 项。
+- **平台**: NVIDIA B200
+- **相关工作**: [SOL-ExecBench](#sol-execbench)
+
+[论文](https://arxiv.org/abs/2610.05014v1) · [代码](https://github.com/YIGE24/MetaKernelBench) · [项目](https://yige24.github.io/MetaKernelBench)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2610.05014v1 "arXiv v1") — §2 paired-DSL skill-only transfer · §3 matched budgets · §4 transfer regressions · Appendix E limitations
+- [仓库快照 ffbf0785f3](https://github.com/YIGE24/MetaKernelBench/blob/d90ba286164c2fa8e64afd75db5813002ede2ddd/README.md "blob ffbf0785f36883c2e621abe88875b0ebbef03eae · checked 2026-12-05") — Problem set: 32 shipped plus 42 locally assembled tasks · Run · License
+
 <a id="kernelbench-m"></a>
 
 ### KernelBench-M
@@ -1321,6 +1748,29 @@ OpenRSI Foundation · 2026-09 · 评测反馈
 - [仓库快照 075b652c8f](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/minference-sparse-prefill/instruction.md "blob 075b652c8fc1a3e53ff4bb4745fa23a94a6499c0 · checked 2026-12-05") — Research loop · Fixed sparse-attention contract · Reference baseline · Paired timing and feedback
 - [仓库快照 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-09-23 OpenRSI Index v0.1 launch · 2026-11-23 standalone AI-Infra-Bench announcement
 
+<a id="agentkernelarena"></a>
+
+### AgentKernelArena
+
+**AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**
+
+arXiv v1 · 2026-05 · 评测反馈
+
+- **对象**: 完整内核代理流程的性能与未见输入泛化
+- **机制**: 让代理在受控任务中编译、剖析并改写内核，由独立评测器给出正确性和性能信号，再在代理未见的输入配置上复验。当前版本还提供外部 RL 可消费的奖励。
+- **证据**: 论文评测 196 项 HIP/Triton/翻译任务及未见形状。当前 v1.0.0 已重建为 schema-v3 生产场景任务，并引入冷缓存计时和独立基线重测。
+- **限制**: 论文冻结版本与当前任务协议不同，成绩不能混合。环境提供反馈和奖励，不等于自带完整 RL 训练器，端到端任务仍需逐项确认运行时与硬件条件。
+- **平台**: AMD Instinct GPUs
+
+[论文](https://arxiv.org/abs/2605.16819v1) · [代码](https://github.com/AMD-AGI/AgentKernelArena)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2605.16819v1 "arXiv v1") — Benchmark tasks · Independent evaluator · Unseen-configuration generalization · Frozen NeurIPS artifact
+- [仓库快照 253257a58d](https://github.com/AMD-AGI/AgentKernelArena/blob/4a3326724f283142a3bef852750ca9adc01482ff/README.md "blob 253257a58dd0b9bdbfdd6dd5caefbb2babd2cb0e · checked 2026-12-05") — Choose what to evaluate · Independent rewards · End-to-end task qualification
+- [仓库文档](https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v0.0-neurips2026 "v0.0-neurips2026 · checked 2026-12-05") — Frozen 196-task paper artifact · Held-out configuration protocol
+- [仓库文档](https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v1.0.0 "v1.0.0 · 2026-12-01 · checked 2026-12-05") — Schema-v3 suite · Cold-cache timing · Interleaved baseline measurement
+
 <a id="cudanalyst"></a>
 
 ### CUDAnalyst
@@ -1367,6 +1817,51 @@ arXiv v1 · 2026-05 · 评测反馈
 
 来源核对: 2026-12-04.
 
+<a id="kernelbenchx"></a>
+
+### KernelBenchX
+
+**KernelBenchX: A Comprehensive Benchmark for Evaluating LLM-Generated GPU Kernels**
+
+arXiv v2 · 2026-05 · 评测反馈
+
+- **对象**: Triton 生成与迭代改进的功能正确性和硬件效率
+- **机制**: 对生成结果依次执行调用、功能和性能评价，使用匹配 GPU 的参考计时。分析 GEAK 的逐轮候选，分开追踪修复了多少代码以及正确内核是否更快。
+- **证据**: 176 项任务覆盖 15 类运算。实验发现迭代可提升编译率却降低平均加速比，功能通过和性能改进并不等价。
+- **限制**: 研究对象是固定任务与所比较方法，不足以推断所有代理的迭代行为。不同 GPU 的参考实现和计时不能混用，测试也不构成任意输入上的证明。
+- **平台**: NVIDIA GPUs
+- **别名**: KernelBench-X, KernelBench_X
+- **相关工作**: [KernelBench](#kernelbench)
+
+[论文](https://arxiv.org/abs/2605.04956v2) · [代码](https://github.com/BonnieW05/KernelBenchX)
+
+**来源**
+
+- [arXiv v2](https://arxiv.org/html/2605.04956v2 "arXiv v2") — §3 category-aware benchmark · §4 iterative GEAK results and efficiency · Evaluation protocol
+- [仓库快照 c57b34f352](https://github.com/BonnieW05/KernelBenchX/blob/fd4192293bf9a8c645327a9d46aa1e807f1f9cf2/README.md "blob c57b34f3529f67b18732fecc156478f6a2a2484c · checked 2026-12-05") — Evaluation stages · Setup & Run · GPU-Specific Golden Timing Baselines
+
+<a id="sol-execbench"></a>
+
+### SOL-ExecBench
+
+**SOL-ExecBench: Speed-of-Light Benchmarking for Real-World GPU Kernels Against Hardware Limits**
+
+arXiv v1 · 2026-03 · 评测反馈
+
+- **对象**: 真实 AI 工作负载内核距离硬件效率上界的差距
+- **机制**: 对候选执行正确性和抗作弊检查，在锁频、清理缓存和隔离进程条件下计时。以软件基线到 SOL 上界的可改进空间计算分数，向优化代理提供反馈。
+- **证据**: 论文从 124 个模型提取 235 项问题，覆盖前向、反向以及 BF16、FP8 和 NVFP4，提供硬件上界与沙箱评测。
+- **限制**: SOL 是按假设推导的性能上界，不是已实现最优程序。分数依赖发布版本和基线，原始内核指标不代表模型端到端或跨硬件收益。
+- **平台**: NVIDIA Blackwell GPUs
+- **相关工作**: [MetaKernelBench](#metakernelbench)
+
+[论文](https://arxiv.org/abs/2603.19173v1) · [代码](https://github.com/NVIDIA/SOL-ExecBench) · [项目](https://research.nvidia.com/benchmarks/sol-execbench)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2603.19173v1 "arXiv v1") — Task extraction · SOLAR hardware bounds · SOL Score · Sandboxed evaluation and measurement controls
+- [仓库快照 4d38e290a9](https://github.com/NVIDIA/SOL-ExecBench/blob/a9fa0804c793d438e70850c33fe34426e66d53dd/README.md "blob 4d38e290a9f0a8ed7e1198e5b8233e6566c9a366 · checked 2026-12-05") — Prerequisites · Evaluating a Solution · Evaluation options
+
 <a id="flashinfer-bench"></a>
 
 ### FlashInfer-Bench
@@ -1388,3 +1883,46 @@ arXiv v1 · 2026-01 · 评测反馈
 - [arXiv v1](https://arxiv.org/html/2601.00227v1 "arXiv v1") — FlashInfer Trace · benchmarking · dynamic substitution / apply
 
 来源核对: 2026-12-04.
+
+<a id="kernelbench"></a>
+
+### KernelBench
+
+**KernelBench: Can LLMs Write Efficient GPU Kernels?**
+
+ICML 2025 · 2025-02 · arXiv v1 · 评测反馈
+
+- **对象**: LLM 生成内核的正确性与相对参考实现的速度
+- **机制**: 统一参考 PyTorch 工作负载与内核评测接口，把编译、执行和剖析结果返回迭代生成流程，并用 fast_p 统计正确且达到速度门槛的任务比例。
+- **证据**: 原论文提供 250 项算子、融合和模型任务，并比较直接生成、并行采样及执行反馈迭代。仓库继续维护 v0 与 v0.1 版本。
+- **限制**: 原论文和后续版本的任务集、裁判与计时需分开记录。预设输入上的正确性不保证新形状或布局正确，基础基准也不自行学习。
+- **平台**: NVIDIA GPUs
+- **相关工作**: [KernelBench-M](#kernelbench-m) · [KernelBenchX](#kernelbenchx)
+
+[论文](https://arxiv.org/abs/2502.10517v1) · [代码](https://github.com/ScalingIntelligence/KernelBench)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2502.10517v1 "arXiv v1") — §3 task suite and fast_p · §4–5 iterative execution/profiling feedback · Appendices evaluation protocol
+- [仓库快照 36e2edfe47](https://github.com/ScalingIntelligence/KernelBench/blob/423217d9fda91e0c2d67e4a43bf62f96f6d104f1/README.md "blob 36e2edfe47bfeefb46e144393d31bb5cebcd4765 · checked 2026-12-05") — Versions: v0 and v0.1 · Evaluation · fast_p metric
+
+<a id="tritonbench"></a>
+
+### TritonBench
+
+**TritonBench: Benchmarking Large Language Model Capabilities for Generating Triton Operators**
+
+Findings of ACL 2025 · 2025-02 · arXiv v1 · 评测反馈
+
+- **对象**: Triton 算子的生成正确性与运行效率
+- **机制**: 对真实 Triton 算子与 PyTorch 接口任务分别进行调用、执行和性能评价。可执行测试与计时脚本提供分阶段反馈，供内核改进流程反复调用。
+- **证据**: 提供 184 项真实算子的 G 通道和 PyTorch 对齐的 T 通道，比较代码相似度、功能通过与硬件效率，而不以文本相似度替代运行结果。
+- **限制**: 原始测试与性能结论受预设输入和 GPU 限制，不能视为任意形状或其他平台的正确性保证。派生修订版须与原始数据分开记录。
+- **平台**: NVIDIA A100
+
+[论文](https://arxiv.org/abs/2502.14752v1) · [代码](https://github.com/thunlp/TritonBench)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2502.14752v1 "arXiv v1") — §3 two benchmark channels · §4 call/execution/performance evaluation · Released evaluators
+- [仓库快照 f5e3f24349](https://github.com/thunlp/TritonBench/blob/603e28a5050e8c268f6883a69709d477a272d49a/README.md "blob f5e3f243491b109c628a7019f49fb5bf0c7a07e7 · checked 2026-12-05") — Data · Python Environment · Evaluation Process

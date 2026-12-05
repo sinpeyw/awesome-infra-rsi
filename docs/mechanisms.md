@@ -20,28 +20,38 @@
 | [AscendEvolve](catalog.md#ascendevolve) | 内核优化 | 优化方法 |
 | [CANNBot-CAKE](catalog.md#cannbot-cake) | 内核优化 | 优化方法 |
 | [EAT · Kernel scope](catalog.md#evolving-agent-teams) | 内核优化 | 优化方法 |
+| [Organon · Kernel scope](catalog.md#organon) | 内核优化 | 优化方法 |
 | [RNGD Kernel Loop](catalog.md#rngd-kernel-loop) | 内核优化 | 优化方法 |
+| [Skill∞ · Kernel scope](catalog.md#skill-infinity) | 内核优化 | 优化方法 |
+| [Dream-RSI · Kernel scope](catalog.md#dream-rsi) | 内核优化 | 优化方法 |
 | [SAGE](catalog.md#sage) | 内核优化 | 优化方法 |
 | [KOPE](catalog.md#kope) | 内核优化 | 优化方法 |
 | [Atrex-Kernel-Agent (AKA)](catalog.md#atrex-aka) | 内核优化 | 优化方法 |
 | [daVinci-kernel](catalog.md#davinci-kernel) | 内核优化 | 优化代理训练 |
 | [HTAM](catalog.md#htam) | 内核优化 | 优化方法 |
 | [Kernel Foundry · Multi-expert](catalog.md#kernel-foundry-experts) | 内核优化 | 优化方法 |
+| [SkillEvolver · Kernel scope](catalog.md#skillevolver) | 内核优化 | 优化方法 |
+| [Ave](catalog.md#ave) | 内核优化 | 优化方法 |
 | [EvoKernel](catalog.md#evokernel) | 内核优化 | 优化方法 |
 | [KernelAgent](catalog.md#kernelagent) | 内核优化 | 优化方法 |
 | [KernelClaw](catalog.md#kernelclaw) | 内核优化 | 优化方法 |
 | [KernelBlaster](catalog.md#kernelblaster) | 内核优化 | 优化方法 |
 | [KernelEvolve](catalog.md#kernelevolve) | 内核优化 | 优化方法 |
 | [AccelOpt](catalog.md#accelopt) | 内核优化 | 优化方法 |
+| [STARK](catalog.md#stark) | 内核优化 | 优化方法 |
+| [CUDA-L1](catalog.md#cuda-l1) | 内核优化 | 优化代理训练 |
 | [ASPL Agent (V1)](catalog.md#aspl-agent) | 内核优化 | 优化方法 |
+| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 优化方法 |
 | [Harness²](catalog.md#harness2) | 推理系统（机制参考） | 通用机制参考 |
 | [SEIS](catalog.md#seis) | 推理系统 | 优化方法 |
 | [SwarmRSI](catalog.md#swarmrsi) | 推理系统（机制参考） | 通用机制参考 |
 | [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 优化方法 |
 | [RRSI](catalog.md#rrsi) | 推理系统（机制参考） | 通用机制参考 |
+| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 优化方法 |
 | [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 优化方法 |
 | [GEAK v4](catalog.md#geak) | 推理系统（兼及：内核优化） | 优化方法 |
 | [InferRSI](catalog.md#inferrsi) | 推理系统 | 优化方法 |
+| [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 优化方法 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 优化方法 |
 
 <a id="search"></a>
@@ -56,30 +66,43 @@
 | [ForgeKernel](catalog.md#forgekernel) | 内核优化 | 优化方法 |
 | [KernelSeek](catalog.md#kernelseek) | 内核优化 | 优化方法 |
 | [AscendEvolve](catalog.md#ascendevolve) | 内核优化 | 优化方法 |
+| [Organon · Kernel scope](catalog.md#organon) | 内核优化 | 优化方法 |
 | [RNGD Kernel Loop](catalog.md#rngd-kernel-loop) | 内核优化 | 优化方法 |
 | [AReaL-TIK](catalog.md#areal-tik) | 内核优化 | 优化方法 |
+| [Dream-RSI · Kernel scope](catalog.md#dream-rsi) | 内核优化 | 优化方法 |
 | [AgenticCANN](catalog.md#agenticcann) | 内核优化 | 优化方法 |
 | [Atrex-Kernel-Agent (AKA)](catalog.md#atrex-aka) | 内核优化 | 优化方法 |
+| [Kernel Forge](catalog.md#kernel-forge) | 内核优化 | 优化方法 |
 | [MKEvolve](catalog.md#mkevolve) | 内核优化 | 优化方法 |
 | [AKO4X](catalog.md#ako4x) | 内核优化 | 优化方法 |
 | [Kernel Foundry · Multi-expert](catalog.md#kernel-foundry-experts) | 内核优化 | 优化方法 |
+| [Ave](catalog.md#ave) | 内核优化 | 优化方法 |
 | [AutoKernel](catalog.md#autokernel) | 内核优化 | 优化方法 |
 | [AVO](catalog.md#avo) | 内核优化 | 优化方法 |
 | [Kernel-Smith](catalog.md#kernel-smith) | 内核优化 | 优化方法 |
 | [KernelFoundry · ISL](catalog.md#kernelfoundry-isl) | 内核优化 | 优化方法 |
+| [CUDA Agent](catalog.md#cuda-agent) | 内核优化 | 优化代理训练 |
 | [K-Search](catalog.md#k-search) | 内核优化 | 优化方法 |
 | [KernelEvolve](catalog.md#kernelevolve) | 内核优化 | 优化方法 |
+| [CudaForge](catalog.md#cudaforge) | 内核优化 | 优化方法 |
 | [EvoEngineer](catalog.md#evoengineer) | 内核优化 | 优化方法 |
+| [STARK](catalog.md#stark) | 内核优化 | 优化方法 |
 | [AI CUDA Engineer · Robust revision](catalog.md#ai-cuda-engineer) | 内核优化 | 优化方法 |
 | [EoK](catalog.md#eok) | 内核优化 | 优化方法 |
+| [Kevin](catalog.md#kevin) | 内核优化 | 优化代理训练 |
 | [AlphaEvolve · Infra](catalog.md#alphaevolve) | 内核优化（兼及：资源调度） | 优化方法 |
 | [OpenEvolve · Metal case](catalog.md#openevolve-metal) | 内核优化 | 优化方法 |
+| [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 优化方法 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 优化方法 |
+| [Reasoning Compiler](catalog.md#reasoning-compiler) | 编译优化 | 优化方法 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 优化方法 |
+| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 优化方法 |
 | [SEIS](catalog.md#seis) | 推理系统 | 优化方法 |
 | [SwarmRSI](catalog.md#swarmrsi) | 推理系统（机制参考） | 通用机制参考 |
 | [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 优化方法 |
+| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 优化方法 |
 | [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 优化方法 |
+| [Autopoiesis](catalog.md#autopoiesis) | 推理系统 | 优化方法 |
 | [GEAK v4](catalog.md#geak) | 推理系统（兼及：内核优化） | 优化方法 |
 | [InferRSI](catalog.md#inferrsi) | 推理系统 | 优化方法 |
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 优化方法 |
@@ -108,14 +131,20 @@
 | [AReaL-RSI · Kernel scope](catalog.md#areal-rsi-kernels) | 内核优化 | 优化方法 |
 | [CANNBot-CAKE](catalog.md#cannbot-cake) | 内核优化 | 优化方法 |
 | [EAT · Kernel scope](catalog.md#evolving-agent-teams) | 内核优化 | 优化方法 |
+| [Organon · Kernel scope](catalog.md#organon) | 内核优化 | 优化方法 |
+| [Skill∞ · Kernel scope](catalog.md#skill-infinity) | 内核优化 | 优化方法 |
+| [Dream-RSI · Kernel scope](catalog.md#dream-rsi) | 内核优化 | 优化方法 |
 | [AKO4X](catalog.md#ako4x) | 内核优化 | 优化方法 |
+| [SkillEvolver · Kernel scope](catalog.md#skillevolver) | 内核优化 | 优化方法 |
 | [KernelFoundry · ISL](catalog.md#kernelfoundry-isl) | 内核优化 | 优化方法 |
 | [GEPA · Kernel scope](catalog.md#gepa-kernels) | 内核优化 | 优化方法 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 优化方法 |
+| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 优化方法 |
 | [Harness²](catalog.md#harness2) | 推理系统（机制参考） | 通用机制参考 |
 | [SwarmRSI](catalog.md#swarmrsi) | 推理系统（机制参考） | 通用机制参考 |
 | [RRSI](catalog.md#rrsi) | 推理系统（机制参考） | 通用机制参考 |
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 优化方法 |
+| [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 优化方法 |
 | [Evo²](catalog.md#evo2) | 训练系统（机制参考） | 通用机制参考 |
 
 <a id="parameter-learning"></a>
@@ -128,6 +157,11 @@
 | --- | --- | --- |
 | [KernelZero](catalog.md#kernelzero) | 内核优化 | 优化代理训练 |
 | [daVinci-kernel](catalog.md#davinci-kernel) | 内核优化 | 优化代理训练 |
+| [CUDA Agent](catalog.md#cuda-agent) | 内核优化 | 优化代理训练 |
+| [Dr. Kernel](catalog.md#dr-kernel) | 内核优化 | 优化代理训练 |
+| [TritonRL](catalog.md#tritonrl) | 内核优化 | 优化代理训练 |
+| [CUDA-L1](catalog.md#cuda-l1) | 内核优化 | 优化代理训练 |
+| [Kevin](catalog.md#kevin) | 内核优化 | 优化代理训练 |
 | [Evo²](catalog.md#evo2) | 训练系统（机制参考） | 通用机制参考 |
 
 <a id="evaluation"></a>
@@ -138,12 +172,25 @@
 
 | 工作 | Infra 优化对象 | 资源角色 |
 | --- | --- | --- |
+| [MetaKernelBench](catalog.md#metakernelbench) | 内核优化 | 评测与分析 |
 | [KernelBench-M](catalog.md#kernelbench-m) | 内核优化 | 评测与分析 |
 | [OpenRSI Index · Infra Tasks](catalog.md#openrsi-index-infra) | 内核优化 | 评测与分析 |
+| [AgentKernelArena](catalog.md#agentkernelarena) | 内核优化（兼及：推理系统） | 评测与分析 |
 | [CUDAnalyst](catalog.md#cudanalyst) | 内核优化 | 评测与分析 |
+| [KernelBenchX](catalog.md#kernelbenchx) | 内核优化 | 评测与分析 |
+| [Ave](catalog.md#ave) | 内核优化 | 优化方法 |
+| [SOL-ExecBench](catalog.md#sol-execbench) | 内核优化 | 评测与分析 |
+| [Dr. Kernel](catalog.md#dr-kernel) | 内核优化 | 优化代理训练 |
 | [FlashInfer-Bench](catalog.md#flashinfer-bench) | 内核优化（兼及：推理系统） | 评测与分析 |
+| [CudaForge](catalog.md#cudaforge) | 内核优化 | 优化方法 |
+| [TritonRL](catalog.md#tritonrl) | 内核优化 | 优化代理训练 |
+| [KernelBench](catalog.md#kernelbench) | 内核优化 | 评测与分析 |
+| [TritonBench](catalog.md#tritonbench) | 内核优化 | 评测与分析 |
+| [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 优化方法 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 优化方法 |
 | [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |
 | [RSIBench-Infra](catalog.md#rsibench-infra) | 推理系统（兼及：训练系统 / 内核优化） | 评测与分析 |
+| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 优化方法 |
 | [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
+| [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 优化方法 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 优化方法 |
