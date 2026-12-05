@@ -60,6 +60,10 @@ CONTRIBUTIONS = {
     "platform": ("平台与工具", "Platforms & Tools"),
     "evaluation": ("评测与分析", "Evaluation / Analysis"),
 }
+AGENT_DRIVERS = {
+    "external": ("外部 Agent", "External Agent"),
+    "builtin": ("内置 Agent", "Built-in Agent"),
+}
 REUSE = {
     "task": ("任务内", "Within task"),
     "cross-task": ("跨任务", "Across tasks"),
@@ -83,7 +87,7 @@ REQUIRED = {
 }
 OPTIONAL = {
     "arxiv", "version", "authors", "aliases", "related", "date_kind", "date_note",
-    "project_evidence", "reproduction_report", "secondary_categories", "category_note", "summary", "venue",
+    "project_evidence", "reproduction_report", "secondary_categories", "category_note", "summary", "venue", "agent_driver",
 }
 
 
@@ -145,6 +149,9 @@ def read_catalog():
                 f"{rid}: list one or two source-verified institutions or publishing teams")
         require(item["category"] in category_ids, f"{rid}: unknown Infra category")
         require(single(item["contribution"]) and item["contribution"] in CONTRIBUTIONS, f"{rid}: unknown main contribution")
+        if "agent_driver" in item:
+            require(single(item["agent_driver"]) and item["agent_driver"] in AGENT_DRIVERS,
+                    f"{rid}: agent_driver must be external or builtin, or omitted")
         if "secondary_categories" in item:
             secondary = item["secondary_categories"]
             require(string_list(secondary) and set(secondary) <= set(category_ids) - {item["category"]}, f"{rid}: invalid secondary categories")
@@ -322,7 +329,9 @@ def resource_entry(item, lang):
     links = [f'[[{wording(LINKS, key, lang)}]({item["links"][key]})]'
              for key in ("paper", "code", "blog", "docs", "project", "artifact") if key in item["links"]]
     links.append(f'[[{"详注" if lang == "zh" else "Notes"}]({detail}#{item["id"]})]')
-    tags = [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
+    tags = ([f'`{wording(AGENT_DRIVERS, item["agent_driver"], lang)}`']
+            if "agent_driver" in item else [])
+    tags += [f'`{wording(MECHANISMS, key, lang)}`' for key in item["mechanisms"]]
     tag_text = " ".join(tags)
     punctuation = "" if title.endswith((".", "?", "!")) else "."
     return [
@@ -429,6 +438,8 @@ def details(catalog, lang):
         for item in items:
             publication = metadata_line(item, lang, detailed=True)
             tags = [labels(MECHANISMS, item["mechanisms"], lang)]
+            if "agent_driver" in item:
+                tags.insert(0, f'`{wording(AGENT_DRIVERS, item["agent_driver"], lang)}`')
             if item["contribution"] != "evaluation":
                 tags.append(labels(REUSE, item["reuse"], lang))
             lines += [

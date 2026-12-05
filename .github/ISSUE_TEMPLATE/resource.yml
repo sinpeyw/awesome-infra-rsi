@@ -47,6 +47,15 @@ body:
     attributes:
       label: 单位与录用信息 / Institutions and venue
       description: 最核心的 1–2 个单位简称，以及已确认录用的会议或期刊和年份。提供确认来源，Workshop 请明确标出
+  - type: dropdown
+    id: agent_driver
+    attributes:
+      label: Agent 标签 / Agent label
+      description: 可选，提供对应实现或流程的来源依据
+      options:
+        - 不标注 / Unlabelled
+        - 外部 Agent / External Agent
+        - 内置 Agent / Built-in Agent
   - type: textarea
     id: project
     attributes:

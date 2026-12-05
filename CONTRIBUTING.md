@@ -46,6 +46,17 @@ The submission form asks for a **relevance explanation** covering the Infra targ
 
 Choose by the central contribution. Mechanism tags describe how the work operates. Optimizer training uses the **Parameter Learning** tag. Explain the specific role of a partial contribution in its mechanism and evidence notes.
 
+### Agent Labels
+
+Optionally label the source-verified optimization workflow:
+
+| Label | Driver |
+| --- | --- |
+| `External Agent` | An external coding-agent runtime such as Codex or Claude Code provides the agent loop. The work supplies tools, knowledge, constraints or orchestration |
+| `Built-in Agent` | The work implements the agent loop and calls model APIs directly |
+
+Use one label or omit it. Leave standalone components, training-only methods and workflows without a clear primary driver unlabelled. An API key alone does not determine the label. Built-in agents still require a model backend and an execution environment.
+
 ## Metadata
 
 Edit [data/resources.json](data/resources.json), using an existing entry as a template. Keep IDs stable when names or versions change.
@@ -57,6 +68,7 @@ Edit [data/resources.json](data/resources.json), using an existing entry as a te
 | `category`, `secondary_categories` | Primary Infra target and other demonstrated applications, explained in `category_note` |
 | `mechanisms`, `reuse` | Existing labels with source-supported reuse scope |
 | `contribution` | One main contribution from the table above |
+| `agent_driver` | Optional `external` or `builtin`, supported by a specific implementation or workflow locator in `sources` |
 | `sources` | Primary URLs with specific section locators and reviewed versions |
 | Paper metadata | Exact title, authors, first-submission month, arXiv ID and reviewed version. Pin `links.paper` to that version |
 | `institutions` | One or two core affiliations in common short form, verified from the author block or an official author record. For projects, use the verified publishing team |
@@ -115,6 +127,15 @@ RL、MCTS、固定基座模型、人工审核和负面结果都不单独决定�
 | 评测与分析 | 评价或分析改进过程、反馈和验证机制 |
 
 机制沿用已有标签。优化代理训练使用 **参数学习** 标签，局部工作在机制和证据中说明其具体作用。
+
+可按有来源依据的优化流程添加一个 Agent 标签：
+
+| 标签 | 驱动方式 |
+| --- | --- |
+| `外部 Agent` | 由 Codex、Claude Code 等外部编码 Agent 运行时提供执行循环，工作提供工具、知识、约束或调度 |
+| `内置 Agent` | 工作自行实现 Agent 执行循环，直接调用模型接口 |
+
+选一个或留空。独立组件、仅研究训练的方法，以及归属不清或无法确定主次的混合流程不标注。是否需要 API Key 不决定标签，内置 Agent 仍需模型后端和执行环境。字段使用 `agent_driver: external` 或 `agent_driver: builtin`，在 `sources` 中定位对应实现或流程。
 
 每条列最核心的 1–2 个单位简称，项目使用经核实的发布团队名称。会议或期刊仅标注已确认录用或发表的结果，以蓝色徽章展示加粗的 `ICML ’26` 等文字，并链接到官方来源。Workshop 明确标出，投稿或在审状态不作为录用标注。
 
