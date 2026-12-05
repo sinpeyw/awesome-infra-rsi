@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文与项目，覆盖内核优化、编译优化、推理系统、训练系统和资源调度，并收录用于评价这些方法的基准。这些方法依据执行反馈开展优化，将已验证的实现、经验或学到的策略复用于后续迭代。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-05 
+更新于 2026-12-05
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -230,11 +230,17 @@
 
 ## 评测基准
 
+- **OpenRSI-AI-Infra-Bench**. *OpenRSI Foundation · 2026-11*. [[代码](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench)] [[技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md)] [[项目](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)] [[详注](docs/catalog.md#openrsi-ai-infra-bench)]<br>
+  `评测反馈` — 在八项 TTS/ASR 任务中评测固定模型权重下的 SGLang-Omni 吞吐优化。独立容器裁判按冻结基线检查质量、时延与流式连续性，代理复用已验证的运行时改动继续迭代。
+
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[论文](https://arxiv.org/abs/2611.24395v2)] [[项目](https://rsibench-infra.github.io/)] [[详注](docs/catalog.md#rsibench-infra)]<br>
   `评测反馈` — 评测代理在训练与推理软件栈中对引擎、算子和指令层的改动。通过独立部署、质量约束及端到端计时，检验修改能否改善跨模型、跨加速器的生产规模工作负载。
 
 - **KernelBench-M — Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**. *arXiv · 2026-09*. [[论文](https://arxiv.org/abs/2609.22220v1)] [[产物](https://huggingface.co/datasets/Elfsong/KernelBench-M)] [[详注](docs/catalog.md#kernelbench-m)]<br>
   `评测反馈` — 对已验证 CUDA 实现注入故障，用独立的有效输入见证构建检测矩阵，量化基准裁判的漏检。基于矩阵选择测试，并在留出变异体上检查检测能力；精度故障比常规算术故障更容易逃过原始裁判。
+
+- **OpenRSI Index: Infra Optimization Tasks**. *OpenRSI Foundation · 2026-09*. [[代码](https://github.com/OpenRSI-Foundation/OpenRSI-Index)] [[技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md)] [[详注](docs/catalog.md#openrsi-index-infra)]<br>
+  `评测反馈` — 提供 GEMM、融合交叉熵和稀疏 Prefill 的可执行内核优化任务。RSI-Harness 组织候选提交、独立裁判反馈与逐轮日志，在任务规定的正确性、负载和计时约束下评价代理的持续优化。
 
 - **CUDAnalyst — Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**. *ICML 2026 · 2026-05*. [[论文](https://arxiv.org/abs/2605.26720v1)] [[代码](https://github.com/yuxuan-z19/cudanalyst)] [[详注](docs/catalog.md#cudanalyst)]<br>
   `评测反馈` — 冻结 CUDA 算子状态，受控改变调试、分析与剖析反馈，观察摘要和下一步计划如何变化。通过这些干预将规划决策归因到具体工具信号，研究代理如何组合不同来源的反馈。

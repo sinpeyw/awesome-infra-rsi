@@ -1223,6 +1223,34 @@ Related applications: [AlphaEvolve · Infra](#alphaevolve)
 
 ## Benchmarks
 
+<a id="openrsi-ai-infra-bench"></a>
+
+### OpenRSI-AI-Infra-Bench
+
+**OpenRSI-AI-Infra-Bench**
+
+OpenRSI Foundation · 2026-11 · Evaluation Feedback
+
+- **Target**: SGLang-Omni serving stacks for TTS, ASR and diarization
+- **Mechanism**: Fixes model weights, resources and the initial scoring baseline B₀ while agents revise runtime code. An independent clean-image Judge returns feedback from three measurements per mode plus quality, latency and streaming-continuity checks. Agents continue from verified changes, and every submission is scored against the same B₀.
+- **Evidence**: Provides eight rebuildable tasks, public single-agent trajectories and a strict first-24-hour scoring window. The upstream collaboration reports 14 merged PRs, 11 covering this suite's seven model families and three addressing Ming3-TTS outside the suite.
+- **Limitations**: Leaderboard runs span H100 HBM3 and H100 NVL cohorts. The first-24-hour benchmark and before/after upstream comparisons use different protocols, and some upstream ranges include other contributions, so gains cannot be pooled or fully attributed to the agents. WER/CER gates do not establish perceptual audio quality.
+- **Platforms**: NVIDIA H100 80GB HBM3, NVIDIA H100 NVL
+- **Aliases**: OpenRSI AI-Infra-Bench
+- **Related work**: [OpenRSI Index · Infra Tasks](#openrsi-index-infra)
+- **Date note**: Dated by the standalone benchmark announcement on 2026-11-23. The 2026-11-09 blog describes the preceding upstream collaboration.
+
+[Code](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench) · [Write-up](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md) · [Project](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)
+
+**Sources**
+
+- [Snapshot ff6be2b46f](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/README.md "blob ff6be2b46f89dcb0b4d2c935468ae27a53663972 · checked 2026-12-05") — Benchmark scope · Eight task packages · First-24-hour leaderboard protocol
+- [Snapshot 8292668668](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/how-it-works.md "blob 8292668668ba5e5ce1e490fe467173fe46d60464 · checked 2026-12-05") — Two Nested Loops · Clean-Image Judge · Hill-climbing without baseline drift
+- [Snapshot acd1cb00c7](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/evaluation.md "blob acd1cb00c7588ed95eb931e87e7bc33a5f274458 · checked 2026-12-05") — Scoring formula · Quality, latency and streaming gates · Hardware and code-integrity controls
+- [Snapshot b75fe1b9b8](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/upstream-results.md "blob b75fe1b9b81c03276f83f69c8c073101086dd5a7 · checked 2026-12-05") — 14 merged PRs versus 11 suite-related PRs · Runtime patterns · Attribution and measurement limits
+- [Technical article](https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/ "2026-11-09 · checked 2026-12-05") — Harnessed RSI · SGLang-Omni collaboration · Merged PRs and attribution notes
+- [Snapshot 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-11-23 standalone OpenRSI AI-Infra-Bench announcement
+
 <a id="rsibench-infra"></a>
 
 ### RSIBench-Infra
@@ -1264,6 +1292,34 @@ arXiv v1 · 2026-09 · Analysis · Evaluation Feedback
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2609.22220v1 "arXiv v1") — §3 mutation and validity-gated witnesses · §4–5 oracle adequacy · §6 suite synthesis and held-out mutants · §9 limitations
+
+<a id="openrsi-index-infra"></a>
+
+### OpenRSI Index · Infra Tasks
+
+**OpenRSI Index: Infra Optimization Tasks**
+
+OpenRSI Foundation · 2026-09 · Evaluation Feedback
+
+- **Target**: FP16 GEMM, tied-weight fused linear cross-entropy and sparse-prefill kernels on H100
+- **Mechanism**: RSI-Harness keeps the agent's Work environment across attempts, pausing and snapshotting it for evaluation in a fresh Judge. Task-specific feedback returns to Work for further revisions, and the best valid submission becomes the final result.
+- **Evidence**: The tasks measure median GEMM TFLOP/s, combined cross-entropy operator and fixed-Qwen3 SFT throughput gains, and sparse-prefill latency ratios against a fallback. GEMM and prefill use one H100, while Liger validates a two-H100 FSDP training step.
+- **Limitations**: The task authors did not reproduce GPU baselines for these fixed protocols. GEMM uses one reserved shape, MInference evaluates a fixed sparse operator, and Liger's step-level validation is limited to two-GPU Qwen3-1.7B SFT. Upstream-library speedups from other protocols are not results for these tasks.
+- **Platforms**: NVIDIA H100
+- **Aliases**: OpenRSI-Index
+- **Related work**: [OpenRSI-AI-Infra-Bench](#openrsi-ai-infra-bench)
+- **Date note**: Dated by the Index v0.1 announcement on 2026-09-23. The scoped tasks are those in the reviewed snapshot.
+
+[Code](https://github.com/OpenRSI-Foundation/OpenRSI-Index) · [Write-up](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md)
+
+**Sources**
+
+- [Snapshot 86eaaee566](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/README.md "blob 86eaaee56661f8567eba80c2f3eaa26fb0232ef6 · checked 2026-12-05") — Task taxonomy · MLSys kernel task entries · How an evaluation works
+- [Snapshot f610e1d9f0](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/RSI-Harness/README.md "blob f610e1d9f06e15c65290d919071ab1e8e038f653 · checked 2026-12-05") — How it works · Persistent Work, snapshot submission, fresh Judge and best-result selection
+- [Snapshot 37dc9cc018](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/gemm-h100-refined/instruction.md "blob 37dc9cc0183feecb25fdd2ceb89825d0abb1059a · checked 2026-12-05") — Goal · Research loop · Reference baseline · Evaluation and feedback
+- [Snapshot 184031ceec](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/liger-tied-ce/instruction.md "blob 184031ceec5192c24fc9c69b25e4432dc58c603c · checked 2026-12-05") — Goal · Fixed Qwen3 FSDP training lane · Numerical and memory gates · Combined reward
+- [Snapshot 075b652c8f](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/minference-sparse-prefill/instruction.md "blob 075b652c8fc1a3e53ff4bb4745fa23a94a6499c0 · checked 2026-12-05") — Research loop · Fixed sparse-attention contract · Reference baseline · Paired timing and feedback
+- [Snapshot 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-09-23 OpenRSI Index v0.1 launch · 2026-11-23 standalone AI-Infra-Bench announcement
 
 <a id="cudanalyst"></a>
 

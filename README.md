@@ -230,11 +230,17 @@ Updated 2026-12-05
 
 ## Benchmarks
 
+- **OpenRSI-AI-Infra-Bench**. *OpenRSI Foundation · 2026-11*. [[Code](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench)] [[Write-up](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md)] [[Project](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)] [[Notes](docs/catalog.en.md#openrsi-ai-infra-bench)]<br>
+  `Evaluation Feedback` — Benchmarks SGLang-Omni throughput optimization across eight TTS/ASR tasks with fixed weights. Clean-image judges enforce quality, latency and streaming gates against a frozen baseline, while agents reuse verified runtime changes across rounds.
+
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** *arXiv · 2026-11*. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
   `Evaluation Feedback` — Benchmarks agent changes to training and inference stacks at engine, kernel and instruction levels. Independent deployment, quality constraints and end-to-end timing test whether edits improve production-scale workloads across model families and accelerators.
 
 - **KernelBench-M — Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**. *arXiv · 2026-09*. [[Paper](https://arxiv.org/abs/2609.22220v1)] [[Artifacts](https://huggingface.co/datasets/Elfsong/KernelBench-M)] [[Notes](docs/catalog.en.md#kernelbench-m)]<br>
   `Evaluation Feedback` — Injects faults into verified CUDA implementations and builds a detection matrix using independent, validity-gated kill witnesses. Measures oracle blind spots and selects tests evaluated on held-out mutants; precision faults escape the original checker more often than ordinary arithmetic faults.
+
+- **OpenRSI Index: Infra Optimization Tasks**. *OpenRSI Foundation · 2026-09*. [[Code](https://github.com/OpenRSI-Foundation/OpenRSI-Index)] [[Write-up](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md)] [[Notes](docs/catalog.en.md#openrsi-index-infra)]<br>
+  `Evaluation Feedback` — Provides executable GEMM, fused cross-entropy and sparse-prefill tasks for agent-driven kernel optimization. RSI-Harness links candidate submissions, independent verifier feedback and round logs, enabling repeated optimization under task-specific correctness, workload and timing constraints.
 
 - **CUDAnalyst — Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**. *ICML 2026 · 2026-05*. [[Paper](https://arxiv.org/abs/2605.26720v1)] [[Code](https://github.com/yuxuan-z19/cudanalyst)] [[Notes](docs/catalog.en.md#cudanalyst)]<br>
   `Evaluation Feedback` — Freezes CUDA kernel states, varying debugger, analyzer and profiler feedback while observing summaries and next-step plans. These controlled interventions attribute planning decisions to specific tool signals.

@@ -139,9 +139,11 @@
 | 工作 | Infra 优化对象 | 资源角色 |
 | --- | --- | --- |
 | [KernelBench-M](catalog.md#kernelbench-m) | 内核优化 | 评测与分析 |
+| [OpenRSI Index · Infra Tasks](catalog.md#openrsi-index-infra) | 内核优化 | 评测与分析 |
 | [CUDAnalyst](catalog.md#cudanalyst) | 内核优化 | 评测与分析 |
 | [FlashInfer-Bench](catalog.md#flashinfer-bench) | 内核优化（兼及：推理系统） | 评测与分析 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 优化方法 |
+| [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |
 | [RSIBench-Infra](catalog.md#rsibench-infra) | 推理系统（兼及：训练系统 / 内核优化） | 评测与分析 |
 | [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 优化方法 |

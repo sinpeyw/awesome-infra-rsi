@@ -139,9 +139,11 @@ Select improvements through correctness checks, reliable timing and independent 
 | Work | Infra Target | Role |
 | --- | --- | --- |
 | [KernelBench-M](catalog.en.md#kernelbench-m) | Kernel Optimization | Evaluation / Analysis |
+| [OpenRSI Index · Infra Tasks](catalog.en.md#openrsi-index-infra) | Kernel Optimization | Evaluation / Analysis |
 | [CUDAnalyst](catalog.en.md#cudanalyst) | Kernel Optimization | Evaluation / Analysis |
 | [FlashInfer-Bench](catalog.en.md#flashinfer-bench) | Kernel Optimization (also: Inference Systems) | Evaluation / Analysis |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Optimization Method |
+| [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
 | [RSIBench-Infra](catalog.en.md#rsibench-infra) | Inference Systems (also: Training Systems / Kernel Optimization) | Evaluation / Analysis |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Optimization Method |

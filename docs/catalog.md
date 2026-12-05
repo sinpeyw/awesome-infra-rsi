@@ -1223,6 +1223,34 @@ arXiv v1 · 2026-10 · Harness 进化 / 参数学习 · 跨任务 · 通用机�
 
 ## 评测基准
 
+<a id="openrsi-ai-infra-bench"></a>
+
+### OpenRSI-AI-Infra-Bench
+
+**OpenRSI-AI-Infra-Bench**
+
+OpenRSI Foundation · 2026-11 · 评测反馈
+
+- **对象**: SGLang-Omni 的 TTS、ASR 与说话人分离服务栈
+- **机制**: 固定模型权重、资源和初始评分基线 B₀，允许代理持续改进运行时代码。每次快照交给独立的干净容器裁判，以每模式三次测量和质量、时延、流式连续性检查返回反馈。代理延续最佳已验证改动，所有提交始终按同一 B₀ 计分。
+- **证据**: 提供八项可重建任务、公开单代理轨迹和严格的首 24 小时计分口径。上游合作报告 14 个已合并 PR，其中 11 项覆盖本套件的七个模型家族，另外三项属于套件之外的 Ming3-TTS。
+- **限制**: 榜单包含 H100 HBM3 与 H100 NVL 两种硬件组。首 24 小时榜单和上游主线前后对比使用不同协议，部分上游提交范围还包含其他贡献，不能混用其收益或全部归因于代理。WER/CER 门槛也不等于主观音质验证。
+- **平台**: NVIDIA H100 80GB HBM3, NVIDIA H100 NVL
+- **别名**: OpenRSI AI-Infra-Bench
+- **相关工作**: [OpenRSI Index · Infra Tasks](#openrsi-index-infra)
+- **日期**: 按独立基准于 2026-11-23 的发布公告记录，2026-11-09 博客描述前期的上游合作。
+
+[代码](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench) · [技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md) · [项目](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)
+
+**来源**
+
+- [仓库快照 ff6be2b46f](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/README.md "blob ff6be2b46f89dcb0b4d2c935468ae27a53663972 · checked 2026-12-05") — Benchmark scope · Eight task packages · First-24-hour leaderboard protocol
+- [仓库快照 8292668668](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/how-it-works.md "blob 8292668668ba5e5ce1e490fe467173fe46d60464 · checked 2026-12-05") — Two Nested Loops · Clean-Image Judge · Hill-climbing without baseline drift
+- [仓库快照 acd1cb00c7](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/evaluation.md "blob acd1cb00c7588ed95eb931e87e7bc33a5f274458 · checked 2026-12-05") — Scoring formula · Quality, latency and streaming gates · Hardware and code-integrity controls
+- [仓库快照 b75fe1b9b8](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/upstream-results.md "blob b75fe1b9b81c03276f83f69c8c073101086dd5a7 · checked 2026-12-05") — 14 merged PRs versus 11 suite-related PRs · Runtime patterns · Attribution and measurement limits
+- [技术文章](https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/ "2026-11-09 · checked 2026-12-05") — Harnessed RSI · SGLang-Omni collaboration · Merged PRs and attribution notes
+- [仓库快照 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-11-23 standalone OpenRSI AI-Infra-Bench announcement
+
 <a id="rsibench-infra"></a>
 
 ### RSIBench-Infra
@@ -1264,6 +1292,34 @@ arXiv v1 · 2026-09 · 分析研究 · 评测反馈
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2609.22220v1 "arXiv v1") — §3 mutation and validity-gated witnesses · §4–5 oracle adequacy · §6 suite synthesis and held-out mutants · §9 limitations
+
+<a id="openrsi-index-infra"></a>
+
+### OpenRSI Index · Infra Tasks
+
+**OpenRSI Index: Infra Optimization Tasks**
+
+OpenRSI Foundation · 2026-09 · 评测反馈
+
+- **对象**: H100 上的 FP16 GEMM、绑定权重融合线性交叉熵与稀疏 Prefill 内核
+- **机制**: RSI-Harness 在持久 Work 工作区组织候选迭代，提交时暂停并快照，再在新 Judge 中按任务协议打分。反馈返回同一工作区继续尝试，最终保留最佳有效提交。
+- **证据**: 三项任务分别度量 GEMM 中位 TFLOP/s、交叉熵算子与固定 Qwen3 SFT 吞吐的组合收益，以及稀疏 Prefill 相对回退实现的延迟比。GEMM 和 Prefill 使用单卡 H100，Liger 验证双卡 FSDP 训练步。
+- **限制**: 任务编写时未复验这些固定协议的 GPU 基线。GEMM 使用一个保留形状，MInference 评价固定稀疏算子，Liger 的整步验证限于 Qwen3-1.7B 双卡 SFT。上游库在其他协议下的收益不作为本任务的实测结论。
+- **平台**: NVIDIA H100
+- **别名**: OpenRSI-Index
+- **相关工作**: [OpenRSI-AI-Infra-Bench](#openrsi-ai-infra-bench)
+- **日期**: 按 Index v0.1 于 2026-09-23 的发布公告记录，任务范围以本次审阅快照为准。
+
+[代码](https://github.com/OpenRSI-Foundation/OpenRSI-Index) · [技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md)
+
+**来源**
+
+- [仓库快照 86eaaee566](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/README.md "blob 86eaaee56661f8567eba80c2f3eaa26fb0232ef6 · checked 2026-12-05") — Task taxonomy · MLSys kernel task entries · How an evaluation works
+- [仓库快照 f610e1d9f0](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/RSI-Harness/README.md "blob f610e1d9f06e15c65290d919071ab1e8e038f653 · checked 2026-12-05") — How it works · Persistent Work, snapshot submission, fresh Judge and best-result selection
+- [仓库快照 37dc9cc018](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/gemm-h100-refined/instruction.md "blob 37dc9cc0183feecb25fdd2ceb89825d0abb1059a · checked 2026-12-05") — Goal · Research loop · Reference baseline · Evaluation and feedback
+- [仓库快照 184031ceec](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/liger-tied-ce/instruction.md "blob 184031ceec5192c24fc9c69b25e4432dc58c603c · checked 2026-12-05") — Goal · Fixed Qwen3 FSDP training lane · Numerical and memory gates · Combined reward
+- [仓库快照 075b652c8f](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/minference-sparse-prefill/instruction.md "blob 075b652c8fc1a3e53ff4bb4745fa23a94a6499c0 · checked 2026-12-05") — Research loop · Fixed sparse-attention contract · Reference baseline · Paired timing and feedback
+- [仓库快照 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-09-23 OpenRSI Index v0.1 launch · 2026-11-23 standalone AI-Infra-Bench announcement
 
 <a id="cudanalyst"></a>
 

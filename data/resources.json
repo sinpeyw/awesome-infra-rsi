@@ -4449,6 +4449,202 @@
         "Xiaohui Yan",
         "Yougang Lyu"
       ]
+    },
+    {
+      "id": "openrsi-index-infra",
+      "name": "OpenRSI Index · Infra Tasks",
+      "title": "OpenRSI Index: Infra Optimization Tasks",
+      "kind": "benchmark",
+      "date": "2026-09",
+      "date_kind": "release",
+      "category": "kernels",
+      "role": "evaluation",
+      "category_note": {
+        "zh": "限定为 GEMM、Liger 绑定权重融合线性交叉熵和 MInference 稀疏 Prefill 三项内核优化任务。Liger 的 SFT 整步验证评价内核收益，按内核优化归类。SGLang-Omni 服务任务由独立的 AI-Infra-Bench 条目记录。",
+        "en": "Scoped to GEMM, Liger tied-weight fused linear cross-entropy and MInference sparse-prefill kernel tasks. Liger's SFT-step checks validate kernel gains, so the primary target remains kernels. SGLang-Omni serving tasks are recorded in the separate AI-Infra-Bench entry."
+      },
+      "hardware": [
+        "NVIDIA H100"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "H100 上的 FP16 GEMM、绑定权重融合线性交叉熵与稀疏 Prefill 内核",
+        "en": "FP16 GEMM, tied-weight fused linear cross-entropy and sparse-prefill kernels on H100"
+      },
+      "state": {
+        "zh": "候选源文件、版本选择、研究笔记与逐轮裁判反馈",
+        "en": "Candidate source files, version selections, research notes and per-round verifier feedback"
+      },
+      "update": {
+        "zh": "RSI-Harness 在持久 Work 工作区组织候选迭代，提交时暂停并快照，再在新 Judge 中按任务协议打分。反馈返回同一工作区继续尝试，最终保留最佳有效提交。",
+        "en": "RSI-Harness keeps the agent's Work environment across attempts, pausing and snapshotting it for evaluation in a fresh Judge. Task-specific feedback returns to Work for further revisions, and the best valid submission becomes the final result."
+      },
+      "finding": {
+        "zh": "三项任务分别度量 GEMM 中位 TFLOP/s、交叉熵算子与固定 Qwen3 SFT 吞吐的组合收益，以及稀疏 Prefill 相对回退实现的延迟比。GEMM 和 Prefill 使用单卡 H100，Liger 验证双卡 FSDP 训练步。",
+        "en": "The tasks measure median GEMM TFLOP/s, combined cross-entropy operator and fixed-Qwen3 SFT throughput gains, and sparse-prefill latency ratios against a fallback. GEMM and prefill use one H100, while Liger validates a two-H100 FSDP training step."
+      },
+      "limitation": {
+        "zh": "任务编写时未复验这些固定协议的 GPU 基线。GEMM 使用一个保留形状，MInference 评价固定稀疏算子，Liger 的整步验证限于 Qwen3-1.7B 双卡 SFT。上游库在其他协议下的收益不作为本任务的实测结论。",
+        "en": "The task authors did not reproduce GPU baselines for these fixed protocols. GEMM uses one reserved shape, MInference evaluates a fixed sparse operator, and Liger's step-level validation is limited to two-GPU Qwen3-1.7B SFT. Upstream-library speedups from other protocols are not results for these tasks."
+      },
+      "links": {
+        "code": "https://github.com/OpenRSI-Foundation/OpenRSI-Index",
+        "docs": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/README.md",
+          "locator": "Task taxonomy · MLSys kernel task entries · How an evaluation works",
+          "version": "blob 86eaaee56661f8567eba80c2f3eaa26fb0232ef6 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/RSI-Harness/README.md",
+          "locator": "How it works · Persistent Work, snapshot submission, fresh Judge and best-result selection",
+          "version": "blob f610e1d9f06e15c65290d919071ab1e8e038f653 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/gemm-h100-refined/instruction.md",
+          "locator": "Goal · Research loop · Reference baseline · Evaluation and feedback",
+          "version": "blob 37dc9cc0183feecb25fdd2ceb89825d0abb1059a · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/liger-tied-ce/instruction.md",
+          "locator": "Goal · Fixed Qwen3 FSDP training lane · Numerical and memory gates · Combined reward",
+          "version": "blob 184031ceec5192c24fc9c69b25e4432dc58c603c · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/minference-sparse-prefill/instruction.md",
+          "locator": "Research loop · Fixed sparse-attention contract · Reference baseline · Paired timing and feedback",
+          "version": "blob 075b652c8fc1a3e53ff4bb4745fa23a94a6499c0 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md",
+          "locator": "2026-09-23 OpenRSI Index v0.1 launch · 2026-11-23 standalone AI-Infra-Bench announcement",
+          "version": "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05"
+        }
+      ],
+      "reviewed_on": "2026-12-05",
+      "reproduced": false,
+      "publication": "OpenRSI Foundation",
+      "code_status": "public",
+      "aliases": [
+        "OpenRSI-Index"
+      ],
+      "related": [
+        "openrsi-ai-infra-bench"
+      ],
+      "date_note": {
+        "zh": "按 Index v0.1 于 2026-09-23 的发布公告记录，任务范围以本次审阅快照为准。",
+        "en": "Dated by the Index v0.1 announcement on 2026-09-23. The scoped tasks are those in the reviewed snapshot."
+      },
+      "summary": {
+        "zh": "提供 GEMM、融合交叉熵和稀疏 Prefill 的可执行内核优化任务。RSI-Harness 组织候选提交、独立裁判反馈与逐轮日志，在任务规定的正确性、负载和计时约束下评价代理的持续优化。",
+        "en": "Provides executable GEMM, fused cross-entropy and sparse-prefill tasks for agent-driven kernel optimization. RSI-Harness links candidate submissions, independent verifier feedback and round logs, enabling repeated optimization under task-specific correctness, workload and timing constraints."
+      }
+    },
+    {
+      "id": "openrsi-ai-infra-bench",
+      "name": "OpenRSI-AI-Infra-Bench",
+      "title": "OpenRSI-AI-Infra-Bench",
+      "kind": "benchmark",
+      "date": "2026-11",
+      "date_kind": "release",
+      "category": "inference",
+      "role": "evaluation",
+      "category_note": {
+        "zh": "以 SGLang-Omni 的端到端语音服务吞吐为评价对象，归推理系统。该独立套件包含八项服务任务，与 Index 条目限定的三项内核任务分开记录。",
+        "en": "Evaluates end-to-end SGLang-Omni speech-serving throughput, so its primary target is inference systems. This standalone suite's eight serving tasks are recorded separately from the three kernel tasks scoped in the Index entry."
+      },
+      "hardware": [
+        "NVIDIA H100 80GB HBM3",
+        "NVIDIA H100 NVL"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "SGLang-Omni 的 TTS、ASR 与说话人分离服务栈",
+        "en": "SGLang-Omni serving stacks for TTS, ASR and diarization"
+      },
+      "state": {
+        "zh": "候选运行时快照、冻结基线 B₀、验收报告与逐轮轨迹",
+        "en": "Candidate runtime snapshots, frozen baseline B₀, verification reports and round trajectories"
+      },
+      "update": {
+        "zh": "固定模型权重、资源和初始评分基线 B₀，允许代理持续改进运行时代码。每次快照交给独立的干净容器裁判，以每模式三次测量和质量、时延、流式连续性检查返回反馈。代理延续最佳已验证改动，所有提交始终按同一 B₀ 计分。",
+        "en": "Fixes model weights, resources and the initial scoring baseline B₀ while agents revise runtime code. An independent clean-image Judge returns feedback from three measurements per mode plus quality, latency and streaming-continuity checks. Agents continue from verified changes, and every submission is scored against the same B₀."
+      },
+      "finding": {
+        "zh": "提供八项可重建任务、公开单代理轨迹和严格的首 24 小时计分口径。上游合作报告 14 个已合并 PR，其中 11 项覆盖本套件的七个模型家族，另外三项属于套件之外的 Ming3-TTS。",
+        "en": "Provides eight rebuildable tasks, public single-agent trajectories and a strict first-24-hour scoring window. The upstream collaboration reports 14 merged PRs, 11 covering this suite's seven model families and three addressing Ming3-TTS outside the suite."
+      },
+      "limitation": {
+        "zh": "榜单包含 H100 HBM3 与 H100 NVL 两种硬件组。首 24 小时榜单和上游主线前后对比使用不同协议，部分上游提交范围还包含其他贡献，不能混用其收益或全部归因于代理。WER/CER 门槛也不等于主观音质验证。",
+        "en": "Leaderboard runs span H100 HBM3 and H100 NVL cohorts. The first-24-hour benchmark and before/after upstream comparisons use different protocols, and some upstream ranges include other contributions, so gains cannot be pooled or fully attributed to the agents. WER/CER gates do not establish perceptual audio quality."
+      },
+      "links": {
+        "code": "https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench",
+        "docs": "https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md",
+        "project": "https://openrsi.foundation/OpenRSI-AI-Infra-Bench/"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/README.md",
+          "locator": "Benchmark scope · Eight task packages · First-24-hour leaderboard protocol",
+          "version": "blob ff6be2b46f89dcb0b4d2c935468ae27a53663972 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/how-it-works.md",
+          "locator": "Two Nested Loops · Clean-Image Judge · Hill-climbing without baseline drift",
+          "version": "blob 8292668668ba5e5ce1e490fe467173fe46d60464 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/evaluation.md",
+          "locator": "Scoring formula · Quality, latency and streaming gates · Hardware and code-integrity controls",
+          "version": "blob acd1cb00c7588ed95eb931e87e7bc33a5f274458 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/upstream-results.md",
+          "locator": "14 merged PRs versus 11 suite-related PRs · Runtime patterns · Attribution and measurement limits",
+          "version": "blob b75fe1b9b81c03276f83f69c8c073101086dd5a7 · checked 2026-12-05"
+        },
+        {
+          "url": "https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/",
+          "locator": "Harnessed RSI · SGLang-Omni collaboration · Merged PRs and attribution notes",
+          "version": "2026-11-09 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md",
+          "locator": "2026-11-23 standalone OpenRSI AI-Infra-Bench announcement",
+          "version": "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05"
+        }
+      ],
+      "reviewed_on": "2026-12-05",
+      "reproduced": false,
+      "publication": "OpenRSI Foundation",
+      "code_status": "public",
+      "aliases": [
+        "OpenRSI AI-Infra-Bench"
+      ],
+      "related": [
+        "openrsi-index-infra"
+      ],
+      "date_note": {
+        "zh": "按独立基准于 2026-11-23 的发布公告记录，2026-11-09 博客描述前期的上游合作。",
+        "en": "Dated by the standalone benchmark announcement on 2026-11-23. The 2026-11-09 blog describes the preceding upstream collaboration."
+      },
+      "summary": {
+        "zh": "在八项 TTS/ASR 任务中评测固定模型权重下的 SGLang-Omni 吞吐优化。独立容器裁判按冻结基线检查质量、时延与流式连续性，代理复用已验证的运行时改动继续迭代。",
+        "en": "Benchmarks SGLang-Omni throughput optimization across eight TTS/ASR tasks with fixed weights. Clean-image judges enforce quality, latency and streaming gates against a frozen baseline, while agents reuse verified runtime changes across rounds."
+      }
     }
   ]
 }
