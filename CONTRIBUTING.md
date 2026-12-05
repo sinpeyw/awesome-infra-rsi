@@ -48,14 +48,14 @@ Choose by the central contribution. Mechanism tags describe how the work operate
 
 ### Agent Labels
 
-Optionally label the source-verified optimization workflow:
+Optionally label the work's own source-verified optimization workflow. Baseline agents alone do not establish its driver.
 
 | Label | Driver |
 | --- | --- |
 | `External Agent` | An external coding-agent runtime such as Codex or Claude Code provides the agent loop. The work supplies tools, knowledge, constraints or orchestration |
 | `Built-in Agent` | The work implements the agent loop and calls model APIs directly |
 
-Use one label or omit it. Leave standalone components, training-only methods and workflows without a clear primary driver unlabelled. An API key alone does not determine the label. Built-in agents still require a model backend and an execution environment.
+Use one label or omit it. Leave standalone components, training-only methods and workflows without a clear primary driver unlabelled. Labels do not imply a complete code release. An API key alone does not determine the label. Built-in agents still require a model backend and an execution environment.
 
 ## Metadata
 
@@ -128,14 +128,14 @@ RL、MCTS、固定基座模型、人工审核和负面结果都不单独决定�
 
 机制沿用已有标签。优化代理训练使用 **参数学习** 标签，局部工作在机制和证据中说明其具体作用。
 
-可按有来源依据的优化流程添加一个 Agent 标签：
+可按工作自身有来源依据的优化流程添加一个 Agent 标签，对照组使用的 Agent 不作为标注依据：
 
 | 标签 | 驱动方式 |
 | --- | --- |
 | `外部 Agent` | 由 Codex、Claude Code 等外部编码 Agent 运行时提供执行循环，工作提供工具、知识、约束或调度 |
 | `内置 Agent` | 工作自行实现 Agent 执行循环，直接调用模型接口 |
 
-选一个或留空。独立组件、仅研究训练的方法，以及归属不清或无法确定主次的混合流程不标注。是否需要 API Key 不决定标签，内置 Agent 仍需模型后端和执行环境。字段使用 `agent_driver: external` 或 `agent_driver: builtin`，在 `sources` 中定位对应实现或流程。
+选一个或留空。独立组件、仅研究训练的方法，以及归属不清或无法确定主次的混合流程不标注。标签不代表代码已完整公开。是否需要 API Key 不决定标签，内置 Agent 仍需模型后端和执行环境。字段使用 `agent_driver: external` 或 `agent_driver: builtin`，在 `sources` 中定位对应实现或流程。
 
 每条列最核心的 1–2 个单位简称，项目使用经核实的发布团队名称。会议或期刊仅标注已确认录用或发表的结果，以蓝色徽章展示加粗的 `ICML ’26` 等文字，并链接到官方来源。Workshop 明确标出，投稿或在审状态不作为录用标注。
 

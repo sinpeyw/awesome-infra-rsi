@@ -72,6 +72,7 @@
       "date": "2025-02",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "builtin",
       "hardware": [
         "Reconfigurable accelerator"
       ],
@@ -110,13 +111,13 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2502.02534v2",
-          "locator": "Author affiliations (p. 1) · §3 Adaptive self-improvement learning · §6 Experiments",
+          "locator": "Author affiliations (p. 1) · §3 Adaptive self-improvement learning · §6 Experiments · §4.1 LLM agents: prompt composer feeds the configured LLM serving API",
           "version": "arXiv v2"
         },
         {
           "url": "https://github.com/zhang677/PCL-lite/blob/master/README.md",
-          "locator": "Self-improvement agent experiment · Guide §3: only BMM tasks are public",
-          "version": "checked 2026-12-04"
+          "locator": "Self-improvement agent experiment · Guide §3: only BMM tasks are public · Guide: self-improvement runs configured with Anthropic, OpenAI, TogetherAI and DeepSeek model APIs",
+          "version": "blob 9437b9fd95388bb2e36601c83186a9e5ff726faa · checked 2026-12-05"
         },
         {
           "url": "https://proceedings.mlr.press/v267/zhang25at.html",
@@ -861,6 +862,7 @@
       "date": "2026-11",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "external",
       "hardware": [
         "NVIDIA B200"
       ],
@@ -901,6 +903,11 @@
           "url": "https://arxiv.org/abs/2611.19230v2",
           "locator": "Author affiliations (p. 1) · §1 four nested loops and responsibility table · §3 shared archive · §5.1 warm-restart harness fixes",
           "version": "arXiv v2"
+        },
+        {
+          "url": "https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer/blob/092577af37b8431d8dc16f6e90ec3d2ba1451aaa/code/compoundingkernel/child.py",
+          "locator": "Child-agent implementation: each child is a Claude Agent SDK session with in-process GPU tools",
+          "version": "blob 0505ae3be4f265ae904dc4ac10054a5ec4f5f1ef · checked 2026-12-05"
         }
       ],
       "reviewed_on": "2026-12-05",
@@ -939,6 +946,7 @@
       "date": "2026-10",
       "category": "inference",
       "contribution": "platform",
+      "agent_driver": "external",
       "hardware": [
         "NVIDIA H100 (paper)",
         "NVIDIA RTX PRO 6000 (linked scaffold)"
@@ -978,7 +986,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2610.04646v1",
-          "locator": "Author affiliations (p. 1) · §3.2–3.4 gates and session protocols · §5 inherited work · §6 evaluation limits",
+          "locator": "Author affiliations (p. 1) · §3.2–3.4 gates and session protocols · §5 inherited work · §6 evaluation limits · §3.4 Experiment Setup: Claude Code and Codex provide the agent sessions",
           "version": "arXiv v1"
         },
         {
@@ -1359,6 +1367,7 @@
       "date": "2025-06",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "builtin",
       "secondary_categories": [
         "scheduling"
       ],
@@ -1403,7 +1412,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2506.13131v1",
-          "locator": "Author affiliations (p. 1) · §2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR",
+          "locator": "Author affiliations (p. 1) · §2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR · §2.1–2.5: autonomous prompt-sampling, LLM-query, evaluation and program-database pipeline",
           "version": "arXiv v1"
         }
       ],
@@ -1708,6 +1717,7 @@
       "date": "2026-09",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "external",
       "hardware": [
         "Ascend NPU"
       ],
@@ -1743,7 +1753,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2609.35568v1",
-          "locator": "Author affiliations (p. 1) · §3.3 Adoption-Traced Utility Estimation · §3.4 Utility-Gated Consolidation · §4.4–4.6",
+          "locator": "Author affiliations (p. 1) · §3.3 Adoption-Traced Utility Estimation · §3.4 Utility-Gated Consolidation · §4.4–4.6 · Appendix C.2 Infrastructure and Agent Runtime: OpenCode skills orchestrate the loop · Appendix F.3 skill-based task instruction",
           "version": "arXiv v1"
         }
       ],
@@ -1779,6 +1789,7 @@
       "date": "2026-05",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "builtin",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -1815,7 +1826,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2605.29734v2",
-          "locator": "Author affiliations (p. 1) · §4.1–4.3 Hierarchical Transition-Attended Memory · §5.4 Backend and Transfer Analysis · §5.5 Ablation Study",
+          "locator": "Author affiliations (p. 1) · §4.1–4.3 Hierarchical Transition-Attended Memory · §5.4 Backend and Transfer Analysis · §5.5 Ablation Study · §4 and Appendix C.1/C.9: memory-controlled selection and kernel-generation calls through model APIs",
           "version": "arXiv v2"
         },
         {
@@ -2271,6 +2282,7 @@
       "date": "2026-10",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "external",
       "hardware": [
         "NVIDIA GPU"
       ],
@@ -2313,8 +2325,8 @@
         },
         {
           "url": "https://github.com/areal-project/AReaL-RSI/blob/main/README.md",
-          "locator": "Paper identity · Highlights: persistent execution, reusable experience and auditable research · Research Examples",
-          "version": "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-04"
+          "locator": "Paper identity · Highlights: persistent execution, reusable experience and auditable research · Research Examples · Overview and Requirements: built on the Codex native execution runtime and Codex CLI",
+          "version": "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-05"
         }
       ],
       "reviewed_on": "2026-12-05",
@@ -2355,6 +2367,7 @@
       "date": "2026-10",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "external",
       "hardware": [
         "Ascend 950PR NPU"
       ],
@@ -2395,6 +2408,11 @@
           "url": "https://arxiv.org/html/2610.31034v1",
           "locator": "Author affiliations (p. 1) · §3 Adaptive Routing · §4 Evolutionary Optimization · §5.1–5.4 CAKE Book and governance · §6.2",
           "version": "arXiv v1"
+        },
+        {
+          "url": "https://github.com/hicann/cannbot/blob/master/plugins-community/collaborative-agent-kernel-evolution/README.md",
+          "locator": "Installation and Environment: CAKE agents run as Claude Code plugins with Claude Code as their host",
+          "version": "blob ef447b386c8ed79b22b37b9af0113e4006de3403 · checked 2026-12-05"
         }
       ],
       "reviewed_on": "2026-12-05",
@@ -2664,6 +2682,7 @@
       "date": "2025-09",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "builtin",
       "hardware": [
         "RISC-V RVV"
       ],
@@ -2707,6 +2726,16 @@
           "url": "https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/README.md",
           "locator": "Evolution of Kernels paper and RISC-V optimization workflow",
           "version": "blob d9f86f32d84557980c45db27409a7aedc8ac187d · checked 2026-12-04"
+        },
+        {
+          "url": "https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/host/llm/llm_service.py",
+          "locator": "HttpsApi.get_response: direct HTTP model requests with model, messages and endpoint configuration",
+          "version": "blob fdd66c7d071512499ea423c72b5141288025eb8d · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/host/task_solving.py",
+          "locator": "EoH sampler, evaluator and _iteratively_use_eoh_operator: program-owned population and search loop",
+          "version": "blob fec7146ebf2acbc6308703ace115290b26ba7e84 · checked 2026-12-05"
         }
       ],
       "reviewed_on": "2026-12-05",
@@ -3253,6 +3282,7 @@
       "date_kind": "release",
       "category": "kernels",
       "contribution": "evaluation",
+      "agent_driver": "external",
       "category_note": {
         "zh": "限定为 GEMM、Liger 绑定权重融合线性交叉熵和 MInference 稀疏 Prefill 三项内核优化任务。Liger 的 SFT 整步验证评价内核收益，按内核优化归类。SGLang-Omni 服务任务由独立的 AI-Infra-Bench 条目记录。",
         "en": "Scoped to GEMM, Liger tied-weight fused linear cross-entropy and MInference sparse-prefill kernel tasks. Liger's SFT-step checks validate kernel gains, so the primary target remains kernels. SGLang-Omni serving tasks are recorded in the separate AI-Infra-Bench entry."
@@ -3298,7 +3328,7 @@
         },
         {
           "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/RSI-Harness/README.md",
-          "locator": "How it works · Persistent Work, snapshot submission, fresh Judge and best-result selection",
+          "locator": "How it works · Persistent Work, snapshot submission, fresh Judge and best-result selection · Overview: RSI Harness owns the outer submission/Judge loop, while external coding-agent runtimes supply the inner loop",
           "version": "blob f610e1d9f06e15c65290d919071ab1e8e038f653 · checked 2026-12-05"
         },
         {
@@ -3360,6 +3390,7 @@
       "date_kind": "release",
       "category": "inference",
       "contribution": "evaluation",
+      "agent_driver": "external",
       "category_note": {
         "zh": "以 SGLang-Omni 的端到端语音服务吞吐为评价对象，归推理系统。该独立套件包含八项服务任务，与 Index 条目限定的三项内核任务分开记录。",
         "en": "Evaluates end-to-end SGLang-Omni speech-serving throughput, so its primary target is inference systems. This standalone suite's eight serving tasks are recorded separately from the three kernel tasks scoped in the Index entry."
@@ -3429,6 +3460,11 @@
           "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md",
           "locator": "2026-11-23 standalone OpenRSI AI-Infra-Bench announcement",
           "version": "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/running.md",
+          "locator": "§5 Run a Coding Agent: RSI-Harness launches external Codex, Claude Code, DeepSeek Harness and other coding-agent runtimes",
+          "version": "blob 21b161b2bf2275201c4ee57f3e8266d169813b42 · checked 2026-12-05"
         }
       ],
       "reviewed_on": "2026-12-05",
@@ -3723,6 +3759,7 @@
         "NVIDIA A100"
       ],
       "contribution": "method",
+      "agent_driver": "external",
       "mechanisms": [
         "memory",
         "harness"
@@ -3781,7 +3818,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2610.35434v1",
-          "locator": "Author affiliations (p. 1) · §3 meta-skill optimization and independent review · §4 KernelBench · Limitations",
+          "locator": "Author affiliations (p. 1) · §3 meta-skill optimization and independent review · §4 KernelBench · Limitations · §4.1 Configurations and Figure 3 KernelBench experiments: Codex CLI is the shared agent harness",
           "version": "arXiv v1"
         },
         {
@@ -3885,6 +3922,7 @@
         "AMD MI300X"
       ],
       "contribution": "method",
+      "agent_driver": "external",
       "mechanisms": [
         "search",
         "harness",
@@ -3949,7 +3987,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/pdf/2604.18616v2",
-          "locator": "Author affiliations (p. 1) · §5 invariant analysis · §6 ICRL planner and textual-gradient prompt update, Algorithm 1 · §9.2 ablations",
+          "locator": "Author affiliations (p. 1) · §5 invariant analysis · §6 ICRL planner and textual-gradient prompt update, Algorithm 1 · §9.2 ablations · §9 Experimental Environment (p. 8): selected model drives each Codex-based harness stage",
           "version": "arXiv v2"
         },
         {
@@ -3982,6 +4020,7 @@
         "NVIDIA H100"
       ],
       "contribution": "method",
+      "agent_driver": "builtin",
       "mechanisms": [
         "memory",
         "search",
@@ -4043,7 +4082,7 @@
         },
         {
           "url": "https://github.com/hzeng2000/LLM4LLM/blob/4e51e82cc3a242f3f76f29645fcfb5d66335c518/README.md",
-          "locator": "Workflow · Tested Environment · Quick Start and model patching",
+          "locator": "Workflow · Tested Environment · Quick Start and model patching · Configuration and Quick Start: OpenAI-compatible model endpoint and run_optimize.py drive the closed-loop kernel optimizer",
           "version": "blob 3b653f9fc1e2f1eb034071cf6de7120310ec1ca8 · checked 2026-12-05"
         },
         {
@@ -4560,6 +4599,7 @@
       "date": "2026-09",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "external",
       "category_note": {
         "zh": "主要修改 rollout 与更新阶段的耦合算子，因此归内核优化。训练是应用场景，优化 IR 是搜索与证据表示，不能仅凭名称归编译优化。",
         "en": "Primarily changes coupled rollout/update kernels, so the target is kernel optimization. Training is the application context. Its optimization IR represents search and evidence, not by itself compiler optimization."
@@ -4607,8 +4647,8 @@
         },
         {
           "url": "https://github.com/areal-project/AReaL-TIK/blob/main/README.md",
-          "locator": "Optimization IR, persistent search and unified RL kernel workflow",
-          "version": "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-04"
+          "locator": "Optimization IR, persistent search and unified RL kernel workflow · Agent workflow: skill runs in an existing coding agent, reusing its model and authentication",
+          "version": "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-05"
         }
       ],
       "reviewed_on": "2026-12-05",
@@ -4643,6 +4683,7 @@
       "date": "2026-07",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "builtin",
       "hardware": [
         "Ascend 910B NPU"
       ],
@@ -4678,7 +4719,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2607.26661v3",
-          "locator": "§3.1 Knowledge-Orchestrated Generation · §3.2 Stage-Adaptive Evolution · §4.1–4.4",
+          "locator": "§3.1 Knowledge-Orchestrated Generation · §3.2 Stage-Adaptive Evolution · §4.1–4.4 · §3.2 interaction-mode scheduling and §4.1: DeepSeek capabilities accessed through model APIs",
           "version": "arXiv v3"
         },
         {
@@ -4938,6 +4979,7 @@
       "date": "2026-03",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "builtin",
       "hardware": [
         "NVIDIA GPU",
         "MetaX GPU"
@@ -4977,7 +5019,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2603.28342v2",
-          "locator": "Author affiliations · §3.2 Agent Framework · §4 Training Recipe · §5.1 metrics · §5.2–5.3 backends · §6 applications",
+          "locator": "Author affiliations · §3.2 Agent Framework · §4 Training Recipe · §5.1 metrics · §5.2–5.3 backends · §6 applications · §3.2 Agent Framework: instantiates the OpenEvolve prompt, model-generation and evaluation loop",
           "version": "arXiv v2"
         }
       ],
@@ -5184,6 +5226,7 @@
       "date": "2026-11",
       "category": "kernels",
       "contribution": "method",
+      "agent_driver": "external",
       "hardware": [
         "NVIDIA Hopper GPU",
         "NVIDIA Blackwell GPU"
@@ -5221,7 +5264,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2611.03517v1",
-          "locator": "§2.4–2.6 question bank and evolutionary variant · §5.5 Questions and Evolutionary Search · §5.6 Reuse",
+          "locator": "§2.4–2.6 question bank and evolutionary variant · §5.5 Questions and Evolutionary Search · §5.6 Reuse · §5.1 Setup: KernelSeek uses Claude Code and Cursor sessions · §3 distinguishes the Arsenal baseline",
           "version": "arXiv v1"
         },
         {
@@ -6055,6 +6098,7 @@
         "NVIDIA GPUs"
       ],
       "contribution": "method",
+      "agent_driver": "builtin",
       "mechanisms": [
         "memory",
         "search"
@@ -6112,7 +6156,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2510.16996v1",
-          "locator": "Author affiliations · §4 multi-agent roles, strategic tree search and context windows · §5 evaluation and ablations",
+          "locator": "Author affiliations · §4 multi-agent roles, strategic tree search and context windows · §5 evaluation and ablations · Appendix A Agent Implementation: LangGraph implements planning, coding and debugging agents with separate model sampling settings",
           "version": "arXiv v1"
         },
         {
@@ -6219,6 +6263,7 @@
         "Intel Xeon E3"
       ],
       "contribution": "method",
+      "agent_driver": "builtin",
       "mechanisms": [
         "search"
       ],
@@ -6293,6 +6338,11 @@
           "url": "https://nips.cc/virtual/2025/poster/120162",
           "locator": "Official acceptance or proceedings record · title, authors and venue year",
           "version": "checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/Anna-Bele/REASONING_COMPILER/blob/main/python/tvm/meta_schedule/search_strategy/llm_guidance.py",
+          "locator": "LLMGuidancePolicy.pick_mutators: OpenAI client calls propose schedule mutations for the MCTS controller",
+          "version": "blob 0356ee33678972d0f7a8bd2b6c9ea3273de05be3 · checked 2026-12-05"
         }
       ],
       "institutions": [
@@ -6314,6 +6364,7 @@
         "NVIDIA H20"
       ],
       "contribution": "platform",
+      "agent_driver": "builtin",
       "mechanisms": [
         "search"
       ],
@@ -6368,7 +6419,7 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2604.07144v1",
-          "locator": "Author affiliations · §4 two-plane architecture · §5 policy synthesis and trace replay · §6 warm starts and hot swap · §7 evaluation",
+          "locator": "Author affiliations · §4 two-plane architecture · §5 policy synthesis and trace replay · §6 warm starts and hot swap · §7 evaluation · §5–6 synthesis control loop · Appendix I: candidate mutation relies on LLM API calls",
           "version": "arXiv v1"
         }
       ],

@@ -20,7 +20,7 @@ Performance results are author-reported and have not been independently reproduc
 
 **CompoundingKernel: Self-Improving from Zero to First**
 
-Amazon · arXiv v2 · 2026-11 · Search & Evolution / Memory / Harness Evolution · Within task
+Amazon · arXiv v2 · 2026-11 · `External Agent` · Search & Evolution / Memory / Harness Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: GPU kernel implementations
@@ -35,6 +35,7 @@ Amazon · arXiv v2 · 2026-11 · Search & Evolution / Memory / Harness Evolution
 **Sources**
 
 - [arXiv v2](https://arxiv.org/abs/2611.19230v2 "arXiv v2") — Author affiliations (p. 1) · §1 four nested loops and responsibility table · §3 shared archive · §5.1 warm-restart harness fixes
+- [Snapshot 0505ae3be4](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer/blob/092577af37b8431d8dc16f6e90ec3d2ba1451aaa/code/compoundingkernel/child.py "blob 0505ae3be4f265ae904dc4ac10054a5ec4f5f1ef · checked 2026-12-05") — Child-agent implementation: each child is a Claude Agent SDK session with in-process GPU tools
 
 <a id="forgekernel"></a>
 
@@ -66,7 +67,7 @@ Tsinghua / ModelBest · arXiv v1 · 2026-11 · `External Agent` · Search & Evol
 
 **Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization**
 
-Snowflake / CMU · arXiv v1 · 2026-11 · Search & Evolution · Within task
+Snowflake / CMU · arXiv v1 · 2026-11 · `External Agent` · Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Deep optimization of dependency-free FlashAttention
@@ -80,7 +81,7 @@ Snowflake / CMU · arXiv v1 · 2026-11 · Search & Evolution · Within task
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2611.03517v1 "arXiv v1") — §2.4–2.6 question bank and evolutionary variant · §5.5 Questions and Evolutionary Search · §5.6 Reuse
+- [arXiv v1](https://arxiv.org/html/2611.03517v1 "arXiv v1") — §2.4–2.6 question bank and evolutionary variant · §5.5 Questions and Evolutionary Search · §5.6 Reuse · §5.1 Setup: KernelSeek uses Claude Code and Cursor sessions · §3 distinguishes the Arsenal baseline
 - [Snapshot 9972a4f554](https://github.com/Snowflake-AI-Research/flash-cuda/blob/main/README.md "blob 9972a4f554b2ae904718acfa3d4a35e01b226e66 · checked 2026-12-04") — Dependency-free FlashAttention-3 CUDA/PTX implementation · generated-kernel release scope
 - [arXiv v1](https://arxiv.org/pdf/2611.03517v1 "arXiv v1") — Author affiliations, p. 1
 
@@ -114,7 +115,7 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-11 · `Built-in Agent` · Memory · Acr
 
 **AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement**
 
-Ant Group / ZJU · arXiv v1 · 2026-10 · Harness Evolution / Memory · Across runs
+Ant Group / ZJU · arXiv v1 · 2026-10 · `External Agent` · Harness Evolution / Memory · Across runs
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Actual GPU kernel optimization tasks, with research roles, experience and procedures as the optimization mechanism
@@ -129,7 +130,7 @@ Ant Group / ZJU · arXiv v1 · 2026-10 · Harness Evolution / Memory · Across r
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2610.18083v1 "arXiv v1") — Author affiliations (p. 1) · §3 Conditional Memory Sharing · §4 Experience-Driven Evolution of Researcher Harnesses · §5.1–5.3
-- [Snapshot e5b4fe30ea](https://github.com/areal-project/AReaL-RSI/blob/main/README.md "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-04") — Paper identity · Highlights: persistent execution, reusable experience and auditable research · Research Examples
+- [Snapshot e5b4fe30ea](https://github.com/areal-project/AReaL-RSI/blob/main/README.md "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-05") — Paper identity · Highlights: persistent execution, reusable experience and auditable research · Research Examples · Overview and Requirements: built on the Codex native execution runtime and Codex CLI
 
 <a id="ascendevolve"></a>
 
@@ -159,7 +160,7 @@ SLAI · arXiv v1 · 2026-10 · Search & Evolution / Memory · Within task
 
 **CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU**
 
-Huawei · arXiv v1 · 2026-10 · Memory / Harness Evolution · Across runs
+Huawei · arXiv v1 · 2026-10 · `External Agent` · Memory / Harness Evolution · Across runs
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Ascend kernel generation, DSL routing and optimization tooling
@@ -174,6 +175,7 @@ Huawei · arXiv v1 · 2026-10 · Memory / Harness Evolution · Across runs
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2610.31034v1 "arXiv v1") — Author affiliations (p. 1) · §3 Adaptive Routing · §4 Evolutionary Optimization · §5.1–5.4 CAKE Book and governance · §6.2
+- [Snapshot ef447b386c](https://github.com/hicann/cannbot/blob/master/plugins-community/collaborative-agent-kernel-evolution/README.md "blob ef447b386c8ed79b22b37b9af0113e4006de3403 · checked 2026-12-05") — Installation and Environment: CAKE agents run as Claude Code plugins with Claude Code as their host
 
 <a id="evolving-agent-teams"></a>
 
@@ -251,7 +253,7 @@ Fluidstack · arXiv v1 · 2026-10 · Memory / Search & Evolution · Across sessi
 
 **Skill∞: Recursive Self-Improvement for Agent Skill Optimization**
 
-NUS / CityU · arXiv v1 · 2026-10 · Memory / Harness Evolution · Within task / Across tasks
+NUS / CityU · arXiv v1 · 2026-10 · `External Agent` · Memory / Harness Evolution · Within task / Across tasks
 
 - **Main Contribution**: Methods & Systems
 - **Target**: GPU-kernel optimization skills and the meta-skill that improves them
@@ -265,7 +267,7 @@ NUS / CityU · arXiv v1 · 2026-10 · Memory / Harness Evolution · Within task 
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2610.35434v1 "arXiv v1") — Author affiliations (p. 1) · §3 meta-skill optimization and independent review · §4 KernelBench · Limitations
+- [arXiv v1](https://arxiv.org/html/2610.35434v1 "arXiv v1") — Author affiliations (p. 1) · §3 meta-skill optimization and independent review · §4 KernelBench · Limitations · §4.1 Configurations and Figure 3 KernelBench experiments: Codex CLI is the shared agent harness
 - [Snapshot 7c02231385](https://github.com/taowangcheng/Skill-Infinity/blob/78197d69784665d38a74a327940783c48c8b4897/README.md "blob 7c022313855e6604098665f46b7a5a948a65f05c · checked 2026-12-05") — How It Works · Status: implementation release pending
 
 <a id="areal-tik"></a>
@@ -274,7 +276,7 @@ NUS / CityU · arXiv v1 · 2026-10 · Memory / Harness Evolution · Within task 
 
 **AReaL-TIK: Stateful Agentic Optimization of Unified RL Kernels through an Optimization IR**
 
-HKUST / Ant Group · arXiv v1 · 2026-09 · Search & Evolution · Within task
+HKUST / Ant Group · arXiv v1 · 2026-09 · `External Agent` · Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Coupled rollout and update kernels in RL training
@@ -289,7 +291,7 @@ HKUST / Ant Group · arXiv v1 · 2026-09 · Search & Evolution · Within task
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2609.35140v1 "arXiv v1") — Author affiliations · §4.3 Persistent Search State · §5.2–5.4 · §6.1 End-to-End PPO and GRPO Training · §6.4–6.5
-- [Snapshot 6fcbdf9a4b](https://github.com/areal-project/AReaL-TIK/blob/main/README.md "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-04") — Optimization IR, persistent search and unified RL kernel workflow
+- [Snapshot 6fcbdf9a4b](https://github.com/areal-project/AReaL-TIK/blob/main/README.md "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-05") — Optimization IR, persistent search and unified RL kernel workflow · Agent workflow: skill runs in an existing coding agent, reusing its model and authentication
 
 <a id="dream-rsi"></a>
 
@@ -343,7 +345,7 @@ ICT CAS / UCAS · arXiv v2 · 2026-09 · Parameter Learning · Across tasks
 
 **From Experience to Expertise: Adoption-Aware Memory Learning for Data-Scarce NPU Kernel Synthesis**
 
-Fudan / Huawei · arXiv v1 · 2026-09 · Memory · Across tasks
+Fudan / Huawei · arXiv v1 · 2026-09 · `External Agent` · Memory · Across tasks
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Data-scarce Ascend kernel synthesis
@@ -357,7 +359,7 @@ Fudan / Huawei · arXiv v1 · 2026-09 · Memory · Across tasks
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2609.35568v1 "arXiv v1") — Author affiliations (p. 1) · §3.3 Adoption-Traced Utility Estimation · §3.4 Utility-Gated Consolidation · §4.4–4.6
+- [arXiv v1](https://arxiv.org/html/2609.35568v1 "arXiv v1") — Author affiliations (p. 1) · §3.3 Adoption-Traced Utility Estimation · §3.4 Utility-Gated Consolidation · §4.4–4.6 · Appendix C.2 Infrastructure and Agent Runtime: OpenCode skills orchestrate the loop · Appendix F.3 skill-based task instruction
 
 <a id="kope"></a>
 
@@ -387,7 +389,7 @@ CityU / Huawei · arXiv v1 · 2026-08 · Memory · Across tasks / Across hardwar
 
 **AgenticCANN: Automated Ascend C Operator Generation via Knowledge-Augmented Agentic Evolution**
 
-CityU · arXiv v3 · 2026-07 · Search & Evolution · Within task
+CityU · arXiv v3 · 2026-07 · `Built-in Agent` · Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Ascend C operator generation and performance optimization
@@ -401,7 +403,7 @@ CityU · arXiv v3 · 2026-07 · Search & Evolution · Within task
 
 **Sources**
 
-- [arXiv v3](https://arxiv.org/html/2607.26661v3 "arXiv v3") — §3.1 Knowledge-Orchestrated Generation · §3.2 Stage-Adaptive Evolution · §4.1–4.4
+- [arXiv v3](https://arxiv.org/html/2607.26661v3 "arXiv v3") — §3.1 Knowledge-Orchestrated Generation · §3.2 Stage-Adaptive Evolution · §4.1–4.4 · §3.2 interaction-mode scheduling and §4.1: DeepSeek capabilities accessed through model APIs
 - [arXiv v3](https://arxiv.org/pdf/2607.26661v3 "arXiv v3") — Author affiliations, p. 1
 
 <a id="davinci-kernel"></a>
@@ -503,7 +505,7 @@ TLAIC · Project · 2026-05 · `External Agent` · Search & Evolution / Harness 
 
 **HTAM: Hierarchical Transition-Attended Memory for Operator Optimization**
 
-ZGC Academy / CAS · <a href="https://aclanthology.org/2026.emnlp-main.531/"><img src="../assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · arXiv v2 · 2026-05 · Memory · Within task
+ZGC Academy / CAS · <a href="https://aclanthology.org/2026.emnlp-main.531/"><img src="../assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · arXiv v2 · 2026-05 · `Built-in Agent` · Memory · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: GPU operator optimization
@@ -517,7 +519,7 @@ ZGC Academy / CAS · <a href="https://aclanthology.org/2026.emnlp-main.531/"><im
 
 **Sources**
 
-- [arXiv v2](https://arxiv.org/html/2605.29734v2 "arXiv v2") — Author affiliations (p. 1) · §4.1–4.3 Hierarchical Transition-Attended Memory · §5.4 Backend and Transfer Analysis · §5.5 Ablation Study
+- [arXiv v2](https://arxiv.org/html/2605.29734v2 "arXiv v2") — Author affiliations (p. 1) · §4.1–4.3 Hierarchical Transition-Attended Memory · §5.4 Backend and Transfer Analysis · §5.5 Ablation Study · §4 and Appendix C.1/C.9: memory-controlled selection and kernel-generation calls through model APIs
 - [Technical article](https://aclanthology.org/2026.emnlp-main.531/ "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
 <a id="kernel-foundry-experts"></a>
@@ -572,7 +574,7 @@ BJTU / Tsinghua · arXiv v1 · 2026-05 · `External Agent` · Memory / Harness E
 
 **Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants**
 
-CausalFlow / HKUST · <a href="https://doi.org/10.1145/3830418.3843902"><img src="../assets/venues/sosp-2026.svg" alt="SOSP ’26" height="20" align="absmiddle"></a> · arXiv v2 · 2026-04 · Search & Evolution / Harness Evolution / Memory / Evaluation Feedback · Within task
+CausalFlow / HKUST · <a href="https://doi.org/10.1145/3830418.3843902"><img src="../assets/venues/sosp-2026.svg" alt="SOSP ’26" height="20" align="absmiddle"></a> · arXiv v2 · 2026-04 · `External Agent` · Search & Evolution / Harness Evolution / Memory / Evaluation Feedback · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: GEMM, FlashAttention and MoE kernels
@@ -587,7 +589,7 @@ CausalFlow / HKUST · <a href="https://doi.org/10.1145/3830418.3843902"><img src
 
 **Sources**
 
-- [arXiv v2](https://arxiv.org/pdf/2604.18616v2 "arXiv v2") — Author affiliations (p. 1) · §5 invariant analysis · §6 ICRL planner and textual-gradient prompt update, Algorithm 1 · §9.2 ablations
+- [arXiv v2](https://arxiv.org/pdf/2604.18616v2 "arXiv v2") — Author affiliations (p. 1) · §5 invariant analysis · §6 ICRL planner and textual-gradient prompt update, Algorithm 1 · §9.2 ablations · §9 Experimental Environment (p. 8): selected model drives each Codex-based harness stage
 - [Technical article](https://doi.org/10.1145/3830418.3843902 "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 - [Technical article](https://researchportal.hkust.edu.hk/en/publications/ave-guiding-agentic-gpu-optimization-using-data-flow-invariants/ "checked 2026-12-05") — Host publication: SOSP 2026 · Published 28 September 2026 · DOI and authors
 
@@ -666,7 +668,7 @@ SJTU · <a href="https://proceedings.mlr.press/v306/zheng26h.html"><img src="../
 
 **Kernel-Smith: A Unified Recipe for Evolutionary Kernel Optimization**
 
-Shanghai AI Lab / Fudan · arXiv v2 · 2026-03 · Search & Evolution / Parameter Learning · Within task / Across tasks
+Shanghai AI Lab / Fudan · arXiv v2 · 2026-03 · `Built-in Agent` · Search & Evolution / Parameter Learning · Within task / Across tasks
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Multi-backend kernels and inference-library integration
@@ -681,7 +683,7 @@ Shanghai AI Lab / Fudan · arXiv v2 · 2026-03 · Search & Evolution / Parameter
 
 **Sources**
 
-- [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — Author affiliations · §3.2 Agent Framework · §4 Training Recipe · §5.1 metrics · §5.2–5.3 backends · §6 applications
+- [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — Author affiliations · §3.2 Agent Framework · §4 Training Recipe · §5.1 metrics · §5.2–5.3 backends · §6 applications · §3.2 Agent Framework: instantiates the OpenEvolve prompt, model-generation and evaluation loop
 
 <a id="kernelagent"></a>
 
@@ -950,7 +952,7 @@ CityU · arXiv v1 · 2025-10 · Search & Evolution · Within task
 
 **STARK: Strategic Team of Agents for Refining Kernels**
 
-Meta / Duke · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html"><img src="../assets/venues/iclr-2026.svg" alt="ICLR ’26" height="20" align="absmiddle"></a> · arXiv v1 · 2025-10 · Memory / Search & Evolution · Within task
+Meta / Duke · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html"><img src="../assets/venues/iclr-2026.svg" alt="ICLR ’26" height="20" align="absmiddle"></a> · arXiv v1 · 2025-10 · `Built-in Agent` · Memory / Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: CUDA kernels on KernelBench
@@ -964,7 +966,7 @@ Meta / Duke · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2510.16996v1 "arXiv v1") — Author affiliations · §4 multi-agent roles, strategic tree search and context windows · §5 evaluation and ablations
+- [arXiv v1](https://arxiv.org/html/2510.16996v1 "arXiv v1") — Author affiliations · §4 multi-agent roles, strategic tree search and context windows · §5 evaluation and ablations · Appendix A Agent Implementation: LangGraph implements planning, coding and debugging agents with separate model sampling settings
 - [Technical article](https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
 <a id="eok"></a>
@@ -973,7 +975,7 @@ Meta / Duke · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/
 
 **Evolution of Kernels: Automated RISC-V Kernel Optimization with Large Language Models**
 
-CityU · arXiv v1 · 2025-09 · Search & Evolution · Within task
+CityU · arXiv v1 · 2025-09 · `Built-in Agent` · Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: RISC-V vector compute kernels
@@ -989,6 +991,8 @@ CityU · arXiv v1 · 2025-09 · Search & Evolution · Within task
 
 - [arXiv v1](https://arxiv.org/html/2509.14265v1 "arXiv v1") — Author affiliations (p. 1) · §3.3 Idea Pool · §3.4 Parallel Idea-Guided EoH Searches with RAG · §4.2–4.4
 - [Snapshot d9f86f32d8](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/README.md "blob d9f86f32d84557980c45db27409a7aedc8ac187d · checked 2026-12-04") — Evolution of Kernels paper and RISC-V optimization workflow
+- [Snapshot fdd66c7d07](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/host/llm/llm_service.py "blob fdd66c7d071512499ea423c72b5141288025eb8d · checked 2026-12-05") — HttpsApi.get_response: direct HTTP model requests with model, messages and endpoint configuration
+- [Snapshot fec7146ebf](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/host/task_solving.py "blob fec7146ebf2acbc6308703ace115290b26ba7e84 · checked 2026-12-05") — EoH sampler, evaluator and _iteratively_use_eoh_operator: program-owned population and search loop
 
 <a id="cuda-l1"></a>
 
@@ -1070,7 +1074,7 @@ Stanford / Cognition · <a href="https://proceedings.iclr.cc/paper_files/paper/2
 
 **AlphaEvolve: A coding agent for scientific and algorithmic discovery**
 
-Google DeepMind · arXiv v1 · 2025-06 · Search & Evolution · Deployed in the AI compute stack
+Google DeepMind · arXiv v1 · 2025-06 · `Built-in Agent` · Search & Evolution · Deployed in the AI compute stack
 
 - **Main Contribution**: Methods & Systems
 - **Target**: GEMM tiling heuristics, compiler-generated attention code and datacenter scheduling
@@ -1084,7 +1088,7 @@ Google DeepMind · arXiv v1 · 2025-06 · Search & Evolution · Deployed in the 
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2506.13131v1 "arXiv v1") — Author affiliations (p. 1) · §2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR
+- [arXiv v1](https://arxiv.org/html/2506.13131v1 "arXiv v1") — Author affiliations (p. 1) · §2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR · §2.1–2.5: autonomous prompt-sampling, LLM-query, evaluation and program-database pipeline
 
 <a id="openevolve-metal"></a>
 
@@ -1117,7 +1121,7 @@ OpenEvolve · Project · Blog 2025-06 · `Built-in Agent` · Search & Evolution 
 
 **Adaptive Self-improvement LLM Agentic System for ML Library Development**
 
-Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src="../assets/venues/icml-2025.svg" alt="ICML ’25" height="20" align="absmiddle"></a> · arXiv v2 · 2025-02 · Memory · Across tasks
+Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src="../assets/venues/icml-2025.svg" alt="ICML ’25" height="20" align="absmiddle"></a> · arXiv v2 · 2025-02 · `Built-in Agent` · Memory · Across tasks
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Architecture-specific ML libraries
@@ -1132,8 +1136,8 @@ Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src
 
 **Sources**
 
-- [arXiv v2](https://arxiv.org/html/2502.02534v2 "arXiv v2") — Author affiliations (p. 1) · §3 Adaptive self-improvement learning · §6 Experiments
-- [Repository docs](https://github.com/zhang677/PCL-lite/blob/master/README.md "checked 2026-12-04") — Self-improvement agent experiment · Guide §3: only BMM tasks are public
+- [arXiv v2](https://arxiv.org/html/2502.02534v2 "arXiv v2") — Author affiliations (p. 1) · §3 Adaptive self-improvement learning · §6 Experiments · §4.1 LLM agents: prompt composer feeds the configured LLM serving API
+- [Snapshot 9437b9fd95](https://github.com/zhang677/PCL-lite/blob/master/README.md "blob 9437b9fd95388bb2e36601c83186a9e5ff726faa · checked 2026-12-05") — Self-improvement agent experiment · Guide §3: only BMM tasks are public · Guide: self-improvement runs configured with Anthropic, OpenAI, TogetherAI and DeepSeek model APIs
 - [Technical article](https://proceedings.mlr.press/v267/zhang25at.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
 <a id="compilers"></a>
@@ -1191,7 +1195,7 @@ NVIDIA / CMU · arXiv v1 · 2026-08 · Search & Evolution / Harness Evolution ·
 
 **REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**
 
-UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="../assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · arXiv v5 · 2025-06 · Search & Evolution · Within task
+UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="../assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · arXiv v5 · 2025-06 · `Built-in Agent` · Search & Evolution · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Transformation sequences and schedules for TVM tensor programs
@@ -1210,6 +1214,7 @@ UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="../assets
 - [Snapshot 85f0b2400e](https://github.com/Anna-Bele/REASONING_COMPILER/blob/1390945b77c878d7255e092e41391585c33db885/README.md "blob 85f0b2400e1e6ff4de70823df7bea6d241538b51 · checked 2026-12-05") — Quick Start · MCTSSearchPyFull · MetaSchedule tune_tir integration
 - [Snapshot 90dcaae55e](https://github.com/Anna-Bele/REASONING_COMPILER/blob/1390945b77c878d7255e092e41391585c33db885/python/tvm/meta_schedule/search_strategy/mcts_search.py "blob 90dcaae55ea34836a6004bb67b7cf6815cf0d4af · checked 2026-12-05") — notify_runner_results · measured-workload records, score history and database-seeded population
 - [Technical article](https://nips.cc/virtual/2025/poster/120162 "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
+- [Snapshot 0356ee3367](https://github.com/Anna-Bele/REASONING_COMPILER/blob/main/python/tvm/meta_schedule/search_strategy/llm_guidance.py "blob 0356ee33678972d0f7a8bd2b6c9ea3273de05be3 · checked 2026-12-05") — LLMGuidancePolicy.pick_mutators: OpenAI client calls propose schedule mutations for the MCTS controller
 
 <a id="systems"></a><a id="inference"></a>
 
@@ -1271,7 +1276,7 @@ ARSI-LAB · Project · 2026-11 · `External Agent` · Memory / Search & Evolutio
 
 **SEIS: Self-Evolving Inference Systems**
 
-UChicago · arXiv v1 · 2026-10 · Search & Evolution / Memory · Across sessions
+UChicago · arXiv v1 · 2026-10 · `External Agent` · Search & Evolution / Memory · Across sessions
 
 - **Main Contribution**: Platforms & Tools
 - **Target**: The complete mini-sglang inference engine
@@ -1285,7 +1290,7 @@ UChicago · arXiv v1 · 2026-10 · Search & Evolution / Memory · Across session
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2610.04646v1 "arXiv v1") — Author affiliations (p. 1) · §3.2–3.4 gates and session protocols · §5 inherited work · §6 evaluation limits
+- [arXiv v1](https://arxiv.org/html/2610.04646v1 "arXiv v1") — Author affiliations (p. 1) · §3.2–3.4 gates and session protocols · §5 inherited work · §6 evaluation limits · §3.4 Experiment Setup: Claude Code and Codex provide the agent sessions
 - [Repository docs](https://github.com/nehzux/SEIS/blob/main/README.md "checked 2026-12-04") — Engine code and reports pass between sessions
 - [Repository docs](https://github.com/smth-fun/self-evolving-inference-system/blob/main/README.md "checked 2026-12-04") — How it works · Results · Reproducing — linked public scaffold
 
@@ -1320,7 +1325,7 @@ AMD · Project · Blog 2026-09 · `External Agent` · Memory / Search & Evolutio
 
 **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**
 
-Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="../assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · arXiv v1 · 2026-08 · Memory / Search & Evolution / Evaluation Feedback · Within task
+Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="../assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · arXiv v1 · 2026-08 · `Built-in Agent` · Memory / Search & Evolution / Evaluation Feedback · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Modules and end-to-end latency of actual language-model inference scripts
@@ -1335,7 +1340,7 @@ Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/">
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2608.21836v1 "arXiv v1") — Author affiliations (p. 1) · §2 benchmark-to-deployment gap · §3 phase-aware extraction, episodic memory and in-model acceptance · §4 evaluation · Limitations
-- [Snapshot 3b653f9fc1](https://github.com/hzeng2000/LLM4LLM/blob/4e51e82cc3a242f3f76f29645fcfb5d66335c518/README.md "blob 3b653f9fc1e2f1eb034071cf6de7120310ec1ca8 · checked 2026-12-05") — Workflow · Tested Environment · Quick Start and model patching
+- [Snapshot 3b653f9fc1](https://github.com/hzeng2000/LLM4LLM/blob/4e51e82cc3a242f3f76f29645fcfb5d66335c518/README.md "blob 3b653f9fc1e2f1eb034071cf6de7120310ec1ca8 · checked 2026-12-05") — Workflow · Tested Environment · Quick Start and model patching · Configuration and Quick Start: OpenAI-compatible model endpoint and run_optimize.py drive the closed-loop kernel optimizer
 - [Technical article](https://aclanthology.org/2026.emnlp-main.859/ "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
 <a id="arbor"></a>
@@ -1367,7 +1372,7 @@ AMD · arXiv v2 · 2026-06 · Memory / Search & Evolution · Within task
 
 **Autopoiesis: A Self-Evolving System Paradigm for LLM Serving Under Runtime Dynamics**
 
-HKUST / SJTU · arXiv v1 · 2026-04 · Search & Evolution · Within task
+HKUST / SJTU · arXiv v1 · 2026-04 · `Built-in Agent` · Search & Evolution · Within task
 
 - **Main Contribution**: Platforms & Tools
 - **Target**: LLM serving scheduling and rescheduling policy code under runtime dynamics
@@ -1381,7 +1386,7 @@ HKUST / SJTU · arXiv v1 · 2026-04 · Search & Evolution · Within task
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2604.07144v1 "arXiv v1") — Author affiliations · §4 two-plane architecture · §5 policy synthesis and trace replay · §6 warm starts and hot swap · §7 evaluation
+- [arXiv v1](https://arxiv.org/html/2604.07144v1 "arXiv v1") — Author affiliations · §4 two-plane architecture · §5 policy synthesis and trace replay · §6 warm starts and hot swap · §7 evaluation · §5–6 synthesis control loop · Appendix I: candidate mutation relies on LLM API calls
 
 <a id="geak"></a>
 
@@ -1543,7 +1548,7 @@ Related applications: [AlphaEvolve · Infra](#alphaevolve)
 
 **OpenRSI-AI-Infra-Bench**
 
-OpenRSI Foundation · Project · 2026-11 · Evaluation Feedback
+OpenRSI Foundation · Project · 2026-11 · `External Agent` · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: SGLang-Omni serving stacks for TTS, ASR and diarization
@@ -1565,6 +1570,7 @@ OpenRSI Foundation · Project · 2026-11 · Evaluation Feedback
 - [Snapshot b75fe1b9b8](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/upstream-results.md "blob b75fe1b9b81c03276f83f69c8c073101086dd5a7 · checked 2026-12-05") — 14 merged PRs versus 11 suite-related PRs · Runtime patterns · Attribution and measurement limits
 - [Technical article](https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/ "2026-11-09 · checked 2026-12-05") — Harnessed RSI · SGLang-Omni collaboration · Merged PRs and attribution notes
 - [Snapshot 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-11-23 standalone OpenRSI AI-Infra-Bench announcement
+- [Snapshot 21b161b2bf](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/running.md "blob 21b161b2bf2275201c4ee57f3e8266d169813b42 · checked 2026-12-05") — §5 Run a Coding Agent: RSI-Harness launches external Codex, Claude Code, DeepSeek Harness and other coding-agent runtimes
 
 <a id="rsibench-infra"></a>
 
@@ -1636,7 +1642,7 @@ NUS / NTU · arXiv v1 · 2026-09 · Evaluation Feedback
 
 **OpenRSI Index: Infra Optimization Tasks**
 
-OpenRSI Foundation · Project · 2026-09 · Evaluation Feedback
+OpenRSI Foundation · Project · 2026-09 · `External Agent` · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: FP16 GEMM, tied-weight fused linear cross-entropy and sparse-prefill kernels on H100
@@ -1653,7 +1659,7 @@ OpenRSI Foundation · Project · 2026-09 · Evaluation Feedback
 **Sources**
 
 - [Snapshot 86eaaee566](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/README.md "blob 86eaaee56661f8567eba80c2f3eaa26fb0232ef6 · checked 2026-12-05") — Publishing team · Task taxonomy · MLSys kernel task entries · How an evaluation works
-- [Snapshot f610e1d9f0](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/RSI-Harness/README.md "blob f610e1d9f06e15c65290d919071ab1e8e038f653 · checked 2026-12-05") — How it works · Persistent Work, snapshot submission, fresh Judge and best-result selection
+- [Snapshot f610e1d9f0](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/RSI-Harness/README.md "blob f610e1d9f06e15c65290d919071ab1e8e038f653 · checked 2026-12-05") — How it works · Persistent Work, snapshot submission, fresh Judge and best-result selection · Overview: RSI Harness owns the outer submission/Judge loop, while external coding-agent runtimes supply the inner loop
 - [Snapshot 37dc9cc018](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/gemm-h100-refined/instruction.md "blob 37dc9cc0183feecb25fdd2ceb89825d0abb1059a · checked 2026-12-05") — Goal · Research loop · Reference baseline · Evaluation and feedback
 - [Snapshot 184031ceec](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/liger-tied-ce/instruction.md "blob 184031ceec5192c24fc9c69b25e4432dc58c603c · checked 2026-12-05") — Goal · Fixed Qwen3 FSDP training lane · Numerical and memory gates · Combined reward
 - [Snapshot 075b652c8f](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/minference-sparse-prefill/instruction.md "blob 075b652c8fc1a3e53ff4bb4745fa23a94a6499c0 · checked 2026-12-05") — Research loop · Fixed sparse-attention contract · Reference baseline · Paired timing and feedback
