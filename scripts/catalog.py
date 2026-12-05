@@ -294,7 +294,10 @@ def metadata_line(item, lang, detailed=False):
         venue = item["venue"]
         path, label, _ = venue_badge(venue)
         image = ("../" if detailed else "") + path.as_posix()
-        parts.append(f'[![{label}]({image})]({venue["url"]})')
+        parts.append(
+            f'<a href="{escape(venue["url"])}">'
+            f'<img src="{escape(image)}" alt="{escape(label)}" height="20" align="middle"></a>'
+        )
     elif not item.get("arxiv"):
         parts.append("项目" if lang == "zh" else "Project")
     elif not detailed:
