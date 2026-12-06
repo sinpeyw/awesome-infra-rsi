@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-05
+Updated 2026-12-06
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -120,8 +120,14 @@ Updated 2026-12-05
 - **SkillEvolver: Skill Learning as a Meta-Skill**. BJTU / Tsinghua · arXiv · 2026-05. [[Paper](https://arxiv.org/abs/2605.10500v1)] [[Code](https://github.com/THU-AICosmos/skillevolver)] [[Notes](docs/catalog.en.md#skillevolver)]<br>
   `External Agent` `Memory` `Harness Evolution` — Authors, deploys and revises kernel-optimization skills using failures from agents that actually consume them. Fresh-agent audits check overfitting and silent skill bypass, while kernel experiments measure improvements through correctness-weighted speed rather than workflow accuracy.
 
+- **AdaExplore: Failure-Driven Adaptation and Diversity-Preserving Search for Efficient Kernel Generation**. CMU / UW · <a href="https://cmu-l3.github.io/colm-2026/"><img src="assets/venues/colm-lla-workshop-2026.svg" alt="COLM LLA Workshop ’26" height="20" align="absmiddle"></a> · 2026-04. [[Paper](https://arxiv.org/abs/2604.16625v2)] [[Code](https://github.com/StigLidu/AdaExplore)] [[Project](https://stiglidu.github.io/AdaExplore/)] [[Notes](docs/catalog.en.md#adaexplore)]<br>
+  `Built-in Agent` `Memory` `Search & Evolution` — Distills compilation and runtime failures on synthetic tasks into cross-task rule memory, then alternates local refinement and structural regeneration in tree search. Memory/search ablations and cross-GPU transfer tests examine how reused experience improves Triton kernel optimization.
+
 - **Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants**. CausalFlow / HKUST · <a href="https://doi.org/10.1145/3830418.3843902"><img src="assets/venues/sosp-2026.svg" alt="SOSP ’26" height="20" align="absmiddle"></a> · 2026-04. [[Paper](https://arxiv.org/abs/2604.18616v2)] [[Notes](docs/catalog.en.md#ave)]<br>
   `External Agent` `Search & Evolution` `Harness Evolution` `Memory` `Evaluation Feedback` — Combines data-flow invariants with a planner whose prompt is revised after each measured optimization round using textual critiques. The updated prompt guides subsequent transformations, while static checks constrain semantic errors and ablations test the contribution of prompt adaptation.
+
+- **CuTeGen: An LLM-Based Agentic Framework for Generation and Optimization of High-Performance GPU Kernels using CuTe**. U of T / Standard Kernel · arXiv · 2026-04. [[Paper](https://arxiv.org/abs/2604.01489v2)] [[Code](https://github.com/taratt/cutegen)] [[Notes](docs/catalog.en.md#cutegen)]<br>
+  `Built-in Agent` `Search & Evolution` `Evaluation Feedback` — Builds a generate–validate–patch loop around CuTe kernels, delaying profiling feedback until after structural optimization. Evaluates 209 KernelBench tasks and feedback-timing ablations to study how representation and performance diagnostics affect iterative kernel optimization.
 
 - **AutoKernel: Autonomous GPU Kernel Optimization via Iterative Agent-Driven Search**. RightNow AI · arXiv · 2026-03. [[Paper](https://arxiv.org/abs/2603.21331v1)] [[Code](https://github.com/RightNow-AI/autokernel)] [[Notes](docs/catalog.en.md#autokernel)]<br>
   `External Agent` `Search & Evolution` — Profiles model hotspots and ranks optimization work by runtime contribution, then retains validated Triton/CUDA edits through measure–keep/revert cycles. Five-stage correctness checks cover shapes, numerical stability, determinism and edge cases before candidate speedups are recorded.
@@ -167,6 +173,9 @@ Updated 2026-12-05
 
 - **EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models**. CityU · arXiv · 2025-10. [[Paper](https://arxiv.org/abs/2510.03760v1)] [[Notes](docs/catalog.en.md#evoengineer)]<br>
   `Search & Evolution` — Starts from supplied C++/CUDA implementations, maintaining a performance-scored population and selecting mutation branches through layered traversal. Experiments on 91 deep-learning operators compare correctness, speedup and token cost under controlled per-task search budgets.
+
+- **ReGraphT — From Large to Small: Transferring CUDA Optimization Expertise via Reasoning Graph**. ICT CAS · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html"><img src="assets/venues/iclr-2026.svg" alt="ICLR ’26" height="20" align="absmiddle"></a> · 2025-10. [[Paper](https://arxiv.org/abs/2510.19873v1)] [[Code](https://github.com/blacknickwield/ReGraphT)] [[Notes](docs/catalog.en.md#regrapht)]<br>
+  `Memory` `Search & Evolution` — Organizes large-model CUDA optimization trajectories into a reusable reasoning graph that helps smaller models choose multi-step strategies. MCGS guides graph search with compilation, correctness and performance rewards, evaluating strategy transfer on CUDAEval and ParEval.
 
 - **STARK: Strategic Team of Agents for Refining Kernels**. Meta / Duke · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html"><img src="assets/venues/iclr-2026.svg" alt="ICLR ’26" height="20" align="absmiddle"></a> · 2025-10. [[Paper](https://arxiv.org/abs/2510.16996v1)] [[Notes](docs/catalog.en.md#stark)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` — Coordinates planning, coding and debugging agents around a persistent kernel-search tree. Span-grounded instructions and role-specific histories guide edits, while root throttling and failed-branch pruning use execution feedback to direct exploration beyond the latest candidate.
@@ -274,6 +283,9 @@ Updated 2026-12-05
 
 - **MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code**. Westlake / SJTU · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2610.05014v1)] [[Code](https://github.com/YIGE24/MetaKernelBench)] [[Project](https://yige24.github.io/MetaKernelBench)] [[Notes](docs/catalog.en.md#metakernelbench)]<br>
   `Evaluation Feedback` — Measures experience transfer between CuTe DSL and TIRx variants of the same problem, passing only distilled natural-language skills while withholding source implementations. Matched-budget solo comparisons reveal both gains and negative transfer from retained optimization knowledge.
+
+- **RSI-Inference Bench: A Long-Horizon Benchmark for Self-Improving Inference Systems**. Apple / HKUST · Project · 2026-10. [[Code](https://github.com/apple-aiml-research/ml-rsi-inference-bench)] [[Write-up](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/main/README.md)] [[Notes](docs/catalog.en.md#rsi-inference-bench)]<br>
+  `Evaluation Feedback` — Evaluates long-horizon coding agents on 37 real vLLM/SGLang tasks spanning model bring-up, inference optimization and performance-regression fixes. Separately verifies candidate source changes, reporting bring-up pass rates and correctness-gated speedups.
 
 - **KernelBench-M — Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**. NUS / NTU · arXiv · 2026-09. [[Paper](https://arxiv.org/abs/2609.22220v1)] [[Artifacts](https://huggingface.co/datasets/Elfsong/KernelBench-M)] [[Notes](docs/catalog.en.md#kernelbench-m)]<br>
   `Evaluation Feedback` — Injects faults into verified CUDA implementations and builds a detection matrix from independent, validity-gated witnesses. Audits the oracles used for optimization rewards, selects tests and checks held-out mutants, finding precision faults especially likely to evade the original checker.

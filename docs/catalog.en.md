@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-05
+Updated 2026-12-06
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -37,6 +37,8 @@ Amazon · arXiv v2 · 2026-11 · `External Agent` · Search & Evolution / Memory
 - [arXiv v2](https://arxiv.org/abs/2611.19230v2 "arXiv v2") — Author affiliations (p. 1) · §1 four nested loops and responsibility table · §3 shared archive · §5.1 warm-restart harness fixes
 - [Snapshot 0505ae3be4](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer/blob/092577af37b8431d8dc16f6e90ec3d2ba1451aaa/code/compoundingkernel/child.py "blob 0505ae3be4f265ae904dc4ac10054a5ec4f5f1ef · checked 2026-12-05") — Child-agent implementation: each child is a Claude Agent SDK session with in-process GPU tools
 
+Sources reviewed: 2026-12-05.
+
 <a id="forgekernel"></a>
 
 ### ForgeKernel
@@ -60,6 +62,8 @@ Tsinghua / ModelBest · arXiv v1 · 2026-11 · `External Agent` · Search & Evol
 - [arXiv v1](https://arxiv.org/html/2611.04998v1 "arXiv v1") — Author affiliations (p. 1) · §3.4 Self-Evolution · §3.5 Knowledge Validation and Reuse · §4.3 experiments
 - [Repository docs](https://github.com/OpenBMB/ForgeKernel/blob/main/docs/design/v1-launch.md "checked 2026-12-04") — §11 The self-evolution script
 - [Snapshot a20dd5c161](https://github.com/OpenBMB/ForgeKernel/blob/main/README.md "blob a20dd5c161d5836b2c23efc144907366bec08f51 · checked 2026-12-05") — Quick Start requirements: logged-in Claude Code CLI supplies the coding agent
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernelseek"></a>
 
@@ -85,6 +89,8 @@ Snowflake / CMU · arXiv v1 · 2026-11 · `External Agent` · Search & Evolution
 - [Snapshot 9972a4f554](https://github.com/Snowflake-AI-Research/flash-cuda/blob/main/README.md "blob 9972a4f554b2ae904718acfa3d4a35e01b226e66 · checked 2026-12-04") — Dependency-free FlashAttention-3 CUDA/PTX implementation · generated-kernel release scope
 - [arXiv v1](https://arxiv.org/pdf/2611.03517v1 "arXiv v1") — Author affiliations, p. 1
 
+Sources reviewed: 2026-12-05.
+
 <a id="modelblaster"></a>
 
 ### ModelBlaster
@@ -109,6 +115,8 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-11 · `Built-in Agent` · Memory · Acr
 - [arXiv v1](https://arxiv.org/html/2611.04104v1 "arXiv v1") — Author affiliations (p. 1) · §3.1.3 Persistent Long-Term Memory · §3.1.4 Actor–Critic Textual Gradient Descent · §3.2 · §4.2–4.5
 - [Snapshot e99b947780](https://github.com/ucb-bar/ModelBlaster/blob/main/README.md "blob e99b94778009a2bd6df23439e6b9643e25e702b5 · checked 2026-12-05") — Overview and Zephyr/RISC-V optimization workflow · Origin and Quick start: generate/verify/beam-search loop with model API credentials, LLM cache and per-operator optimization
 
+Sources reviewed: 2026-12-05.
+
 <a id="areal-rsi-kernels"></a>
 
 ### AReaL-RSI · Kernel scope
@@ -132,6 +140,8 @@ Ant Group / ZJU · arXiv v1 · 2026-10 · `External Agent` · Harness Evolution 
 - [arXiv v1](https://arxiv.org/html/2610.18083v1 "arXiv v1") — Author affiliations (p. 1) · §3 Conditional Memory Sharing · §4 Experience-Driven Evolution of Researcher Harnesses · §5.1–5.3
 - [Snapshot e5b4fe30ea](https://github.com/areal-project/AReaL-RSI/blob/main/README.md "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-05") — Paper identity · Highlights: persistent execution, reusable experience and auditable research · Research Examples · Overview and Requirements: built on the Codex native execution runtime and Codex CLI
 
+Sources reviewed: 2026-12-05.
+
 <a id="ascendevolve"></a>
 
 ### AscendEvolve
@@ -153,6 +163,8 @@ SLAI · arXiv v1 · 2026-10 · Search & Evolution / Memory · Within task
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2610.27588v1 "arXiv v1") — Author affiliations (p. 1) · §3.2–3.5 knowledge, experience and evolutionary search · §4.3–4.6 ablations · §3.4 contextual empirical verdicts and short lessons
+
+Sources reviewed: 2026-12-05.
 
 <a id="cannbot-cake"></a>
 
@@ -176,6 +188,8 @@ Huawei · arXiv v1 · 2026-10 · `External Agent` · Memory / Harness Evolution 
 
 - [arXiv v1](https://arxiv.org/html/2610.31034v1 "arXiv v1") — Author affiliations (p. 1) · §3 Adaptive Routing · §4 Evolutionary Optimization · §5.1–5.4 CAKE Book and governance · §6.2
 - [Snapshot ef447b386c](https://github.com/hicann/cannbot/blob/master/plugins-community/collaborative-agent-kernel-evolution/README.md "blob ef447b386c8ed79b22b37b9af0113e4006de3403 · checked 2026-12-05") — Installation and Environment: CAKE agents run as Claude Code plugins with Claude Code as their host
+
+Sources reviewed: 2026-12-05.
 
 <a id="evolving-agent-teams"></a>
 
@@ -201,6 +215,8 @@ UC Berkeley · <a href="https://neurips.cc/virtual/2026/poster/153181"><img src=
 - [Snapshot a8b74be069](https://github.com/caoshiyi/EAT/blob/main/README.md "blob a8b74be069f8130673daf55c2c1875c61e9add7f · checked 2026-12-05") — Evolving teams, persistent shared knowledge and kernel experiments · How it works: supervisor revises teams of Claude Code coding agents
 - [Technical article](https://neurips.cc/virtual/2026/poster/153181 "checked 2026-12-05") — NeurIPS 2026 main-conference poster record · title and authors
 
+Sources reviewed: 2026-12-05.
+
 <a id="organon"></a>
 
 ### Organon · Kernel scope
@@ -223,6 +239,8 @@ Huawei · arXiv v1 · 2026-10 · `External Agent` · Memory / Search & Evolution
 
 - [arXiv v1](https://arxiv.org/html/2610.33046v1 "arXiv v1") — Author affiliations (p. 1) · §3 persistent composition and runtime revision · §4.3 KernelBench · §5 trajectory analysis
 - [Snapshot fe94d7979b](https://github.com/cheikh025/Organon/blob/fcd1e501ee589d363766136aceb60527a0f06b12/README.md "blob fe94d7979bd95b44b1847c6052a654425151d226 · checked 2026-12-05") — How it works · Runtime revision · Tasks and evaluator layout · Architecture table: Organon is a DSH session using the Evolve Mode preset and replaceable search providers
+
+Sources reviewed: 2026-12-05.
 
 <a id="rngd-kernel-loop"></a>
 
@@ -247,6 +265,8 @@ Fluidstack · arXiv v1 · 2026-10 · Memory / Search & Evolution · Across sessi
 - [arXiv v1](https://arxiv.org/html/2610.38329v1 "arXiv v1") — Author affiliations (p. 1) · §III Experimental Setup · §IV Onboarding the Agent · §V Loop Architecture and Design Trees · §VI Results
 - [Snapshot ebc95c6cc2](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop/blob/main/README.md "blob ebc95c6cc2eac8d6a6bc1024ce347e738fc6101d · checked 2026-12-04") — Public prompts, profiling and acceptance-test materials
 
+Sources reviewed: 2026-12-05.
+
 <a id="skill-infinity"></a>
 
 ### Skill∞ · Kernel scope
@@ -269,6 +289,8 @@ NUS / CityU · arXiv v1 · 2026-10 · `External Agent` · Memory / Harness Evolu
 
 - [arXiv v1](https://arxiv.org/html/2610.35434v1 "arXiv v1") — Author affiliations (p. 1) · §3 meta-skill optimization and independent review · §4 KernelBench · Limitations · §4.1 Configurations and Figure 3 KernelBench experiments: Codex CLI is the shared agent harness
 - [Snapshot 7c02231385](https://github.com/taowangcheng/Skill-Infinity/blob/78197d69784665d38a74a327940783c48c8b4897/README.md "blob 7c022313855e6604098665f46b7a5a948a65f05c · checked 2026-12-05") — How It Works · Status: implementation release pending
+
+Sources reviewed: 2026-12-05.
 
 <a id="areal-tik"></a>
 
@@ -293,6 +315,8 @@ HKUST / Ant Group · arXiv v1 · 2026-09 · `External Agent` · Search & Evoluti
 - [arXiv v1](https://arxiv.org/html/2609.35140v1 "arXiv v1") — Author affiliations · §4.3 Persistent Search State · §5.2–5.4 · §6.1 End-to-End PPO and GRPO Training · §6.4–6.5
 - [Snapshot 6fcbdf9a4b](https://github.com/areal-project/AReaL-TIK/blob/main/README.md "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-05") — Optimization IR, persistent search and unified RL kernel workflow · Agent workflow: skill runs in an existing coding agent, reusing its model and authentication
 
+Sources reviewed: 2026-12-05.
+
 <a id="dream-rsi"></a>
 
 ### Dream-RSI · Kernel scope
@@ -315,6 +339,8 @@ Google / UMD · arXiv v2 · 2026-09 · `External Agent` · Memory / Search & Evo
 
 - [arXiv v2](https://arxiv.org/html/2609.14858v2 "arXiv v2") — Author affiliations (p. 1) · §3 replay-based policy revision · §4 GPU kernel engineering · Appendix B.1–B.3
 - [Snapshot ae112f30ee](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md "blob ae112f30eeb778da1d9a0d62fab98b34955065b8 · checked 2026-12-05") — Online rollout and offline policy rewrite · Repository layout · KernelBench reproduction tasks · Experiments not included · Repository layout and installation: Gemini CLI used in the paper, with Claude Agent SDK and Codex CLI adapters
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernelzero"></a>
 
@@ -339,6 +365,8 @@ ICT CAS / UCAS · arXiv v2 · 2026-09 · Parameter Learning · Across tasks
 - [arXiv v2](https://arxiv.org/html/2609.33074v2 "arXiv v2") — Author affiliations (p. 1) · §2.1 KernelZero Framework · §2.2 Proposer · §2.3 Coder · §3.2–3.3
 - [Snapshot 5c211f70be](https://github.com/kcxain/KernelZero/blob/master/README.md "blob 5c211f70be55c910336b31ca48fb149d8dd04b2e · checked 2026-12-04") — Co-evolving proposer/coder training and evaluation
 
+Sources reviewed: 2026-12-05.
+
 <a id="sage"></a>
 
 ### SAGE
@@ -361,6 +389,8 @@ Fudan / Huawei · arXiv v1 · 2026-09 · `External Agent` · Memory · Across ta
 
 - [arXiv v1](https://arxiv.org/html/2609.35568v1 "arXiv v1") — Author affiliations (p. 1) · §3.3 Adoption-Traced Utility Estimation · §3.4 Utility-Gated Consolidation · §4.4–4.6 · Appendix C.2 Infrastructure and Agent Runtime: OpenCode skills orchestrate the loop · Appendix F.3 skill-based task instruction
 
+Sources reviewed: 2026-12-05.
+
 <a id="kope"></a>
 
 ### KOPE
@@ -382,6 +412,8 @@ CityU / Huawei · arXiv v1 · 2026-08 · Memory · Across tasks / Across hardwar
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2608.25570v1 "arXiv v1") — Author affiliations (p. 1) · Experience Graph Memory · Experimental Setup · Ablations · Appendix A cross-hardware transfer
+
+Sources reviewed: 2026-12-05.
 
 <a id="agenticcann"></a>
 
@@ -406,6 +438,8 @@ CityU · arXiv v3 · 2026-07 · `Built-in Agent` · Search & Evolution · Within
 - [arXiv v3](https://arxiv.org/html/2607.26661v3 "arXiv v3") — §3.1 Knowledge-Orchestrated Generation · §3.2 Stage-Adaptive Evolution · §4.1–4.4 · §3.2 interaction-mode scheduling and §4.1: DeepSeek capabilities accessed through model APIs
 - [arXiv v3](https://arxiv.org/pdf/2607.26661v3 "arXiv v3") — Author affiliations, p. 1
 
+Sources reviewed: 2026-12-05.
+
 <a id="davinci-kernel"></a>
 
 ### daVinci-kernel
@@ -428,6 +462,8 @@ SII / SJTU · arXiv v3 · 2026-06 · Parameter Learning / Memory · Across tasks
 
 - [arXiv v3](https://arxiv.org/html/2606.16497v3 "arXiv v3") — Author affiliations (p. 1) · §3.2 Skill Library · §3.3–3.5 agents · §3.7 Joint Reinforcement Learning · §4.3–4.5
 - [Snapshot 3f50853b9c](https://github.com/GAIR-NLP/daVinci-kernel/blob/main/README.md "blob 3f50853b9c99f1c91798d4d59f50435f2b2a7f87 · checked 2026-12-04") — Paper identity, skill-library and training workflow
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernel-forge"></a>
 
@@ -454,6 +490,8 @@ UMich · arXiv v1 · 2026-06 · `Built-in Agent` · Search & Evolution · Within
 - [arXiv v1](https://arxiv.org/html/2607.24762v1 "arXiv v1") — Author affiliations · §3 captured operator variants, MCTS and guarded dispatch · §4 opt50 operator evaluation
 - [Snapshot db84e9dea7](https://github.com/TheJoshBrod/KernelForge/blob/c4706eebb52dc0482f63984aef5cb7d8af884176/README.md "blob db84e9dea7bd89a907419390d42f9387e375694d · checked 2026-12-05") — Features · Benchmark Snapshot · CLI and further reading · Features and Quick start: MCTS optimization with Anthropic, OpenAI or Google model API credentials
 
+Sources reviewed: 2026-12-05.
+
 <a id="mkevolve"></a>
 
 ### MKEvolve
@@ -475,6 +513,8 @@ AWS / UBC · arXiv v1 · 2026-06 · Search & Evolution · Within task
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2607.20501v1 "arXiv v1") — Author affiliations · §3 Methodology: LLMEvolveKernel, LLMSplit and fusion agents · §4 Experiments
+
+Sources reviewed: 2026-12-05.
 
 <a id="ako4x"></a>
 
@@ -499,6 +539,8 @@ TLAIC · Project · 2026-05 · `External Agent` · Search & Evolution / Harness 
 - [Snapshot b578a89681](https://github.com/TongmingLAIC/AKO4X/blob/main/README.md "blob b578a89681cde69e7d0c90eae543ad271367017f · checked 2026-12-05") — Publishing team · News 2026-05-31 release · comparison with AKO4ALL · Three Operating Modes · Results · System Overview and Three Operating Modes: Claude Code provides the agent loop, context and tool use
 - [Technical article](https://tongminglaic.github.io/AKO/ "checked 2026-12-04") — AKO4ALL / AKO4X comparison, campaign workflow and technical report
 
+Sources reviewed: 2026-12-05.
+
 <a id="htam"></a>
 
 ### HTAM
@@ -521,6 +563,8 @@ ZGC Academy / CAS · <a href="https://aclanthology.org/2026.emnlp-main.531/"><im
 
 - [arXiv v2](https://arxiv.org/html/2605.29734v2 "arXiv v2") — Author affiliations (p. 1) · §4.1–4.3 Hierarchical Transition-Attended Memory · §5.4 Backend and Transfer Analysis · §5.5 Ablation Study · §4 and Appendix C.1/C.9: memory-controlled selection and kernel-generation calls through model APIs
 - [Technical article](https://aclanthology.org/2026.emnlp-main.531/ "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernel-foundry-experts"></a>
 
@@ -545,6 +589,8 @@ CUHK / Huawei · arXiv v2 · 2026-05 · Search & Evolution / Memory · Within ta
 
 - [arXiv v2](https://arxiv.org/html/2605.30359v2 "arXiv v2") — Author affiliations (p. 1) · §3.3.1 Evolution · §3.3.2 Diagnosis and Experience-Guided Feedback · §3.4 Domain Knowledge Collection · §4.3–4.4
 
+Sources reviewed: 2026-12-05.
+
 <a id="skillevolver"></a>
 
 ### SkillEvolver · Kernel scope
@@ -567,6 +613,34 @@ BJTU / Tsinghua · arXiv v1 · 2026-05 · `External Agent` · Memory / Harness E
 
 - [arXiv v1](https://arxiv.org/html/2605.10500v1 "arXiv v1") — Author affiliations (p. 1) · §3 deployment-driven skill refinement and fresh-agent audit · §4 KernelBench · Appendix A
 - [Snapshot ad21e2996a](https://github.com/THU-AICosmos/skillevolver/blob/16f3cc6392a5bb296231fc352ed0654312caab4e/README.md "blob ad21e2996a8162658e787c4a01ad8cca4aebdddf · checked 2026-12-05") — Headline results · How it works · KernelBench pipeline · Deployment view: a meta-skill activated by a CLI agent such as Claude Code or Codex
+
+Sources reviewed: 2026-12-05.
+
+<a id="adaexplore"></a>
+
+### AdaExplore
+
+**AdaExplore: Failure-Driven Adaptation and Diversity-Preserving Search for Efficient Kernel Generation**
+
+CMU / UW · <a href="https://cmu-l3.github.io/colm-2026/"><img src="../assets/venues/colm-lla-workshop-2026.svg" alt="COLM LLA Workshop ’26" height="20" align="absmiddle"></a> · arXiv v2 · 2026-04 · `Built-in Agent` · Memory / Search & Evolution · Within task / Across tasks / Across hardware
+
+- **Main Contribution**: Methods & Systems
+- **Target**: Runtime optimization of Triton kernels and fused operators
+- **Inherited State**: Validity rules accumulated on synthetic tasks, per-task search trees and representative candidate pools
+- **Mechanism**: Adapt distills compilation and runtime failures into deduplicated, recurrent rules. Explore reuses these rules and uses correctness and timing feedback to search between local edits and structural regeneration.
+- **Evidence**: Retains 78 recurrent rules from 200 synthetic tasks. KernelBench ablations examine memory, local/structural actions and candidate diversity, with cross-GPU tests reusing the same memory.
+- **Limitations**: Main results use PyTorch eager and randomized tolerance checks. Distinguish memory built during Adapt from within-task updates in Explore, without inferring continual library updates during search. The public release is simplified.
+- **Platforms**: NVIDIA GPU
+
+[Paper](https://arxiv.org/abs/2604.16625v2) · [Code](https://github.com/StigLidu/AdaExplore) · [Project](https://stiglidu.github.io/AdaExplore/)
+
+**Sources**
+
+- [arXiv v2](https://arxiv.org/html/2604.16625v2 "arXiv v2") — Author affiliations · §3.3 Adapt · §3.4 Explore · §4.2–4.3 · §5 ablations · Appendices C/D
+- [commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9](https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/readme.md "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9") — Overview · Adapt: Failure-Driven Skill Acquisition · simplified release and pre-generated memory
+- [commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9](https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/agent/agent_entry.py "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9") — agent_entry: own small/large-loop and mcts_search dispatch, with memory updates during adaptation
+- [commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9](https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/agent/inference_server.py "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9") — Built-in inference server implementations call OpenAI/Azure and Anthropic APIs
+- [Technical article](https://cmu-l3.github.io/colm-2026/ "checked 2026-12-06") — Official author-lab participation record: AdaExplore under the 2nd Workshop on Lifelong Agents: Learning, Aligning, and Evolving
 
 <a id="ave"></a>
 
@@ -593,6 +667,32 @@ CausalFlow / HKUST · <a href="https://doi.org/10.1145/3830418.3843902"><img src
 - [Technical article](https://doi.org/10.1145/3830418.3843902 "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 - [Technical article](https://researchportal.hkust.edu.hk/en/publications/ave-guiding-agentic-gpu-optimization-using-data-flow-invariants/ "checked 2026-12-05") — Host publication: SOSP 2026 · Published 28 September 2026 · DOI and authors
 
+Sources reviewed: 2026-12-05.
+
+<a id="cutegen"></a>
+
+### CuTeGen
+
+**CuTeGen: An LLM-Based Agentic Framework for Generation and Optimization of High-Performance GPU Kernels using CuTe**
+
+U of T / Standard Kernel · arXiv v2 · 2026-04 · `Built-in Agent` · Search & Evolution / Evaluation Feedback · Within task
+
+- **Main Contribution**: Methods & Systems
+- **Target**: GPU kernels and fused operators expressed through CuTe
+- **Inherited State**: Successive kernels, diagnosis/patch records, the best passing candidate and delayed profiling feedback
+- **Mechanism**: Uses compilation and numerical feedback for diagnosis and repair before performance optimization. Introduces Nsight Compute metrics after structural development to guide later edits and retain faster valid candidates.
+- **Evidence**: Evaluates 209 KernelBench L1/L2 tasks on RTX 4090. L1 ablations compare CuTe versus CUDA, no profiling, immediate profiling and delayed profiling.
+- **Limitations**: Experiments use GPT-5, one RTX 4090 and a PyTorch eager baseline. Reported results also rely on manual inspection that excludes precision-reducing candidates. The workflow and prompt rules are fixed, without evidence of cross-task self-updating.
+- **Platforms**: NVIDIA RTX 4090
+
+[Paper](https://arxiv.org/abs/2604.01489v2) · [Code](https://github.com/taratt/cutegen)
+
+**Sources**
+
+- [arXiv v2](https://arxiv.org/html/2604.01489v2 "arXiv v2") — Author affiliations · §4 correctness assurance and performance optimization · §5.2 ablations · §6 limitations
+- [commit ea2931ac5398b11acaf5f41598f16fa3768ac469](https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/coordinator.py "commit ea2931ac5398b11acaf5f41598f16fa3768ac469") — Coordinator and _run_node_worker retain nodes, best passing code and retries in the built-in refinement loop
+- [commit ea2931ac5398b11acaf5f41598f16fa3768ac469](https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/llm_api.py "commit ea2931ac5398b11acaf5f41598f16fa3768ac469") — Own model adapters invoke provider APIs directly
+
 <a id="autokernel"></a>
 
 ### AutoKernel
@@ -615,6 +715,8 @@ RightNow AI · arXiv v1 · 2026-03 · `External Agent` · Search & Evolution · 
 
 - [arXiv v1](https://arxiv.org/html/2603.21331v1 "arXiv v1") — Author affiliations · §3.1–3.4 model profiling and retained keep/revert state · §4 Five-Stage Correctness Verification · §7–§8 evaluation
 - [Snapshot bbdfede3e1](https://github.com/RightNow-AI/autokernel/blob/main/README.md "blob bbdfede3e19404da88b60aa1767178c73da04a08 · checked 2026-12-05") — Quick Start: launch Claude, Codex or another coding agent in the repository
+
+Sources reviewed: 2026-12-05.
 
 <a id="avo"></a>
 
@@ -639,6 +741,8 @@ NVIDIA · <a href="https://nips.cc/virtual/2026/poster/153311"><img src="../asse
 - [arXiv v2](https://arxiv.org/html/2603.24517v2 "arXiv v2") — Author affiliations · §3.3 Continuous Evolution · Appendices E/F/G
 - [Technical article](https://nips.cc/virtual/2026/poster/153311 "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
+Sources reviewed: 2026-12-05.
+
 <a id="evokernel"></a>
 
 ### EvoKernel
@@ -661,6 +765,8 @@ SJTU · <a href="https://proceedings.mlr.press/v306/zheng26h.html"><img src="../
 
 - [arXiv v1](https://arxiv.org/html/2603.10846v1 "arXiv v1") — Author affiliations (p. 1) · §3.2–3.5 value-driven memory and verification · §4.3–4.5 generalization and ablations
 - [Technical article](https://proceedings.mlr.press/v306/zheng26h.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernel-smith"></a>
 
@@ -685,6 +791,8 @@ Shanghai AI Lab / Fudan · arXiv v2 · 2026-03 · `Built-in Agent` · Search & E
 
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — Author affiliations · §3.2 Agent Framework · §4 Training Recipe · §5.1 metrics · §5.2–5.3 backends · §6 applications · §3.2 Agent Framework: instantiates the OpenEvolve prompt, model-generation and evaluation loop
 
+Sources reviewed: 2026-12-05.
+
 <a id="kernelagent"></a>
 
 ### KernelAgent
@@ -708,6 +816,8 @@ Meta · Project · Blog 2026-03 · `Built-in Agent` · Memory · Within task
 - [2026-03-06](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/ "2026-03-06") — Publishing team · Learn across rounds through shared memory · Orchestration · performance summary
 - [Snapshot 5e2eaa7998](https://github.com/meta-pytorch/KernelAgent/blob/main/README.md "blob 5e2eaa7998f38aa6f3bee43ed221a227d19b3f1d · checked 2026-12-05") — Hardware-guided optimization pipeline · LLM Providers and Direct KernelAgent run: configured model APIs and TritonKernelAgent worker/refinement loop
 - [Technical article](https://pytorch.org/blog/agentic-ai-and-next-gen-intelligence-sessions-at-pytorch-conference-north-america-2026/ "checked 2026-12-05") — KernelAgent session · Kaiming Cheng and Laura Wang, Meta
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernelclaw"></a>
 
@@ -734,6 +844,8 @@ Beihang / Zhejiang Lab · arXiv v2 · 2026-03 · `Built-in Agent` · Memory · W
 - [arXiv v2](https://arxiv.org/pdf/2603.10085v2 "arXiv v2") — Author affiliations, p. 1
 - [Snapshot cd22b9e14d](https://github.com/0satan0/KernelMem/blob/main/README.md "blob cd22b9e14d9fdeffacd9d0bdb4a6820b2b4a0943 · checked 2026-12-05") — Repository structure and Quick Start: agents/query_server.py connects model APIs and main_memory_latest.py drives iterative optimization
 
+Sources reviewed: 2026-12-05.
+
 <a id="kernelfoundry-isl"></a>
 
 ### KernelFoundry · ISL
@@ -759,6 +871,8 @@ Intel · <a href="https://proceedings.mlr.press/v306/wiedemann26a.html"><img src
 - [Snapshot 571ff1677a](https://github.com/isl-org/kernelfoundry/blob/main/README.md "blob 571ff1677a69c35a1d890ca98ebb15bc2b65951c · checked 2026-12-04") — Hardware-aware evolutionary optimizer and supported languages
 - [Technical article](https://proceedings.mlr.press/v306/wiedemann26a.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+Sources reviewed: 2026-12-05.
+
 <a id="cuda-agent"></a>
 
 ### CUDA Agent
@@ -781,6 +895,8 @@ ByteDance / Tsinghua AIR · arXiv v1 · 2026-02 · Parameter Learning / Search &
 
 - [arXiv v1](https://arxiv.org/pdf/2602.24286v1 "arXiv v1") — Author affiliations · §3 synthesized tasks, skill-integrated agent loop and staged RL · §4 KernelBench and ablations
 - [Snapshot 7b1e672893](https://github.com/BytedTsinghua-SIA/CUDA-Agent/blob/473025c8af7878e928525138b5cb327d6bcdf9dd/README.md "blob 7b1e6728934355ba6db09b959fe696e8416e9087 · checked 2026-12-05") — Project Overview · Dataset Release · agent_workdir Overview
+
+Sources reviewed: 2026-12-05.
 
 <a id="dr-kernel"></a>
 
@@ -806,6 +922,8 @@ HKUST / TikTok · arXiv v2 · 2026-02 · Parameter Learning / Evaluation Feedbac
 - [arXiv v2](https://arxiv.org/html/2602.05885v2 "arXiv v2") — Author affiliations · §2 reward hacking and lazy optimization · §3 TRLOO · §4 profiling rewards and rejection sampling · §5 evaluation
 - [Snapshot 89acfcfef6](https://github.com/hkust-nlp/KernelGYM/blob/3a84417f8c0efaadb215ef638b37d12e71ed20f3/README.md "blob 89acfcfef6e56bb383df9946eb6547390e433461 · checked 2026-12-05") — Long-Horizon RL Training · Hacking detection · Training Recipe
 
+Sources reviewed: 2026-12-05.
+
 <a id="k-search"></a>
 
 ### K-Search
@@ -829,6 +947,8 @@ UC Berkeley · arXiv v2 · 2026-02 · `Built-in Agent` · Model Guidance / Searc
 - [arXiv v2](https://arxiv.org/html/2602.19128v2 "arXiv v2") — Author affiliations (p. 1) · Search via Co-Evolving World Model · experiments
 - [Snapshot d996e464fb](https://github.com/caoshiyi/K-Search/blob/main/README.md "blob d996e464fbb0e697c33ef9dd21694967da0a9571 · checked 2026-12-05") — Overview · multi-backend task system · Multi-Model Support and Quick Start: optimization runner uses an OpenAI-compatible API endpoint
 
+Sources reviewed: 2026-12-05.
+
 <a id="kernelblaster"></a>
 
 ### KernelBlaster
@@ -851,6 +971,8 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-02 · `Built-in Agent` · Memory · Acr
 
 - [arXiv v1](https://arxiv.org/html/2602.14293v1 "arXiv v1") — Author affiliations (p. 1) · §3 Methodology: knowledge-base construction and policy evaluation · §4 Evaluation
 - [Snapshot f8a9bd96de](https://github.com/NVlabs/KernelBlaster/blob/master/README.md "blob f8a9bd96dec198d96051d70c88a3892e5214d192 · checked 2026-12-05") — How It Works and Quick Start: iterative optimization program configured with OPENAI_API_KEY and MODEL
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernelevolve"></a>
 
@@ -876,6 +998,8 @@ Meta · <a href="https://ieeexplore.ieee.org/abstract/document/11617429"><img sr
 - [Technical article](https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/ "2026-04-02 · checked 2026-12-05") — Retrieval-Augmented Knowledge Base · explicit skill distillation and writeback for future sessions · Read the Paper: ISCA 2026
 - [Technical article](https://ieeexplore.ieee.org/abstract/document/11617429 "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+Sources reviewed: 2026-12-05.
+
 <a id="accelopt"></a>
 
 ### AccelOpt
@@ -899,6 +1023,8 @@ Stanford / AWS · <a href="https://proceedings.mlsys.org/paper_files/paper/2026/
 - [arXiv v2](https://arxiv.org/html/2511.15915v2 "arXiv v2") — Author affiliations (p. 1) · Optimization memory · NKIBench evaluation
 - [Snapshot e5f016b7e9](https://github.com/zhang677/AccelOpt/blob/master/README.md "blob e5f016b7e9f005ef495afd716eea8b07854ce42b · checked 2026-12-05") — Setup: AWS Trainium / NVIDIA GPU · Setup and Run: AccelOpt experiments use the OpenAI Agents library and locally served models
 - [Technical article](https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
+
+Sources reviewed: 2026-12-05.
 
 <a id="cudaforge"></a>
 
@@ -924,6 +1050,8 @@ UMN · arXiv v2 · 2025-10 · `Built-in Agent` · Search & Evolution / Evaluatio
 - [arXiv v2](https://arxiv.org/html/2511.01884v2 "arXiv v2") — Author affiliations · §2 Coder/Judge loop and Nsight feedback · §3 experiments · Appendix D stratified subset
 - [Snapshot fd960926ce](https://github.com/OptimAI-Lab/CudaForge/blob/eaba693fa01bdafc9848334cada2d789e240ce3f/README.md "blob fd960926ce909b5b7d50a0dc7a472e5842e4ff4c · checked 2026-12-05") — Training-free workflow · Build Environment · Run · Run commands: main.py drives multi-round optimization with server_type openai and a configured model
 
+Sources reviewed: 2026-12-05.
+
 <a id="evoengineer"></a>
 
 ### EvoEngineer
@@ -945,6 +1073,33 @@ CityU · arXiv v1 · 2025-10 · Search & Evolution · Within task
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2510.03760v1 "arXiv v1") — Author affiliations · §4.1.1 Traverse Techniques · §4.1.2 Population Management · §4.3 implementation · §5.1–5.4
+
+Sources reviewed: 2026-12-05.
+
+<a id="regrapht"></a>
+
+### ReGraphT
+
+**From Large to Small: Transferring CUDA Optimization Expertise via Reasoning Graph**
+
+ICT CAS · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html"><img src="../assets/venues/iclr-2026.svg" alt="ICLR ’26" height="20" align="absmiddle"></a> · arXiv v1 · 2025-10 · Memory / Search & Evolution · Within task / Across tasks
+
+- **Main Contribution**: Methods & Systems
+- **Target**: Multi-step CUDA kernel optimization and reuse of optimization strategies by smaller models
+- **Inherited State**: An offline graph of optimization trajectories, with per-task search visits and Q-values
+- **Mechanism**: Merges large-model optimization trajectories into a reusable transition graph. MCGS explores the fixed graph, compiles, validates and times successive kernels, then backs up rewards to guide later selections.
+- **Evidence**: Tests optimization-capability transfer to small models on CUDAEval and ParEval, separating graph retrieval from execution-reward MCGS. Performance is measured against sequential-code baselines.
+- **Limitations**: Online search uses a prebuilt fixed graph, without establishing continual graph evolution. CUDAEval filtering limits coverage. The public snapshot provides a basic framework but omits some reasoner files imported by its entry point, so it is not a complete runnable reproduction package.
+- **Platforms**: NVIDIA A100 80GB
+
+[Paper](https://arxiv.org/abs/2510.19873v1) · [Proceedings](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html) · [Code](https://github.com/blacknickwield/ReGraphT)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2510.19873v1 "arXiv v1") — Author affiliations · §3.1 graph construction · §3.2 MCGS and execution reward · §4 CUDAEval · §5 evaluation · Appendix F
+- [Technical article](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html "checked 2026-12-06") — Official ICLR 2026 Conference proceedings: title and authors
+- [commit d1ea9b4e91e58e12ea6e359627554b87218bb9de](https://github.com/blacknickwield/ReGraphT/blob/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT/reasoner/__init__.py "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de") — Imports ReGraphT_reasoner and MCTS modules absent from the reviewed public tree
+- [commit d1ea9b4e91e58e12ea6e359627554b87218bb9de](https://github.com/blacknickwield/ReGraphT/tree/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de") — Public release scope: graph, engine and baseline reasoner modules
 
 <a id="stark"></a>
 
@@ -968,6 +1123,8 @@ Meta / Duke · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/
 
 - [arXiv v1](https://arxiv.org/html/2510.16996v1 "arXiv v1") — Author affiliations · §4 multi-agent roles, strategic tree search and context windows · §5 evaluation and ablations · Appendix A Agent Implementation: LangGraph implements planning, coding and debugging agents with separate model sampling settings
 - [Technical article](https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
+
+Sources reviewed: 2026-12-05.
 
 <a id="eok"></a>
 
@@ -994,6 +1151,8 @@ CityU · arXiv v1 · 2025-09 · `Built-in Agent` · Search & Evolution · Within
 - [Snapshot fdd66c7d07](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/host/llm/llm_service.py "blob fdd66c7d071512499ea423c72b5141288025eb8d · checked 2026-12-05") — HttpsApi.get_response: direct HTTP model requests with model, messages and endpoint configuration
 - [Snapshot fec7146ebf](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/host/task_solving.py "blob fec7146ebf2acbc6308703ace115290b26ba7e84 · checked 2026-12-05") — EoH sampler, evaluator and _iteratively_use_eoh_operator: program-owned population and search loop
 
+Sources reviewed: 2026-12-05.
+
 <a id="cuda-l1"></a>
 
 ### CUDA-L1
@@ -1017,6 +1176,8 @@ Ornith · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bb
 - [arXiv v13](https://arxiv.org/pdf/2507.14111v13 "arXiv v13") — Author affiliations · §2.2 self-generated code filtering · §2.3 dual-use contrastive feedback · §3 revised evaluation
 - [Snapshot 0c6ae844fc](https://github.com/ornith-ai/CUDA-L1/blob/51e8356bf844101cab2aeeca4bdff47ebb1953b8/README.md "blob 0c6ae844fc0a4e8845c37a97abd03c39159bed49 · checked 2026-12-05") — To-do List · Evaluation Results · Structure of Release Code
 - [Technical article](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bbbef466ab1b2cfa100e41413b3a8-Abstract-Conference.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
+
+Sources reviewed: 2026-12-05.
 
 <a id="gepa-kernels"></a>
 
@@ -1044,6 +1205,8 @@ UC Berkeley / Stanford · <a href="https://proceedings.iclr.cc/paper_files/paper
 - [Snapshot eb3a815f6f](https://github.com/gepa-ai/gepa-artifact/blob/main/scripts/experiment_configs.py "blob eb3a815f6f11c779f3c14c3bd53b0008be113912 · checked 2026-12-04") — get_benchmarks(): released launch configuration lists six NLP/QA/math benchmark families
 - [Technical article](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+Sources reviewed: 2026-12-05.
+
 <a id="kevin"></a>
 
 ### Kevin
@@ -1068,6 +1231,8 @@ Stanford / Cognition · <a href="https://proceedings.iclr.cc/paper_files/paper/2
 - [Technical article](https://cognition.com/blog/kevin-32b "2025-05-06 · checked 2026-12-05") — Multi-Turn Training Method · Earlier 200-task protocol and 20-task holdout
 - [Technical article](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86ba836d4c5dd859d795a172911745e2-Abstract-Conference.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
+Sources reviewed: 2026-12-05.
+
 <a id="alphaevolve"></a>
 
 ### AlphaEvolve · Infra
@@ -1089,6 +1254,8 @@ Google DeepMind · arXiv v1 · 2025-06 · `Built-in Agent` · Search & Evolution
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2506.13131v1 "arXiv v1") — Author affiliations (p. 1) · §2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR · §2.1–2.5: autonomous prompt-sampling, LLM-query, evaluation and program-database pipeline
+
+Sources reviewed: 2026-12-05.
 
 <a id="openevolve-metal"></a>
 
@@ -1115,6 +1282,8 @@ OpenEvolve · Project · Blog 2025-06 · `Built-in Agent` · Search & Evolution 
 - [Snapshot e7fae54c6e](https://github.com/algorithmicsuperintelligence/openevolve/blob/49b201e9196a5edbd8c09890f50c77aa2ed5c9d2/examples/mlx_metal_kernel_opt/README.md "blob e7fae54c6e6795772a3ed44f982f70a884b226ae · checked 2026-12-05") — Validity Fixes · Current Status · committed corrected run and Known Limitations · Quick Start: Gemini API credentials and the OpenEvolve CLI drive the Metal-kernel evolution loop
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — §3.2: Kernel-Smith explicitly instantiates OpenEvolve for GPU kernel search
 
+Sources reviewed: 2026-12-05.
+
 <a id="aspl-agent"></a>
 
 ### ASPL Agent (V1)
@@ -1139,6 +1308,8 @@ Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src
 - [arXiv v2](https://arxiv.org/html/2502.02534v2 "arXiv v2") — Author affiliations (p. 1) · §3 Adaptive self-improvement learning · §6 Experiments · §4.1 LLM agents: prompt composer feeds the configured LLM serving API
 - [Snapshot 9437b9fd95](https://github.com/zhang677/PCL-lite/blob/master/README.md "blob 9437b9fd95388bb2e36601c83186a9e5ff726faa · checked 2026-12-05") — Self-improvement agent experiment · Guide §3: only BMM tasks are public · Guide: self-improvement runs configured with Anthropic, OpenAI, TogetherAI and DeepSeek model APIs
 - [Technical article](https://proceedings.mlr.press/v267/zhang25at.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
+
+Sources reviewed: 2026-12-05.
 
 <a id="compilers"></a>
 
@@ -1167,6 +1338,8 @@ UCSD / MIT · arXiv v1 · 2026-10 · Search & Evolution / Evaluation Feedback ·
 
 - [arXiv v1](https://arxiv.org/html/2610.25012v1 "arXiv v1") — Author affiliations · §2 joint compilation plans · §3 MCTS and paired feedback · §4 six configurations · Appendix A final acceptance
 
+Sources reviewed: 2026-12-05.
+
 <a id="cake-compiler"></a>
 
 ### CAKE · Compiler–Agent
@@ -1188,6 +1361,8 @@ NVIDIA / CMU · arXiv v1 · 2026-08 · Search & Evolution / Harness Evolution ·
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2608.12629v1 "arXiv v1") — Author affiliations (p. 1) · §2.1 Bottom-up IR evolution · §3.2 Compiler evolution · §4 Agent workflow · §5–6
+
+Sources reviewed: 2026-12-05.
 
 <a id="reasoning-compiler"></a>
 
@@ -1216,6 +1391,8 @@ UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="../assets
 - [Technical article](https://nips.cc/virtual/2025/poster/120162 "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 - [Snapshot 0356ee3367](https://github.com/Anna-Bele/REASONING_COMPILER/blob/main/python/tvm/meta_schedule/search_strategy/llm_guidance.py "blob 0356ee33678972d0f7a8bd2b6c9ea3273de05be3 · checked 2026-12-05") — LLMGuidancePolicy.pick_mutators: OpenAI client calls propose schedule mutations for the MCTS controller
 
+Sources reviewed: 2026-12-05.
+
 <a id="systems"></a><a id="inference"></a>
 
 ## Inference Systems
@@ -1242,6 +1419,8 @@ HKUST / Alibaba · arXiv v1 · 2026-12 · Search & Evolution / Evaluation Feedba
 
 - [arXiv v1](https://arxiv.org/html/2612.05815v1 "arXiv v1") — Author affiliations (p. 1) · §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5
 - [Snapshot 9edc1cdd8c](https://github.com/open-agent-infra/RSInfer/blob/master/README.md "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04") — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
+
+Sources reviewed: 2026-12-05.
 
 <a id="arsi-infra"></a>
 
@@ -1270,6 +1449,8 @@ ARSI-LAB · Project · 2026-11 · `External Agent` · Memory / Search & Evolutio
 - [Repository docs](https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.2 "0.0.2 · 2026-12-01 · checked 2026-12-05") — Runtime Memory/Reflection unification and public release record
 - [Repository docs](https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.1 "0.0.1 · 2026-11-10 · checked 2026-12-05") — First tagged public release
 
+Sources reviewed: 2026-12-05.
+
 <a id="seis"></a>
 
 ### SEIS
@@ -1293,6 +1474,8 @@ UChicago · arXiv v1 · 2026-10 · `External Agent` · Search & Evolution / Memo
 - [arXiv v1](https://arxiv.org/html/2610.04646v1 "arXiv v1") — Author affiliations (p. 1) · §3.2–3.4 gates and session protocols · §5 inherited work · §6 evaluation limits · §3.4 Experiment Setup: Claude Code and Codex provide the agent sessions
 - [Repository docs](https://github.com/nehzux/SEIS/blob/main/README.md "checked 2026-12-04") — Engine code and reports pass between sessions
 - [Repository docs](https://github.com/smth-fun/self-evolving-inference-system/blob/main/README.md "checked 2026-12-04") — How it works · Results · Reproducing — linked public scaffold
+
+Sources reviewed: 2026-12-05.
 
 <a id="hyperloom"></a>
 
@@ -1319,6 +1502,8 @@ AMD · Project · Blog 2026-09 · `External Agent` · Memory / Search & Evolutio
 - [Snapshot af2fb510cc](https://github.com/AMD-AGI/Hyperloom/blob/main/docs/conceptual/optimization-loop.md "blob af2fb510ccb3a908d134c6e79f2beabb9aa821c3 · checked 2026-12-05") — CLOSE · Feedback loops · artifacts
 - [Snapshot 3334897fe9](https://github.com/AMD-AGI/Hyperloom/blob/main/README.md "blob 3334897fe981ae6210a91c556790bd5176a4cd2d · checked 2026-12-05") — Supported stack and Get started: Claude, Codex and DeepSeek Harness backends invoked by Hyperloom
 
+Sources reviewed: 2026-12-05.
+
 <a id="llm4llm"></a>
 
 ### LLM4LLM
@@ -1343,6 +1528,8 @@ Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/">
 - [Snapshot 3b653f9fc1](https://github.com/hzeng2000/LLM4LLM/blob/4e51e82cc3a242f3f76f29645fcfb5d66335c518/README.md "blob 3b653f9fc1e2f1eb034071cf6de7120310ec1ca8 · checked 2026-12-05") — Workflow · Tested Environment · Quick Start and model patching · Configuration and Quick Start: OpenAI-compatible model endpoint and run_optimize.py drive the closed-loop kernel optimizer
 - [Technical article](https://aclanthology.org/2026.emnlp-main.859/ "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+Sources reviewed: 2026-12-05.
+
 <a id="arbor"></a>
 
 ### Arbor
@@ -1366,6 +1553,8 @@ AMD · arXiv v2 · 2026-06 · Memory / Search & Evolution · Within task
 
 - [arXiv v2](https://arxiv.org/html/2606.12563v2 "arXiv v2") — Author affiliations (p. 1) · §2.2 Optimization Tree and Knowledge Ledger · §2.3 validation · §4.2 policy comparison
 
+Sources reviewed: 2026-12-05.
+
 <a id="autopoiesis"></a>
 
 ### Autopoiesis
@@ -1387,6 +1576,8 @@ HKUST / SJTU · arXiv v1 · 2026-04 · `Built-in Agent` · Search & Evolution ·
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2604.07144v1 "arXiv v1") — Author affiliations · §4 two-plane architecture · §5 policy synthesis and trace replay · §6 warm starts and hot swap · §7 evaluation · §5–6 synthesis control loop · Appendix I: candidate mutation relies on LLM API calls
+
+Sources reviewed: 2026-12-05.
 
 <a id="geak"></a>
 
@@ -1411,6 +1602,8 @@ AMD · Project · `External Agent` · Memory / Search & Evolution · Within task
 - [GEAK v4 report](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html "GEAK v4 report") — Publishing team · Evolution · kernel workflow · evidence-gated learning loop
 - [Snapshot 0623315732](https://github.com/AMD-AGI/GEAK/blob/v4.0.0/README.md "blob 062331573232d58a08c51241bbb40b47553ba834 · checked 2026-12-05") — Cross-round memory · repository layout · Overview and Launch Claude Code: Claude Code drives deterministic JS Workflows
 
+Sources reviewed: 2026-12-05.
+
 <a id="inferrsi"></a>
 
 ### InferRSI
@@ -1423,7 +1616,7 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - **Target**: Inference engines, model bring-up and multimodal execution paths
 - **Inherited State**: Accepted engine changes, round-by-round evidence and reviewed knowledge-base findings
 - **Mechanism**: Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
-- **Evidence**: Provides real-model cases, a paired knowledge-on/off workflow and fresh-process final tests, explicitly marking quality failures and inconclusive results.
+- **Evidence**: Provides real-model cases, paired knowledge-on/off workflows and fresh-process final tests, distinguishing quality failures from inconclusive results. v0.4.4 adds offline replay of saved parallel-round promote/retain decisions.
 - **Limitations**: Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains. Bring-up and quality-qualified speedups are distinct.
 - **Platforms**: Ascend NPU, NVIDIA GPU
 
@@ -1434,6 +1627,8 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - [Snapshot 57aef7b8cc](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/README.md "blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-05") — How It Works: frozen-protocol outer loop, reviewed knowledge promotion and paired campaigns · Selected Results and validation status
 - [Snapshot 9aa77f482b](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/architecture.md "blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-05") — Modular architecture · current-agent optimization session, frozen protocol and independent final execution · Modular architecture: external Agent chooses and edits candidates between round submissions
 - [Snapshot 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
+- [v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.4 "v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — 2026-12-06 release · saved parallel-round joint-close replay · software changes distinguished from campaign PASS and performance claims
+- [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
 
 <a id="kern"></a>
 
@@ -1458,6 +1653,8 @@ PegaInfer · Project · Search & Evolution / Harness Evolution · Across runs
 
 - [Snapshot e55edaf260](https://github.com/pegainfer-project/kern/blob/master/README.md "blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04") — Publishing team · What agents have done with it · Architecture · Agents change the whole stack
 - [Snapshot 2a8cb2f02c](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-05") — How the loop turns §§3–5 · Results · What the loop learned · Limits
+
+Sources reviewed: 2026-12-05.
 
 <a id="training"></a>
 
@@ -1485,6 +1682,8 @@ PCL / Huawei · arXiv v1 · 2026-12 · Memory / Harness Evolution / Evaluation F
 
 - [arXiv v1](https://arxiv.org/html/2612.05885v1 "arXiv v1") — Corresponding-author institutional addresses (p. 1) · §2 fixed useful work · §3 verified trials · §4 versioned procedures · §5.8 frozen-repository comparison · §6 scope
 
+Sources reviewed: 2026-12-05.
+
 <a id="infrarsi"></a>
 
 ### InfraRSI
@@ -1497,15 +1696,15 @@ InfraRSI Team · arXiv v1 · 2026-11 · Memory / Search & Evolution / Model Guid
 - **Target**: Distributed training execution, kernels and launch configuration
 - **Inherited State**: Candidate configurations/code, online priors, time/memory prediction models and cross-hardware experience
 - **Mechanism**: Uses runtime, OOM and verification feedback to revise priors and time/memory models, retaining cross-hardware experience for later search.
-- **Evidence**: Co-optimizes configuration and code, records failed-trial cost and separates within-run prior updates from cross-environment experience.
-- **Limitations**: The original experiments concern training, not serving. Pin public implementation and paper evaluation separately.
+- **Evidence**: Reports a 1.83× geometric-mean speedup across four H100/H200 dense and MoE training workloads. In a cross-SKU transfer experiment, Qwen3.5-9B improves from 1.70× cold-start speedup to 1.82× with faster search convergence.
+- **Limitations**: Evidence concerns training execution. Numerical verification covers declared precision modes and short-window loss tolerances, not full-training quality. Prior revision and experience transfer do not establish sustained growth in general self-improvement capability.
 - **Platforms**: NVIDIA GPU
 
 [Paper](https://arxiv.org/abs/2611.11558v1) · [Code](https://github.com/TokenRhythm/InfraRSI)
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2611.11558v1 "arXiv v1") — Author affiliations (p. 1) · Five-stage workflow · online prior revision · cross-hardware experience bank
+- [arXiv v1](https://arxiv.org/html/2611.11558v1 "arXiv v1") — Author affiliations · §3 five-stage workflow and verification · §4 online prior revision · §5.3 retrieval/write-back · §6.1–6.3 speedups, transfer and verifier audit
 
 <a id="researchboost-agent"></a>
 
@@ -1531,6 +1730,8 @@ DAGroup-PKU · Project · 2026-10 · `External Agent` · Search & Evolution / Ev
 - [Technical article](https://ydove0324.github.io/hx_resume/blog/researchboost/ "checked 2026-12-04") — §3 Eval and actionable feedback · §4 frozen evaluation, single-hypothesis rounds and retained progress
 - [Snapshot 3b8b2f2359](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/f55512babed53dbe80f81c76eebcbf94b439b44a/docs/goal-mode.md "blob 3b8b2f2359caa1e98274295ef56de6e5587a6582 · checked 2026-12-05") — Goal mode · Layout: WORK_LOG.md, run evidence and FINAL.json · persistent session and external final check · Goal mode and Model access: clawo drives a Codex app-server, Claude Code or Antigravity session
 - [Technical article](https://ai4ai-for-anything.github.io/blog/ascend-910c/ "checked 2026-12-04") — Optimization cases on Ascend 910C · platform-specific measurements and toolchain/skill scope
+
+Sources reviewed: 2026-12-05.
 
 <a id="scheduling"></a>
 
@@ -1572,6 +1773,8 @@ OpenRSI Foundation · Project · 2026-11 · `External Agent` · Evaluation Feedb
 - [Snapshot 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-11-23 standalone OpenRSI AI-Infra-Bench announcement
 - [Snapshot 21b161b2bf](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/running.md "blob 21b161b2bf2275201c4ee57f3e8266d169813b42 · checked 2026-12-05") — §5 Run a Coding Agent: RSI-Harness launches external Codex, Claude Code, DeepSeek Harness and other coding-agent runtimes
 
+Sources reviewed: 2026-12-05.
+
 <a id="rsibench-infra"></a>
 
 ### RSIBench-Infra
@@ -1592,6 +1795,8 @@ ByteDance / Tsinghua AIR · arXiv v2 · 2026-11 · Evaluation Feedback
 **Sources**
 
 - [arXiv v2](https://arxiv.org/abs/2611.24395v2 "arXiv v2") — Author affiliations (p. 1) · Benchmark tasks · OCI submission protocol · independent evaluation
+
+Sources reviewed: 2026-12-05.
 
 <a id="metakernelbench"></a>
 
@@ -1615,6 +1820,35 @@ Westlake / SJTU · arXiv v1 · 2026-10 · Evaluation Feedback
 - [arXiv v1](https://arxiv.org/html/2610.05014v1 "arXiv v1") — Author affiliations (p. 1) · §2 paired-DSL skill-only transfer · §3 matched budgets · §4 transfer regressions · Appendix E limitations
 - [Snapshot ffbf0785f3](https://github.com/YIGE24/MetaKernelBench/blob/d90ba286164c2fa8e64afd75db5813002ede2ddd/README.md "blob ffbf0785f36883c2e621abe88875b0ebbef03eae · checked 2026-12-05") — Problem set: 32 shipped plus 42 locally assembled tasks · Run · License
 
+Sources reviewed: 2026-12-05.
+
+<a id="rsi-inference-bench"></a>
+
+### RSI-Inference Bench
+
+**RSI-Inference Bench: A Long-Horizon Benchmark for Self-Improving Inference Systems**
+
+Apple / HKUST · Project · 2026-10 · Evaluation Feedback
+
+- **Main Contribution**: Evaluation / Analysis
+- **Target**: Model bring-up, throughput optimization and performance-regression fixes in vLLM and SGLang
+- **Mechanism**: Agents edit real inference engines within budgets of 1–8 GPUs and up to eight hours. A separate verifier runs candidates and baselines, scoring bring-up pass rates or correctness-gated speedups.
+- **Evidence**: Contains 10 day-0 support, 20 inference-optimization and seven regression-fix tasks. Bring-up uses pass@1, while the other tracks use geometric-mean speedup rather than a common accuracy metric.
+- **Limitations**: Evaluates long-horizon engine improvement without establishing that improved engines serve the agent's own model or produce cross-task learning. Task rules distinguish source patches from configuration-only changes. The paper is pending, with evidence from public tasks, verifiers and the leaderboard.
+- **Platforms**: NVIDIA H100, NVIDIA B200
+- **Aliases**: RSI-Inference
+
+[Code](https://github.com/apple-aiml-research/ml-rsi-inference-bench) · [Write-up](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/main/README.md)
+
+**Sources**
+
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/README.md "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — The Benchmark · Evaluate Your Own Model · 37 tasks, eight-hour budget and two-track scoring
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/CITATION.cff "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Author affiliations: Apple and HKUST · project title and year
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/instruction.md "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Source-edit requirement, hidden workloads, paired candidate/baseline measurements and correctness gate
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/tests/_verifier_lib/scoring.py "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — compute_reward: correctness and category gates before geometric-mean speedup reward
+- [commit a6b10af282014412b4eae14f3105d68555889821](https://github.com/apple-aiml-research/ml-rsi-inference-bench/commit/a6b10af282014412b4eae14f3105d68555889821 "commit a6b10af282014412b4eae14f3105d68555889821") — Initial public source snapshot dated 2026-10-16
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/docs/leaderboard.html "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Published agent evaluation and separate bring-up/speedup leaderboard
+
 <a id="kernelbench-m"></a>
 
 ### KernelBench-M
@@ -1635,6 +1869,8 @@ NUS / NTU · arXiv v1 · 2026-09 · Evaluation Feedback
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2609.22220v1 "arXiv v1") — Author affiliations · §3 mutation and validity-gated witnesses · §4–5 oracle adequacy · §6 suite synthesis and held-out mutants · §9 limitations
+
+Sources reviewed: 2026-12-05.
 
 <a id="openrsi-index-infra"></a>
 
@@ -1665,6 +1901,8 @@ OpenRSI Foundation · Project · 2026-09 · `External Agent` · Evaluation Feedb
 - [Snapshot 075b652c8f](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/minference-sparse-prefill/instruction.md "blob 075b652c8fc1a3e53ff4bb4745fa23a94a6499c0 · checked 2026-12-05") — Research loop · Fixed sparse-attention contract · Reference baseline · Paired timing and feedback
 - [Snapshot 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-09-23 OpenRSI Index v0.1 launch · 2026-11-23 standalone AI-Infra-Bench announcement
 
+Sources reviewed: 2026-12-05.
+
 <a id="atrex-aka"></a>
 
 ### Atrex-Bench · AKA
@@ -1686,6 +1924,8 @@ Alibaba · arXiv v1 · 2026-07 · `External Agent` · Evaluation Feedback
 
 - [arXiv v1](https://arxiv.org/html/2607.14541v1 "arXiv v1") — Author affiliations · §3 Atrex-Bench · §4.3 correctness illusion · §5.2–5.3 retained run state and optimization dropout · §5.4–5.6 cases
 - [Snapshot e0001584e8](https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md "blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-05") — AKA v0.4 accepted full-evaluation Git history, private runs and peer refs · Overview and Override the Agent and Reviewer model: Claude, Qoder, Codex, Pi and DSH coding-agent backends
+
+Sources reviewed: 2026-12-05.
 
 <a id="agentkernelarena"></a>
 
@@ -1713,6 +1953,8 @@ AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="../asse
 - [Repository docs](https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v1.0.0 "v1.0.0 · 2026-12-01 · checked 2026-12-05") — Schema-v3 suite · Cold-cache timing · Interleaved baseline measurement
 - [Technical article](https://neurips.cc/virtual/2026/poster/139376 "checked 2026-12-05") — NeurIPS 2026 main-conference poster · accepted title and matching authors
 
+Sources reviewed: 2026-12-05.
+
 <a id="cudanalyst"></a>
 
 ### CUDAnalyst
@@ -1736,6 +1978,8 @@ Tsinghua · <a href="https://proceedings.mlr.press/v306/chong26b.html"><img src=
 - [Snapshot e42d9c70dc](https://github.com/yuxuan-z19/cudanalyst/blob/master/readme.md "blob e42d9c70dc7ab1d7670de9a03767f514b8ac2053 · checked 2026-12-04") — CUDAnalyst paper, feedback interventions and experiment code
 - [Technical article](https://proceedings.mlr.press/v306/chong26b.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
+Sources reviewed: 2026-12-05.
+
 <a id="inferencebench"></a>
 
 ### InferenceBench
@@ -1758,6 +2002,8 @@ ELLIS Tübingen / MPI-IS · <a href="https://jeybird248.github.io/"><img src="..
 
 - [arXiv v1](https://arxiv.org/html/2607.20468v1 "arXiv v1") — Author affiliations (p. 1) · §3.1–3.4 task, scenarios, quality/integrity gates · §4–5 results
 - [Technical article](https://jeybird248.github.io/ "checked 2026-12-05") — News 2026-06-17 · Selected publications: InferenceBench, ICML 2026 AIWILD Workshop Spotlight
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernelbenchx"></a>
 
@@ -1784,6 +2030,8 @@ Tsinghua · arXiv v2 · 2026-05 · Evaluation Feedback
 - [Snapshot c57b34f352](https://github.com/BonnieW05/KernelBenchX/blob/fd4192293bf9a8c645327a9d46aa1e807f1f9cf2/README.md "blob c57b34f3529f67b18732fecc156478f6a2a2484c · checked 2026-12-05") — Evaluation stages · Setup & Run · GPU-Specific Golden Timing Baselines
 - [Technical article](https://huggingface.co/papers/2605.04956 "checked 2026-12-05") — Author-submitted paper record · Jintao Zhang and Tsinghua University affiliation
 
+Sources reviewed: 2026-12-05.
+
 <a id="sol-execbench"></a>
 
 ### SOL-ExecBench
@@ -1808,6 +2056,8 @@ NVIDIA · <a href="https://nips.cc/virtual/2026/poster/139395"><img src="../asse
 - [Snapshot 4d38e290a9](https://github.com/NVIDIA/SOL-ExecBench/blob/a9fa0804c793d438e70850c33fe34426e66d53dd/README.md "blob 4d38e290a9f0a8ed7e1198e5b8233e6566c9a366 · checked 2026-12-05") — Prerequisites · Evaluating a Solution · Evaluation options
 - [Technical article](https://nips.cc/virtual/2026/poster/139395 "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
+Sources reviewed: 2026-12-05.
+
 <a id="flashinfer-bench"></a>
 
 ### FlashInfer-Bench
@@ -1830,6 +2080,8 @@ UW / CMU · <a href="https://proceedings.mlsys.org/paper_files/paper/2026/hash/3
 - [arXiv v1](https://arxiv.org/html/2601.00227v1 "arXiv v1") — Author affiliations (p. 1) · FlashInfer Trace · benchmarking · dynamic substitution / apply
 - [Technical article](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+Sources reviewed: 2026-12-05.
+
 <a id="ai-cuda-engineer"></a>
 
 ### robust-kbench · AI CUDA Engineer
@@ -1851,6 +2103,8 @@ Sakana AI · arXiv v1 · 2025-09 · Evaluation Feedback
 
 - [arXiv v1](https://arxiv.org/html/2509.14279v1 "arXiv v1") — Author affiliations · §3 robust-kbench · §4 verification · §5 kernel discovery · §6 scaffolding ablations
 - [Snapshot 77aea670cc](https://github.com/SakanaAI/robust-kbench/blob/main/README.md "blob 77aea670ccc41dd40d07dbd831a359924514e458 · checked 2026-12-04") — Robust benchmark, verification and release scope
+
+Sources reviewed: 2026-12-05.
 
 <a id="kernelbench"></a>
 
@@ -1875,3 +2129,5 @@ Stanford · <a href="https://proceedings.mlr.press/v267/ouyang25a.html"><img src
 - [arXiv v1](https://arxiv.org/html/2502.10517v1 "arXiv v1") — Author affiliations · §3 task suite and fast_p · §4–5 iterative execution/profiling feedback · Appendices evaluation protocol
 - [Snapshot 36e2edfe47](https://github.com/ScalingIntelligence/KernelBench/blob/423217d9fda91e0c2d67e4a43bf62f96f6d104f1/README.md "blob 36e2edfe47bfeefb46e144393d31bb5cebcd4765 · checked 2026-12-05") — Versions: v0 and v0.1 · Evaluation · fast_p metric
 - [Technical article](https://proceedings.mlr.press/v267/ouyang25a.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
+
+Sources reviewed: 2026-12-05.

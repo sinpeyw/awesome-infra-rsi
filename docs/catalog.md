@@ -4,7 +4,7 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib) · [机制索引](mechanisms.md)
 
-更新于 2026-12-05
+更新于 2026-12-06
 
 性能结果来自原作者，本仓库尚未独立复现。
 
@@ -37,6 +37,8 @@ Amazon · arXiv v2 · 2026-11 · `外部 Agent` · 搜索进化 / 经验记忆 /
 - [arXiv v2](https://arxiv.org/abs/2611.19230v2 "arXiv v2") — Author affiliations (p. 1) · §1 four nested loops and responsibility table · §3 shared archive · §5.1 warm-restart harness fixes
 - [仓库快照 0505ae3be4](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer/blob/092577af37b8431d8dc16f6e90ec3d2ba1451aaa/code/compoundingkernel/child.py "blob 0505ae3be4f265ae904dc4ac10054a5ec4f5f1ef · checked 2026-12-05") — Child-agent implementation: each child is a Claude Agent SDK session with in-process GPU tools
 
+来源核对: 2026-12-05.
+
 <a id="forgekernel"></a>
 
 ### ForgeKernel
@@ -60,6 +62,8 @@ Tsinghua / ModelBest · arXiv v1 · 2026-11 · `外部 Agent` · 搜索进化 / 
 - [arXiv v1](https://arxiv.org/html/2611.04998v1 "arXiv v1") — Author affiliations (p. 1) · §3.4 Self-Evolution · §3.5 Knowledge Validation and Reuse · §4.3 experiments
 - [仓库文档](https://github.com/OpenBMB/ForgeKernel/blob/main/docs/design/v1-launch.md "checked 2026-12-04") — §11 The self-evolution script
 - [仓库快照 a20dd5c161](https://github.com/OpenBMB/ForgeKernel/blob/main/README.md "blob a20dd5c161d5836b2c23efc144907366bec08f51 · checked 2026-12-05") — Quick Start requirements: logged-in Claude Code CLI supplies the coding agent
+
+来源核对: 2026-12-05.
 
 <a id="kernelseek"></a>
 
@@ -85,6 +89,8 @@ Snowflake / CMU · arXiv v1 · 2026-11 · `外部 Agent` · 搜索进化 · 任�
 - [仓库快照 9972a4f554](https://github.com/Snowflake-AI-Research/flash-cuda/blob/main/README.md "blob 9972a4f554b2ae904718acfa3d4a35e01b226e66 · checked 2026-12-04") — Dependency-free FlashAttention-3 CUDA/PTX implementation · generated-kernel release scope
 - [arXiv v1](https://arxiv.org/pdf/2611.03517v1 "arXiv v1") — Author affiliations, p. 1
 
+来源核对: 2026-12-05.
+
 <a id="modelblaster"></a>
 
 ### ModelBlaster
@@ -109,6 +115,8 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-11 · `内置 Agent` · 经验记忆 ·
 - [arXiv v1](https://arxiv.org/html/2611.04104v1 "arXiv v1") — Author affiliations (p. 1) · §3.1.3 Persistent Long-Term Memory · §3.1.4 Actor–Critic Textual Gradient Descent · §3.2 · §4.2–4.5
 - [仓库快照 e99b947780](https://github.com/ucb-bar/ModelBlaster/blob/main/README.md "blob e99b94778009a2bd6df23439e6b9643e25e702b5 · checked 2026-12-05") — Overview and Zephyr/RISC-V optimization workflow · Origin and Quick start: generate/verify/beam-search loop with model API credentials, LLM cache and per-operator optimization
 
+来源核对: 2026-12-05.
+
 <a id="areal-rsi-kernels"></a>
 
 ### AReaL-RSI · Kernel scope
@@ -132,6 +140,8 @@ Ant Group / ZJU · arXiv v1 · 2026-10 · `外部 Agent` · Harness 进化 / 经
 - [arXiv v1](https://arxiv.org/html/2610.18083v1 "arXiv v1") — Author affiliations (p. 1) · §3 Conditional Memory Sharing · §4 Experience-Driven Evolution of Researcher Harnesses · §5.1–5.3
 - [仓库快照 e5b4fe30ea](https://github.com/areal-project/AReaL-RSI/blob/main/README.md "blob e5b4fe30ea58c927d6dc12d5c697e423b45c128e · checked 2026-12-05") — Paper identity · Highlights: persistent execution, reusable experience and auditable research · Research Examples · Overview and Requirements: built on the Codex native execution runtime and Codex CLI
 
+来源核对: 2026-12-05.
+
 <a id="ascendevolve"></a>
 
 ### AscendEvolve
@@ -153,6 +163,8 @@ SLAI · arXiv v1 · 2026-10 · 搜索进化 / 经验记忆 · 任务内
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2610.27588v1 "arXiv v1") — Author affiliations (p. 1) · §3.2–3.5 knowledge, experience and evolutionary search · §4.3–4.6 ablations · §3.4 contextual empirical verdicts and short lessons
+
+来源核对: 2026-12-05.
 
 <a id="cannbot-cake"></a>
 
@@ -176,6 +188,8 @@ Huawei · arXiv v1 · 2026-10 · `外部 Agent` · 经验记忆 / Harness 进化
 
 - [arXiv v1](https://arxiv.org/html/2610.31034v1 "arXiv v1") — Author affiliations (p. 1) · §3 Adaptive Routing · §4 Evolutionary Optimization · §5.1–5.4 CAKE Book and governance · §6.2
 - [仓库快照 ef447b386c](https://github.com/hicann/cannbot/blob/master/plugins-community/collaborative-agent-kernel-evolution/README.md "blob ef447b386c8ed79b22b37b9af0113e4006de3403 · checked 2026-12-05") — Installation and Environment: CAKE agents run as Claude Code plugins with Claude Code as their host
+
+来源核对: 2026-12-05.
 
 <a id="evolving-agent-teams"></a>
 
@@ -201,6 +215,8 @@ UC Berkeley · <a href="https://neurips.cc/virtual/2026/poster/153181"><img src=
 - [仓库快照 a8b74be069](https://github.com/caoshiyi/EAT/blob/main/README.md "blob a8b74be069f8130673daf55c2c1875c61e9add7f · checked 2026-12-05") — Evolving teams, persistent shared knowledge and kernel experiments · How it works: supervisor revises teams of Claude Code coding agents
 - [技术文章](https://neurips.cc/virtual/2026/poster/153181 "checked 2026-12-05") — NeurIPS 2026 main-conference poster record · title and authors
 
+来源核对: 2026-12-05.
+
 <a id="organon"></a>
 
 ### Organon · Kernel scope
@@ -223,6 +239,8 @@ Huawei · arXiv v1 · 2026-10 · `外部 Agent` · 经验记忆 / 搜索进化 /
 
 - [arXiv v1](https://arxiv.org/html/2610.33046v1 "arXiv v1") — Author affiliations (p. 1) · §3 persistent composition and runtime revision · §4.3 KernelBench · §5 trajectory analysis
 - [仓库快照 fe94d7979b](https://github.com/cheikh025/Organon/blob/fcd1e501ee589d363766136aceb60527a0f06b12/README.md "blob fe94d7979bd95b44b1847c6052a654425151d226 · checked 2026-12-05") — How it works · Runtime revision · Tasks and evaluator layout · Architecture table: Organon is a DSH session using the Evolve Mode preset and replaceable search providers
+
+来源核对: 2026-12-05.
 
 <a id="rngd-kernel-loop"></a>
 
@@ -247,6 +265,8 @@ Fluidstack · arXiv v1 · 2026-10 · 经验记忆 / 搜索进化 · 跨会话
 - [arXiv v1](https://arxiv.org/html/2610.38329v1 "arXiv v1") — Author affiliations (p. 1) · §III Experimental Setup · §IV Onboarding the Agent · §V Loop Architecture and Design Trees · §VI Results
 - [仓库快照 ebc95c6cc2](https://github.com/bgchun-fs/multi-agent-kernel-gen-loop/blob/main/README.md "blob ebc95c6cc2eac8d6a6bc1024ce347e738fc6101d · checked 2026-12-04") — Public prompts, profiling and acceptance-test materials
 
+来源核对: 2026-12-05.
+
 <a id="skill-infinity"></a>
 
 ### Skill∞ · Kernel scope
@@ -269,6 +289,8 @@ NUS / CityU · arXiv v1 · 2026-10 · `外部 Agent` · 经验记忆 / Harness �
 
 - [arXiv v1](https://arxiv.org/html/2610.35434v1 "arXiv v1") — Author affiliations (p. 1) · §3 meta-skill optimization and independent review · §4 KernelBench · Limitations · §4.1 Configurations and Figure 3 KernelBench experiments: Codex CLI is the shared agent harness
 - [仓库快照 7c02231385](https://github.com/taowangcheng/Skill-Infinity/blob/78197d69784665d38a74a327940783c48c8b4897/README.md "blob 7c022313855e6604098665f46b7a5a948a65f05c · checked 2026-12-05") — How It Works · Status: implementation release pending
+
+来源核对: 2026-12-05.
 
 <a id="areal-tik"></a>
 
@@ -293,6 +315,8 @@ HKUST / Ant Group · arXiv v1 · 2026-09 · `外部 Agent` · 搜索进化 · �
 - [arXiv v1](https://arxiv.org/html/2609.35140v1 "arXiv v1") — Author affiliations · §4.3 Persistent Search State · §5.2–5.4 · §6.1 End-to-End PPO and GRPO Training · §6.4–6.5
 - [仓库快照 6fcbdf9a4b](https://github.com/areal-project/AReaL-TIK/blob/main/README.md "blob 6fcbdf9a4b39933fa8bc25943aa1c98d9116a57f · checked 2026-12-05") — Optimization IR, persistent search and unified RL kernel workflow · Agent workflow: skill runs in an existing coding agent, reusing its model and authentication
 
+来源核对: 2026-12-05.
+
 <a id="dream-rsi"></a>
 
 ### Dream-RSI · Kernel scope
@@ -315,6 +339,8 @@ Google / UMD · arXiv v2 · 2026-09 · `外部 Agent` · 经验记忆 / 搜索�
 
 - [arXiv v2](https://arxiv.org/html/2609.14858v2 "arXiv v2") — Author affiliations (p. 1) · §3 replay-based policy revision · §4 GPU kernel engineering · Appendix B.1–B.3
 - [仓库快照 ae112f30ee](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md "blob ae112f30eeb778da1d9a0d62fab98b34955065b8 · checked 2026-12-05") — Online rollout and offline policy rewrite · Repository layout · KernelBench reproduction tasks · Experiments not included · Repository layout and installation: Gemini CLI used in the paper, with Claude Agent SDK and Codex CLI adapters
+
+来源核对: 2026-12-05.
 
 <a id="kernelzero"></a>
 
@@ -339,6 +365,8 @@ ICT CAS / UCAS · arXiv v2 · 2026-09 · 参数学习 · 跨任务
 - [arXiv v2](https://arxiv.org/html/2609.33074v2 "arXiv v2") — Author affiliations (p. 1) · §2.1 KernelZero Framework · §2.2 Proposer · §2.3 Coder · §3.2–3.3
 - [仓库快照 5c211f70be](https://github.com/kcxain/KernelZero/blob/master/README.md "blob 5c211f70be55c910336b31ca48fb149d8dd04b2e · checked 2026-12-04") — Co-evolving proposer/coder training and evaluation
 
+来源核对: 2026-12-05.
+
 <a id="sage"></a>
 
 ### SAGE
@@ -361,6 +389,8 @@ Fudan / Huawei · arXiv v1 · 2026-09 · `外部 Agent` · 经验记忆 · 跨�
 
 - [arXiv v1](https://arxiv.org/html/2609.35568v1 "arXiv v1") — Author affiliations (p. 1) · §3.3 Adoption-Traced Utility Estimation · §3.4 Utility-Gated Consolidation · §4.4–4.6 · Appendix C.2 Infrastructure and Agent Runtime: OpenCode skills orchestrate the loop · Appendix F.3 skill-based task instruction
 
+来源核对: 2026-12-05.
+
 <a id="kope"></a>
 
 ### KOPE
@@ -382,6 +412,8 @@ CityU / Huawei · arXiv v1 · 2026-08 · 经验记忆 · 跨任务 / 跨硬件
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2608.25570v1 "arXiv v1") — Author affiliations (p. 1) · Experience Graph Memory · Experimental Setup · Ablations · Appendix A cross-hardware transfer
+
+来源核对: 2026-12-05.
 
 <a id="agenticcann"></a>
 
@@ -406,6 +438,8 @@ CityU · arXiv v3 · 2026-07 · `内置 Agent` · 搜索进化 · 任务内
 - [arXiv v3](https://arxiv.org/html/2607.26661v3 "arXiv v3") — §3.1 Knowledge-Orchestrated Generation · §3.2 Stage-Adaptive Evolution · §4.1–4.4 · §3.2 interaction-mode scheduling and §4.1: DeepSeek capabilities accessed through model APIs
 - [arXiv v3](https://arxiv.org/pdf/2607.26661v3 "arXiv v3") — Author affiliations, p. 1
 
+来源核对: 2026-12-05.
+
 <a id="davinci-kernel"></a>
 
 ### daVinci-kernel
@@ -428,6 +462,8 @@ SII / SJTU · arXiv v3 · 2026-06 · 参数学习 / 经验记忆 · 跨任务
 
 - [arXiv v3](https://arxiv.org/html/2606.16497v3 "arXiv v3") — Author affiliations (p. 1) · §3.2 Skill Library · §3.3–3.5 agents · §3.7 Joint Reinforcement Learning · §4.3–4.5
 - [仓库快照 3f50853b9c](https://github.com/GAIR-NLP/daVinci-kernel/blob/main/README.md "blob 3f50853b9c99f1c91798d4d59f50435f2b2a7f87 · checked 2026-12-04") — Paper identity, skill-library and training workflow
+
+来源核对: 2026-12-05.
 
 <a id="kernel-forge"></a>
 
@@ -454,6 +490,8 @@ UMich · arXiv v1 · 2026-06 · `内置 Agent` · 搜索进化 · 任务内
 - [arXiv v1](https://arxiv.org/html/2607.24762v1 "arXiv v1") — Author affiliations · §3 captured operator variants, MCTS and guarded dispatch · §4 opt50 operator evaluation
 - [仓库快照 db84e9dea7](https://github.com/TheJoshBrod/KernelForge/blob/c4706eebb52dc0482f63984aef5cb7d8af884176/README.md "blob db84e9dea7bd89a907419390d42f9387e375694d · checked 2026-12-05") — Features · Benchmark Snapshot · CLI and further reading · Features and Quick start: MCTS optimization with Anthropic, OpenAI or Google model API credentials
 
+来源核对: 2026-12-05.
+
 <a id="mkevolve"></a>
 
 ### MKEvolve
@@ -475,6 +513,8 @@ AWS / UBC · arXiv v1 · 2026-06 · 搜索进化 · 任务内
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2607.20501v1 "arXiv v1") — Author affiliations · §3 Methodology: LLMEvolveKernel, LLMSplit and fusion agents · §4 Experiments
+
+来源核对: 2026-12-05.
 
 <a id="ako4x"></a>
 
@@ -499,6 +539,8 @@ TLAIC · 项目 · 2026-05 · `外部 Agent` · 搜索进化 / Harness 进化 ·
 - [仓库快照 b578a89681](https://github.com/TongmingLAIC/AKO4X/blob/main/README.md "blob b578a89681cde69e7d0c90eae543ad271367017f · checked 2026-12-05") — Publishing team · News 2026-05-31 release · comparison with AKO4ALL · Three Operating Modes · Results · System Overview and Three Operating Modes: Claude Code provides the agent loop, context and tool use
 - [技术文章](https://tongminglaic.github.io/AKO/ "checked 2026-12-04") — AKO4ALL / AKO4X comparison, campaign workflow and technical report
 
+来源核对: 2026-12-05.
+
 <a id="htam"></a>
 
 ### HTAM
@@ -521,6 +563,8 @@ ZGC Academy / CAS · <a href="https://aclanthology.org/2026.emnlp-main.531/"><im
 
 - [arXiv v2](https://arxiv.org/html/2605.29734v2 "arXiv v2") — Author affiliations (p. 1) · §4.1–4.3 Hierarchical Transition-Attended Memory · §5.4 Backend and Transfer Analysis · §5.5 Ablation Study · §4 and Appendix C.1/C.9: memory-controlled selection and kernel-generation calls through model APIs
 - [技术文章](https://aclanthology.org/2026.emnlp-main.531/ "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
+
+来源核对: 2026-12-05.
 
 <a id="kernel-foundry-experts"></a>
 
@@ -545,6 +589,8 @@ CUHK / Huawei · arXiv v2 · 2026-05 · 搜索进化 / 经验记忆 · 任务内
 
 - [arXiv v2](https://arxiv.org/html/2605.30359v2 "arXiv v2") — Author affiliations (p. 1) · §3.3.1 Evolution · §3.3.2 Diagnosis and Experience-Guided Feedback · §3.4 Domain Knowledge Collection · §4.3–4.4
 
+来源核对: 2026-12-05.
+
 <a id="skillevolver"></a>
 
 ### SkillEvolver · Kernel scope
@@ -567,6 +613,34 @@ BJTU / Tsinghua · arXiv v1 · 2026-05 · `外部 Agent` · 经验记忆 / Harne
 
 - [arXiv v1](https://arxiv.org/html/2605.10500v1 "arXiv v1") — Author affiliations (p. 1) · §3 deployment-driven skill refinement and fresh-agent audit · §4 KernelBench · Appendix A
 - [仓库快照 ad21e2996a](https://github.com/THU-AICosmos/skillevolver/blob/16f3cc6392a5bb296231fc352ed0654312caab4e/README.md "blob ad21e2996a8162658e787c4a01ad8cca4aebdddf · checked 2026-12-05") — Headline results · How it works · KernelBench pipeline · Deployment view: a meta-skill activated by a CLI agent such as Claude Code or Codex
+
+来源核对: 2026-12-05.
+
+<a id="adaexplore"></a>
+
+### AdaExplore
+
+**AdaExplore: Failure-Driven Adaptation and Diversity-Preserving Search for Efficient Kernel Generation**
+
+CMU / UW · <a href="https://cmu-l3.github.io/colm-2026/"><img src="../assets/venues/colm-lla-workshop-2026.svg" alt="COLM LLA Workshop ’26" height="20" align="absmiddle"></a> · arXiv v2 · 2026-04 · `内置 Agent` · 经验记忆 / 搜索进化 · 任务内 / 跨任务 / 跨硬件
+
+- **主要贡献**: 方法与系统
+- **对象**: Triton 内核与融合算子的运行时优化
+- **继承状态**: 合成任务中积累的有效性规则、任务内搜索树和代表性候选池
+- **机制**: Adapt 从编译和运行失败中提炼规则，去重并保留反复出现的经验。Explore 检索这些规则，依据正确性与运行时间在局部修改和结构重生成之间搜索。
+- **证据**: 从 200 个合成任务保留 78 条高频经验。KernelBench 消融分别检验记忆、大小步搜索和候选多样性的作用，并测试同一记忆在不同 GPU 上的迁移。
+- **限制**: 主要结果相对 PyTorch eager，正确性依赖随机数值容差检查。Adapt 构建的记忆与 Explore 的任务内更新需区分，不能据此声称搜索时知识库持续自更新。公开代码为简化实现。
+- **平台**: NVIDIA GPU
+
+[论文](https://arxiv.org/abs/2604.16625v2) · [代码](https://github.com/StigLidu/AdaExplore) · [项目](https://stiglidu.github.io/AdaExplore/)
+
+**来源**
+
+- [arXiv v2](https://arxiv.org/html/2604.16625v2 "arXiv v2") — Author affiliations · §3.3 Adapt · §3.4 Explore · §4.2–4.3 · §5 ablations · Appendices C/D
+- [commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9](https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/readme.md "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9") — Overview · Adapt: Failure-Driven Skill Acquisition · simplified release and pre-generated memory
+- [commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9](https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/agent/agent_entry.py "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9") — agent_entry: own small/large-loop and mcts_search dispatch, with memory updates during adaptation
+- [commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9](https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/agent/inference_server.py "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9") — Built-in inference server implementations call OpenAI/Azure and Anthropic APIs
+- [技术文章](https://cmu-l3.github.io/colm-2026/ "checked 2026-12-06") — Official author-lab participation record: AdaExplore under the 2nd Workshop on Lifelong Agents: Learning, Aligning, and Evolving
 
 <a id="ave"></a>
 
@@ -593,6 +667,32 @@ CausalFlow / HKUST · <a href="https://doi.org/10.1145/3830418.3843902"><img src
 - [技术文章](https://doi.org/10.1145/3830418.3843902 "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 - [技术文章](https://researchportal.hkust.edu.hk/en/publications/ave-guiding-agentic-gpu-optimization-using-data-flow-invariants/ "checked 2026-12-05") — Host publication: SOSP 2026 · Published 28 September 2026 · DOI and authors
 
+来源核对: 2026-12-05.
+
+<a id="cutegen"></a>
+
+### CuTeGen
+
+**CuTeGen: An LLM-Based Agentic Framework for Generation and Optimization of High-Performance GPU Kernels using CuTe**
+
+U of T / Standard Kernel · arXiv v2 · 2026-04 · `内置 Agent` · 搜索进化 / 评测反馈 · 任务内
+
+- **主要贡献**: 方法与系统
+- **对象**: CuTe 表示的 GPU 内核及融合算子
+- **继承状态**: 逐轮内核、诊断与修改记录、最佳通过候选及延迟引入的性能分析结果
+- **机制**: 先以编译和数值检查反馈定位、修复错误，再逐步优化。待高层结构形成后引入 Nsight Compute 指标，引导后续修改并保留更快的有效候选。
+- **证据**: 在 RTX 4090 的 209 项 KernelBench L1/L2 任务上评测。L1 消融比较 CuTe 与 CUDA、无 profiling、从一开始 profiling 和延迟 profiling。
+- **限制**: 实验限于 GPT-5、单张 RTX 4090 和 PyTorch eager 基线。报告结果还依赖人工审查并剔除降低精度的候选。流程与提示规则固定，没有跨任务自更新证据。
+- **平台**: NVIDIA RTX 4090
+
+[论文](https://arxiv.org/abs/2604.01489v2) · [代码](https://github.com/taratt/cutegen)
+
+**来源**
+
+- [arXiv v2](https://arxiv.org/html/2604.01489v2 "arXiv v2") — Author affiliations · §4 correctness assurance and performance optimization · §5.2 ablations · §6 limitations
+- [commit ea2931ac5398b11acaf5f41598f16fa3768ac469](https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/coordinator.py "commit ea2931ac5398b11acaf5f41598f16fa3768ac469") — Coordinator and _run_node_worker retain nodes, best passing code and retries in the built-in refinement loop
+- [commit ea2931ac5398b11acaf5f41598f16fa3768ac469](https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/llm_api.py "commit ea2931ac5398b11acaf5f41598f16fa3768ac469") — Own model adapters invoke provider APIs directly
+
 <a id="autokernel"></a>
 
 ### AutoKernel
@@ -615,6 +715,8 @@ RightNow AI · arXiv v1 · 2026-03 · `外部 Agent` · 搜索进化 · 任务�
 
 - [arXiv v1](https://arxiv.org/html/2603.21331v1 "arXiv v1") — Author affiliations · §3.1–3.4 model profiling and retained keep/revert state · §4 Five-Stage Correctness Verification · §7–§8 evaluation
 - [仓库快照 bbdfede3e1](https://github.com/RightNow-AI/autokernel/blob/main/README.md "blob bbdfede3e19404da88b60aa1767178c73da04a08 · checked 2026-12-05") — Quick Start: launch Claude, Codex or another coding agent in the repository
+
+来源核对: 2026-12-05.
 
 <a id="avo"></a>
 
@@ -639,6 +741,8 @@ NVIDIA · <a href="https://nips.cc/virtual/2026/poster/153311"><img src="../asse
 - [arXiv v2](https://arxiv.org/html/2603.24517v2 "arXiv v2") — Author affiliations · §3.3 Continuous Evolution · Appendices E/F/G
 - [技术文章](https://nips.cc/virtual/2026/poster/153311 "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
+来源核对: 2026-12-05.
+
 <a id="evokernel"></a>
 
 ### EvoKernel
@@ -661,6 +765,8 @@ SJTU · <a href="https://proceedings.mlr.press/v306/zheng26h.html"><img src="../
 
 - [arXiv v1](https://arxiv.org/html/2603.10846v1 "arXiv v1") — Author affiliations (p. 1) · §3.2–3.5 value-driven memory and verification · §4.3–4.5 generalization and ablations
 - [技术文章](https://proceedings.mlr.press/v306/zheng26h.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
+
+来源核对: 2026-12-05.
 
 <a id="kernel-smith"></a>
 
@@ -685,6 +791,8 @@ Shanghai AI Lab / Fudan · arXiv v2 · 2026-03 · `内置 Agent` · 搜索进化
 
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — Author affiliations · §3.2 Agent Framework · §4 Training Recipe · §5.1 metrics · §5.2–5.3 backends · §6 applications · §3.2 Agent Framework: instantiates the OpenEvolve prompt, model-generation and evaluation loop
 
+来源核对: 2026-12-05.
+
 <a id="kernelagent"></a>
 
 ### KernelAgent
@@ -708,6 +816,8 @@ Meta · 项目 · 博客 2026-03 · `内置 Agent` · 经验记忆 · 任务内
 - [2026-03-06](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/ "2026-03-06") — Publishing team · Learn across rounds through shared memory · Orchestration · performance summary
 - [仓库快照 5e2eaa7998](https://github.com/meta-pytorch/KernelAgent/blob/main/README.md "blob 5e2eaa7998f38aa6f3bee43ed221a227d19b3f1d · checked 2026-12-05") — Hardware-guided optimization pipeline · LLM Providers and Direct KernelAgent run: configured model APIs and TritonKernelAgent worker/refinement loop
 - [技术文章](https://pytorch.org/blog/agentic-ai-and-next-gen-intelligence-sessions-at-pytorch-conference-north-america-2026/ "checked 2026-12-05") — KernelAgent session · Kaiming Cheng and Laura Wang, Meta
+
+来源核对: 2026-12-05.
 
 <a id="kernelclaw"></a>
 
@@ -734,6 +844,8 @@ Beihang / Zhejiang Lab · arXiv v2 · 2026-03 · `内置 Agent` · 经验记忆 
 - [arXiv v2](https://arxiv.org/pdf/2603.10085v2 "arXiv v2") — Author affiliations, p. 1
 - [仓库快照 cd22b9e14d](https://github.com/0satan0/KernelMem/blob/main/README.md "blob cd22b9e14d9fdeffacd9d0bdb4a6820b2b4a0943 · checked 2026-12-05") — Repository structure and Quick Start: agents/query_server.py connects model APIs and main_memory_latest.py drives iterative optimization
 
+来源核对: 2026-12-05.
+
 <a id="kernelfoundry-isl"></a>
 
 ### KernelFoundry · ISL
@@ -759,6 +871,8 @@ Intel · <a href="https://proceedings.mlr.press/v306/wiedemann26a.html"><img src
 - [仓库快照 571ff1677a](https://github.com/isl-org/kernelfoundry/blob/main/README.md "blob 571ff1677a69c35a1d890ca98ebb15bc2b65951c · checked 2026-12-04") — Hardware-aware evolutionary optimizer and supported languages
 - [技术文章](https://proceedings.mlr.press/v306/wiedemann26a.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+来源核对: 2026-12-05.
+
 <a id="cuda-agent"></a>
 
 ### CUDA Agent
@@ -781,6 +895,8 @@ ByteDance / Tsinghua AIR · arXiv v1 · 2026-02 · 参数学习 / 搜索进化 �
 
 - [arXiv v1](https://arxiv.org/pdf/2602.24286v1 "arXiv v1") — Author affiliations · §3 synthesized tasks, skill-integrated agent loop and staged RL · §4 KernelBench and ablations
 - [仓库快照 7b1e672893](https://github.com/BytedTsinghua-SIA/CUDA-Agent/blob/473025c8af7878e928525138b5cb327d6bcdf9dd/README.md "blob 7b1e6728934355ba6db09b959fe696e8416e9087 · checked 2026-12-05") — Project Overview · Dataset Release · agent_workdir Overview
+
+来源核对: 2026-12-05.
 
 <a id="dr-kernel"></a>
 
@@ -806,6 +922,8 @@ HKUST / TikTok · arXiv v2 · 2026-02 · 参数学习 / 评测反馈 · 任务�
 - [arXiv v2](https://arxiv.org/html/2602.05885v2 "arXiv v2") — Author affiliations · §2 reward hacking and lazy optimization · §3 TRLOO · §4 profiling rewards and rejection sampling · §5 evaluation
 - [仓库快照 89acfcfef6](https://github.com/hkust-nlp/KernelGYM/blob/3a84417f8c0efaadb215ef638b37d12e71ed20f3/README.md "blob 89acfcfef6e56bb383df9946eb6547390e433461 · checked 2026-12-05") — Long-Horizon RL Training · Hacking detection · Training Recipe
 
+来源核对: 2026-12-05.
+
 <a id="k-search"></a>
 
 ### K-Search
@@ -829,6 +947,8 @@ UC Berkeley · arXiv v2 · 2026-02 · `内置 Agent` · 模型引导 / 搜索进
 - [arXiv v2](https://arxiv.org/html/2602.19128v2 "arXiv v2") — Author affiliations (p. 1) · Search via Co-Evolving World Model · experiments
 - [仓库快照 d996e464fb](https://github.com/caoshiyi/K-Search/blob/main/README.md "blob d996e464fbb0e697c33ef9dd21694967da0a9571 · checked 2026-12-05") — Overview · multi-backend task system · Multi-Model Support and Quick Start: optimization runner uses an OpenAI-compatible API endpoint
 
+来源核对: 2026-12-05.
+
 <a id="kernelblaster"></a>
 
 ### KernelBlaster
@@ -851,6 +971,8 @@ NVIDIA / UC Berkeley · arXiv v1 · 2026-02 · `内置 Agent` · 经验记忆 ·
 
 - [arXiv v1](https://arxiv.org/html/2602.14293v1 "arXiv v1") — Author affiliations (p. 1) · §3 Methodology: knowledge-base construction and policy evaluation · §4 Evaluation
 - [仓库快照 f8a9bd96de](https://github.com/NVlabs/KernelBlaster/blob/master/README.md "blob f8a9bd96dec198d96051d70c88a3892e5214d192 · checked 2026-12-05") — How It Works and Quick Start: iterative optimization program configured with OPENAI_API_KEY and MODEL
+
+来源核对: 2026-12-05.
 
 <a id="kernelevolve"></a>
 
@@ -876,6 +998,8 @@ Meta · <a href="https://ieeexplore.ieee.org/abstract/document/11617429"><img sr
 - [技术文章](https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/ "2026-04-02 · checked 2026-12-05") — Retrieval-Augmented Knowledge Base · explicit skill distillation and writeback for future sessions · Read the Paper: ISCA 2026
 - [技术文章](https://ieeexplore.ieee.org/abstract/document/11617429 "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+来源核对: 2026-12-05.
+
 <a id="accelopt"></a>
 
 ### AccelOpt
@@ -899,6 +1023,8 @@ Stanford / AWS · <a href="https://proceedings.mlsys.org/paper_files/paper/2026/
 - [arXiv v2](https://arxiv.org/html/2511.15915v2 "arXiv v2") — Author affiliations (p. 1) · Optimization memory · NKIBench evaluation
 - [仓库快照 e5f016b7e9](https://github.com/zhang677/AccelOpt/blob/master/README.md "blob e5f016b7e9f005ef495afd716eea8b07854ce42b · checked 2026-12-05") — Setup: AWS Trainium / NVIDIA GPU · Setup and Run: AccelOpt experiments use the OpenAI Agents library and locally served models
 - [技术文章](https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
+
+来源核对: 2026-12-05.
 
 <a id="cudaforge"></a>
 
@@ -924,6 +1050,8 @@ UMN · arXiv v2 · 2025-10 · `内置 Agent` · 搜索进化 / 评测反馈 · �
 - [arXiv v2](https://arxiv.org/html/2511.01884v2 "arXiv v2") — Author affiliations · §2 Coder/Judge loop and Nsight feedback · §3 experiments · Appendix D stratified subset
 - [仓库快照 fd960926ce](https://github.com/OptimAI-Lab/CudaForge/blob/eaba693fa01bdafc9848334cada2d789e240ce3f/README.md "blob fd960926ce909b5b7d50a0dc7a472e5842e4ff4c · checked 2026-12-05") — Training-free workflow · Build Environment · Run · Run commands: main.py drives multi-round optimization with server_type openai and a configured model
 
+来源核对: 2026-12-05.
+
 <a id="evoengineer"></a>
 
 ### EvoEngineer
@@ -945,6 +1073,33 @@ CityU · arXiv v1 · 2025-10 · 搜索进化 · 任务内
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2510.03760v1 "arXiv v1") — Author affiliations · §4.1.1 Traverse Techniques · §4.1.2 Population Management · §4.3 implementation · §5.1–5.4
+
+来源核对: 2026-12-05.
+
+<a id="regrapht"></a>
+
+### ReGraphT
+
+**From Large to Small: Transferring CUDA Optimization Expertise via Reasoning Graph**
+
+ICT CAS · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html"><img src="../assets/venues/iclr-2026.svg" alt="ICLR ’26" height="20" align="absmiddle"></a> · arXiv v1 · 2025-10 · 经验记忆 / 搜索进化 · 任务内 / 跨任务
+
+- **主要贡献**: 方法与系统
+- **对象**: CUDA 内核的多步优化与小模型优化策略复用
+- **继承状态**: 离线汇总的优化轨迹图、任务内图搜索访问次数与 Q 值
+- **机制**: 将大模型优化轨迹归并为可复用的转换图。MCGS 在固定图上探索，逐步编译、验证和计时，并回传奖励更新后续搜索的选择。
+- **证据**: 在 CUDAEval 和 ParEval 上检验小模型的优化能力迁移，区分轨迹图检索与带执行回报的 MCGS。评测以顺序代码为性能基线。
+- **限制**: 在线搜索使用预构建的固定图，不等于知识图持续自演化。CUDAEval 的筛选影响覆盖范围。公开快照提供基础框架，但入口引用的部分搜索器文件未发布，不能视为完整可运行复现包。
+- **平台**: NVIDIA A100 80GB
+
+[论文](https://arxiv.org/abs/2510.19873v1) · [出版页](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html) · [代码](https://github.com/blacknickwield/ReGraphT)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2510.19873v1 "arXiv v1") — Author affiliations · §3.1 graph construction · §3.2 MCGS and execution reward · §4 CUDAEval · §5 evaluation · Appendix F
+- [技术文章](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html "checked 2026-12-06") — Official ICLR 2026 Conference proceedings: title and authors
+- [commit d1ea9b4e91e58e12ea6e359627554b87218bb9de](https://github.com/blacknickwield/ReGraphT/blob/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT/reasoner/__init__.py "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de") — Imports ReGraphT_reasoner and MCTS modules absent from the reviewed public tree
+- [commit d1ea9b4e91e58e12ea6e359627554b87218bb9de](https://github.com/blacknickwield/ReGraphT/tree/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de") — Public release scope: graph, engine and baseline reasoner modules
 
 <a id="stark"></a>
 
@@ -968,6 +1123,8 @@ Meta / Duke · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/
 
 - [arXiv v1](https://arxiv.org/html/2510.16996v1 "arXiv v1") — Author affiliations · §4 multi-agent roles, strategic tree search and context windows · §5 evaluation and ablations · Appendix A Agent Implementation: LangGraph implements planning, coding and debugging agents with separate model sampling settings
 - [技术文章](https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
+
+来源核对: 2026-12-05.
 
 <a id="eok"></a>
 
@@ -994,6 +1151,8 @@ CityU · arXiv v1 · 2025-09 · `内置 Agent` · 搜索进化 · 任务内
 - [仓库快照 fdd66c7d07](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/host/llm/llm_service.py "blob fdd66c7d071512499ea423c72b5141288025eb8d · checked 2026-12-05") — HttpsApi.get_response: direct HTTP model requests with model, messages and endpoint configuration
 - [仓库快照 fec7146ebf](https://github.com/Optima-CityU/Evolution_of_Kernels/blob/main/host/task_solving.py "blob fec7146ebf2acbc6308703ace115290b26ba7e84 · checked 2026-12-05") — EoH sampler, evaluator and _iteratively_use_eoh_operator: program-owned population and search loop
 
+来源核对: 2026-12-05.
+
 <a id="cuda-l1"></a>
 
 ### CUDA-L1
@@ -1017,6 +1176,8 @@ Ornith · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bb
 - [arXiv v13](https://arxiv.org/pdf/2507.14111v13 "arXiv v13") — Author affiliations · §2.2 self-generated code filtering · §2.3 dual-use contrastive feedback · §3 revised evaluation
 - [仓库快照 0c6ae844fc](https://github.com/ornith-ai/CUDA-L1/blob/51e8356bf844101cab2aeeca4bdff47ebb1953b8/README.md "blob 0c6ae844fc0a4e8845c37a97abd03c39159bed49 · checked 2026-12-05") — To-do List · Evaluation Results · Structure of Release Code
 - [技术文章](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c94bbbef466ab1b2cfa100e41413b3a8-Abstract-Conference.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
+
+来源核对: 2026-12-05.
 
 <a id="gepa-kernels"></a>
 
@@ -1044,6 +1205,8 @@ UC Berkeley / Stanford · <a href="https://proceedings.iclr.cc/paper_files/paper
 - [仓库快照 eb3a815f6f](https://github.com/gepa-ai/gepa-artifact/blob/main/scripts/experiment_configs.py "blob eb3a815f6f11c779f3c14c3bd53b0008be113912 · checked 2026-12-04") — get_benchmarks(): released launch configuration lists six NLP/QA/math benchmark families
 - [技术文章](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+来源核对: 2026-12-05.
+
 <a id="kevin"></a>
 
 ### Kevin
@@ -1068,6 +1231,8 @@ Stanford / Cognition · <a href="https://proceedings.iclr.cc/paper_files/paper/2
 - [技术文章](https://cognition.com/blog/kevin-32b "2025-05-06 · checked 2026-12-05") — Multi-Turn Training Method · Earlier 200-task protocol and 20-task holdout
 - [技术文章](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86ba836d4c5dd859d795a172911745e2-Abstract-Conference.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
+来源核对: 2026-12-05.
+
 <a id="alphaevolve"></a>
 
 ### AlphaEvolve · Infra
@@ -1089,6 +1254,8 @@ Google DeepMind · arXiv v1 · 2025-06 · `内置 Agent` · 搜索进化 · 反�
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2506.13131v1 "arXiv v1") — Author affiliations (p. 1) · §2.4–2.5 evaluation and evolution · §3.3.1 scheduling · §3.3.2 Gemini kernels · §3.3.4 attention IR · §2.1–2.5: autonomous prompt-sampling, LLM-query, evaluation and program-database pipeline
+
+来源核对: 2026-12-05.
 
 <a id="openevolve-metal"></a>
 
@@ -1115,6 +1282,8 @@ OpenEvolve · 项目 · 博客 2025-06 · `内置 Agent` · 搜索进化 · 任�
 - [仓库快照 e7fae54c6e](https://github.com/algorithmicsuperintelligence/openevolve/blob/49b201e9196a5edbd8c09890f50c77aa2ed5c9d2/examples/mlx_metal_kernel_opt/README.md "blob e7fae54c6e6795772a3ed44f982f70a884b226ae · checked 2026-12-05") — Validity Fixes · Current Status · committed corrected run and Known Limitations · Quick Start: Gemini API credentials and the OpenEvolve CLI drive the Metal-kernel evolution loop
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — §3.2: Kernel-Smith explicitly instantiates OpenEvolve for GPU kernel search
 
+来源核对: 2026-12-05.
+
 <a id="aspl-agent"></a>
 
 ### ASPL Agent (V1)
@@ -1139,6 +1308,8 @@ Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src
 - [arXiv v2](https://arxiv.org/html/2502.02534v2 "arXiv v2") — Author affiliations (p. 1) · §3 Adaptive self-improvement learning · §6 Experiments · §4.1 LLM agents: prompt composer feeds the configured LLM serving API
 - [仓库快照 9437b9fd95](https://github.com/zhang677/PCL-lite/blob/master/README.md "blob 9437b9fd95388bb2e36601c83186a9e5ff726faa · checked 2026-12-05") — Self-improvement agent experiment · Guide §3: only BMM tasks are public · Guide: self-improvement runs configured with Anthropic, OpenAI, TogetherAI and DeepSeek model APIs
 - [技术文章](https://proceedings.mlr.press/v267/zhang25at.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
+
+来源核对: 2026-12-05.
 
 <a id="compilers"></a>
 
@@ -1167,6 +1338,8 @@ UCSD / MIT · arXiv v1 · 2026-10 · 搜索进化 / 评测反馈 · 任务内
 
 - [arXiv v1](https://arxiv.org/html/2610.25012v1 "arXiv v1") — Author affiliations · §2 joint compilation plans · §3 MCTS and paired feedback · §4 six configurations · Appendix A final acceptance
 
+来源核对: 2026-12-05.
+
 <a id="cake-compiler"></a>
 
 ### CAKE · Compiler–Agent
@@ -1188,6 +1361,8 @@ NVIDIA / CMU · arXiv v1 · 2026-08 · 搜索进化 / Harness 进化 · 跨任�
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2608.12629v1 "arXiv v1") — Author affiliations (p. 1) · §2.1 Bottom-up IR evolution · §3.2 Compiler evolution · §4 Agent workflow · §5–6
+
+来源核对: 2026-12-05.
 
 <a id="reasoning-compiler"></a>
 
@@ -1216,6 +1391,8 @@ UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="../assets
 - [技术文章](https://nips.cc/virtual/2025/poster/120162 "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 - [仓库快照 0356ee3367](https://github.com/Anna-Bele/REASONING_COMPILER/blob/main/python/tvm/meta_schedule/search_strategy/llm_guidance.py "blob 0356ee33678972d0f7a8bd2b6c9ea3273de05be3 · checked 2026-12-05") — LLMGuidancePolicy.pick_mutators: OpenAI client calls propose schedule mutations for the MCTS controller
 
+来源核对: 2026-12-05.
+
 <a id="systems"></a><a id="inference"></a>
 
 ## 推理系统
@@ -1242,6 +1419,8 @@ HKUST / Alibaba · arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 任务�
 
 - [arXiv v1](https://arxiv.org/html/2612.05815v1 "arXiv v1") — Author affiliations (p. 1) · §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5
 - [仓库快照 9edc1cdd8c](https://github.com/open-agent-infra/RSInfer/blob/master/README.md "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04") — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
+
+来源核对: 2026-12-05.
 
 <a id="arsi-infra"></a>
 
@@ -1270,6 +1449,8 @@ ARSI-LAB · 项目 · 2026-11 · `外部 Agent` · 经验记忆 / 搜索进化 /
 - [仓库文档](https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.2 "0.0.2 · 2026-12-01 · checked 2026-12-05") — Runtime Memory/Reflection unification and public release record
 - [仓库文档](https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.1 "0.0.1 · 2026-11-10 · checked 2026-12-05") — First tagged public release
 
+来源核对: 2026-12-05.
+
 <a id="seis"></a>
 
 ### SEIS
@@ -1293,6 +1474,8 @@ UChicago · arXiv v1 · 2026-10 · `外部 Agent` · 搜索进化 / 经验记忆
 - [arXiv v1](https://arxiv.org/html/2610.04646v1 "arXiv v1") — Author affiliations (p. 1) · §3.2–3.4 gates and session protocols · §5 inherited work · §6 evaluation limits · §3.4 Experiment Setup: Claude Code and Codex provide the agent sessions
 - [仓库文档](https://github.com/nehzux/SEIS/blob/main/README.md "checked 2026-12-04") — Engine code and reports pass between sessions
 - [仓库文档](https://github.com/smth-fun/self-evolving-inference-system/blob/main/README.md "checked 2026-12-04") — How it works · Results · Reproducing — linked public scaffold
+
+来源核对: 2026-12-05.
 
 <a id="hyperloom"></a>
 
@@ -1319,6 +1502,8 @@ AMD · 项目 · 博客 2026-09 · `外部 Agent` · 经验记忆 / 搜索进化
 - [仓库快照 af2fb510cc](https://github.com/AMD-AGI/Hyperloom/blob/main/docs/conceptual/optimization-loop.md "blob af2fb510ccb3a908d134c6e79f2beabb9aa821c3 · checked 2026-12-05") — CLOSE · Feedback loops · artifacts
 - [仓库快照 3334897fe9](https://github.com/AMD-AGI/Hyperloom/blob/main/README.md "blob 3334897fe981ae6210a91c556790bd5176a4cd2d · checked 2026-12-05") — Supported stack and Get started: Claude, Codex and DeepSeek Harness backends invoked by Hyperloom
 
+来源核对: 2026-12-05.
+
 <a id="llm4llm"></a>
 
 ### LLM4LLM
@@ -1343,6 +1528,8 @@ Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/">
 - [仓库快照 3b653f9fc1](https://github.com/hzeng2000/LLM4LLM/blob/4e51e82cc3a242f3f76f29645fcfb5d66335c518/README.md "blob 3b653f9fc1e2f1eb034071cf6de7120310ec1ca8 · checked 2026-12-05") — Workflow · Tested Environment · Quick Start and model patching · Configuration and Quick Start: OpenAI-compatible model endpoint and run_optimize.py drive the closed-loop kernel optimizer
 - [技术文章](https://aclanthology.org/2026.emnlp-main.859/ "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+来源核对: 2026-12-05.
+
 <a id="arbor"></a>
 
 ### Arbor
@@ -1366,6 +1553,8 @@ AMD · arXiv v2 · 2026-06 · 经验记忆 / 搜索进化 · 任务内
 
 - [arXiv v2](https://arxiv.org/html/2606.12563v2 "arXiv v2") — Author affiliations (p. 1) · §2.2 Optimization Tree and Knowledge Ledger · §2.3 validation · §4.2 policy comparison
 
+来源核对: 2026-12-05.
+
 <a id="autopoiesis"></a>
 
 ### Autopoiesis
@@ -1387,6 +1576,8 @@ HKUST / SJTU · arXiv v1 · 2026-04 · `内置 Agent` · 搜索进化 · 任务�
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2604.07144v1 "arXiv v1") — Author affiliations · §4 two-plane architecture · §5 policy synthesis and trace replay · §6 warm starts and hot swap · §7 evaluation · §5–6 synthesis control loop · Appendix I: candidate mutation relies on LLM API calls
+
+来源核对: 2026-12-05.
 
 <a id="geak"></a>
 
@@ -1411,6 +1602,8 @@ AMD · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 任务内 / �
 - [GEAK v4 report](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html "GEAK v4 report") — Publishing team · Evolution · kernel workflow · evidence-gated learning loop
 - [仓库快照 0623315732](https://github.com/AMD-AGI/GEAK/blob/v4.0.0/README.md "blob 062331573232d58a08c51241bbb40b47553ba834 · checked 2026-12-05") — Cross-round memory · repository layout · Overview and Launch Claude Code: Claude Code drives deterministic JS Workflows
 
+来源核对: 2026-12-05.
+
 <a id="inferrsi"></a>
 
 ### InferRSI
@@ -1423,7 +1616,7 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - **对象**: 推理引擎、模型接入与多模态执行路径
 - **继承状态**: 已验收引擎改动、逐轮证据与经审阅的知识库发现
 - **机制**: 冻结质量与性能协议，以逐轮证据指导引擎改动。经审阅的发现写入知识库，供后续优化运行检索。
-- **证据**: 提供真实模型案例、成对的知识开关实验流程和独立进程终测，并明确标注质量未通过或结论未定的结果。
+- **证据**: 提供真实模型案例、知识开关配对流程与独立进程终测，区分质量失败和未定结论。v0.4.4 新增已保存并行轮次的晋级／保留决策离线重放。
 - **限制**: 知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益。功能接入与通过质量门槛的提速分别看待。
 - **平台**: Ascend NPU, NVIDIA GPU
 
@@ -1434,6 +1627,8 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - [仓库快照 57aef7b8cc](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/README.md "blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-05") — How It Works: frozen-protocol outer loop, reviewed knowledge promotion and paired campaigns · Selected Results and validation status
 - [仓库快照 9aa77f482b](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/architecture.md "blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-05") — Modular architecture · current-agent optimization session, frozen protocol and independent final execution · Modular architecture: external Agent chooses and edits candidates between round submissions
 - [仓库快照 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
+- [v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.4 "v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — 2026-12-06 release · saved parallel-round joint-close replay · software changes distinguished from campaign PASS and performance claims
+- [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
 
 <a id="kern"></a>
 
@@ -1458,6 +1653,8 @@ PegaInfer · 项目 · 搜索进化 / Harness 进化 · 跨运行
 
 - [仓库快照 e55edaf260](https://github.com/pegainfer-project/kern/blob/master/README.md "blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04") — Publishing team · What agents have done with it · Architecture · Agents change the whole stack
 - [仓库快照 2a8cb2f02c](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-05") — How the loop turns §§3–5 · Results · What the loop learned · Limits
+
+来源核对: 2026-12-05.
 
 <a id="training"></a>
 
@@ -1485,6 +1682,8 @@ PCL / Huawei · arXiv v1 · 2026-12 · 经验记忆 / Harness 进化 / 评测反
 
 - [arXiv v1](https://arxiv.org/html/2612.05885v1 "arXiv v1") — Corresponding-author institutional addresses (p. 1) · §2 fixed useful work · §3 verified trials · §4 versioned procedures · §5.8 frozen-repository comparison · §6 scope
 
+来源核对: 2026-12-05.
+
 <a id="infrarsi"></a>
 
 ### InfraRSI
@@ -1497,15 +1696,15 @@ InfraRSI Team · arXiv v1 · 2026-11 · 经验记忆 / 搜索进化 / 模型引�
 - **对象**: 分布式训练执行、算子与启动配置
 - **继承状态**: 候选配置／代码、在线先验、时间／内存预测模型与跨硬件经验
 - **机制**: 用执行时间、OOM 和验证结果修正先验及性能/内存模型，沉淀跨硬件经验指导后续搜索。
-- **证据**: 联合搜索配置与代码，记录失败成本，并区分运行内先验修正和跨环境经验。
-- **限制**: 原始实验是训练，不能把其收益写成推理服务结果。公开实现与论文实验需固定各自版本。
+- **证据**: 在四项 H100/H200 稠密与 MoE 训练任务上报告 1.83× 几何平均加速。跨 GPU 经验迁移实验中，Qwen3.5-9B 的最终加速由冷启动的 1.70× 提高到 1.82×，并缩短搜索过程。
+- **限制**: 证据来自训练执行实验。数值验证限于约定精度和短窗口损失容差，不是完整训练质量保证。先验修正和经验迁移不等于已经证明通用自改进能力持续增长。
 - **平台**: NVIDIA GPU
 
 [论文](https://arxiv.org/abs/2611.11558v1) · [代码](https://github.com/TokenRhythm/InfraRSI)
 
 **来源**
 
-- [arXiv v1](https://arxiv.org/html/2611.11558v1 "arXiv v1") — Author affiliations (p. 1) · Five-stage workflow · online prior revision · cross-hardware experience bank
+- [arXiv v1](https://arxiv.org/html/2611.11558v1 "arXiv v1") — Author affiliations · §3 five-stage workflow and verification · §4 online prior revision · §5.3 retrieval/write-back · §6.1–6.3 speedups, transfer and verifier audit
 
 <a id="researchboost-agent"></a>
 
@@ -1531,6 +1730,8 @@ DAGroup-PKU · 项目 · 2026-10 · `外部 Agent` · 搜索进化 / 评测反�
 - [技术文章](https://ydove0324.github.io/hx_resume/blog/researchboost/ "checked 2026-12-04") — §3 Eval and actionable feedback · §4 frozen evaluation, single-hypothesis rounds and retained progress
 - [仓库快照 3b8b2f2359](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/f55512babed53dbe80f81c76eebcbf94b439b44a/docs/goal-mode.md "blob 3b8b2f2359caa1e98274295ef56de6e5587a6582 · checked 2026-12-05") — Goal mode · Layout: WORK_LOG.md, run evidence and FINAL.json · persistent session and external final check · Goal mode and Model access: clawo drives a Codex app-server, Claude Code or Antigravity session
 - [技术文章](https://ai4ai-for-anything.github.io/blog/ascend-910c/ "checked 2026-12-04") — Optimization cases on Ascend 910C · platform-specific measurements and toolchain/skill scope
+
+来源核对: 2026-12-05.
 
 <a id="scheduling"></a>
 
@@ -1572,6 +1773,8 @@ OpenRSI Foundation · 项目 · 2026-11 · `外部 Agent` · 评测反馈
 - [仓库快照 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-11-23 standalone OpenRSI AI-Infra-Bench announcement
 - [仓库快照 21b161b2bf](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/docs/running.md "blob 21b161b2bf2275201c4ee57f3e8266d169813b42 · checked 2026-12-05") — §5 Run a Coding Agent: RSI-Harness launches external Codex, Claude Code, DeepSeek Harness and other coding-agent runtimes
 
+来源核对: 2026-12-05.
+
 <a id="rsibench-infra"></a>
 
 ### RSIBench-Infra
@@ -1592,6 +1795,8 @@ ByteDance / Tsinghua AIR · arXiv v2 · 2026-11 · 评测反馈
 **来源**
 
 - [arXiv v2](https://arxiv.org/abs/2611.24395v2 "arXiv v2") — Author affiliations (p. 1) · Benchmark tasks · OCI submission protocol · independent evaluation
+
+来源核对: 2026-12-05.
 
 <a id="metakernelbench"></a>
 
@@ -1615,6 +1820,35 @@ Westlake / SJTU · arXiv v1 · 2026-10 · 评测反馈
 - [arXiv v1](https://arxiv.org/html/2610.05014v1 "arXiv v1") — Author affiliations (p. 1) · §2 paired-DSL skill-only transfer · §3 matched budgets · §4 transfer regressions · Appendix E limitations
 - [仓库快照 ffbf0785f3](https://github.com/YIGE24/MetaKernelBench/blob/d90ba286164c2fa8e64afd75db5813002ede2ddd/README.md "blob ffbf0785f36883c2e621abe88875b0ebbef03eae · checked 2026-12-05") — Problem set: 32 shipped plus 42 locally assembled tasks · Run · License
 
+来源核对: 2026-12-05.
+
+<a id="rsi-inference-bench"></a>
+
+### RSI-Inference Bench
+
+**RSI-Inference Bench: A Long-Horizon Benchmark for Self-Improving Inference Systems**
+
+Apple / HKUST · 项目 · 2026-10 · 评测反馈
+
+- **主要贡献**: 评测与分析
+- **对象**: vLLM 与 SGLang 的模型接入、吞吐优化和性能回归修复
+- **机制**: 代理在 1–8 张 GPU、最长 8 小时的预算内改动真实推理引擎。独立验证器运行候选与基线，依据模型接入通过率或正确性门控的加速比评价最终改动。
+- **证据**: 37 项任务分为模型首日支持 10 项、推理优化 20 项和回归修复 7 项。接入使用 pass@1，后两类使用几何平均加速比，不能合并为同一种准确率。
+- **限制**: 评价长时程引擎改进，不证明优化后的引擎已经反哺代理自身模型或带来跨任务学习。源码补丁与纯配置修改按任务规则区分。论文尚未发布，当前证据来自公开任务、验证器和排行榜。
+- **平台**: NVIDIA H100, NVIDIA B200
+- **别名**: RSI-Inference
+
+[代码](https://github.com/apple-aiml-research/ml-rsi-inference-bench) · [技术说明](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/main/README.md)
+
+**来源**
+
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/README.md "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — The Benchmark · Evaluate Your Own Model · 37 tasks, eight-hour budget and two-track scoring
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/CITATION.cff "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Author affiliations: Apple and HKUST · project title and year
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/instruction.md "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Source-edit requirement, hidden workloads, paired candidate/baseline measurements and correctness gate
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/tests/_verifier_lib/scoring.py "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — compute_reward: correctness and category gates before geometric-mean speedup reward
+- [commit a6b10af282014412b4eae14f3105d68555889821](https://github.com/apple-aiml-research/ml-rsi-inference-bench/commit/a6b10af282014412b4eae14f3105d68555889821 "commit a6b10af282014412b4eae14f3105d68555889821") — Initial public source snapshot dated 2026-10-16
+- [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/docs/leaderboard.html "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Published agent evaluation and separate bring-up/speedup leaderboard
+
 <a id="kernelbench-m"></a>
 
 ### KernelBench-M
@@ -1635,6 +1869,8 @@ NUS / NTU · arXiv v1 · 2026-09 · 评测反馈
 **来源**
 
 - [arXiv v1](https://arxiv.org/html/2609.22220v1 "arXiv v1") — Author affiliations · §3 mutation and validity-gated witnesses · §4–5 oracle adequacy · §6 suite synthesis and held-out mutants · §9 limitations
+
+来源核对: 2026-12-05.
 
 <a id="openrsi-index-infra"></a>
 
@@ -1665,6 +1901,8 @@ OpenRSI Foundation · 项目 · 2026-09 · `外部 Agent` · 评测反馈
 - [仓库快照 075b652c8f](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/rsi-tasks/minference-sparse-prefill/instruction.md "blob 075b652c8fc1a3e53ff4bb4745fa23a94a6499c0 · checked 2026-12-05") — Research loop · Fixed sparse-attention contract · Reference baseline · Paired timing and feedback
 - [仓库快照 9b94bcd085](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/7a305eb4df0f2a734f64cb113fcb5e3d98a55dea/NEWS.md "blob 9b94bcd0859e2cd8119db5f6868080bdc1b12434 · checked 2026-12-05") — 2026-09-23 OpenRSI Index v0.1 launch · 2026-11-23 standalone AI-Infra-Bench announcement
 
+来源核对: 2026-12-05.
+
 <a id="atrex-aka"></a>
 
 ### Atrex-Bench · AKA
@@ -1686,6 +1924,8 @@ Alibaba · arXiv v1 · 2026-07 · `外部 Agent` · 评测反馈
 
 - [arXiv v1](https://arxiv.org/html/2607.14541v1 "arXiv v1") — Author affiliations · §3 Atrex-Bench · §4.3 correctness illusion · §5.2–5.3 retained run state and optimization dropout · §5.4–5.6 cases
 - [仓库快照 e0001584e8](https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md "blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-05") — AKA v0.4 accepted full-evaluation Git history, private runs and peer refs · Overview and Override the Agent and Reviewer model: Claude, Qoder, Codex, Pi and DSH coding-agent backends
+
+来源核对: 2026-12-05.
 
 <a id="agentkernelarena"></a>
 
@@ -1713,6 +1953,8 @@ AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="../asse
 - [仓库文档](https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v1.0.0 "v1.0.0 · 2026-12-01 · checked 2026-12-05") — Schema-v3 suite · Cold-cache timing · Interleaved baseline measurement
 - [技术文章](https://neurips.cc/virtual/2026/poster/139376 "checked 2026-12-05") — NeurIPS 2026 main-conference poster · accepted title and matching authors
 
+来源核对: 2026-12-05.
+
 <a id="cudanalyst"></a>
 
 ### CUDAnalyst
@@ -1736,6 +1978,8 @@ Tsinghua · <a href="https://proceedings.mlr.press/v306/chong26b.html"><img src=
 - [仓库快照 e42d9c70dc](https://github.com/yuxuan-z19/cudanalyst/blob/master/readme.md "blob e42d9c70dc7ab1d7670de9a03767f514b8ac2053 · checked 2026-12-04") — CUDAnalyst paper, feedback interventions and experiment code
 - [技术文章](https://proceedings.mlr.press/v306/chong26b.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
+来源核对: 2026-12-05.
+
 <a id="inferencebench"></a>
 
 ### InferenceBench
@@ -1758,6 +2002,8 @@ ELLIS Tübingen / MPI-IS · <a href="https://jeybird248.github.io/"><img src="..
 
 - [arXiv v1](https://arxiv.org/html/2607.20468v1 "arXiv v1") — Author affiliations (p. 1) · §3.1–3.4 task, scenarios, quality/integrity gates · §4–5 results
 - [技术文章](https://jeybird248.github.io/ "checked 2026-12-05") — News 2026-06-17 · Selected publications: InferenceBench, ICML 2026 AIWILD Workshop Spotlight
+
+来源核对: 2026-12-05.
 
 <a id="kernelbenchx"></a>
 
@@ -1784,6 +2030,8 @@ Tsinghua · arXiv v2 · 2026-05 · 评测反馈
 - [仓库快照 c57b34f352](https://github.com/BonnieW05/KernelBenchX/blob/fd4192293bf9a8c645327a9d46aa1e807f1f9cf2/README.md "blob c57b34f3529f67b18732fecc156478f6a2a2484c · checked 2026-12-05") — Evaluation stages · Setup & Run · GPU-Specific Golden Timing Baselines
 - [技术文章](https://huggingface.co/papers/2605.04956 "checked 2026-12-05") — Author-submitted paper record · Jintao Zhang and Tsinghua University affiliation
 
+来源核对: 2026-12-05.
+
 <a id="sol-execbench"></a>
 
 ### SOL-ExecBench
@@ -1808,6 +2056,8 @@ NVIDIA · <a href="https://nips.cc/virtual/2026/poster/139395"><img src="../asse
 - [仓库快照 4d38e290a9](https://github.com/NVIDIA/SOL-ExecBench/blob/a9fa0804c793d438e70850c33fe34426e66d53dd/README.md "blob 4d38e290a9f0a8ed7e1198e5b8233e6566c9a366 · checked 2026-12-05") — Prerequisites · Evaluating a Solution · Evaluation options
 - [技术文章](https://nips.cc/virtual/2026/poster/139395 "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
 
+来源核对: 2026-12-05.
+
 <a id="flashinfer-bench"></a>
 
 ### FlashInfer-Bench
@@ -1830,6 +2080,8 @@ UW / CMU · <a href="https://proceedings.mlsys.org/paper_files/paper/2026/hash/3
 - [arXiv v1](https://arxiv.org/html/2601.00227v1 "arXiv v1") — Author affiliations (p. 1) · FlashInfer Trace · benchmarking · dynamic substitution / apply
 - [技术文章](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+来源核对: 2026-12-05.
+
 <a id="ai-cuda-engineer"></a>
 
 ### robust-kbench · AI CUDA Engineer
@@ -1851,6 +2103,8 @@ Sakana AI · arXiv v1 · 2025-09 · 评测反馈
 
 - [arXiv v1](https://arxiv.org/html/2509.14279v1 "arXiv v1") — Author affiliations · §3 robust-kbench · §4 verification · §5 kernel discovery · §6 scaffolding ablations
 - [仓库快照 77aea670cc](https://github.com/SakanaAI/robust-kbench/blob/main/README.md "blob 77aea670ccc41dd40d07dbd831a359924514e458 · checked 2026-12-04") — Robust benchmark, verification and release scope
+
+来源核对: 2026-12-05.
 
 <a id="kernelbench"></a>
 
@@ -1875,3 +2129,5 @@ Stanford · <a href="https://proceedings.mlr.press/v267/ouyang25a.html"><img src
 - [arXiv v1](https://arxiv.org/html/2502.10517v1 "arXiv v1") — Author affiliations · §3 task suite and fast_p · §4–5 iterative execution/profiling feedback · Appendices evaluation protocol
 - [仓库快照 36e2edfe47](https://github.com/ScalingIntelligence/KernelBench/blob/423217d9fda91e0c2d67e4a43bf62f96f6d104f1/README.md "blob 36e2edfe47bfeefb46e144393d31bb5cebcd4765 · checked 2026-12-05") — Versions: v0 and v0.1 · Evaluation · fast_p metric
 - [技术文章](https://proceedings.mlr.press/v267/ouyang25a.html "checked 2026-12-05") — Official acceptance or proceedings record · title, authors and venue year
+
+来源核对: 2026-12-05.

@@ -33,6 +33,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [HTAM](catalog.en.md#htam) | Kernel Optimization | Methods & Systems |
 | [Kernel Foundry · Multi-expert](catalog.en.md#kernel-foundry-experts) | Kernel Optimization | Methods & Systems |
 | [SkillEvolver · Kernel scope](catalog.en.md#skillevolver) | Kernel Optimization | Methods & Systems |
+| [AdaExplore](catalog.en.md#adaexplore) | Kernel Optimization | Methods & Systems |
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Methods & Systems |
 | [EvoKernel](catalog.en.md#evokernel) | Kernel Optimization | Methods & Systems |
 | [KernelAgent](catalog.en.md#kernelagent) | Kernel Optimization | Methods & Systems |
@@ -40,6 +41,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [KernelBlaster](catalog.en.md#kernelblaster) | Kernel Optimization | Methods & Systems |
 | [KernelEvolve](catalog.en.md#kernelevolve) | Kernel Optimization | Methods & Systems |
 | [AccelOpt](catalog.en.md#accelopt) | Kernel Optimization | Methods & Systems |
+| [ReGraphT](catalog.en.md#regrapht) | Kernel Optimization | Methods & Systems |
 | [STARK](catalog.en.md#stark) | Kernel Optimization | Methods & Systems |
 | [CUDA-L1](catalog.en.md#cuda-l1) | Kernel Optimization | Methods & Systems |
 | [ASPL Agent (V1)](catalog.en.md#aspl-agent) | Kernel Optimization | Methods & Systems |
@@ -74,7 +76,9 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [MKEvolve](catalog.en.md#mkevolve) | Kernel Optimization | Methods & Systems |
 | [AKO4X](catalog.en.md#ako4x) | Kernel Optimization | Platforms & Tools |
 | [Kernel Foundry · Multi-expert](catalog.en.md#kernel-foundry-experts) | Kernel Optimization | Methods & Systems |
+| [AdaExplore](catalog.en.md#adaexplore) | Kernel Optimization | Methods & Systems |
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Methods & Systems |
+| [CuTeGen](catalog.en.md#cutegen) | Kernel Optimization | Methods & Systems |
 | [AutoKernel](catalog.en.md#autokernel) | Kernel Optimization | Methods & Systems |
 | [AVO](catalog.en.md#avo) | Kernel Optimization | Methods & Systems |
 | [Kernel-Smith](catalog.en.md#kernel-smith) | Kernel Optimization | Methods & Systems |
@@ -84,6 +88,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [KernelEvolve](catalog.en.md#kernelevolve) | Kernel Optimization | Methods & Systems |
 | [CudaForge](catalog.en.md#cudaforge) | Kernel Optimization | Methods & Systems |
 | [EvoEngineer](catalog.en.md#evoengineer) | Kernel Optimization | Methods & Systems |
+| [ReGraphT](catalog.en.md#regrapht) | Kernel Optimization | Methods & Systems |
 | [STARK](catalog.en.md#stark) | Kernel Optimization | Methods & Systems |
 | [EoK](catalog.en.md#eok) | Kernel Optimization | Methods & Systems |
 | [Kevin](catalog.en.md#kevin) | Kernel Optimization | Methods & Systems |
@@ -173,6 +178,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [CUDAnalyst](catalog.en.md#cudanalyst) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBenchX](catalog.en.md#kernelbenchx) | Kernel Optimization | Evaluation / Analysis |
 | [Ave](catalog.en.md#ave) | Kernel Optimization | Methods & Systems |
+| [CuTeGen](catalog.en.md#cutegen) | Kernel Optimization | Methods & Systems |
 | [SOL-ExecBench](catalog.en.md#sol-execbench) | Kernel Optimization | Evaluation / Analysis |
 | [Dr. Kernel](catalog.en.md#dr-kernel) | Kernel Optimization | Methods & Systems |
 | [FlashInfer-Bench](catalog.en.md#flashinfer-bench) | Kernel Optimization (also: Inference Systems) | Evaluation / Analysis |
@@ -183,6 +189,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
 | [RSIBench-Infra](catalog.en.md#rsibench-infra) | Inference Systems (also: Training Systems / Kernel Optimization) | Evaluation / Analysis |
+| [RSI-Inference Bench](catalog.en.md#rsi-inference-bench) | Inference Systems | Evaluation / Analysis |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Methods & Systems |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |

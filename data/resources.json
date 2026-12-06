@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -1315,12 +1315,12 @@
         "en": "Uses runtime, OOM and verification feedback to revise priors and time/memory models, retaining cross-hardware experience for later search."
       },
       "finding": {
-        "zh": "联合搜索配置与代码，记录失败成本，并区分运行内先验修正和跨环境经验。",
-        "en": "Co-optimizes configuration and code, records failed-trial cost and separates within-run prior updates from cross-environment experience."
+        "zh": "在四项 H100/H200 稠密与 MoE 训练任务上报告 1.83× 几何平均加速。跨 GPU 经验迁移实验中，Qwen3.5-9B 的最终加速由冷启动的 1.70× 提高到 1.82×，并缩短搜索过程。",
+        "en": "Reports a 1.83× geometric-mean speedup across four H100/H200 dense and MoE training workloads. In a cross-SKU transfer experiment, Qwen3.5-9B improves from 1.70× cold-start speedup to 1.82× with faster search convergence."
       },
       "limitation": {
-        "zh": "原始实验是训练，不能把其收益写成推理服务结果。公开实现与论文实验需固定各自版本。",
-        "en": "The original experiments concern training, not serving. Pin public implementation and paper evaluation separately."
+        "zh": "证据来自训练执行实验。数值验证限于约定精度和短窗口损失容差，不是完整训练质量保证。先验修正和经验迁移不等于已经证明通用自改进能力持续增长。",
+        "en": "Evidence concerns training execution. Numerical verification covers declared precision modes and short-window loss tolerances, not full-training quality. Prior revision and experience transfer do not establish sustained growth in general self-improvement capability."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2611.11558v1",
@@ -1329,11 +1329,11 @@
       "sources": [
         {
           "url": "https://arxiv.org/html/2611.11558v1",
-          "locator": "Author affiliations (p. 1) · Five-stage workflow · online prior revision · cross-hardware experience bank",
+          "locator": "Author affiliations · §3 five-stage workflow and verification · §4 online prior revision · §5.3 retrieval/write-back · §6.1–6.3 speedups, transfer and verifier audit",
           "version": "arXiv v1"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-06",
       "reproduced": false,
       "arxiv": "2611.11558",
       "version": "v1",
@@ -2954,8 +2954,8 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "提供真实模型案例、成对的知识开关实验流程和独立进程终测，并明确标注质量未通过或结论未定的结果。",
-        "en": "Provides real-model cases, a paired knowledge-on/off workflow and fresh-process final tests, explicitly marking quality failures and inconclusive results."
+        "zh": "提供真实模型案例、知识开关配对流程与独立进程终测，区分质量失败和未定结论。v0.4.4 新增已保存并行轮次的晋级／保留决策离线重放。",
+        "en": "Provides real-model cases, paired knowledge-on/off workflows and fresh-process final tests, distinguishing quality failures from inconclusive results. v0.4.4 adds offline replay of saved parallel-round promote/retain decisions."
       },
       "limitation": {
         "zh": "知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益。功能接入与通过质量门槛的提速分别看待。",
@@ -2980,9 +2980,19 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md",
           "locator": "Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits",
           "version": "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.4",
+          "locator": "2026-12-06 release · saved parallel-round joint-close replay · software changes distinguished from campaign PASS and performance claims",
+          "version": "v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md",
+          "locator": "Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence",
+          "version": "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-06",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -6779,6 +6789,383 @@
       "institutions": [
         "HKUST",
         "TikTok"
+      ]
+    },
+    {
+      "id": "adaexplore",
+      "name": "AdaExplore",
+      "title": "AdaExplore: Failure-Driven Adaptation and Diversity-Preserving Search for Efficient Kernel Generation",
+      "date": "2026-04",
+      "category": "kernels",
+      "contribution": "method",
+      "agent_driver": "builtin",
+      "hardware": [
+        "NVIDIA GPU"
+      ],
+      "mechanisms": [
+        "memory",
+        "search"
+      ],
+      "reuse": [
+        "task",
+        "cross-task",
+        "cross-hardware"
+      ],
+      "target": {
+        "zh": "Triton 内核与融合算子的运行时优化",
+        "en": "Runtime optimization of Triton kernels and fused operators"
+      },
+      "state": {
+        "zh": "合成任务中积累的有效性规则、任务内搜索树和代表性候选池",
+        "en": "Validity rules accumulated on synthetic tasks, per-task search trees and representative candidate pools"
+      },
+      "update": {
+        "zh": "Adapt 从编译和运行失败中提炼规则，去重并保留反复出现的经验。Explore 检索这些规则，依据正确性与运行时间在局部修改和结构重生成之间搜索。",
+        "en": "Adapt distills compilation and runtime failures into deduplicated, recurrent rules. Explore reuses these rules and uses correctness and timing feedback to search between local edits and structural regeneration."
+      },
+      "finding": {
+        "zh": "从 200 个合成任务保留 78 条高频经验。KernelBench 消融分别检验记忆、大小步搜索和候选多样性的作用，并测试同一记忆在不同 GPU 上的迁移。",
+        "en": "Retains 78 recurrent rules from 200 synthetic tasks. KernelBench ablations examine memory, local/structural actions and candidate diversity, with cross-GPU tests reusing the same memory."
+      },
+      "limitation": {
+        "zh": "主要结果相对 PyTorch eager，正确性依赖随机数值容差检查。Adapt 构建的记忆与 Explore 的任务内更新需区分，不能据此声称搜索时知识库持续自更新。公开代码为简化实现。",
+        "en": "Main results use PyTorch eager and randomized tolerance checks. Distinguish memory built during Adapt from within-task updates in Explore, without inferring continual library updates during search. The public release is simplified."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.16625v2",
+        "code": "https://github.com/StigLidu/AdaExplore",
+        "project": "https://stiglidu.github.io/AdaExplore/"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2604.16625v2",
+          "locator": "Author affiliations · §3.3 Adapt · §3.4 Explore · §4.2–4.3 · §5 ablations · Appendices C/D",
+          "version": "arXiv v2"
+        },
+        {
+          "url": "https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/readme.md",
+          "locator": "Overview · Adapt: Failure-Driven Skill Acquisition · simplified release and pre-generated memory",
+          "version": "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9"
+        },
+        {
+          "url": "https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/agent/agent_entry.py",
+          "locator": "agent_entry: own small/large-loop and mcts_search dispatch, with memory updates during adaptation",
+          "version": "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9"
+        },
+        {
+          "url": "https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/agent/inference_server.py",
+          "locator": "Built-in inference server implementations call OpenAI/Azure and Anthropic APIs",
+          "version": "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9"
+        },
+        {
+          "url": "https://cmu-l3.github.io/colm-2026/",
+          "locator": "Official author-lab participation record: AdaExplore under the 2nd Workshop on Lifelong Agents: Learning, Aligning, and Evolving",
+          "version": "checked 2026-12-06"
+        }
+      ],
+      "reviewed_on": "2026-12-06",
+      "reproduced": false,
+      "arxiv": "2604.16625",
+      "version": "v2",
+      "publication": "COLM LLA Workshop 2026",
+      "code_status": "public",
+      "authors": [
+        "Weihua Du",
+        "Jingming Zhuo",
+        "Yixin Dong",
+        "Andre He",
+        "Weiwei Sun",
+        "Zeyu Zheng",
+        "Manupa Karunaratne",
+        "Ivan Fox",
+        "Tim Dettmers",
+        "Tianqi Chen",
+        "Yiming Yang",
+        "Sean Welleck"
+      ],
+      "summary": {
+        "zh": "将合成任务中的编译、运行失败提炼为跨任务规则记忆，再用树搜索交替执行局部修改和结构重生成。通过记忆与搜索消融、跨 GPU 迁移检验经验复用如何改善 Triton 内核优化。",
+        "en": "Distills compilation and runtime failures on synthetic tasks into cross-task rule memory, then alternates local refinement and structural regeneration in tree search. Memory/search ablations and cross-GPU transfer tests examine how reused experience improves Triton kernel optimization."
+      },
+      "institutions": [
+        "CMU",
+        "UW"
+      ],
+      "venue": {
+        "name": "COLM LLA Workshop",
+        "year": 2026,
+        "url": "https://cmu-l3.github.io/colm-2026/"
+      }
+    },
+    {
+      "id": "cutegen",
+      "name": "CuTeGen",
+      "title": "CuTeGen: An LLM-Based Agentic Framework for Generation and Optimization of High-Performance GPU Kernels using CuTe",
+      "date": "2026-04",
+      "category": "kernels",
+      "contribution": "method",
+      "agent_driver": "builtin",
+      "hardware": [
+        "NVIDIA RTX 4090"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "CuTe 表示的 GPU 内核及融合算子",
+        "en": "GPU kernels and fused operators expressed through CuTe"
+      },
+      "state": {
+        "zh": "逐轮内核、诊断与修改记录、最佳通过候选及延迟引入的性能分析结果",
+        "en": "Successive kernels, diagnosis/patch records, the best passing candidate and delayed profiling feedback"
+      },
+      "update": {
+        "zh": "先以编译和数值检查反馈定位、修复错误，再逐步优化。待高层结构形成后引入 Nsight Compute 指标，引导后续修改并保留更快的有效候选。",
+        "en": "Uses compilation and numerical feedback for diagnosis and repair before performance optimization. Introduces Nsight Compute metrics after structural development to guide later edits and retain faster valid candidates."
+      },
+      "finding": {
+        "zh": "在 RTX 4090 的 209 项 KernelBench L1/L2 任务上评测。L1 消融比较 CuTe 与 CUDA、无 profiling、从一开始 profiling 和延迟 profiling。",
+        "en": "Evaluates 209 KernelBench L1/L2 tasks on RTX 4090. L1 ablations compare CuTe versus CUDA, no profiling, immediate profiling and delayed profiling."
+      },
+      "limitation": {
+        "zh": "实验限于 GPT-5、单张 RTX 4090 和 PyTorch eager 基线。报告结果还依赖人工审查并剔除降低精度的候选。流程与提示规则固定，没有跨任务自更新证据。",
+        "en": "Experiments use GPT-5, one RTX 4090 and a PyTorch eager baseline. Reported results also rely on manual inspection that excludes precision-reducing candidates. The workflow and prompt rules are fixed, without evidence of cross-task self-updating."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.01489v2",
+        "code": "https://github.com/taratt/cutegen"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2604.01489v2",
+          "locator": "Author affiliations · §4 correctness assurance and performance optimization · §5.2 ablations · §6 limitations",
+          "version": "arXiv v2"
+        },
+        {
+          "url": "https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/coordinator.py",
+          "locator": "Coordinator and _run_node_worker retain nodes, best passing code and retries in the built-in refinement loop",
+          "version": "commit ea2931ac5398b11acaf5f41598f16fa3768ac469"
+        },
+        {
+          "url": "https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/llm_api.py",
+          "locator": "Own model adapters invoke provider APIs directly",
+          "version": "commit ea2931ac5398b11acaf5f41598f16fa3768ac469"
+        }
+      ],
+      "reviewed_on": "2026-12-06",
+      "reproduced": false,
+      "arxiv": "2604.01489",
+      "version": "v2",
+      "publication": "arXiv",
+      "code_status": "public",
+      "authors": [
+        "Tara Saba",
+        "Zhiyang Chen",
+        "Jikai Jason Li",
+        "Anne Ouyang",
+        "Xujie Si",
+        "Fan Long"
+      ],
+      "summary": {
+        "zh": "围绕 CuTe 内核建立生成、验证和修补流程，在结构优化之后再引入 profiling 反馈。通过 209 项 KernelBench 任务及反馈时机消融，研究表示方式和性能诊断如何影响迭代内核优化。",
+        "en": "Builds a generate–validate–patch loop around CuTe kernels, delaying profiling feedback until after structural optimization. Evaluates 209 KernelBench tasks and feedback-timing ablations to study how representation and performance diagnostics affect iterative kernel optimization."
+      },
+      "institutions": [
+        "U of T",
+        "Standard Kernel"
+      ]
+    },
+    {
+      "id": "regrapht",
+      "name": "ReGraphT",
+      "title": "From Large to Small: Transferring CUDA Optimization Expertise via Reasoning Graph",
+      "date": "2025-10",
+      "category": "kernels",
+      "contribution": "method",
+      "hardware": [
+        "NVIDIA A100 80GB"
+      ],
+      "mechanisms": [
+        "memory",
+        "search"
+      ],
+      "reuse": [
+        "task",
+        "cross-task"
+      ],
+      "target": {
+        "zh": "CUDA 内核的多步优化与小模型优化策略复用",
+        "en": "Multi-step CUDA kernel optimization and reuse of optimization strategies by smaller models"
+      },
+      "state": {
+        "zh": "离线汇总的优化轨迹图、任务内图搜索访问次数与 Q 值",
+        "en": "An offline graph of optimization trajectories, with per-task search visits and Q-values"
+      },
+      "update": {
+        "zh": "将大模型优化轨迹归并为可复用的转换图。MCGS 在固定图上探索，逐步编译、验证和计时，并回传奖励更新后续搜索的选择。",
+        "en": "Merges large-model optimization trajectories into a reusable transition graph. MCGS explores the fixed graph, compiles, validates and times successive kernels, then backs up rewards to guide later selections."
+      },
+      "finding": {
+        "zh": "在 CUDAEval 和 ParEval 上检验小模型的优化能力迁移，区分轨迹图检索与带执行回报的 MCGS。评测以顺序代码为性能基线。",
+        "en": "Tests optimization-capability transfer to small models on CUDAEval and ParEval, separating graph retrieval from execution-reward MCGS. Performance is measured against sequential-code baselines."
+      },
+      "limitation": {
+        "zh": "在线搜索使用预构建的固定图，不等于知识图持续自演化。CUDAEval 的筛选影响覆盖范围。公开快照提供基础框架，但入口引用的部分搜索器文件未发布，不能视为完整可运行复现包。",
+        "en": "Online search uses a prebuilt fixed graph, without establishing continual graph evolution. CUDAEval filtering limits coverage. The public snapshot provides a basic framework but omits some reasoner files imported by its entry point, so it is not a complete runnable reproduction package."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2510.19873v1",
+        "publication": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html",
+        "code": "https://github.com/blacknickwield/ReGraphT"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2510.19873v1",
+          "locator": "Author affiliations · §3.1 graph construction · §3.2 MCGS and execution reward · §4 CUDAEval · §5 evaluation · Appendix F",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html",
+          "locator": "Official ICLR 2026 Conference proceedings: title and authors",
+          "version": "checked 2026-12-06"
+        },
+        {
+          "url": "https://github.com/blacknickwield/ReGraphT/blob/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT/reasoner/__init__.py",
+          "locator": "Imports ReGraphT_reasoner and MCTS modules absent from the reviewed public tree",
+          "version": "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de"
+        },
+        {
+          "url": "https://github.com/blacknickwield/ReGraphT/tree/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT",
+          "locator": "Public release scope: graph, engine and baseline reasoner modules",
+          "version": "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de"
+        }
+      ],
+      "reviewed_on": "2026-12-06",
+      "reproduced": false,
+      "arxiv": "2510.19873",
+      "version": "v1",
+      "publication": "ICLR 2026",
+      "code_status": "public",
+      "authors": [
+        "Junfeng Gong",
+        "Zhiyi Wei",
+        "Junying Chen",
+        "Cheng Liu",
+        "Huawei Li"
+      ],
+      "summary": {
+        "zh": "把大模型的 CUDA 优化轨迹组织为可复用推理图，帮助小模型选择多步优化策略。MCGS 用逐步编译、正确性和性能回报引导图搜索，在 CUDAEval 与 ParEval 上检验策略迁移。",
+        "en": "Organizes large-model CUDA optimization trajectories into a reusable reasoning graph that helps smaller models choose multi-step strategies. MCGS guides graph search with compilation, correctness and performance rewards, evaluating strategy transfer on CUDAEval and ParEval."
+      },
+      "institutions": [
+        "ICT CAS"
+      ],
+      "venue": {
+        "name": "ICLR",
+        "year": 2026,
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "rsi-inference-bench",
+      "name": "RSI-Inference Bench",
+      "title": "RSI-Inference Bench: A Long-Horizon Benchmark for Self-Improving Inference Systems",
+      "date": "2026-10",
+      "date_kind": "release",
+      "category": "inference",
+      "contribution": "evaluation",
+      "hardware": [
+        "NVIDIA H100",
+        "NVIDIA B200"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "vLLM 与 SGLang 的模型接入、吞吐优化和性能回归修复",
+        "en": "Model bring-up, throughput optimization and performance-regression fixes in vLLM and SGLang"
+      },
+      "state": {
+        "zh": "固定引擎提交、代理提交的源码改动、独立验证结果与双轨成绩",
+        "en": "Pinned engine commits, agent source edits, separate verification results and two-track scores"
+      },
+      "update": {
+        "zh": "代理在 1–8 张 GPU、最长 8 小时的预算内改动真实推理引擎。独立验证器运行候选与基线，依据模型接入通过率或正确性门控的加速比评价最终改动。",
+        "en": "Agents edit real inference engines within budgets of 1–8 GPUs and up to eight hours. A separate verifier runs candidates and baselines, scoring bring-up pass rates or correctness-gated speedups."
+      },
+      "finding": {
+        "zh": "37 项任务分为模型首日支持 10 项、推理优化 20 项和回归修复 7 项。接入使用 pass@1，后两类使用几何平均加速比，不能合并为同一种准确率。",
+        "en": "Contains 10 day-0 support, 20 inference-optimization and seven regression-fix tasks. Bring-up uses pass@1, while the other tracks use geometric-mean speedup rather than a common accuracy metric."
+      },
+      "limitation": {
+        "zh": "评价长时程引擎改进，不证明优化后的引擎已经反哺代理自身模型或带来跨任务学习。源码补丁与纯配置修改按任务规则区分。论文尚未发布，当前证据来自公开任务、验证器和排行榜。",
+        "en": "Evaluates long-horizon engine improvement without establishing that improved engines serve the agent's own model or produce cross-task learning. Task rules distinguish source patches from configuration-only changes. The paper is pending, with evidence from public tasks, verifiers and the leaderboard."
+      },
+      "links": {
+        "code": "https://github.com/apple-aiml-research/ml-rsi-inference-bench",
+        "docs": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/main/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/README.md",
+          "locator": "The Benchmark · Evaluate Your Own Model · 37 tasks, eight-hour budget and two-track scoring",
+          "version": "commit 1a38072fbe284234c874356b86c9df666a5a79a3"
+        },
+        {
+          "url": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/CITATION.cff",
+          "locator": "Author affiliations: Apple and HKUST · project title and year",
+          "version": "commit 1a38072fbe284234c874356b86c9df666a5a79a3"
+        },
+        {
+          "url": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/instruction.md",
+          "locator": "Source-edit requirement, hidden workloads, paired candidate/baseline measurements and correctness gate",
+          "version": "commit 1a38072fbe284234c874356b86c9df666a5a79a3"
+        },
+        {
+          "url": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/tests/_verifier_lib/scoring.py",
+          "locator": "compute_reward: correctness and category gates before geometric-mean speedup reward",
+          "version": "commit 1a38072fbe284234c874356b86c9df666a5a79a3"
+        },
+        {
+          "url": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/commit/a6b10af282014412b4eae14f3105d68555889821",
+          "locator": "Initial public source snapshot dated 2026-10-16",
+          "version": "commit a6b10af282014412b4eae14f3105d68555889821"
+        },
+        {
+          "url": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/docs/leaderboard.html",
+          "locator": "Published agent evaluation and separate bring-up/speedup leaderboard",
+          "version": "commit 1a38072fbe284234c874356b86c9df666a5a79a3"
+        }
+      ],
+      "reviewed_on": "2026-12-06",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/main/README.md",
+        "visibility": {
+          "zh": "Apple 团队公开了 37 项任务、验证代码和双轨排行榜。2026-10-16 的初始提交及 10-26 的排行榜更新可追溯。",
+          "en": "Apple publishes 37 tasks, verifier code and a two-track leaderboard, with an initial source commit on 2026-10-16 and a leaderboard update on 2026-10-26."
+        },
+        "source": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/docs/leaderboard.html"
+      },
+      "summary": {
+        "zh": "用 37 项 vLLM、SGLang 真实引擎任务评测长时程编码代理，覆盖模型接入、推理优化和性能回归修复。独立验证候选源码，以接入通过率和正确性门控的加速比分别衡量能力。",
+        "en": "Evaluates long-horizon coding agents on 37 real vLLM/SGLang tasks spanning model bring-up, inference optimization and performance-regression fixes. Separately verifies candidate source changes, reporting bring-up pass rates and correctness-gated speedups."
+      },
+      "institutions": [
+        "Apple",
+        "HKUST"
+      ],
+      "aliases": [
+        "RSI-Inference"
       ]
     }
   ]

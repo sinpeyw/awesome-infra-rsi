@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-05
+更新于 2026-12-06
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -120,8 +120,14 @@
 - **SkillEvolver: Skill Learning as a Meta-Skill**. BJTU / Tsinghua · arXiv · 2026-05. [[论文](https://arxiv.org/abs/2605.10500v1)] [[代码](https://github.com/THU-AICosmos/skillevolver)] [[详注](docs/catalog.md#skillevolver)]<br>
   `外部 Agent` `经验记忆` `Harness 进化` — 让领域技能经历编写、部署和反馈修订，用真正使用技能的代理轨迹找出缺失知识与错误指导。新代理审计检查过拟合和技能未加载，内核实验以正确性加权速度衡量改进。
 
+- **AdaExplore: Failure-Driven Adaptation and Diversity-Preserving Search for Efficient Kernel Generation**. CMU / UW · <a href="https://cmu-l3.github.io/colm-2026/"><img src="assets/venues/colm-lla-workshop-2026.svg" alt="COLM LLA Workshop ’26" height="20" align="absmiddle"></a> · 2026-04. [[论文](https://arxiv.org/abs/2604.16625v2)] [[代码](https://github.com/StigLidu/AdaExplore)] [[项目](https://stiglidu.github.io/AdaExplore/)] [[详注](docs/catalog.md#adaexplore)]<br>
+  `内置 Agent` `经验记忆` `搜索进化` — 将合成任务中的编译、运行失败提炼为跨任务规则记忆，再用树搜索交替执行局部修改和结构重生成。通过记忆与搜索消融、跨 GPU 迁移检验经验复用如何改善 Triton 内核优化。
+
 - **Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants**. CausalFlow / HKUST · <a href="https://doi.org/10.1145/3830418.3843902"><img src="assets/venues/sosp-2026.svg" alt="SOSP ’26" height="20" align="absmiddle"></a> · 2026-04. [[论文](https://arxiv.org/abs/2604.18616v2)] [[详注](docs/catalog.md#ave)]<br>
   `外部 Agent` `搜索进化` `Harness 进化` `经验记忆` `评测反馈` — 将数据流不变量与可更新的规划提示词结合。每轮根据实测结果生成文本批评并修改下一轮提示词，静态检查约束语义错误。消融实验检验提示词自适应对内核优化的贡献。
+
+- **CuTeGen: An LLM-Based Agentic Framework for Generation and Optimization of High-Performance GPU Kernels using CuTe**. U of T / Standard Kernel · arXiv · 2026-04. [[论文](https://arxiv.org/abs/2604.01489v2)] [[代码](https://github.com/taratt/cutegen)] [[详注](docs/catalog.md#cutegen)]<br>
+  `内置 Agent` `搜索进化` `评测反馈` — 围绕 CuTe 内核建立生成、验证和修补流程，在结构优化之后再引入 profiling 反馈。通过 209 项 KernelBench 任务及反馈时机消融，研究表示方式和性能诊断如何影响迭代内核优化。
 
 - **AutoKernel: Autonomous GPU Kernel Optimization via Iterative Agent-Driven Search**. RightNow AI · arXiv · 2026-03. [[论文](https://arxiv.org/abs/2603.21331v1)] [[代码](https://github.com/RightNow-AI/autokernel)] [[详注](docs/catalog.md#autokernel)]<br>
   `外部 Agent` `搜索进化` — 剖析整模型热点，按耗时贡献安排优化预算，在测量、保留或回退循环中演进 Triton/CUDA 实现。五阶段正确性检查覆盖形状、数值稳定性、确定性和边界情况，通过后才记录候选加速。
@@ -167,6 +173,9 @@
 
 - **EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models**. CityU · arXiv · 2025-10. [[论文](https://arxiv.org/abs/2510.03760v1)] [[详注](docs/catalog.md#evoengineer)]<br>
   `搜索进化` — 从预置 C++/CUDA 实现出发，按实测性能维护候选种群，通过分层遍历选择变异分支。在 91 个深度学习算子上控制每任务搜索预算，比较正确性、加速与 token 成本。
+
+- **ReGraphT — From Large to Small: Transferring CUDA Optimization Expertise via Reasoning Graph**. ICT CAS · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e40d310af1be55f2c0f32cb16a9a16-Abstract-Conference.html"><img src="assets/venues/iclr-2026.svg" alt="ICLR ’26" height="20" align="absmiddle"></a> · 2025-10. [[论文](https://arxiv.org/abs/2510.19873v1)] [[代码](https://github.com/blacknickwield/ReGraphT)] [[详注](docs/catalog.md#regrapht)]<br>
+  `经验记忆` `搜索进化` — 把大模型的 CUDA 优化轨迹组织为可复用推理图，帮助小模型选择多步优化策略。MCGS 用逐步编译、正确性和性能回报引导图搜索，在 CUDAEval 与 ParEval 上检验策略迁移。
 
 - **STARK: Strategic Team of Agents for Refining Kernels**. Meta / Duke · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/229608737599da1f292d4cf5a18c99f0-Abstract-Conference.html"><img src="assets/venues/iclr-2026.svg" alt="ICLR ’26" height="20" align="absmiddle"></a> · 2025-10. [[论文](https://arxiv.org/abs/2510.16996v1)] [[详注](docs/catalog.md#stark)]<br>
   `内置 Agent` `经验记忆` `搜索进化` — 用规划、编码、调试代理共同维护内核搜索树，将优化指令锚定到具体代码位置，并为各角色选择相关历史。探索策略限制根节点重复扩展、剪除失败分支，利用执行反馈选择后续候选。
@@ -274,6 +283,9 @@
 
 - **MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code**. Westlake / SJTU · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2610.05014v1)] [[代码](https://github.com/YIGE24/MetaKernelBench)] [[项目](https://yige24.github.io/MetaKernelBench)] [[详注](docs/catalog.md#metakernelbench)]<br>
   `评测反馈` — 用同一问题的 CuTe DSL 与 TIRx 变体测量经验迁移，只传递自然语言技能并隐藏源实现。与相同预算的独立尝试配对比较，直接检验记忆和技能复用带来的收益与负迁移。
+
+- **RSI-Inference Bench: A Long-Horizon Benchmark for Self-Improving Inference Systems**. Apple / HKUST · 项目 · 2026-10. [[代码](https://github.com/apple-aiml-research/ml-rsi-inference-bench)] [[技术说明](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/main/README.md)] [[详注](docs/catalog.md#rsi-inference-bench)]<br>
+  `评测反馈` — 用 37 项 vLLM、SGLang 真实引擎任务评测长时程编码代理，覆盖模型接入、推理优化和性能回归修复。独立验证候选源码，以接入通过率和正确性门控的加速比分别衡量能力。
 
 - **KernelBench-M — Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles**. NUS / NTU · arXiv · 2026-09. [[论文](https://arxiv.org/abs/2609.22220v1)] [[产物](https://huggingface.co/datasets/Elfsong/KernelBench-M)] [[详注](docs/catalog.md#kernelbench-m)]<br>
   `评测反馈` — 对已验证 CUDA 实现注入故障，用独立的有效输入见证构建检测矩阵，量化优化奖励所依赖裁判的漏检。基于矩阵选择测试，并在留出变异体上检验检测能力，发现精度故障更易逃过原始裁判。

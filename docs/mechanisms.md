@@ -33,6 +33,7 @@
 | [HTAM](catalog.md#htam) | 内核优化 | 方法与系统 |
 | [Kernel Foundry · Multi-expert](catalog.md#kernel-foundry-experts) | 内核优化 | 方法与系统 |
 | [SkillEvolver · Kernel scope](catalog.md#skillevolver) | 内核优化 | 方法与系统 |
+| [AdaExplore](catalog.md#adaexplore) | 内核优化 | 方法与系统 |
 | [Ave](catalog.md#ave) | 内核优化 | 方法与系统 |
 | [EvoKernel](catalog.md#evokernel) | 内核优化 | 方法与系统 |
 | [KernelAgent](catalog.md#kernelagent) | 内核优化 | 方法与系统 |
@@ -40,6 +41,7 @@
 | [KernelBlaster](catalog.md#kernelblaster) | 内核优化 | 方法与系统 |
 | [KernelEvolve](catalog.md#kernelevolve) | 内核优化 | 方法与系统 |
 | [AccelOpt](catalog.md#accelopt) | 内核优化 | 方法与系统 |
+| [ReGraphT](catalog.md#regrapht) | 内核优化 | 方法与系统 |
 | [STARK](catalog.md#stark) | 内核优化 | 方法与系统 |
 | [CUDA-L1](catalog.md#cuda-l1) | 内核优化 | 方法与系统 |
 | [ASPL Agent (V1)](catalog.md#aspl-agent) | 内核优化 | 方法与系统 |
@@ -74,7 +76,9 @@
 | [MKEvolve](catalog.md#mkevolve) | 内核优化 | 方法与系统 |
 | [AKO4X](catalog.md#ako4x) | 内核优化 | 平台与工具 |
 | [Kernel Foundry · Multi-expert](catalog.md#kernel-foundry-experts) | 内核优化 | 方法与系统 |
+| [AdaExplore](catalog.md#adaexplore) | 内核优化 | 方法与系统 |
 | [Ave](catalog.md#ave) | 内核优化 | 方法与系统 |
+| [CuTeGen](catalog.md#cutegen) | 内核优化 | 方法与系统 |
 | [AutoKernel](catalog.md#autokernel) | 内核优化 | 方法与系统 |
 | [AVO](catalog.md#avo) | 内核优化 | 方法与系统 |
 | [Kernel-Smith](catalog.md#kernel-smith) | 内核优化 | 方法与系统 |
@@ -84,6 +88,7 @@
 | [KernelEvolve](catalog.md#kernelevolve) | 内核优化 | 方法与系统 |
 | [CudaForge](catalog.md#cudaforge) | 内核优化 | 方法与系统 |
 | [EvoEngineer](catalog.md#evoengineer) | 内核优化 | 方法与系统 |
+| [ReGraphT](catalog.md#regrapht) | 内核优化 | 方法与系统 |
 | [STARK](catalog.md#stark) | 内核优化 | 方法与系统 |
 | [EoK](catalog.md#eok) | 内核优化 | 方法与系统 |
 | [Kevin](catalog.md#kevin) | 内核优化 | 方法与系统 |
@@ -173,6 +178,7 @@
 | [CUDAnalyst](catalog.md#cudanalyst) | 内核优化 | 评测与分析 |
 | [KernelBenchX](catalog.md#kernelbenchx) | 内核优化 | 评测与分析 |
 | [Ave](catalog.md#ave) | 内核优化 | 方法与系统 |
+| [CuTeGen](catalog.md#cutegen) | 内核优化 | 方法与系统 |
 | [SOL-ExecBench](catalog.md#sol-execbench) | 内核优化 | 评测与分析 |
 | [Dr. Kernel](catalog.md#dr-kernel) | 内核优化 | 方法与系统 |
 | [FlashInfer-Bench](catalog.md#flashinfer-bench) | 内核优化（兼及：推理系统） | 评测与分析 |
@@ -183,6 +189,7 @@
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
 | [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |
 | [RSIBench-Infra](catalog.md#rsibench-infra) | 推理系统（兼及：训练系统 / 内核优化） | 评测与分析 |
+| [RSI-Inference Bench](catalog.md#rsi-inference-bench) | 推理系统 | 评测与分析 |
 | [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
 | [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
