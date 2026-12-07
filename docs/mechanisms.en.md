@@ -120,6 +120,7 @@ Calibrate predictions of performance, memory or action outcomes using execution 
 | --- | --- | --- |
 | [K-Search](catalog.en.md#k-search) | Kernel Optimization | Methods & Systems |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
+| [Agentic CPU-GPU Scheduling](catalog.en.md#agentic-cpu-gpu-scheduling) | Resource Scheduling | Methods & Systems |
 
 <a id="harness"></a>
 
@@ -142,6 +143,7 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | [KernelFoundry · ISL](catalog.en.md#kernelfoundry-isl) | Kernel Optimization | Methods & Systems |
 | [GEPA · Kernel scope](catalog.en.md#gepa-kernels) | Kernel Optimization | Methods & Systems |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Methods & Systems |
+| [QiMeng-NeuComBack](catalog.en.md#qimeng-neucomback) | Compiler Optimization | Methods & Systems |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
@@ -170,6 +172,7 @@ Select improvements through correctness checks, reliable timing and independent 
 
 | Work | Infra Target | Main Contribution |
 | --- | --- | --- |
+| [KACoBench](catalog.en.md#kacobench) | Kernel Optimization | Evaluation / Analysis |
 | [MetaKernelBench](catalog.en.md#metakernelbench) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBench-M](catalog.en.md#kernelbench-m) | Kernel Optimization | Evaluation / Analysis |
 | [OpenRSI Index · Infra Tasks](catalog.en.md#openrsi-index-infra) | Kernel Optimization | Evaluation / Analysis |

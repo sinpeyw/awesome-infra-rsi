@@ -4,7 +4,7 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib) · [机制索引](mechanisms.md)
 
-更新于 2026-12-06
+更新于 2026-12-07
 
 性能结果来自原作者，本仓库尚未独立复现。
 
@@ -642,6 +642,8 @@ CMU / UW · <a href="https://cmu-l3.github.io/colm-2026/"><img src="../assets/ve
 - [commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9](https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/agent/inference_server.py "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9") — Built-in inference server implementations call OpenAI/Azure and Anthropic APIs
 - [技术文章](https://cmu-l3.github.io/colm-2026/ "checked 2026-12-06") — Official author-lab participation record: AdaExplore under the 2nd Workshop on Lifelong Agents: Learning, Aligning, and Evolving
 
+来源核对: 2026-12-06.
+
 <a id="ave"></a>
 
 ### Ave
@@ -692,6 +694,8 @@ U of T / Standard Kernel · arXiv v2 · 2026-04 · `内置 Agent` · 搜索进�
 - [arXiv v2](https://arxiv.org/html/2604.01489v2 "arXiv v2") — Author affiliations · §4 correctness assurance and performance optimization · §5.2 ablations · §6 limitations
 - [commit ea2931ac5398b11acaf5f41598f16fa3768ac469](https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/coordinator.py "commit ea2931ac5398b11acaf5f41598f16fa3768ac469") — Coordinator and _run_node_worker retain nodes, best passing code and retries in the built-in refinement loop
 - [commit ea2931ac5398b11acaf5f41598f16fa3768ac469](https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/llm_api.py "commit ea2931ac5398b11acaf5f41598f16fa3768ac469") — Own model adapters invoke provider APIs directly
+
+来源核对: 2026-12-06.
 
 <a id="autokernel"></a>
 
@@ -1101,6 +1105,8 @@ ICT CAS · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e4
 - [commit d1ea9b4e91e58e12ea6e359627554b87218bb9de](https://github.com/blacknickwield/ReGraphT/blob/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT/reasoner/__init__.py "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de") — Imports ReGraphT_reasoner and MCTS modules absent from the reviewed public tree
 - [commit d1ea9b4e91e58e12ea6e359627554b87218bb9de](https://github.com/blacknickwield/ReGraphT/tree/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de") — Public release scope: graph, engine and baseline reasoner modules
 
+来源核对: 2026-12-06.
+
 <a id="stark"></a>
 
 ### STARK
@@ -1364,6 +1370,33 @@ NVIDIA / CMU · arXiv v1 · 2026-08 · 搜索进化 / Harness 进化 · 跨任�
 
 来源核对: 2026-12-05.
 
+<a id="qimeng-neucomback"></a>
+
+### QiMeng-NeuComBack
+
+**QiMeng-NeuComBack: Self-Evolving Translation from IR to Assembly Code**
+
+ICT CAS · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html"><img src="../assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · arXiv v1 · 2025-11 · `内置 Agent` · Harness 进化 · 任务内 / 跨任务
+
+- **主要贡献**: 方法与系统
+- **对象**: LLVM IR 到汇编的神经编译后端
+- **继承状态**: 批次间继承的编译提示、自调试轨迹与通过验证的汇编候选
+- **机制**: 离线从由错到对的自调试轨迹提炼规则，由同一模型修订提示并用于下一批任务。在线使用选定提示生成、调试和迭代优化汇编。
+- **证据**: 在 NeuComBack L1/L2 的留出集及 x86_64、AArch64 上检验提示学习，并测试 L2 所学提示向 L1 迁移。L2 性能比较以 clang -O3 为基线。
+- **限制**: 基座模型与外层学习流程固定，提示在离线阶段演化。程序测试不构成全输入语义等价证明，性能结果限定于 L2。公开代码标为 Demo Release。
+- **平台**: x86_64 CPU, AArch64 CPU
+- **别名**: NeuComBack
+
+[论文](https://arxiv.org/abs/2511.01183v1) · [出版页](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html) · [代码](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2511.01183v1 "arXiv v1") — Author affiliations · §3.2.3 correctness and timing · §4.2 prompt evolution and inference · §5.2–5.4 held-out evaluation and transfer
+- [技术文章](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html "checked 2026-12-07") — Official NeurIPS 2025 Main Conference proceedings: title, authors and publication year
+- [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/README.md "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — Demo Release · dataset snapshots and machine-dependent timing baselines
+- [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/train_valid_test.py "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — process_debug_trail, update_prompt and training loop: own trace analysis and prompt revision
+- [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/chatbot.py "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — ChatBot_API.raw_query invokes OpenAI-compatible model APIs inside the work's own workflow
+
 <a id="reasoning-compiler"></a>
 
 ### Reasoning Compiler
@@ -1616,8 +1649,8 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - **对象**: 推理引擎、模型接入与多模态执行路径
 - **继承状态**: 已验收引擎改动、逐轮证据与经审阅的知识库发现
 - **机制**: 冻结质量与性能协议，以逐轮证据指导引擎改动。经审阅的发现写入知识库，供后续优化运行检索。
-- **证据**: 提供真实模型案例、知识开关配对流程与独立进程终测，区分质量失败和未定结论。v0.4.4 新增已保存并行轮次的晋级／保留决策离线重放。
-- **限制**: 知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益。功能接入与通过质量门槛的提速分别看待。
+- **证据**: 提供真实模型案例、知识开关配对和独立进程终测，区分质量失败与未定结论。v0.4.5 增加可选的单模块 vLLM 本地筛选，结果限定为 search_only。
+- **限制**: 知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益。功能接入与通过质量门槛的提速分别看待。 本地筛选不构成正式验收证据。
 - **平台**: Ascend NPU, NVIDIA GPU
 
 [代码](https://github.com/InferMatrixLab/InferRSI) · [技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)
@@ -1627,8 +1660,9 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - [仓库快照 57aef7b8cc](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/README.md "blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-05") — How It Works: frozen-protocol outer loop, reviewed knowledge promotion and paired campaigns · Selected Results and validation status
 - [仓库快照 9aa77f482b](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/architecture.md "blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-05") — Modular architecture · current-agent optimization session, frozen protocol and independent final execution · Modular architecture: external Agent chooses and edits candidates between round submissions
 - [仓库快照 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
-- [v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.4 "v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — 2026-12-06 release · saved parallel-round joint-close replay · software changes distinguished from campaign PASS and performance claims
+- [v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.5 "v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — 2026-12-07 release · optional ad_hoc_local_search_only and NativeVllmServeLab single-module screening · software release distinguished from formal campaign acceptance
 - [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
+- [commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/blob/a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29/src/inferrsi/harness/executor/serving/box_search.py "commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — LocalBoxSearchSpec: explicit search_only approval and results excluded from enrolled profile evidence · local NativeVllmServeLab domain
 
 <a id="kern"></a>
 
@@ -1706,6 +1740,8 @@ InfraRSI Team · arXiv v1 · 2026-11 · 经验记忆 / 搜索进化 / 模型引�
 
 - [arXiv v1](https://arxiv.org/html/2611.11558v1 "arXiv v1") — Author affiliations · §3 five-stage workflow and verification · §4 online prior revision · §5.3 retrieval/write-back · §6.1–6.3 speedups, transfer and verifier audit
 
+来源核对: 2026-12-06.
+
 <a id="researchboost-agent"></a>
 
 ### ResearchBoost-Agent
@@ -1737,11 +1773,52 @@ DAGroup-PKU · 项目 · 2026-10 · `外部 Agent` · 搜索进化 / 评测反�
 
 ## 资源调度
 
-相关应用：[AlphaEvolve · Infra](#alphaevolve)
+<a id="agentic-cpu-gpu-scheduling"></a>
+
+### Agentic CPU-GPU Scheduling
+
+**Agentic CPU-GPU Scheduling for Heterogeneous AI Workloads**
+
+Brown · arXiv v1 · 2026-07 · `内置 Agent` · 模型引导 · 任务内
+
+- **主要贡献**: 方法与系统
+- **对象**: AI 工具 DAG 的 CPU/GPU 放置与显存约束下的资源分配
+- **继承状态**: 工具画像、逐轮放置历史、滑动时延估计和反事实探测结果
+- **机制**: 监控器把运行时延和可行性更新为下一轮提示，并在显存受限时探测单工具迁移与交换方案。LLM 据此修正 CPU、立即 GPU 或排队 GPU 放置。
+- **证据**: 剖析 19 种 AI 工具，在 13 个四工具场景中研究反馈如何修正静态画像和错误先验。二元放置的最优映射准确率与 UCB1 持平，三元放置另检验交换探测。
+- **限制**: 模型和监控规则固定。实验为单服务器、20 轮中的最佳结果，不能视为持续稳定最优或形式化收敛保证。调度模型使用独立 GPU，报告时延针对工具 DAG。未确认官方实现公开。
+- **平台**: NVIDIA RTX A5500, AMD EPYC 7713
+
+[论文](https://arxiv.org/abs/2607.22242v1)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/html/2607.22242v1 "arXiv v1") — Author affiliations · §3.2 monitor and Algorithm 1 · §3.3 own per-round LLM controller served by vLLM · §4.1 setup · §4.3–4.5 feedback and convergence traces · §5 limitations
 
 <a id="evaluation"></a>
 
 ## 评测基准
+
+<a id="kacobench"></a>
+
+### KACoBench
+
+**KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**
+
+ByteDance Seed / CUHK-Shenzhen · arXiv v1 · 2026-12 · 评测反馈
+
+- **主要贡献**: 评测与分析
+- **对象**: 神经网络推理的算法与内核联合优化
+- **机制**: 自检返回执行、质量和计时反馈供代理继续修改。选定通过自检的最高分候选后，在独立输入上评测，再由另一代理审阅作弊证据并调整分数。
+- **证据**: 203 项任务覆盖模型、模块和局部算子。实验比较五种基座代理，并以消融研究算法和内核联合改动、质量阈值及数值输入信息的作用。
+- **限制**: 允许满足质量约束的近似算法，不要求数值等价。作弊审阅仍依赖代理判断。分数按任务层级汇总，不能直接当作端到端服务提速。未确认完整评测实现公开。
+- **平台**: NVIDIA GPU
+
+[论文](https://arxiv.org/abs/2612.05286v1)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/pdf/2612.05286v1 "arXiv v1") — Author affiliations, p. 1 · §3.1 self-check and separate evaluation · §3.2 quality constraints · §3.3 timing and scoring · §4 experiments · Appendix B harness, review and resource protocol
 
 <a id="openrsi-ai-infra-bench"></a>
 
@@ -1848,6 +1925,8 @@ Apple / HKUST · 项目 · 2026-10 · 评测反馈
 - [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/tests/_verifier_lib/scoring.py "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — compute_reward: correctness and category gates before geometric-mean speedup reward
 - [commit a6b10af282014412b4eae14f3105d68555889821](https://github.com/apple-aiml-research/ml-rsi-inference-bench/commit/a6b10af282014412b4eae14f3105d68555889821 "commit a6b10af282014412b4eae14f3105d68555889821") — Initial public source snapshot dated 2026-10-16
 - [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/docs/leaderboard.html "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Published agent evaluation and separate bring-up/speedup leaderboard
+
+来源核对: 2026-12-06.
 
 <a id="kernelbench-m"></a>
 

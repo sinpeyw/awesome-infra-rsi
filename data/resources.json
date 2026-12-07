@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -2954,12 +2954,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "提供真实模型案例、知识开关配对流程与独立进程终测，区分质量失败和未定结论。v0.4.4 新增已保存并行轮次的晋级／保留决策离线重放。",
-        "en": "Provides real-model cases, paired knowledge-on/off workflows and fresh-process final tests, distinguishing quality failures from inconclusive results. v0.4.4 adds offline replay of saved parallel-round promote/retain decisions."
+        "zh": "提供真实模型案例、知识开关配对和独立进程终测，区分质量失败与未定结论。v0.4.5 增加可选的单模块 vLLM 本地筛选，结果限定为 search_only。",
+        "en": "Provides real-model cases, paired knowledge-on/off workflows and fresh-process final tests, distinguishing quality failures from inconclusive results. v0.4.5 adds optional single-module vLLM candidate screening whose results are explicitly search_only."
       },
       "limitation": {
-        "zh": "知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益。功能接入与通过质量门槛的提速分别看待。",
-        "en": "Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains. Bring-up and quality-qualified speedups are distinct."
+        "zh": "知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益。功能接入与通过质量门槛的提速分别看待。 本地筛选不构成正式验收证据。",
+        "en": "Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains. Bring-up and quality-qualified speedups are distinct. Local screening does not qualify as formal acceptance evidence."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -2982,17 +2982,22 @@
           "version": "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.4",
-          "locator": "2026-12-06 release · saved parallel-round joint-close replay · software changes distinguished from campaign PASS and performance claims",
-          "version": "v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2"
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.5",
+          "locator": "2026-12-07 release · optional ad_hoc_local_search_only and NativeVllmServeLab single-module screening · software release distinguished from formal campaign acceptance",
+          "version": "v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29"
         },
         {
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md",
           "locator": "Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence",
           "version": "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29/src/inferrsi/harness/executor/serving/box_search.py",
+          "locator": "LocalBoxSearchSpec: explicit search_only approval and results excluded from enrolled profile evidence · local NativeVllmServeLab domain",
+          "version": "commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29"
         }
       ],
-      "reviewed_on": "2026-12-06",
+      "reviewed_on": "2026-12-07",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -7166,6 +7171,251 @@
       ],
       "aliases": [
         "RSI-Inference"
+      ]
+    },
+    {
+      "id": "qimeng-neucomback",
+      "name": "QiMeng-NeuComBack",
+      "aliases": [
+        "NeuComBack"
+      ],
+      "title": "QiMeng-NeuComBack: Self-Evolving Translation from IR to Assembly Code",
+      "date": "2025-11",
+      "category": "compilers",
+      "contribution": "method",
+      "agent_driver": "builtin",
+      "hardware": [
+        "x86_64 CPU",
+        "AArch64 CPU"
+      ],
+      "mechanisms": [
+        "harness"
+      ],
+      "reuse": [
+        "task",
+        "cross-task"
+      ],
+      "target": {
+        "zh": "LLVM IR 到汇编的神经编译后端",
+        "en": "Neural compiler backends translating LLVM IR into assembly"
+      },
+      "state": {
+        "zh": "批次间继承的编译提示、自调试轨迹与通过验证的汇编候选",
+        "en": "Compilation prompts inherited across batches, self-debugging traces and validated assembly candidates"
+      },
+      "update": {
+        "zh": "离线从由错到对的自调试轨迹提炼规则，由同一模型修订提示并用于下一批任务。在线使用选定提示生成、调试和迭代优化汇编。",
+        "en": "Offline, the same model revises its prompt from successfully repaired compilation traces and uses it on later batches. Online, the selected prompt guides assembly generation, debugging and iterative optimization."
+      },
+      "finding": {
+        "zh": "在 NeuComBack L1/L2 的留出集及 x86_64、AArch64 上检验提示学习，并测试 L2 所学提示向 L1 迁移。L2 性能比较以 clang -O3 为基线。",
+        "en": "Tests learned prompts on held-out NeuComBack L1/L2 tasks and x86_64/AArch64, including L2-to-L1 prompt transfer. L2 performance comparisons use clang -O3."
+      },
+      "limitation": {
+        "zh": "基座模型与外层学习流程固定，提示在离线阶段演化。程序测试不构成全输入语义等价证明，性能结果限定于 L2。公开代码标为 Demo Release。",
+        "en": "The base model and outer learning recipe are fixed, with prompt evolution offline. Program tests do not prove equivalence for all inputs, and performance evaluation is limited to L2. Public code is a Demo Release."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2511.01183v1",
+        "publication": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html",
+        "code": "https://github.com/QiMeng-IPRC/QiMeng-NeuComBack"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2511.01183v1",
+          "locator": "Author affiliations · §3.2.3 correctness and timing · §4.2 prompt evolution and inference · §5.2–5.4 held-out evaluation and transfer",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html",
+          "locator": "Official NeurIPS 2025 Main Conference proceedings: title, authors and publication year",
+          "version": "checked 2026-12-07"
+        },
+        {
+          "url": "https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/README.md",
+          "locator": "Demo Release · dataset snapshots and machine-dependent timing baselines",
+          "version": "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c"
+        },
+        {
+          "url": "https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/train_valid_test.py",
+          "locator": "process_debug_trail, update_prompt and training loop: own trace analysis and prompt revision",
+          "version": "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c"
+        },
+        {
+          "url": "https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/chatbot.py",
+          "locator": "ChatBot_API.raw_query invokes OpenAI-compatible model APIs inside the work's own workflow",
+          "version": "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c"
+        }
+      ],
+      "reviewed_on": "2026-12-07",
+      "reproduced": false,
+      "arxiv": "2511.01183",
+      "version": "v1",
+      "publication": "NeurIPS 2025",
+      "code_status": "public",
+      "authors": [
+        "Hainan Fang",
+        "Yuanbo Wen",
+        "Jun Bi",
+        "Yihan Wang",
+        "Tonghui He",
+        "Yanlin Tang",
+        "Di Huang",
+        "Jiaming Guo",
+        "Rui Zhang",
+        "Qi Guo",
+        "Yunji Chen"
+      ],
+      "summary": {
+        "zh": "从 LLVM IR 到汇编的自调试轨迹中提炼规则，逐批修订编译提示，再用选定提示指导代码生成和迭代优化。通过留出程序、跨数据集迁移及两种指令集实验检验提示演化对神经编译的作用。",
+        "en": "Distills LLVM-IR-to-assembly debugging traces into revised compilation prompts across batches, then uses the selected prompt for generation and iterative optimization. Held-out programs, cross-dataset transfer and two instruction sets test how prompt evolution improves neural compilation."
+      },
+      "institutions": [
+        "ICT CAS"
+      ],
+      "venue": {
+        "name": "NeurIPS",
+        "year": 2025,
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "agentic-cpu-gpu-scheduling",
+      "name": "Agentic CPU-GPU Scheduling",
+      "title": "Agentic CPU-GPU Scheduling for Heterogeneous AI Workloads",
+      "date": "2026-07",
+      "category": "scheduling",
+      "contribution": "method",
+      "agent_driver": "builtin",
+      "hardware": [
+        "NVIDIA RTX A5500",
+        "AMD EPYC 7713"
+      ],
+      "mechanisms": [
+        "model-guidance"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "AI 工具 DAG 的 CPU/GPU 放置与显存约束下的资源分配",
+        "en": "CPU/GPU placement and memory-constrained allocation for AI-tool DAGs"
+      },
+      "state": {
+        "zh": "工具画像、逐轮放置历史、滑动时延估计和反事实探测结果",
+        "en": "Tool profiles, placement history, sliding latency estimates and measured what-if probes"
+      },
+      "update": {
+        "zh": "监控器把运行时延和可行性更新为下一轮提示，并在显存受限时探测单工具迁移与交换方案。LLM 据此修正 CPU、立即 GPU 或排队 GPU 放置。",
+        "en": "The monitor updates subsequent prompts with measured latency and feasibility, probing moves and swaps under memory constraints. The LLM revises CPU, immediate-GPU or queued-GPU placements from this evidence."
+      },
+      "finding": {
+        "zh": "剖析 19 种 AI 工具，在 13 个四工具场景中研究反馈如何修正静态画像和错误先验。二元放置的最优映射准确率与 UCB1 持平，三元放置另检验交换探测。",
+        "en": "Profiles 19 AI tools and studies feedback corrections in 13 four-tool scenarios. Binary-placement oracle accuracy matches UCB1, while three-way placement separately tests swap probes."
+      },
+      "limitation": {
+        "zh": "模型和监控规则固定。实验为单服务器、20 轮中的最佳结果，不能视为持续稳定最优或形式化收敛保证。调度模型使用独立 GPU，报告时延针对工具 DAG。未确认官方实现公开。",
+        "en": "The model and monitor rules are fixed. Single-server experiments report best-of-20 results, not continuous optimality or guaranteed convergence. The scheduler uses a separate GPU, with latency measured for tool DAGs. An official implementation was not confirmed."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2607.22242v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2607.22242v1",
+          "locator": "Author affiliations · §3.2 monitor and Algorithm 1 · §3.3 own per-round LLM controller served by vLLM · §4.1 setup · §4.3–4.5 feedback and convergence traces · §5 limitations",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-07",
+      "reproduced": false,
+      "arxiv": "2607.22242",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "authors": [
+        "Tianxi Lu",
+        "Sherief Reda"
+      ],
+      "summary": {
+        "zh": "研究实测反馈如何指导 AI 工具的 CPU/GPU 放置。监控器更新时延估计，并通过迁移和交换探测补充显存受限时的可行方案，让 LLM 在后续轮次修正决策，在 13 个四工具场景中检验反馈到规划的作用。",
+        "en": "Studies how measured feedback guides CPU/GPU placement of AI tools. A monitor updates latency estimates and probes moves and swaps under memory constraints, enabling the LLM to revise later decisions. Thirteen four-tool scenarios test this feedback-to-planning design."
+      },
+      "institutions": [
+        "Brown"
+      ]
+    },
+    {
+      "id": "kacobench",
+      "name": "KACoBench",
+      "title": "KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference",
+      "date": "2026-12",
+      "category": "kernels",
+      "contribution": "evaluation",
+      "hardware": [
+        "NVIDIA GPU"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "神经网络推理的算法与内核联合优化",
+        "en": "Joint algorithm and kernel optimization for neural-network inference"
+      },
+      "state": {
+        "zh": "公开输入上的自检轨迹、选定候选及独立评测和作弊审阅结果",
+        "en": "Public-input self-check traces, selected candidates, evaluation results and cheating reviews"
+      },
+      "update": {
+        "zh": "自检返回执行、质量和计时反馈供代理继续修改。选定通过自检的最高分候选后，在独立输入上评测，再由另一代理审阅作弊证据并调整分数。",
+        "en": "Self-check returns execution, quality and timing feedback for refinement. The best self-check-passing candidate is evaluated on separate inputs, then another agent reviews cheating evidence and adjusts scores."
+      },
+      "finding": {
+        "zh": "203 项任务覆盖模型、模块和局部算子。实验比较五种基座代理，并以消融研究算法和内核联合改动、质量阈值及数值输入信息的作用。",
+        "en": "Contains 203 model, module and local-operation cases. Five-model experiments and ablations examine joint edits, quality thresholds and access to numerical input values."
+      },
+      "limitation": {
+        "zh": "允许满足质量约束的近似算法，不要求数值等价。作弊审阅仍依赖代理判断。分数按任务层级汇总，不能直接当作端到端服务提速。未确认完整评测实现公开。",
+        "en": "Quality-constrained approximations are allowed, without requiring numerical equivalence. Cheating review remains agent-based. Hierarchical scores are not end-to-end serving speedups. A complete public evaluation implementation was not confirmed."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.05286v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.05286v1",
+          "locator": "Author affiliations, p. 1 · §3.1 self-check and separate evaluation · §3.2 quality constraints · §3.3 timing and scoring · §4 experiments · Appendix B harness, review and resource protocol",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-07",
+      "reproduced": false,
+      "arxiv": "2612.05286",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "authors": [
+        "Heshen Zhan",
+        "Ziwei Zhu",
+        "Jiahao Li",
+        "Size Zheng",
+        "Jialun Cao",
+        "Haorui Guo",
+        "Youhan Huang",
+        "Yufan Song",
+        "Hanshi Sun",
+        "Ruoyu Sun"
+      ],
+      "summary": {
+        "zh": "以 203 项模型、模块和局部算子任务评测算法与内核联合优化。公开输入上的自检为代理提供质量和性能反馈，独立输入评价选定候选，并增加作弊审阅，研究质量约束下的迭代优化。",
+        "en": "Evaluates joint algorithm–kernel optimization through 203 model, module and local-operation cases. Public-input self-check provides quality and performance feedback, followed by separate-input evaluation and cheating review of selected candidates, studying iterative optimization under quality constraints."
+      },
+      "institutions": [
+        "ByteDance Seed",
+        "CUHK-Shenzhen"
       ]
     }
   ]

@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-06
+更新于 2026-12-07
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -213,6 +213,9 @@
 - **CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution**. NVIDIA / CMU · arXiv · 2026-08. [[论文](https://arxiv.org/abs/2608.12629v1)] [[产物](https://github.com/flashinfer-ai/flashinfer/pull/4262)] [[详注](docs/catalog.md#cake-compiler)]<br>
   `搜索进化` `Harness 进化` — 协同演化 GPU 算子、有类型 IR、编译支持与静态验证规则。新算子移植暴露缺失抽象或编译失败，推动编译器改动，经算子集回归检查后再支撑后续内核搜索。
 
+- **QiMeng-NeuComBack: Self-Evolving Translation from IR to Assembly Code**. ICT CAS · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html"><img src="assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · 2025-11. [[论文](https://arxiv.org/abs/2511.01183v1)] [[代码](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack)] [[详注](docs/catalog.md#qimeng-neucomback)]<br>
+  `内置 Agent` `Harness 进化` — 从 LLVM IR 到汇编的自调试轨迹中提炼规则，逐批修订编译提示，再用选定提示指导代码生成和迭代优化。通过留出程序、跨数据集迁移及两种指令集实验检验提示演化对神经编译的作用。
+
 - **REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**. UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · 2025-06. [[论文](https://arxiv.org/abs/2506.01374v5)] [[代码](https://github.com/Anna-Bele/REASONING_COMPILER)] [[详注](docs/catalog.md#reasoning-compiler)]<br>
   `内置 Agent` `搜索进化` — 让 LLM 根据程序及祖先变换记录提出 TVM 调度，用成本模型引导的 MCTS 复用搜索前缀。选中候选进入实际编译测量，结果保留在调优状态和数据库中，用于后续搜索与停止判断。
 
@@ -269,11 +272,17 @@
 
 ## 资源调度
 
+- **Agentic CPU-GPU Scheduling for Heterogeneous AI Workloads**. Brown · arXiv · 2026-07. [[论文](https://arxiv.org/abs/2607.22242v1)] [[详注](docs/catalog.md#agentic-cpu-gpu-scheduling)]<br>
+  `内置 Agent` `模型引导` — 研究实测反馈如何指导 AI 工具的 CPU/GPU 放置。监控器更新时延估计，并通过迁移和交换探测补充显存受限时的可行方案，让 LLM 在后续轮次修正决策，在 13 个四工具场景中检验反馈到规划的作用。
+
 **相关应用：** [AlphaEvolve · Infra](docs/catalog.md#alphaevolve)
 
 <a id="evaluation"></a>
 
 ## 评测基准
+
+- **KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**. ByteDance Seed / CUHK-Shenzhen · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05286v1)] [[详注](docs/catalog.md#kacobench)]<br>
+  `评测反馈` — 以 203 项模型、模块和局部算子任务评测算法与内核联合优化。公开输入上的自检为代理提供质量和性能反馈，独立输入评价选定候选，并增加作弊审阅，研究质量约束下的迭代优化。
 
 - **OpenRSI-AI-Infra-Bench**. OpenRSI Foundation · 项目 · 2026-11. [[代码](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench)] [[技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md)] [[项目](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)] [[详注](docs/catalog.md#openrsi-ai-infra-bench)]<br>
   `外部 Agent` `评测反馈` — 在八项 TTS/ASR 任务中评测固定模型权重下的 SGLang-Omni 吞吐优化。独立容器裁判按冻结基线检查质量、时延与流式连续性，代理复用已验证的运行时改动继续迭代。

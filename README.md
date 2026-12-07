@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-06
+Updated 2026-12-07
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -213,6 +213,9 @@ Updated 2026-12-06
 - **CAKE: Compiler-Agent Co-Design for Frontier Kernel Evolution**. NVIDIA / CMU · arXiv · 2026-08. [[Paper](https://arxiv.org/abs/2608.12629v1)] [[Artifacts](https://github.com/flashinfer-ai/flashinfer/pull/4262)] [[Notes](docs/catalog.en.md#cake-compiler)]<br>
   `Search & Evolution` `Harness Evolution` — Co-evolves GPU kernels with a typed IR, lowering support and static verification rules. New kernel ports expose missing abstractions and failures, prompting compiler changes that pass corpus regression checks before supporting subsequent kernel searches.
 
+- **QiMeng-NeuComBack: Self-Evolving Translation from IR to Assembly Code**. ICT CAS · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html"><img src="assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · 2025-11. [[Paper](https://arxiv.org/abs/2511.01183v1)] [[Code](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack)] [[Notes](docs/catalog.en.md#qimeng-neucomback)]<br>
+  `Built-in Agent` `Harness Evolution` — Distills LLVM-IR-to-assembly debugging traces into revised compilation prompts across batches, then uses the selected prompt for generation and iterative optimization. Held-out programs, cross-dataset transfer and two instruction sets test how prompt evolution improves neural compilation.
+
 - **REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**. UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · 2025-06. [[Paper](https://arxiv.org/abs/2506.01374v5)] [[Code](https://github.com/Anna-Bele/REASONING_COMPILER)] [[Notes](docs/catalog.en.md#reasoning-compiler)]<br>
   `Built-in Agent` `Search & Evolution` — Proposes TVM schedules from current programs and ancestor transformation histories, reusing prefixes through cost-model-guided MCTS. Selected candidates undergo hardware measurement, with results retained in tuning state and the database for subsequent search and stopping decisions.
 
@@ -269,11 +272,17 @@ Updated 2026-12-06
 
 ## Resource Scheduling
 
+- **Agentic CPU-GPU Scheduling for Heterogeneous AI Workloads**. Brown · arXiv · 2026-07. [[Paper](https://arxiv.org/abs/2607.22242v1)] [[Notes](docs/catalog.en.md#agentic-cpu-gpu-scheduling)]<br>
+  `Built-in Agent` `Model Guidance` — Studies how measured feedback guides CPU/GPU placement of AI tools. A monitor updates latency estimates and probes moves and swaps under memory constraints, enabling the LLM to revise later decisions. Thirteen four-tool scenarios test this feedback-to-planning design.
+
 **Related applications:** [AlphaEvolve · Infra](docs/catalog.en.md#alphaevolve)
 
 <a id="evaluation"></a>
 
 ## Benchmarks
+
+- **KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**. ByteDance Seed / CUHK-Shenzhen · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05286v1)] [[Notes](docs/catalog.en.md#kacobench)]<br>
+  `Evaluation Feedback` — Evaluates joint algorithm–kernel optimization through 203 model, module and local-operation cases. Public-input self-check provides quality and performance feedback, followed by separate-input evaluation and cheating review of selected candidates, studying iterative optimization under quality constraints.
 
 - **OpenRSI-AI-Infra-Bench**. OpenRSI Foundation · Project · 2026-11. [[Code](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench)] [[Write-up](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md)] [[Project](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)] [[Notes](docs/catalog.en.md#openrsi-ai-infra-bench)]<br>
   `External Agent` `Evaluation Feedback` — Benchmarks SGLang-Omni throughput optimization across eight TTS/ASR tasks with fixed weights. Clean-image judges enforce quality, latency and streaming gates against a frozen baseline, while agents reuse verified runtime changes across rounds.

@@ -120,6 +120,7 @@
 | --- | --- | --- |
 | [K-Search](catalog.md#k-search) | 内核优化 | 方法与系统 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
+| [Agentic CPU-GPU Scheduling](catalog.md#agentic-cpu-gpu-scheduling) | 资源调度 | 方法与系统 |
 
 <a id="harness"></a>
 
@@ -142,6 +143,7 @@
 | [KernelFoundry · ISL](catalog.md#kernelfoundry-isl) | 内核优化 | 方法与系统 |
 | [GEPA · Kernel scope](catalog.md#gepa-kernels) | 内核优化 | 方法与系统 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 方法与系统 |
+| [QiMeng-NeuComBack](catalog.md#qimeng-neucomback) | 编译优化 | 方法与系统 |
 | [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
@@ -170,6 +172,7 @@
 
 | 工作 | Infra 优化对象 | 主要贡献 |
 | --- | --- | --- |
+| [KACoBench](catalog.md#kacobench) | 内核优化 | 评测与分析 |
 | [MetaKernelBench](catalog.md#metakernelbench) | 内核优化 | 评测与分析 |
 | [KernelBench-M](catalog.md#kernelbench-m) | 内核优化 | 评测与分析 |
 | [OpenRSI Index · Infra Tasks](catalog.md#openrsi-index-infra) | 内核优化 | 评测与分析 |

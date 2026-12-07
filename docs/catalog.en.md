@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-06
+Updated 2026-12-07
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -642,6 +642,8 @@ CMU / UW · <a href="https://cmu-l3.github.io/colm-2026/"><img src="../assets/ve
 - [commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9](https://github.com/StigLidu/AdaExplore/blob/941ea4bd68179c6732d1f74a44d639d92a90d5f9/agent/inference_server.py "commit 941ea4bd68179c6732d1f74a44d639d92a90d5f9") — Built-in inference server implementations call OpenAI/Azure and Anthropic APIs
 - [Technical article](https://cmu-l3.github.io/colm-2026/ "checked 2026-12-06") — Official author-lab participation record: AdaExplore under the 2nd Workshop on Lifelong Agents: Learning, Aligning, and Evolving
 
+Sources reviewed: 2026-12-06.
+
 <a id="ave"></a>
 
 ### Ave
@@ -692,6 +694,8 @@ U of T / Standard Kernel · arXiv v2 · 2026-04 · `Built-in Agent` · Search & 
 - [arXiv v2](https://arxiv.org/html/2604.01489v2 "arXiv v2") — Author affiliations · §4 correctness assurance and performance optimization · §5.2 ablations · §6 limitations
 - [commit ea2931ac5398b11acaf5f41598f16fa3768ac469](https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/coordinator.py "commit ea2931ac5398b11acaf5f41598f16fa3768ac469") — Coordinator and _run_node_worker retain nodes, best passing code and retries in the built-in refinement loop
 - [commit ea2931ac5398b11acaf5f41598f16fa3768ac469](https://github.com/taratt/cutegen/blob/ea2931ac5398b11acaf5f41598f16fa3768ac469/cutegen/llm_api.py "commit ea2931ac5398b11acaf5f41598f16fa3768ac469") — Own model adapters invoke provider APIs directly
+
+Sources reviewed: 2026-12-06.
 
 <a id="autokernel"></a>
 
@@ -1101,6 +1105,8 @@ ICT CAS · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4e4
 - [commit d1ea9b4e91e58e12ea6e359627554b87218bb9de](https://github.com/blacknickwield/ReGraphT/blob/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT/reasoner/__init__.py "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de") — Imports ReGraphT_reasoner and MCTS modules absent from the reviewed public tree
 - [commit d1ea9b4e91e58e12ea6e359627554b87218bb9de](https://github.com/blacknickwield/ReGraphT/tree/d1ea9b4e91e58e12ea6e359627554b87218bb9de/ReGraphT "commit d1ea9b4e91e58e12ea6e359627554b87218bb9de") — Public release scope: graph, engine and baseline reasoner modules
 
+Sources reviewed: 2026-12-06.
+
 <a id="stark"></a>
 
 ### STARK
@@ -1364,6 +1370,33 @@ NVIDIA / CMU · arXiv v1 · 2026-08 · Search & Evolution / Harness Evolution ·
 
 Sources reviewed: 2026-12-05.
 
+<a id="qimeng-neucomback"></a>
+
+### QiMeng-NeuComBack
+
+**QiMeng-NeuComBack: Self-Evolving Translation from IR to Assembly Code**
+
+ICT CAS · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html"><img src="../assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · arXiv v1 · 2025-11 · `Built-in Agent` · Harness Evolution · Within task / Across tasks
+
+- **Main Contribution**: Methods & Systems
+- **Target**: Neural compiler backends translating LLVM IR into assembly
+- **Inherited State**: Compilation prompts inherited across batches, self-debugging traces and validated assembly candidates
+- **Mechanism**: Offline, the same model revises its prompt from successfully repaired compilation traces and uses it on later batches. Online, the selected prompt guides assembly generation, debugging and iterative optimization.
+- **Evidence**: Tests learned prompts on held-out NeuComBack L1/L2 tasks and x86_64/AArch64, including L2-to-L1 prompt transfer. L2 performance comparisons use clang -O3.
+- **Limitations**: The base model and outer learning recipe are fixed, with prompt evolution offline. Program tests do not prove equivalence for all inputs, and performance evaluation is limited to L2. Public code is a Demo Release.
+- **Platforms**: x86_64 CPU, AArch64 CPU
+- **Aliases**: NeuComBack
+
+[Paper](https://arxiv.org/abs/2511.01183v1) · [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html) · [Code](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2511.01183v1 "arXiv v1") — Author affiliations · §3.2.3 correctness and timing · §4.2 prompt evolution and inference · §5.2–5.4 held-out evaluation and transfer
+- [Technical article](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7b1906009df59a3a5b186c3b87f89ab-Abstract-Conference.html "checked 2026-12-07") — Official NeurIPS 2025 Main Conference proceedings: title, authors and publication year
+- [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/README.md "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — Demo Release · dataset snapshots and machine-dependent timing baselines
+- [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/train_valid_test.py "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — process_debug_trail, update_prompt and training loop: own trace analysis and prompt revision
+- [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/chatbot.py "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — ChatBot_API.raw_query invokes OpenAI-compatible model APIs inside the work's own workflow
+
 <a id="reasoning-compiler"></a>
 
 ### Reasoning Compiler
@@ -1616,8 +1649,8 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - **Target**: Inference engines, model bring-up and multimodal execution paths
 - **Inherited State**: Accepted engine changes, round-by-round evidence and reviewed knowledge-base findings
 - **Mechanism**: Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
-- **Evidence**: Provides real-model cases, paired knowledge-on/off workflows and fresh-process final tests, distinguishing quality failures from inconclusive results. v0.4.4 adds offline replay of saved parallel-round promote/retain decisions.
-- **Limitations**: Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains. Bring-up and quality-qualified speedups are distinct.
+- **Evidence**: Provides real-model cases, paired knowledge-on/off workflows and fresh-process final tests, distinguishing quality failures from inconclusive results. v0.4.5 adds optional single-module vLLM candidate screening whose results are explicitly search_only.
+- **Limitations**: Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains. Bring-up and quality-qualified speedups are distinct. Local screening does not qualify as formal acceptance evidence.
 - **Platforms**: Ascend NPU, NVIDIA GPU
 
 [Code](https://github.com/InferMatrixLab/InferRSI) · [Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)
@@ -1627,8 +1660,9 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - [Snapshot 57aef7b8cc](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/README.md "blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-05") — How It Works: frozen-protocol outer loop, reviewed knowledge promotion and paired campaigns · Selected Results and validation status
 - [Snapshot 9aa77f482b](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/architecture.md "blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-05") — Modular architecture · current-agent optimization session, frozen protocol and independent final execution · Modular architecture: external Agent chooses and edits candidates between round submissions
 - [Snapshot 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
-- [v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.4 "v0.4.4 · source commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — 2026-12-06 release · saved parallel-round joint-close replay · software changes distinguished from campaign PASS and performance claims
+- [v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.5 "v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — 2026-12-07 release · optional ad_hoc_local_search_only and NativeVllmServeLab single-module screening · software release distinguished from formal campaign acceptance
 - [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
+- [commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/blob/a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29/src/inferrsi/harness/executor/serving/box_search.py "commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — LocalBoxSearchSpec: explicit search_only approval and results excluded from enrolled profile evidence · local NativeVllmServeLab domain
 
 <a id="kern"></a>
 
@@ -1706,6 +1740,8 @@ InfraRSI Team · arXiv v1 · 2026-11 · Memory / Search & Evolution / Model Guid
 
 - [arXiv v1](https://arxiv.org/html/2611.11558v1 "arXiv v1") — Author affiliations · §3 five-stage workflow and verification · §4 online prior revision · §5.3 retrieval/write-back · §6.1–6.3 speedups, transfer and verifier audit
 
+Sources reviewed: 2026-12-06.
+
 <a id="researchboost-agent"></a>
 
 ### ResearchBoost-Agent
@@ -1737,11 +1773,52 @@ Sources reviewed: 2026-12-05.
 
 ## Resource Scheduling
 
-Related applications: [AlphaEvolve · Infra](#alphaevolve)
+<a id="agentic-cpu-gpu-scheduling"></a>
+
+### Agentic CPU-GPU Scheduling
+
+**Agentic CPU-GPU Scheduling for Heterogeneous AI Workloads**
+
+Brown · arXiv v1 · 2026-07 · `Built-in Agent` · Model Guidance · Within task
+
+- **Main Contribution**: Methods & Systems
+- **Target**: CPU/GPU placement and memory-constrained allocation for AI-tool DAGs
+- **Inherited State**: Tool profiles, placement history, sliding latency estimates and measured what-if probes
+- **Mechanism**: The monitor updates subsequent prompts with measured latency and feasibility, probing moves and swaps under memory constraints. The LLM revises CPU, immediate-GPU or queued-GPU placements from this evidence.
+- **Evidence**: Profiles 19 AI tools and studies feedback corrections in 13 four-tool scenarios. Binary-placement oracle accuracy matches UCB1, while three-way placement separately tests swap probes.
+- **Limitations**: The model and monitor rules are fixed. Single-server experiments report best-of-20 results, not continuous optimality or guaranteed convergence. The scheduler uses a separate GPU, with latency measured for tool DAGs. An official implementation was not confirmed.
+- **Platforms**: NVIDIA RTX A5500, AMD EPYC 7713
+
+[Paper](https://arxiv.org/abs/2607.22242v1)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2607.22242v1 "arXiv v1") — Author affiliations · §3.2 monitor and Algorithm 1 · §3.3 own per-round LLM controller served by vLLM · §4.1 setup · §4.3–4.5 feedback and convergence traces · §5 limitations
 
 <a id="evaluation"></a>
 
 ## Benchmarks
+
+<a id="kacobench"></a>
+
+### KACoBench
+
+**KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**
+
+ByteDance Seed / CUHK-Shenzhen · arXiv v1 · 2026-12 · Evaluation Feedback
+
+- **Main Contribution**: Evaluation / Analysis
+- **Target**: Joint algorithm and kernel optimization for neural-network inference
+- **Mechanism**: Self-check returns execution, quality and timing feedback for refinement. The best self-check-passing candidate is evaluated on separate inputs, then another agent reviews cheating evidence and adjusts scores.
+- **Evidence**: Contains 203 model, module and local-operation cases. Five-model experiments and ablations examine joint edits, quality thresholds and access to numerical input values.
+- **Limitations**: Quality-constrained approximations are allowed, without requiring numerical equivalence. Cheating review remains agent-based. Hierarchical scores are not end-to-end serving speedups. A complete public evaluation implementation was not confirmed.
+- **Platforms**: NVIDIA GPU
+
+[Paper](https://arxiv.org/abs/2612.05286v1)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/pdf/2612.05286v1 "arXiv v1") — Author affiliations, p. 1 · §3.1 self-check and separate evaluation · §3.2 quality constraints · §3.3 timing and scoring · §4 experiments · Appendix B harness, review and resource protocol
 
 <a id="openrsi-ai-infra-bench"></a>
 
@@ -1848,6 +1925,8 @@ Apple / HKUST · Project · 2026-10 · Evaluation Feedback
 - [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/tests/_verifier_lib/scoring.py "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — compute_reward: correctness and category gates before geometric-mean speedup reward
 - [commit a6b10af282014412b4eae14f3105d68555889821](https://github.com/apple-aiml-research/ml-rsi-inference-bench/commit/a6b10af282014412b4eae14f3105d68555889821 "commit a6b10af282014412b4eae14f3105d68555889821") — Initial public source snapshot dated 2026-10-16
 - [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/docs/leaderboard.html "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Published agent evaluation and separate bring-up/speedup leaderboard
+
+Sources reviewed: 2026-12-06.
 
 <a id="kernelbench-m"></a>
 
