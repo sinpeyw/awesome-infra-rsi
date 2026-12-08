@@ -4,7 +4,7 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib) · [机制索引](mechanisms.md)
 
-更新于 2026-12-07
+更新于 2026-12-08
 
 性能结果来自原作者，本仓库尚未独立复现。
 
@@ -829,26 +829,24 @@ Meta · 项目 · 博客 2026-03 · `内置 Agent` · 经验记忆 · 任务内
 
 **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**
 
-Beihang / Zhejiang Lab · arXiv v2 · 2026-03 · `内置 Agent` · 经验记忆 · 任务内
+Beihang / Zhejiang Lab · arXiv v3 · 2026-03 · `内置 Agent` · 经验记忆 · 任务内
 
 - **主要贡献**: 方法与系统
 - **对象**: GPU 算子优化与修复
 - **继承状态**: 任务内修复、优化轨迹与失败记录
 - **机制**: 在任务内写回修复和优化尝试及结果，下一轮规划读取轨迹，减少重复失败与低收益策略。
-- **证据**: v2 给出双记忆设计、消融及审计后的评估。仓库名为 KernelMem。
+- **证据**: v3 主文包含 CUDABench、TritonBench-G 的跨基准和跨后端评测，并报告双记忆消融及语义审计。仓库名为 KernelMem。
 - **限制**: 原名 KernelSkill。长期专家规则与动态短期轨迹要区分，不声称专家库自动跨任务学习。
 - **平台**: NVIDIA GPU
 - **别名**: KernelSkill, KernelMem
 
-[论文](https://arxiv.org/abs/2603.10085v2) · [代码](https://github.com/0satan0/KernelMem)
+[论文](https://arxiv.org/abs/2603.10085v3) · [代码](https://github.com/0satan0/KernelMem)
 
 **来源**
 
-- [arXiv v2](https://arxiv.org/html/2603.10085v2 "arXiv v2") — §4.3 Dual-Memory · §5.6 Ablation · Appendices H/Q/R
-- [arXiv v2](https://arxiv.org/pdf/2603.10085v2 "arXiv v2") — Author affiliations, p. 1
+- [arXiv v3](https://arxiv.org/html/2603.10085v3 "arXiv v3") — §4.3 Dual-Memory · §5.6–5.8 cross-benchmark/backend tests and ablations · Appendices J/M/P
+- [arXiv v3](https://arxiv.org/pdf/2603.10085v3 "arXiv v3") — Author affiliations, p. 1
 - [仓库快照 cd22b9e14d](https://github.com/0satan0/KernelMem/blob/main/README.md "blob cd22b9e14d9fdeffacd9d0bdb4a6820b2b4a0943 · checked 2026-12-05") — Repository structure and Quick Start: agents/query_server.py connects model APIs and main_memory_latest.py drives iterative optimization
-
-来源核对: 2026-12-05.
 
 <a id="kernelfoundry-isl"></a>
 
@@ -1397,6 +1395,8 @@ ICT CAS · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f
 - [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/train_valid_test.py "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — process_debug_trail, update_prompt and training loop: own trace analysis and prompt revision
 - [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/chatbot.py "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — ChatBot_API.raw_query invokes OpenAI-compatible model APIs inside the work's own workflow
 
+来源核对: 2026-12-07.
+
 <a id="reasoning-compiler"></a>
 
 ### Reasoning Compiler
@@ -1522,8 +1522,8 @@ AMD · 项目 · 博客 2026-09 · `外部 Agent` · 经验记忆 / 搜索进化
 - **对象**: 推理服务的配置、框架与算子
 - **继承状态**: 可重放的配置／补丁配方、测量与失败经验
 - **机制**: 会话读入已验证配方，结束时回写配置、补丁、测量和失败经验，供下一会话重放与继续改进。
-- **证据**: 官方报告给出整机验收、配方库与跨工作点复测流程。仓库列出上游优化记录。
-- **限制**: 与 Arbor 论文相关，项目功能与论文实验按各自版本记录。
+- **证据**: 以端到端验收、配方库和运行条件复测组织跨会话优化。12 月 7 日主分支新增内置 trace 摘要，并将可读摘要及原始 trace 路径保留在分析快照中。
+- **限制**: 项目功能与 Arbor 论文实验按各自版本记录。trace 摘要受步骤标注和图捕获覆盖限制，缺失信息会留下警告，不能视为完整执行画像。
 - **平台**: AMD GPU
 - **相关工作**: [Arbor](#arbor) · [GEAK v4](#geak)
 
@@ -1532,10 +1532,9 @@ AMD · 项目 · 博客 2026-09 · `外部 Agent` · 经验记忆 / 搜索进化
 **来源**
 
 - [2026-09-21](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html "2026-09-21") — Publishing team · How Hyperloom Works · Self-Evolving Experience for Cumulative Optimization
-- [仓库快照 af2fb510cc](https://github.com/AMD-AGI/Hyperloom/blob/main/docs/conceptual/optimization-loop.md "blob af2fb510ccb3a908d134c6e79f2beabb9aa821c3 · checked 2026-12-05") — CLOSE · Feedback loops · artifacts
-- [仓库快照 3334897fe9](https://github.com/AMD-AGI/Hyperloom/blob/main/README.md "blob 3334897fe981ae6210a91c556790bd5176a4cd2d · checked 2026-12-05") — Supported stack and Get started: Claude, Codex and DeepSeek Harness backends invoked by Hyperloom
-
-来源核对: 2026-12-05.
+- [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/docs/conceptual/optimization-loop.md "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — PRELUDE: non-LLM trace digest and profiler_digest feedback · CLOSE and feedback artifacts
+- [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/README.md "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — Validated recipe reuse and strict knowledge-base admission · in-house trace digest · external coding-agent backends
+- [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/src/hyperloom/orchestrator/trace_analysis/hl_trace/digest.py "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — Module contract and Coverage: trace_digest.json, ops.csv, digest.md, attribution limits and coverage warnings
 
 <a id="llm4llm"></a>
 
@@ -1649,8 +1648,8 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - **对象**: 推理引擎、模型接入与多模态执行路径
 - **继承状态**: 已验收引擎改动、逐轮证据与经审阅的知识库发现
 - **机制**: 冻结质量与性能协议，以逐轮证据指导引擎改动。经审阅的发现写入知识库，供后续优化运行检索。
-- **证据**: 提供真实模型案例、知识开关配对和独立进程终测，区分质量失败与未定结论。v0.4.5 增加可选的单模块 vLLM 本地筛选，结果限定为 search_only。
-- **限制**: 知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益。功能接入与通过质量门槛的提速分别看待。 本地筛选不构成正式验收证据。
+- **证据**: 提供知识开关配对流程与独立进程终测。12 月 7 日主分支增加原子多模块 Box 搜索，并核对审批对应的冻结门禁文件内容，文件改变后需要重新批准。
+- **限制**: 知识晋级仍需审阅，配对流程不等于已证明普遍学习收益。多模块功能按主分支提交记录，不能归为 v0.4.5 的发布范围。search_only 筛选仍不能替代独立冷启动验收。
 - **平台**: Ascend NPU, NVIDIA GPU
 
 [代码](https://github.com/InferMatrixLab/InferRSI) · [技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)
@@ -1662,7 +1661,9 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - [仓库快照 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
 - [v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.5 "v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — 2026-12-07 release · optional ad_hoc_local_search_only and NativeVllmServeLab single-module screening · software release distinguished from formal campaign acceptance
 - [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
-- [commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/blob/a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29/src/inferrsi/harness/executor/serving/box_search.py "commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — LocalBoxSearchSpec: explicit search_only approval and results excluded from enrolled profile evidence · local NativeVllmServeLab domain
+- [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/harness/executor/serving/box_search.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Compound module specifications and resident serving search · explicit search_only qualification for local results
+- [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/box/kernel/transaction.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Multi-module transaction staging, commit and rollback within registered module scope
+- [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/docs/guides/task-intake.md "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Local frozen-gate SHA-256 binding · approval rechecks and renewed approval after gate changes · independent cold baseline/round/final remain mandatory
 
 <a id="kern"></a>
 
@@ -1676,8 +1677,8 @@ PegaInfer · 项目 · 搜索进化 / Harness 进化 · 跨运行
 - **对象**: 实际服务负载下的模型前向执行、Manifest 与 GPU 算子
 - **继承状态**: 已验收 Manifest／内核及按运行证据修订的简报和回归门槛
 - **机制**: 将已验收的 Manifest 和算子用于下一轮服务，并据运行证据修订任务简报、性能归因与回归门槛。
-- **证据**: 公开 Qwen3.8-27B 在 GB300 上的三轮 AgentX 回放案例，分别比较初始 Manifest、优化后版本和原生 vLLM，并记录优化流程本身的改动。
-- **限制**: 该案例限于单模型、单卡和一种流量。基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。
+- **证据**: 公开 Qwen3.8-27B/GB300 三轮优化案例，并区分前向与服务指标。12 月 7 日新增调用边界字节采样，记录真实输入、输出、状态及重放依赖。
+- **限制**: 该案例限于单模型、单卡和一种流量。基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。 dump 完成只证明文件写入，缺少权重等依赖时不能独立重放。
 - **平台**: NVIDIA GB300
 - **日期**: 案例运行于 2026-09-25–26，项目首次发布日期未确认。
 
@@ -1687,8 +1688,7 @@ PegaInfer · 项目 · 搜索进化 / Harness 进化 · 跨运行
 
 - [仓库快照 e55edaf260](https://github.com/pegainfer-project/kern/blob/master/README.md "blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04") — Publishing team · What agents have done with it · Architecture · Agents change the whole stack
 - [仓库快照 2a8cb2f02c](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-05") — How the loop turns §§3–5 · Results · What the loop learned · Limits
-
-来源核对: 2026-12-05.
+- [commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6](https://github.com/pegainfer-project/kern/blob/7d8922e80d51a87e588c88d9a0926e72b05e48b6/docs/dump.md "commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6") — Capture metadata · real invocation capture · replay_requirements, opaque state and completion limits
 
 <a id="training"></a>
 
@@ -1795,6 +1795,8 @@ Brown · arXiv v1 · 2026-07 · `内置 Agent` · 模型引导 · 任务内
 
 - [arXiv v1](https://arxiv.org/html/2607.22242v1 "arXiv v1") — Author affiliations · §3.2 monitor and Algorithm 1 · §3.3 own per-round LLM controller served by vLLM · §4.1 setup · §4.3–4.5 feedback and convergence traces · §5 limitations
 
+来源核对: 2026-12-07.
+
 <a id="evaluation"></a>
 
 ## 评测基准
@@ -1819,6 +1821,8 @@ ByteDance Seed / CUHK-Shenzhen · arXiv v1 · 2026-12 · 评测反馈
 **来源**
 
 - [arXiv v1](https://arxiv.org/pdf/2612.05286v1 "arXiv v1") — Author affiliations, p. 1 · §3.1 self-check and separate evaluation · §3.2 quality constraints · §3.3 timing and scoring · §4 experiments · Appendix B harness, review and resource protocol
+
+来源核对: 2026-12-07.
 
 <a id="openrsi-ai-infra-bench"></a>
 

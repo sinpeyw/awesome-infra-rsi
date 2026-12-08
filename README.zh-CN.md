@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-07
+更新于 2026-12-08
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -144,7 +144,7 @@
 - **KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration**. Meta · 项目 · 博客 2026-03. [[代码](https://github.com/meta-pytorch/KernelAgent)] [[博客](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/)] [[详注](docs/catalog.md#kernelagent)]<br>
   `内置 Agent` `经验记忆` — 通过硬件剖析和多代理协作优化 Triton 算子，将改动效果、性能诊断与失败原因写成结构化反思。任务内跨轮共享这些记录，供后续代理调整优化方向。
 
-- **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**. Beihang / Zhejiang Lab · arXiv · 2026-03. [[论文](https://arxiv.org/abs/2603.10085v2)] [[代码](https://github.com/0satan0/KernelMem)] [[详注](docs/catalog.md#kernelclaw)]<br>
+- **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**. Beihang / Zhejiang Lab · arXiv · 2026-03. [[论文](https://arxiv.org/abs/2603.10085v3)] [[代码](https://github.com/0satan0/KernelMem)] [[详注](docs/catalog.md#kernelclaw)]<br>
   `内置 Agent` `经验记忆` — 将静态专家知识与动态的修复、优化及失败记忆结合。规划代理跨轮读取任务内轨迹，减少重复失败和低收益尝试，协调 GPU 算子的正确性修复与性能调优。
 
 - **KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**. Intel · <a href="https://proceedings.mlr.press/v306/wiedemann26a.html"><img src="assets/venues/icml-2026.svg" alt="ICML ’26" height="20" align="absmiddle"></a> · 2026-03. [[论文](https://arxiv.org/abs/2603.12440v2)] [[代码](https://github.com/isl-org/kernelfoundry)] [[详注](docs/catalog.md#kernelfoundry-isl)]<br>
@@ -233,7 +233,7 @@
   `外部 Agent` `搜索进化` `经验记忆` — 为整推理引擎优化提供数值与下游质量验收。新会话继承已接受的 mini-sglang 代码、进展报告与评价，并通过继承式会话和独立尝试的比较，检验继续已有工作的价值。
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · 项目 · 博客 2026-09. [[代码](https://github.com/AMD-AGI/Hyperloom)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[详注](docs/catalog.md#hyperloom)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` — 跨会话重放已验证的 AMD 推理服务配方，回写配置、补丁、测量和失败经验。通过端到端验收与不同运行条件下的复测检查配方效果，供后续会话继续优化。
+  `外部 Agent` `经验记忆` `搜索进化` — 跨会话重放已验证的 AMD 服务配方，保留配置、补丁、测量与失败经验。内置 trace 摘要把阶段、算子耗时和覆盖警告传回规划代理，改动经端到端验收与不同运行条件复测后再复用。
 
 - **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[论文](https://arxiv.org/abs/2608.21836v1)] [[代码](https://github.com/hzeng2000/LLM4LLM)] [[详注](docs/catalog.md#llm4llm)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `评测反馈` — 从实际推理脚本提取带阶段约束的热点任务，通过经验摘要和上下文重启继续搜索。候选内核必须插回模型，检查真实路径是否触发，并以模型内正确性与端到端时延决定是否接受。
@@ -248,10 +248,10 @@
   `外部 Agent` `经验记忆` `搜索进化` — 先剖析整模型服务并按端到端吞吐影响排序瓶颈，再调用内核优化。验收后的运行结果更新工作流记忆、洞察和经验卡片，供后续轮次与后续运行检索并继续改进。
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · 项目. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[详注](docs/catalog.md#inferrsi)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` — 提供冻结质量与性能协议、知识审核晋级及全新进程复验的推理优化流程。代理在后续运行中复用已接受改动与带来源的经验，并通过知识库开启和关闭的配对流程研究其作用。
+  `外部 Agent` `经验记忆` `搜索进化` — 以冻结质量与性能协议、审核后的知识复用支撑推理优化。Box 支持驻留服务中的原子多模块候选搜索，本地实验审批绑定冻结门禁文件。搜索筛选与独立冷启动终测分开进行。
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · 项目. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
-  `搜索进化` `Harness 进化` — 以可验证的 Manifest 暴露推理执行与内核分派，支撑多轮代理式服务优化。已接受实现和实测结果通过修订后的优化简报与回归门槛进入后续轮次，并分别评价前向执行与端到端服务。
+  `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样保留输入、输出和状态字节，供后续数值实验使用。已接受改动通过修订简报与回归门槛进入后续轮次，并分别测量前向执行与端到端服务。
 
 **相关应用：** [ModelBlaster](docs/catalog.md#modelblaster)
 

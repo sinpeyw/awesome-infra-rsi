@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -1141,12 +1141,12 @@
         "en": "Sessions replay validated recipes and write back configuration, patches, measurements and failure lessons for later sessions."
       },
       "finding": {
-        "zh": "官方报告给出整机验收、配方库与跨工作点复测流程。仓库列出上游优化记录。",
-        "en": "The official report describes end-to-end acceptance, recipe memory and operating-point sweeps. The repository lists upstream optimization records."
+        "zh": "以端到端验收、配方库和运行条件复测组织跨会话优化。12 月 7 日主分支新增内置 trace 摘要，并将可读摘要及原始 trace 路径保留在分析快照中。",
+        "en": "Combines end-to-end acceptance, recipe memory and operating-point sweeps. The December 7 main branch introduces an in-house trace digest, retaining a readable summary and raw-trace paths in analysis snapshots."
       },
       "limitation": {
-        "zh": "与 Arbor 论文相关，项目功能与论文实验按各自版本记录。",
-        "en": "Related to Arbor, with project features and paper experiments recorded separately."
+        "zh": "项目功能与 Arbor 论文实验按各自版本记录。trace 摘要受步骤标注和图捕获覆盖限制，缺失信息会留下警告，不能视为完整执行画像。",
+        "en": "Project features and Arbor paper experiments have separate versions. Trace-digest coverage depends on step annotations and graph captures, with warnings for missing evidence rather than a complete execution picture."
       },
       "links": {
         "code": "https://github.com/AMD-AGI/Hyperloom",
@@ -1159,17 +1159,22 @@
           "version": "2026-09-21"
         },
         {
-          "url": "https://github.com/AMD-AGI/Hyperloom/blob/main/docs/conceptual/optimization-loop.md",
-          "locator": "CLOSE · Feedback loops · artifacts",
-          "version": "blob af2fb510ccb3a908d134c6e79f2beabb9aa821c3 · checked 2026-12-05"
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/docs/conceptual/optimization-loop.md",
+          "locator": "PRELUDE: non-LLM trace digest and profiler_digest feedback · CLOSE and feedback artifacts",
+          "version": "commit d2d7df7aeab901fb85b677eadfa43a157eb49622"
         },
         {
-          "url": "https://github.com/AMD-AGI/Hyperloom/blob/main/README.md",
-          "locator": "Supported stack and Get started: Claude, Codex and DeepSeek Harness backends invoked by Hyperloom",
-          "version": "blob 3334897fe981ae6210a91c556790bd5176a4cd2d · checked 2026-12-05"
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/README.md",
+          "locator": "Validated recipe reuse and strict knowledge-base admission · in-house trace digest · external coding-agent backends",
+          "version": "commit d2d7df7aeab901fb85b677eadfa43a157eb49622"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/src/hyperloom/orchestrator/trace_analysis/hl_trace/digest.py",
+          "locator": "Module contract and Coverage: trace_digest.json, ops.csv, digest.md, attribution limits and coverage warnings",
+          "version": "commit d2d7df7aeab901fb85b677eadfa43a157eb49622"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-08",
       "reproduced": false,
       "publication": "ROCm technical blog",
       "code_status": "public",
@@ -1187,8 +1192,8 @@
         "source": "https://github.com/AMD-AGI/Hyperloom"
       },
       "summary": {
-        "en": "Replays validated AMD inference-serving recipes across sessions, writing back configurations, patches, measurements and failure experience. End-to-end checks retest recipes across operating points before reuse.",
-        "zh": "跨会话重放已验证的 AMD 推理服务配方，回写配置、补丁、测量和失败经验。通过端到端验收与不同运行条件下的复测检查配方效果，供后续会话继续优化。"
+        "zh": "跨会话重放已验证的 AMD 服务配方，保留配置、补丁、测量与失败经验。内置 trace 摘要把阶段、算子耗时和覆盖警告传回规划代理，改动经端到端验收与不同运行条件复测后再复用。",
+        "en": "Replays validated AMD serving recipes across sessions, retaining configurations, patches, measurements and failure experience. An in-house trace digest feeds phases, operator timings and coverage warnings to planning. End-to-end checks retest accepted changes across operating points before reuse."
       },
       "institutions": [
         "AMD"
@@ -2954,12 +2959,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "提供真实模型案例、知识开关配对和独立进程终测，区分质量失败与未定结论。v0.4.5 增加可选的单模块 vLLM 本地筛选，结果限定为 search_only。",
-        "en": "Provides real-model cases, paired knowledge-on/off workflows and fresh-process final tests, distinguishing quality failures from inconclusive results. v0.4.5 adds optional single-module vLLM candidate screening whose results are explicitly search_only."
+        "zh": "提供知识开关配对流程与独立进程终测。12 月 7 日主分支增加原子多模块 Box 搜索，并核对审批对应的冻结门禁文件内容，文件改变后需要重新批准。",
+        "en": "Provides paired knowledge-on/off workflows and fresh-process final tests. The December 7 main branch adds atomic multi-module Box search and verifies approvals against frozen local-gate contents, requiring renewed approval after file changes."
       },
       "limitation": {
-        "zh": "知识晋级仍需审阅，不是全自动自我修改。知识开关是评测流程，不等于已证实普遍学习收益。功能接入与通过质量门槛的提速分别看待。 本地筛选不构成正式验收证据。",
-        "en": "Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains. Bring-up and quality-qualified speedups are distinct. Local screening does not qualify as formal acceptance evidence."
+        "zh": "知识晋级仍需审阅，配对流程不等于已证明普遍学习收益。多模块功能按主分支提交记录，不能归为 v0.4.5 的发布范围。search_only 筛选仍不能替代独立冷启动验收。",
+        "en": "Knowledge promotion requires review, and paired workflows do not establish general learning gains. Multi-module features are pinned to main-branch commits rather than the v0.4.5 release. Search_only screening does not replace independent cold-process acceptance."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -2992,12 +2997,22 @@
           "version": "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/blob/a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29/src/inferrsi/harness/executor/serving/box_search.py",
-          "locator": "LocalBoxSearchSpec: explicit search_only approval and results excluded from enrolled profile evidence · local NativeVllmServeLab domain",
-          "version": "commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29"
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/harness/executor/serving/box_search.py",
+          "locator": "Compound module specifications and resident serving search · explicit search_only qualification for local results",
+          "version": "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/box/kernel/transaction.py",
+          "locator": "Multi-module transaction staging, commit and rollback within registered module scope",
+          "version": "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/docs/guides/task-intake.md",
+          "locator": "Local frozen-gate SHA-256 binding · approval rechecks and renewed approval after gate changes · independent cold baseline/round/final remain mandatory",
+          "version": "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68"
         }
       ],
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-08",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -3010,8 +3025,8 @@
         "source": "https://github.com/InferMatrixLab/InferRSI"
       },
       "summary": {
-        "en": "Provides inference-optimization campaigns with frozen quality and performance protocols, reviewed knowledge promotion and fresh-process retests. Agents can reuse accepted changes and source-linked findings in later runs, while paired knowledge-on/off workflows examine the contribution of the library.",
-        "zh": "提供冻结质量与性能协议、知识审核晋级及全新进程复验的推理优化流程。代理在后续运行中复用已接受改动与带来源的经验，并通过知识库开启和关闭的配对流程研究其作用。"
+        "zh": "以冻结质量与性能协议、审核后的知识复用支撑推理优化。Box 支持驻留服务中的原子多模块候选搜索，本地实验审批绑定冻结门禁文件。搜索筛选与独立冷启动终测分开进行。",
+        "en": "Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Box supports atomic multi-module candidate search in resident services, with local campaign approvals bound to frozen gate contents. Search screening remains separate from independent cold-process final tests."
       },
       "institutions": [
         "InferMatrixLab"
@@ -3130,12 +3145,12 @@
         "en": "Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates."
       },
       "finding": {
-        "zh": "公开 Qwen3.8-27B 在 GB300 上的三轮 AgentX 回放案例，分别比较初始 Manifest、优化后版本和原生 vLLM，并记录优化流程本身的改动。",
-        "en": "Publishes a three-round Qwen3.8-27B campaign on GB300 with AgentX replay, comparing initial and optimized manifests with stock vLLM and recording changes to the optimization loop."
+        "zh": "公开 Qwen3.8-27B/GB300 三轮优化案例，并区分前向与服务指标。12 月 7 日新增调用边界字节采样，记录真实输入、输出、状态及重放依赖。",
+        "en": "Publishes a three-round Qwen3.8-27B/GB300 campaign with separate forward and serving metrics. December 7 adds call-boundary byte capture of real inputs, outputs, state and replay dependencies."
       },
       "limitation": {
-        "zh": "该案例限于单模型、单卡和一种流量。基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。",
-        "en": "The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution. Stock vLLM retains better tail latency. A human set the budget and stopped the run. Cross-task learning is not established."
+        "zh": "该案例限于单模型、单卡和一种流量。基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。 dump 完成只证明文件写入，缺少权重等依赖时不能独立重放。",
+        "en": "The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution. Stock vLLM retains better tail latency. A human set the budget and stopped the run. Cross-task learning is not established. Dump completion proves file creation, not self-contained replay when dependencies such as weights are missing."
       },
       "links": {
         "code": "https://github.com/pegainfer-project/kern",
@@ -3151,9 +3166,14 @@
           "url": "https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md",
           "locator": "How the loop turns §§3–5 · Results · What the loop learned · Limits",
           "version": "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/pegainfer-project/kern/blob/7d8922e80d51a87e588c88d9a0926e72b05e48b6/docs/dump.md",
+          "locator": "Capture metadata · real invocation capture · replay_requirements, opaque state and completion limits",
+          "version": "commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-08",
       "reproduced": false,
       "publication": "Project case study",
       "code_status": "public",
@@ -3170,8 +3190,8 @@
         "en": "The campaign ran on 2026-09-25–26. The first project release date is unconfirmed."
       },
       "summary": {
-        "en": "Exposes inference execution and kernel dispatch through verifiable manifests, supporting repeated agent-driven serving optimization. Accepted implementations and measured outcomes carry into later rounds through revised optimization briefs and regression gates, with separate forward and end-to-end measurements.",
-        "zh": "以可验证的 Manifest 暴露推理执行与内核分派，支撑多轮代理式服务优化。已接受实现和实测结果通过修订后的优化简报与回归门槛进入后续轮次，并分别评价前向执行与端到端服务。"
+        "zh": "以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样保留输入、输出和状态字节，供后续数值实验使用。已接受改动通过修订简报与回归门槛进入后续轮次，并分别测量前向执行与端到端服务。",
+        "en": "Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps preserve input/output and state bytes for numerical experiments. Accepted changes feed later rounds through revised briefs and regression gates, with separate forward and end-to-end measurements."
       },
       "institutions": [
         "PegaInfer"
@@ -4450,27 +4470,27 @@
         "en": "Writes task-local repair and optimization attempts back into memory so later planning avoids repeated failures and low-yield strategies."
       },
       "finding": {
-        "zh": "v2 给出双记忆设计、消融及审计后的评估。仓库名为 KernelMem。",
-        "en": "Version 2 specifies dual memory, ablations and audited evaluation. The repository is named KernelMem."
+        "zh": "v3 主文包含 CUDABench、TritonBench-G 的跨基准和跨后端评测，并报告双记忆消融及语义审计。仓库名为 KernelMem。",
+        "en": "Version 3 includes CUDABench and TritonBench-G evaluations in the main text, alongside dual-memory ablations and a semantic audit. The repository is named KernelMem."
       },
       "limitation": {
         "zh": "原名 KernelSkill。长期专家规则与动态短期轨迹要区分，不声称专家库自动跨任务学习。",
         "en": "Formerly named KernelSkill, this work distinguishes expert long-term rules from dynamic short-term trajectories. It does not establish automatic cross-task learning of that expert library."
       },
       "links": {
-        "paper": "https://arxiv.org/abs/2603.10085v2",
+        "paper": "https://arxiv.org/abs/2603.10085v3",
         "code": "https://github.com/0satan0/KernelMem"
       },
       "sources": [
         {
-          "url": "https://arxiv.org/html/2603.10085v2",
-          "locator": "§4.3 Dual-Memory · §5.6 Ablation · Appendices H/Q/R",
-          "version": "arXiv v2"
+          "url": "https://arxiv.org/html/2603.10085v3",
+          "locator": "§4.3 Dual-Memory · §5.6–5.8 cross-benchmark/backend tests and ablations · Appendices J/M/P",
+          "version": "arXiv v3"
         },
         {
-          "url": "https://arxiv.org/pdf/2603.10085v2",
+          "url": "https://arxiv.org/pdf/2603.10085v3",
           "locator": "Author affiliations, p. 1",
-          "version": "arXiv v2"
+          "version": "arXiv v3"
         },
         {
           "url": "https://github.com/0satan0/KernelMem/blob/main/README.md",
@@ -4478,10 +4498,10 @@
           "version": "blob cd22b9e14d9fdeffacd9d0bdb4a6820b2b4a0943 · checked 2026-12-05"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-08",
       "reproduced": false,
       "arxiv": "2603.10085",
-      "version": "v2",
+      "version": "v3",
       "publication": "arXiv",
       "aliases": [
         "KernelSkill",

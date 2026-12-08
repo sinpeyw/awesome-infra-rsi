@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-07
+Updated 2026-12-08
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -829,26 +829,24 @@ Sources reviewed: 2026-12-05.
 
 **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**
 
-Beihang / Zhejiang Lab · arXiv v2 · 2026-03 · `Built-in Agent` · Memory · Within task
+Beihang / Zhejiang Lab · arXiv v3 · 2026-03 · `Built-in Agent` · Memory · Within task
 
 - **Main Contribution**: Methods & Systems
 - **Target**: GPU kernel optimization and repair
 - **Inherited State**: Task-local repair and optimization trajectories and failure records
 - **Mechanism**: Writes task-local repair and optimization attempts back into memory so later planning avoids repeated failures and low-yield strategies.
-- **Evidence**: Version 2 specifies dual memory, ablations and audited evaluation. The repository is named KernelMem.
+- **Evidence**: Version 3 includes CUDABench and TritonBench-G evaluations in the main text, alongside dual-memory ablations and a semantic audit. The repository is named KernelMem.
 - **Limitations**: Formerly named KernelSkill, this work distinguishes expert long-term rules from dynamic short-term trajectories. It does not establish automatic cross-task learning of that expert library.
 - **Platforms**: NVIDIA GPU
 - **Aliases**: KernelSkill, KernelMem
 
-[Paper](https://arxiv.org/abs/2603.10085v2) · [Code](https://github.com/0satan0/KernelMem)
+[Paper](https://arxiv.org/abs/2603.10085v3) · [Code](https://github.com/0satan0/KernelMem)
 
 **Sources**
 
-- [arXiv v2](https://arxiv.org/html/2603.10085v2 "arXiv v2") — §4.3 Dual-Memory · §5.6 Ablation · Appendices H/Q/R
-- [arXiv v2](https://arxiv.org/pdf/2603.10085v2 "arXiv v2") — Author affiliations, p. 1
+- [arXiv v3](https://arxiv.org/html/2603.10085v3 "arXiv v3") — §4.3 Dual-Memory · §5.6–5.8 cross-benchmark/backend tests and ablations · Appendices J/M/P
+- [arXiv v3](https://arxiv.org/pdf/2603.10085v3 "arXiv v3") — Author affiliations, p. 1
 - [Snapshot cd22b9e14d](https://github.com/0satan0/KernelMem/blob/main/README.md "blob cd22b9e14d9fdeffacd9d0bdb4a6820b2b4a0943 · checked 2026-12-05") — Repository structure and Quick Start: agents/query_server.py connects model APIs and main_memory_latest.py drives iterative optimization
-
-Sources reviewed: 2026-12-05.
 
 <a id="kernelfoundry-isl"></a>
 
@@ -1397,6 +1395,8 @@ ICT CAS · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f
 - [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/train_valid_test.py "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — process_debug_trail, update_prompt and training loop: own trace analysis and prompt revision
 - [commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c](https://github.com/QiMeng-IPRC/QiMeng-NeuComBack/blob/8d329585b71e8f6068ef51f355dd72a10ff9f87c/chatbot.py "commit 8d329585b71e8f6068ef51f355dd72a10ff9f87c") — ChatBot_API.raw_query invokes OpenAI-compatible model APIs inside the work's own workflow
 
+Sources reviewed: 2026-12-07.
+
 <a id="reasoning-compiler"></a>
 
 ### Reasoning Compiler
@@ -1522,8 +1522,8 @@ AMD · Project · Blog 2026-09 · `External Agent` · Memory / Search & Evolutio
 - **Target**: Serving configuration, framework source and kernels
 - **Inherited State**: Replayable configuration/patch recipes, measurements and failure experience
 - **Mechanism**: Sessions replay validated recipes and write back configuration, patches, measurements and failure lessons for later sessions.
-- **Evidence**: The official report describes end-to-end acceptance, recipe memory and operating-point sweeps. The repository lists upstream optimization records.
-- **Limitations**: Related to Arbor, with project features and paper experiments recorded separately.
+- **Evidence**: Combines end-to-end acceptance, recipe memory and operating-point sweeps. The December 7 main branch introduces an in-house trace digest, retaining a readable summary and raw-trace paths in analysis snapshots.
+- **Limitations**: Project features and Arbor paper experiments have separate versions. Trace-digest coverage depends on step annotations and graph captures, with warnings for missing evidence rather than a complete execution picture.
 - **Platforms**: AMD GPU
 - **Related work**: [Arbor](#arbor) · [GEAK v4](#geak)
 
@@ -1532,10 +1532,9 @@ AMD · Project · Blog 2026-09 · `External Agent` · Memory / Search & Evolutio
 **Sources**
 
 - [2026-09-21](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html "2026-09-21") — Publishing team · How Hyperloom Works · Self-Evolving Experience for Cumulative Optimization
-- [Snapshot af2fb510cc](https://github.com/AMD-AGI/Hyperloom/blob/main/docs/conceptual/optimization-loop.md "blob af2fb510ccb3a908d134c6e79f2beabb9aa821c3 · checked 2026-12-05") — CLOSE · Feedback loops · artifacts
-- [Snapshot 3334897fe9](https://github.com/AMD-AGI/Hyperloom/blob/main/README.md "blob 3334897fe981ae6210a91c556790bd5176a4cd2d · checked 2026-12-05") — Supported stack and Get started: Claude, Codex and DeepSeek Harness backends invoked by Hyperloom
-
-Sources reviewed: 2026-12-05.
+- [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/docs/conceptual/optimization-loop.md "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — PRELUDE: non-LLM trace digest and profiler_digest feedback · CLOSE and feedback artifacts
+- [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/README.md "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — Validated recipe reuse and strict knowledge-base admission · in-house trace digest · external coding-agent backends
+- [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/src/hyperloom/orchestrator/trace_analysis/hl_trace/digest.py "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — Module contract and Coverage: trace_digest.json, ops.csv, digest.md, attribution limits and coverage warnings
 
 <a id="llm4llm"></a>
 
@@ -1649,8 +1648,8 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - **Target**: Inference engines, model bring-up and multimodal execution paths
 - **Inherited State**: Accepted engine changes, round-by-round evidence and reviewed knowledge-base findings
 - **Mechanism**: Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
-- **Evidence**: Provides real-model cases, paired knowledge-on/off workflows and fresh-process final tests, distinguishing quality failures from inconclusive results. v0.4.5 adds optional single-module vLLM candidate screening whose results are explicitly search_only.
-- **Limitations**: Knowledge promotion requires review rather than fully autonomous self-modification. The paired workflow does not itself establish general learning gains. Bring-up and quality-qualified speedups are distinct. Local screening does not qualify as formal acceptance evidence.
+- **Evidence**: Provides paired knowledge-on/off workflows and fresh-process final tests. The December 7 main branch adds atomic multi-module Box search and verifies approvals against frozen local-gate contents, requiring renewed approval after file changes.
+- **Limitations**: Knowledge promotion requires review, and paired workflows do not establish general learning gains. Multi-module features are pinned to main-branch commits rather than the v0.4.5 release. Search_only screening does not replace independent cold-process acceptance.
 - **Platforms**: Ascend NPU, NVIDIA GPU
 
 [Code](https://github.com/InferMatrixLab/InferRSI) · [Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)
@@ -1662,7 +1661,9 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - [Snapshot 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
 - [v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.5 "v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — 2026-12-07 release · optional ad_hoc_local_search_only and NativeVllmServeLab single-module screening · software release distinguished from formal campaign acceptance
 - [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
-- [commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/blob/a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29/src/inferrsi/harness/executor/serving/box_search.py "commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — LocalBoxSearchSpec: explicit search_only approval and results excluded from enrolled profile evidence · local NativeVllmServeLab domain
+- [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/harness/executor/serving/box_search.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Compound module specifications and resident serving search · explicit search_only qualification for local results
+- [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/box/kernel/transaction.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Multi-module transaction staging, commit and rollback within registered module scope
+- [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/docs/guides/task-intake.md "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Local frozen-gate SHA-256 binding · approval rechecks and renewed approval after gate changes · independent cold baseline/round/final remain mandatory
 
 <a id="kern"></a>
 
@@ -1676,8 +1677,8 @@ PegaInfer · Project · Search & Evolution / Harness Evolution · Across runs
 - **Target**: Model forward execution, manifests and GPU kernels under serving workloads
 - **Inherited State**: Accepted manifests/kernels and run-evidence-driven revisions to briefs and regression gates
 - **Mechanism**: Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates.
-- **Evidence**: Publishes a three-round Qwen3.8-27B campaign on GB300 with AgentX replay, comparing initial and optimized manifests with stock vLLM and recording changes to the optimization loop.
-- **Limitations**: The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution. Stock vLLM retains better tail latency. A human set the budget and stopped the run. Cross-task learning is not established.
+- **Evidence**: Publishes a three-round Qwen3.8-27B/GB300 campaign with separate forward and serving metrics. December 7 adds call-boundary byte capture of real inputs, outputs, state and replay dependencies.
+- **Limitations**: The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution. Stock vLLM retains better tail latency. A human set the budget and stopped the run. Cross-task learning is not established. Dump completion proves file creation, not self-contained replay when dependencies such as weights are missing.
 - **Platforms**: NVIDIA GB300
 - **Date note**: The campaign ran on 2026-09-25–26. The first project release date is unconfirmed.
 
@@ -1687,8 +1688,7 @@ PegaInfer · Project · Search & Evolution / Harness Evolution · Across runs
 
 - [Snapshot e55edaf260](https://github.com/pegainfer-project/kern/blob/master/README.md "blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04") — Publishing team · What agents have done with it · Architecture · Agents change the whole stack
 - [Snapshot 2a8cb2f02c](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-05") — How the loop turns §§3–5 · Results · What the loop learned · Limits
-
-Sources reviewed: 2026-12-05.
+- [commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6](https://github.com/pegainfer-project/kern/blob/7d8922e80d51a87e588c88d9a0926e72b05e48b6/docs/dump.md "commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6") — Capture metadata · real invocation capture · replay_requirements, opaque state and completion limits
 
 <a id="training"></a>
 
@@ -1795,6 +1795,8 @@ Brown · arXiv v1 · 2026-07 · `Built-in Agent` · Model Guidance · Within tas
 
 - [arXiv v1](https://arxiv.org/html/2607.22242v1 "arXiv v1") — Author affiliations · §3.2 monitor and Algorithm 1 · §3.3 own per-round LLM controller served by vLLM · §4.1 setup · §4.3–4.5 feedback and convergence traces · §5 limitations
 
+Sources reviewed: 2026-12-07.
+
 <a id="evaluation"></a>
 
 ## Benchmarks
@@ -1819,6 +1821,8 @@ ByteDance Seed / CUHK-Shenzhen · arXiv v1 · 2026-12 · Evaluation Feedback
 **Sources**
 
 - [arXiv v1](https://arxiv.org/pdf/2612.05286v1 "arXiv v1") — Author affiliations, p. 1 · §3.1 self-check and separate evaluation · §3.2 quality constraints · §3.3 timing and scoring · §4 experiments · Appendix B harness, review and resource protocol
+
+Sources reviewed: 2026-12-07.
 
 <a id="openrsi-ai-infra-bench"></a>
 

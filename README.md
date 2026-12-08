@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-07
+Updated 2026-12-08
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -144,7 +144,7 @@ Updated 2026-12-07
 - **KernelAgent: Hardware-Guided GPU Kernel Optimization via Multi-Agent Orchestration**. Meta · Project · Blog 2026-03. [[Code](https://github.com/meta-pytorch/KernelAgent)] [[Blog](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/)] [[Notes](docs/catalog.en.md#kernelagent)]<br>
   `Built-in Agent` `Memory` — Coordinates Triton optimization agents through hardware profiling and structured reflections on edits, performance and failures. Reflections are shared across rounds within a task, letting subsequent agents revise optimization directions using accumulated diagnostics.
 
-- **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**. Beihang / Zhejiang Lab · arXiv · 2026-03. [[Paper](https://arxiv.org/abs/2603.10085v2)] [[Code](https://github.com/0satan0/KernelMem)] [[Notes](docs/catalog.en.md#kernelclaw)]<br>
+- **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**. Beihang / Zhejiang Lab · arXiv · 2026-03. [[Paper](https://arxiv.org/abs/2603.10085v3)] [[Code](https://github.com/0satan0/KernelMem)] [[Notes](docs/catalog.en.md#kernelclaw)]<br>
   `Built-in Agent` `Memory` — Combines static expert knowledge with dynamic memory of repairs, optimizations and failures. Planning agents consult the task-local trajectory across rounds to avoid repeating ineffective changes, coordinating correctness repair with GPU-kernel performance tuning.
 
 - **KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**. Intel · <a href="https://proceedings.mlr.press/v306/wiedemann26a.html"><img src="assets/venues/icml-2026.svg" alt="ICML ’26" height="20" align="absmiddle"></a> · 2026-03. [[Paper](https://arxiv.org/abs/2603.12440v2)] [[Code](https://github.com/isl-org/kernelfoundry)] [[Notes](docs/catalog.en.md#kernelfoundry-isl)]<br>
@@ -233,7 +233,7 @@ Updated 2026-12-07
   `External Agent` `Search & Evolution` `Memory` — Provides whole-engine optimization campaigns with numerical and downstream-quality gates. Fresh sessions inherit accepted mini-sglang code, progress reports and evaluations, while inherited-session comparisons test the value of continuing prior work rather than starting independent attempts.
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · Project · Blog 2026-09. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
-  `External Agent` `Memory` `Search & Evolution` — Replays validated AMD inference-serving recipes across sessions, writing back configurations, patches, measurements and failure experience. End-to-end checks retest recipes across operating points before reuse.
+  `External Agent` `Memory` `Search & Evolution` — Replays validated AMD serving recipes across sessions, retaining configurations, patches, measurements and failure experience. An in-house trace digest feeds phases, operator timings and coverage warnings to planning. End-to-end checks retest accepted changes across operating points before reuse.
 
 - **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[Paper](https://arxiv.org/abs/2608.21836v1)] [[Code](https://github.com/hzeng2000/LLM4LLM)] [[Notes](docs/catalog.en.md#llm4llm)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Extracts phase-aware hotspots from real inference scripts and continues search through compact experience summaries and context restarts. Candidate kernels must be reintegrated into the model, with actual-path engagement, in-model correctness and end-to-end latency determining acceptance.
@@ -248,10 +248,10 @@ Updated 2026-12-07
   `External Agent` `Memory` `Search & Evolution` — Profiles whole-model serving to prioritize bottlenecks, then invokes kernel optimization according to their impact on end-to-end throughput. Accepted runs update workflow memory, insights and experience cards that guide later rounds and subsequent runs.
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · Project. [[Code](https://github.com/InferMatrixLab/InferRSI)] [[Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[Notes](docs/catalog.en.md#inferrsi)]<br>
-  `External Agent` `Memory` `Search & Evolution` — Provides inference-optimization campaigns with frozen quality and performance protocols, reviewed knowledge promotion and fresh-process retests. Agents can reuse accepted changes and source-linked findings in later runs, while paired knowledge-on/off workflows examine the contribution of the library.
+  `External Agent` `Memory` `Search & Evolution` — Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Box supports atomic multi-module candidate search in resident services, with local campaign approvals bound to frozen gate contents. Search screening remains separate from independent cold-process final tests.
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · Project. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Notes](docs/catalog.en.md#kern)]<br>
-  `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests, supporting repeated agent-driven serving optimization. Accepted implementations and measured outcomes carry into later rounds through revised optimization briefs and regression gates, with separate forward and end-to-end measurements.
+  `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps preserve input/output and state bytes for numerical experiments. Accepted changes feed later rounds through revised briefs and regression gates, with separate forward and end-to-end measurements.
 
 **Related applications:** [ModelBlaster](docs/catalog.en.md#modelblaster)
 
