@@ -37,9 +37,9 @@ body:
     attributes:
       label: 主要 Infra 分类 / Primary Infra target
       options:
+        - 推理系统 / Inference Systems
         - 内核优化 / Kernel Optimization
         - 编译优化 / Compiler Optimization
-        - 推理系统 / Inference Systems
         - 训练系统 / Training Systems
         - 资源调度 / Resource Scheduling
   - type: textarea

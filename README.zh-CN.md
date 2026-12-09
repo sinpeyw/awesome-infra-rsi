@@ -31,9 +31,9 @@
 <!-- BEGIN CONTENTS -->
 ## 目录
 
+- [推理系统](#inference)
 - [内核优化](#kernels)
 - [编译优化](#compilers)
-- [推理系统](#inference)
 - [训练系统](#training)
 - [资源调度](#scheduling)
 - [评测基准](#evaluation)
@@ -43,6 +43,48 @@
 
 <!-- BEGIN CATALOG -->
 <a id="resources"></a><a id="papers"></a><a id="projects"></a>
+
+<a id="systems"></a><a id="inference"></a>
+
+## 推理系统
+
+- **Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure**. Anydevice AI · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.10445v1)] [[博客](https://anydevice.ai/blogs/anydev-auto/)] [[产物](https://github.com/flashrt-project/FlashRT)] [[详注](docs/catalog.md#anydev-auto)]<br>
+  `外部 Agent` `经验记忆` `Harness 进化` `评测反馈` — 在 FlashRT 上优化 Physical AI 推理部署。有状态 Verifier 保留测量与否决记录，跨运行的认知代理把指导缺口改写为 Harness 规则，经配对回放与人工批准后供后续优化复用。
+
+- **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.11567v1)] [[产物](https://github.com/INTOSYN/aritheia)] [[详注](docs/catalog.md#armil)]<br>
+  `经验记忆` `搜索进化` `评测反馈` — 运行在自身推理栈上的优化器检索历史试验，提出内核与运行时改动。独立算子验证和自动晋级、回滚决定下一轮采用的执行栈，并用自身优化任务的推理回放测量反哺收益。
+
+- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v2)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
+  `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，支撑代理反复修改运行中的推理栈。事务式多 Rank 更新、回滚与冷启动复验降低迭代开销，已接受的引擎版本用于后续优化活动。
+
+- **ARSI: Infra Optimization**. ARSI-LAB · 项目 · 2026-11. [[代码](https://github.com/ARSI-LAB/ARSI)] [[技术说明](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[详注](docs/catalog.md#arsi-infra)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` — 以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索与 Triton-Ascend 算子优化。运行证据可用于修订提案提示词与插件资源，由后续调用启用并复用。
+
+- **SEIS: Self-Evolving Inference Systems**. UChicago · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2610.04646v1)] [[项目](https://github.com/nehzux/SEIS)] [[产物](https://github.com/smth-fun/self-evolving-inference-system)] [[详注](docs/catalog.md#seis)]<br>
+  `外部 Agent` `搜索进化` `经验记忆` — 为整推理引擎优化提供数值与下游质量验收。新会话继承已接受的 mini-sglang 代码、进展报告与评价，并通过继承式会话和独立尝试的比较，检验继续已有工作的价值。
+
+- **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · 项目 · 博客 2026-09. [[代码](https://github.com/AMD-AGI/Hyperloom)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[详注](docs/catalog.md#hyperloom)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` — 跨会话重放已验证的 AMD 服务配方，保留配置、补丁、测量与失败经验。内置 trace 摘要把阶段、算子耗时和覆盖警告传回规划代理，改动经端到端验收与不同运行条件复测后再复用。
+
+- **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[论文](https://arxiv.org/abs/2608.21836v1)] [[代码](https://github.com/hzeng2000/LLM4LLM)] [[详注](docs/catalog.md#llm4llm)]<br>
+  `内置 Agent` `经验记忆` `搜索进化` `评测反馈` — 从实际推理脚本提取带阶段约束的热点任务，通过经验摘要和上下文重启继续搜索。候选内核必须插回模型，检查真实路径是否触发，并以模型内正确性与端到端时延决定是否接受。
+
+- **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. AMD · arXiv · 2026-06. [[论文](https://arxiv.org/abs/2606.12563v2)] [[详注](docs/catalog.md#arbor)]<br>
+  `经验记忆` `搜索进化` — 将配置、框架和内核改动及其失败记录写入优化树与知识账本，据累计证据调整后续搜索顺序。固定代理、工具和评测条件，比较搜索策略如何影响探索路径与系统优化。
+
+- **Autopoiesis: A Self-Evolving System Paradigm for LLM Serving Under Runtime Dynamics**. HKUST / SJTU · arXiv · 2026-04. [[论文](https://arxiv.org/abs/2604.07144v1)] [[详注](docs/catalog.md#autopoiesis)]<br>
+  `内置 Agent` `搜索进化` — 把服务策略作为可持续演化的代码，在异步控制平面依据最新运行轨迹改写调度与重调度函数。上一轮策略种群用于热启动，回放选出的改进通过热替换进入服务数据平面。
+
+- **GEAK v4**. AMD · 项目. [[代码](https://github.com/AMD-AGI/GEAK/tree/v4.0.0)] [[博客](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[详注](docs/catalog.md#geak)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` — 先剖析整模型服务并按端到端吞吐影响排序瓶颈，再调用内核优化。验收后的运行结果更新工作流记忆、洞察和经验卡片，供后续轮次与后续运行检索并继续改进。
+
+- **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · 项目. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[详注](docs/catalog.md#inferrsi)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` — 以冻结质量与性能协议、审核后的知识复用支撑推理优化。Box 支持驻留服务中的原子多模块候选搜索，本地实验审批绑定冻结门禁文件。搜索筛选与独立冷启动终测分开进行。
+
+- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · 项目. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
+  `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样保留输入、输出和状态字节，供后续数值实验使用。已接受改动通过修订简报与回归门槛进入后续轮次，并分别测量前向执行与端到端服务。
+
+**相关应用：** [ModelBlaster](docs/catalog.md#modelblaster)
 
 <a id="kernels"></a>
 
@@ -218,48 +260,6 @@
 
 - **REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**. UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · 2025-06. [[论文](https://arxiv.org/abs/2506.01374v5)] [[代码](https://github.com/Anna-Bele/REASONING_COMPILER)] [[详注](docs/catalog.md#reasoning-compiler)]<br>
   `内置 Agent` `搜索进化` — 让 LLM 根据程序及祖先变换记录提出 TVM 调度，用成本模型引导的 MCTS 复用搜索前缀。选中候选进入实际编译测量，结果保留在调优状态和数据库中，用于后续搜索与停止判断。
-
-<a id="systems"></a><a id="inference"></a>
-
-## 推理系统
-
-- **Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure**. Anydevice AI · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.10445v1)] [[博客](https://anydevice.ai/blogs/anydev-auto/)] [[产物](https://github.com/flashrt-project/FlashRT)] [[详注](docs/catalog.md#anydev-auto)]<br>
-  `外部 Agent` `经验记忆` `Harness 进化` `评测反馈` — 在 FlashRT 上优化 Physical AI 推理部署。有状态 Verifier 保留测量与否决记录，跨运行的认知代理把指导缺口改写为 Harness 规则，经配对回放与人工批准后供后续优化复用。
-
-- **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.11567v1)] [[产物](https://github.com/INTOSYN/aritheia)] [[详注](docs/catalog.md#armil)]<br>
-  `经验记忆` `搜索进化` `评测反馈` — 运行在自身推理栈上的优化器检索历史试验，提出内核与运行时改动。独立算子验证和自动晋级、回滚决定下一轮采用的执行栈，并用自身优化任务的推理回放测量反哺收益。
-
-- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v2)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
-  `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，支撑代理反复修改运行中的推理栈。事务式多 Rank 更新、回滚与冷启动复验降低迭代开销，已接受的引擎版本用于后续优化活动。
-
-- **ARSI: Infra Optimization**. ARSI-LAB · 项目 · 2026-11. [[代码](https://github.com/ARSI-LAB/ARSI)] [[技术说明](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[详注](docs/catalog.md#arsi-infra)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` — 以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索与 Triton-Ascend 算子优化。运行证据可用于修订提案提示词与插件资源，由后续调用启用并复用。
-
-- **SEIS: Self-Evolving Inference Systems**. UChicago · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2610.04646v1)] [[项目](https://github.com/nehzux/SEIS)] [[产物](https://github.com/smth-fun/self-evolving-inference-system)] [[详注](docs/catalog.md#seis)]<br>
-  `外部 Agent` `搜索进化` `经验记忆` — 为整推理引擎优化提供数值与下游质量验收。新会话继承已接受的 mini-sglang 代码、进展报告与评价，并通过继承式会话和独立尝试的比较，检验继续已有工作的价值。
-
-- **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · 项目 · 博客 2026-09. [[代码](https://github.com/AMD-AGI/Hyperloom)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[详注](docs/catalog.md#hyperloom)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` — 跨会话重放已验证的 AMD 服务配方，保留配置、补丁、测量与失败经验。内置 trace 摘要把阶段、算子耗时和覆盖警告传回规划代理，改动经端到端验收与不同运行条件复测后再复用。
-
-- **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[论文](https://arxiv.org/abs/2608.21836v1)] [[代码](https://github.com/hzeng2000/LLM4LLM)] [[详注](docs/catalog.md#llm4llm)]<br>
-  `内置 Agent` `经验记忆` `搜索进化` `评测反馈` — 从实际推理脚本提取带阶段约束的热点任务，通过经验摘要和上下文重启继续搜索。候选内核必须插回模型，检查真实路径是否触发，并以模型内正确性与端到端时延决定是否接受。
-
-- **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. AMD · arXiv · 2026-06. [[论文](https://arxiv.org/abs/2606.12563v2)] [[详注](docs/catalog.md#arbor)]<br>
-  `经验记忆` `搜索进化` — 将配置、框架和内核改动及其失败记录写入优化树与知识账本，据累计证据调整后续搜索顺序。固定代理、工具和评测条件，比较搜索策略如何影响探索路径与系统优化。
-
-- **Autopoiesis: A Self-Evolving System Paradigm for LLM Serving Under Runtime Dynamics**. HKUST / SJTU · arXiv · 2026-04. [[论文](https://arxiv.org/abs/2604.07144v1)] [[详注](docs/catalog.md#autopoiesis)]<br>
-  `内置 Agent` `搜索进化` — 把服务策略作为可持续演化的代码，在异步控制平面依据最新运行轨迹改写调度与重调度函数。上一轮策略种群用于热启动，回放选出的改进通过热替换进入服务数据平面。
-
-- **GEAK v4**. AMD · 项目. [[代码](https://github.com/AMD-AGI/GEAK/tree/v4.0.0)] [[博客](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[详注](docs/catalog.md#geak)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` — 先剖析整模型服务并按端到端吞吐影响排序瓶颈，再调用内核优化。验收后的运行结果更新工作流记忆、洞察和经验卡片，供后续轮次与后续运行检索并继续改进。
-
-- **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · 项目. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[详注](docs/catalog.md#inferrsi)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` — 以冻结质量与性能协议、审核后的知识复用支撑推理优化。Box 支持驻留服务中的原子多模块候选搜索，本地实验审批绑定冻结门禁文件。搜索筛选与独立冷启动终测分开进行。
-
-- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · 项目. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
-  `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样保留输入、输出和状态字节，供后续数值实验使用。已接受改动通过修订简报与回归门槛进入后续轮次，并分别测量前向执行与端到端服务。
-
-**相关应用：** [ModelBlaster](docs/catalog.md#modelblaster)
 
 <a id="training"></a>
 

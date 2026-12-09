@@ -28,9 +28,9 @@ Choose the primary category from the work's overall objective, distinctive contr
 
 | Category | Target |
 | --- | --- |
+| Inference Systems | Serving engines, runtimes, cache management and request scheduling |
 | Kernel Optimization | Individual kernels, fused kernels and kernel libraries |
 | Compiler Optimization | Compilers, IRs, optimization passes and graph transformations |
-| Inference Systems | Serving engines, runtimes, cache management and request scheduling |
 | Training Systems | Training execution, parallel communication, memory management and joint configuration/code optimization |
 | Resource Scheduling | Cluster job placement, scheduling and compute allocation |
 

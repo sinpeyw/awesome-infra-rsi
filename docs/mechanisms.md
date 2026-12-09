@@ -16,6 +16,15 @@
 
 | 工作 | Infra 优化对象 | 主要贡献 |
 | --- | --- | --- |
+| [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
+| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
+| [SEIS](catalog.md#seis) | 推理系统 | 平台与工具 |
+| [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
+| [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [GEAK v4](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
 | [CompoundingKernel](catalog.md#compoundingkernel) | 内核优化 | 方法与系统 |
 | [ForgeKernel](catalog.md#forgekernel) | 内核优化 | 方法与系统 |
 | [ModelBlaster](catalog.md#modelblaster) | 内核优化（兼及：推理系统） | 方法与系统 |
@@ -45,15 +54,6 @@
 | [STARK](catalog.md#stark) | 内核优化 | 方法与系统 |
 | [CUDA-L1](catalog.md#cuda-l1) | 内核优化 | 方法与系统 |
 | [ASPL Agent (V1)](catalog.md#aspl-agent) | 内核优化 | 方法与系统 |
-| [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
-| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
-| [SEIS](catalog.md#seis) | 推理系统 | 平台与工具 |
-| [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
-| [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [GEAK v4](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 
@@ -65,6 +65,17 @@
 
 | 工作 | Infra 优化对象 | 主要贡献 |
 | --- | --- | --- |
+| [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
+| [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
+| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
+| [SEIS](catalog.md#seis) | 推理系统 | 平台与工具 |
+| [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
+| [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [Autopoiesis](catalog.md#autopoiesis) | 推理系统 | 平台与工具 |
+| [GEAK v4](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
+| [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [CompoundingKernel](catalog.md#compoundingkernel) | 内核优化 | 方法与系统 |
 | [ForgeKernel](catalog.md#forgekernel) | 内核优化 | 方法与系统 |
 | [KernelSeek](catalog.md#kernelseek) | 内核优化 | 方法与系统 |
@@ -99,17 +110,6 @@
 | [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 方法与系统 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 方法与系统 |
 | [Reasoning Compiler](catalog.md#reasoning-compiler) | 编译优化 | 方法与系统 |
-| [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
-| [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
-| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
-| [SEIS](catalog.md#seis) | 推理系统 | 平台与工具 |
-| [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
-| [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [Autopoiesis](catalog.md#autopoiesis) | 推理系统 | 平台与工具 |
-| [GEAK v4](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
-| [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
 
@@ -133,6 +133,9 @@
 
 | 工作 | Infra 优化对象 | 主要贡献 |
 | --- | --- | --- |
+| [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
+| [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [CompoundingKernel](catalog.md#compoundingkernel) | 内核优化 | 方法与系统 |
 | [AReaL-RSI · Kernel scope](catalog.md#areal-rsi-kernels) | 内核优化 | 方法与系统 |
 | [CANNBot-CAKE](catalog.md#cannbot-cake) | 内核优化 | 方法与系统 |
@@ -147,9 +150,6 @@
 | [GEPA · Kernel scope](catalog.md#gepa-kernels) | 内核优化 | 方法与系统 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 方法与系统 |
 | [QiMeng-NeuComBack](catalog.md#qimeng-neucomback) | 编译优化 | 方法与系统 |
-| [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
-| [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 
 <a id="parameter-learning"></a>
@@ -176,6 +176,14 @@
 
 | 工作 | Infra 优化对象 | 主要贡献 |
 | --- | --- | --- |
+| [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
+| [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
+| [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |
+| [RSIBench-Infra](catalog.md#rsibench-infra) | 推理系统（兼及：训练系统 / 内核优化） | 评测与分析 |
+| [RSI-Inference Bench](catalog.md#rsi-inference-bench) | 推理系统 | 评测与分析 |
+| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
+| [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
 | [KACoBench](catalog.md#kacobench) | 内核优化 | 评测与分析 |
 | [MetaKernelBench](catalog.md#metakernelbench) | 内核优化 | 评测与分析 |
 | [KernelBench-M](catalog.md#kernelbench-m) | 内核优化 | 评测与分析 |
@@ -193,13 +201,5 @@
 | [robust-kbench · AI CUDA Engineer](catalog.md#ai-cuda-engineer) | 内核优化 | 评测与分析 |
 | [KernelBench](catalog.md#kernelbench) | 内核优化 | 评测与分析 |
 | [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 方法与系统 |
-| [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
-| [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
-| [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
-| [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |
-| [RSIBench-Infra](catalog.md#rsibench-infra) | 推理系统（兼及：训练系统 / 内核优化） | 评测与分析 |
-| [RSI-Inference Bench](catalog.md#rsi-inference-bench) | 推理系统 | 评测与分析 |
-| [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
-| [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |

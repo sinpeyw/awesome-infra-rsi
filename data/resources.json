@@ -9,6 +9,17 @@
   },
   "categories": [
     {
+      "id": "inference",
+      "title": {
+        "zh": "推理系统",
+        "en": "Inference Systems"
+      },
+      "description": {
+        "zh": "推理引擎与运行时的整体改进，包括请求调度、缓存管理、执行路径和部署更新。",
+        "en": "System-level improvements to inference engines and runtimes, including request scheduling, cache management, execution paths and deployment updates."
+      }
+    },
+    {
       "id": "kernels",
       "title": {
         "zh": "内核优化",
@@ -28,17 +39,6 @@
       "description": {
         "zh": "反馈驱动的 IR、编译 Pass、图变换与代码生成机制改进。",
         "en": "Feedback-driven improvements to IRs, compiler passes, graph transformations and code-generation mechanisms."
-      }
-    },
-    {
-      "id": "inference",
-      "title": {
-        "zh": "推理系统",
-        "en": "Inference Systems"
-      },
-      "description": {
-        "zh": "推理引擎与运行时的整体改进，包括请求调度、缓存管理、执行路径和部署更新。",
-        "en": "System-level improvements to inference engines and runtimes, including request scheduling, cache management, execution paths and deployment updates."
       }
     },
     {

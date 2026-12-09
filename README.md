@@ -31,9 +31,9 @@ Updated 2026-12-09
 <!-- BEGIN CONTENTS -->
 ## Contents
 
+- [Inference Systems](#inference)
 - [Kernel Optimization](#kernels)
 - [Compiler Optimization](#compilers)
-- [Inference Systems](#inference)
 - [Training Systems](#training)
 - [Resource Scheduling](#scheduling)
 - [Benchmarks](#evaluation)
@@ -43,6 +43,48 @@ Updated 2026-12-09
 
 <!-- BEGIN CATALOG -->
 <a id="resources"></a><a id="papers"></a><a id="projects"></a>
+
+<a id="systems"></a><a id="inference"></a>
+
+## Inference Systems
+
+- **Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure**. Anydevice AI · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.10445v1)] [[Blog](https://anydevice.ai/blogs/anydev-auto/)] [[Artifacts](https://github.com/flashrt-project/FlashRT)] [[Notes](docs/catalog.en.md#anydev-auto)]<br>
+  `External Agent` `Memory` `Harness Evolution` `Evaluation Feedback` — Optimizes Physical AI deployment on FlashRT. A stateful Verifier retains measurements and rejection records, while a cognitive agent turns guidance gaps into harness revisions across runs. Paired replay and human approval gate the revisions reused in later optimization.
+
+- **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.11567v1)] [[Artifacts](https://github.com/INTOSYN/aritheia)] [[Notes](docs/catalog.en.md#armil)]<br>
+  `Memory` `Search & Evolution` `Evaluation Feedback` — Runs the improver on the serving stack it modifies, reusing trial history to propose runtime and kernel changes. Independent operator checks gate promotion and rollback, with accepted stacks executing later optimization rounds and self-task replay measuring the resulting execution gains.
+
+- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v2)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
+  `Search & Evolution` `Evaluation Feedback` — Supports repeated agent edits to live inference stacks by separating mutable serving logic from persistent GPU state. Transactional multi-rank updates, rollback and cold-start verification reduce iteration overhead, with accepted engine versions retained for subsequent optimization campaigns.
+
+- **ARSI: Infra Optimization**. ARSI-LAB · Project · 2026-11. [[Code](https://github.com/ARSI-LAB/ARSI)] [[Write-up](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[Notes](docs/catalog.en.md#arsi-infra)]<br>
+  `External Agent` `Memory` `Search & Evolution` `Harness Evolution` — Provides an experiment framework with versioned Memory and Reflection for vLLM setting search and Triton-Ascend operator refinement. Runtime evidence can revise proposer prompts and plugin resources, which later calls activate and reuse.
+
+- **SEIS: Self-Evolving Inference Systems**. UChicago · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2610.04646v1)] [[Project](https://github.com/nehzux/SEIS)] [[Artifacts](https://github.com/smth-fun/self-evolving-inference-system)] [[Notes](docs/catalog.en.md#seis)]<br>
+  `External Agent` `Search & Evolution` `Memory` — Provides whole-engine optimization campaigns with numerical and downstream-quality gates. Fresh sessions inherit accepted mini-sglang code, progress reports and evaluations, while inherited-session comparisons test the value of continuing prior work rather than starting independent attempts.
+
+- **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · Project · Blog 2026-09. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
+  `External Agent` `Memory` `Search & Evolution` — Replays validated AMD serving recipes across sessions, retaining configurations, patches, measurements and failure experience. An in-house trace digest feeds phases, operator timings and coverage warnings to planning. End-to-end checks retest accepted changes across operating points before reuse.
+
+- **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[Paper](https://arxiv.org/abs/2608.21836v1)] [[Code](https://github.com/hzeng2000/LLM4LLM)] [[Notes](docs/catalog.en.md#llm4llm)]<br>
+  `Built-in Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Extracts phase-aware hotspots from real inference scripts and continues search through compact experience summaries and context restarts. Candidate kernels must be reintegrated into the model, with actual-path engagement, in-model correctness and end-to-end latency determining acceptance.
+
+- **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. AMD · arXiv · 2026-06. [[Paper](https://arxiv.org/abs/2606.12563v2)] [[Notes](docs/catalog.en.md#arbor)]<br>
+  `Memory` `Search & Evolution` — Organizes configuration, framework and kernel changes in an optimization tree and knowledge ledger, including failed attempts. Accumulated evidence reorders later search, with controlled comparisons holding the agent, tools and evaluator fixed to isolate search-policy effects.
+
+- **Autopoiesis: A Self-Evolving System Paradigm for LLM Serving Under Runtime Dynamics**. HKUST / SJTU · arXiv · 2026-04. [[Paper](https://arxiv.org/abs/2604.07144v1)] [[Notes](docs/catalog.en.md#autopoiesis)]<br>
+  `Built-in Agent` `Search & Evolution` — Treats serving policies as evolving code, revising scheduling and rescheduling functions asynchronously from recent runtime traces. Previous policy populations warm-start each cycle, and replay-selected improvements are hot-swapped into the serving data plane as workload conditions change.
+
+- **GEAK v4**. AMD · Project. [[Code](https://github.com/AMD-AGI/GEAK/tree/v4.0.0)] [[Blog](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[Notes](docs/catalog.en.md#geak)]<br>
+  `External Agent` `Memory` `Search & Evolution` — Profiles whole-model serving to prioritize bottlenecks, then invokes kernel optimization according to their impact on end-to-end throughput. Accepted runs update workflow memory, insights and experience cards that guide later rounds and subsequent runs.
+
+- **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · Project. [[Code](https://github.com/InferMatrixLab/InferRSI)] [[Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[Notes](docs/catalog.en.md#inferrsi)]<br>
+  `External Agent` `Memory` `Search & Evolution` — Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Box supports atomic multi-module candidate search in resident services, with local campaign approvals bound to frozen gate contents. Search screening remains separate from independent cold-process final tests.
+
+- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · Project. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Notes](docs/catalog.en.md#kern)]<br>
+  `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps preserve input/output and state bytes for numerical experiments. Accepted changes feed later rounds through revised briefs and regression gates, with separate forward and end-to-end measurements.
+
+**Related applications:** [ModelBlaster](docs/catalog.en.md#modelblaster)
 
 <a id="kernels"></a>
 
@@ -218,48 +260,6 @@ Updated 2026-12-09
 
 - **REASONING COMPILER: LLM-Guided Optimizations for Efficient Model Serving**. UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="assets/venues/neurips-2025.svg" alt="NeurIPS ’25" height="20" align="absmiddle"></a> · 2025-06. [[Paper](https://arxiv.org/abs/2506.01374v5)] [[Code](https://github.com/Anna-Bele/REASONING_COMPILER)] [[Notes](docs/catalog.en.md#reasoning-compiler)]<br>
   `Built-in Agent` `Search & Evolution` — Proposes TVM schedules from current programs and ancestor transformation histories, reusing prefixes through cost-model-guided MCTS. Selected candidates undergo hardware measurement, with results retained in tuning state and the database for subsequent search and stopping decisions.
-
-<a id="systems"></a><a id="inference"></a>
-
-## Inference Systems
-
-- **Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure**. Anydevice AI · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.10445v1)] [[Blog](https://anydevice.ai/blogs/anydev-auto/)] [[Artifacts](https://github.com/flashrt-project/FlashRT)] [[Notes](docs/catalog.en.md#anydev-auto)]<br>
-  `External Agent` `Memory` `Harness Evolution` `Evaluation Feedback` — Optimizes Physical AI deployment on FlashRT. A stateful Verifier retains measurements and rejection records, while a cognitive agent turns guidance gaps into harness revisions across runs. Paired replay and human approval gate the revisions reused in later optimization.
-
-- **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.11567v1)] [[Artifacts](https://github.com/INTOSYN/aritheia)] [[Notes](docs/catalog.en.md#armil)]<br>
-  `Memory` `Search & Evolution` `Evaluation Feedback` — Runs the improver on the serving stack it modifies, reusing trial history to propose runtime and kernel changes. Independent operator checks gate promotion and rollback, with accepted stacks executing later optimization rounds and self-task replay measuring the resulting execution gains.
-
-- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v2)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
-  `Search & Evolution` `Evaluation Feedback` — Supports repeated agent edits to live inference stacks by separating mutable serving logic from persistent GPU state. Transactional multi-rank updates, rollback and cold-start verification reduce iteration overhead, with accepted engine versions retained for subsequent optimization campaigns.
-
-- **ARSI: Infra Optimization**. ARSI-LAB · Project · 2026-11. [[Code](https://github.com/ARSI-LAB/ARSI)] [[Write-up](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[Notes](docs/catalog.en.md#arsi-infra)]<br>
-  `External Agent` `Memory` `Search & Evolution` `Harness Evolution` — Provides an experiment framework with versioned Memory and Reflection for vLLM setting search and Triton-Ascend operator refinement. Runtime evidence can revise proposer prompts and plugin resources, which later calls activate and reuse.
-
-- **SEIS: Self-Evolving Inference Systems**. UChicago · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2610.04646v1)] [[Project](https://github.com/nehzux/SEIS)] [[Artifacts](https://github.com/smth-fun/self-evolving-inference-system)] [[Notes](docs/catalog.en.md#seis)]<br>
-  `External Agent` `Search & Evolution` `Memory` — Provides whole-engine optimization campaigns with numerical and downstream-quality gates. Fresh sessions inherit accepted mini-sglang code, progress reports and evaluations, while inherited-session comparisons test the value of continuing prior work rather than starting independent attempts.
-
-- **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · Project · Blog 2026-09. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
-  `External Agent` `Memory` `Search & Evolution` — Replays validated AMD serving recipes across sessions, retaining configurations, patches, measurements and failure experience. An in-house trace digest feeds phases, operator timings and coverage warnings to planning. End-to-end checks retest accepted changes across operating points before reuse.
-
-- **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[Paper](https://arxiv.org/abs/2608.21836v1)] [[Code](https://github.com/hzeng2000/LLM4LLM)] [[Notes](docs/catalog.en.md#llm4llm)]<br>
-  `Built-in Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Extracts phase-aware hotspots from real inference scripts and continues search through compact experience summaries and context restarts. Candidate kernels must be reintegrated into the model, with actual-path engagement, in-model correctness and end-to-end latency determining acceptance.
-
-- **Arbor: How Search Policy Shapes Agent Behavior in System Optimization**. AMD · arXiv · 2026-06. [[Paper](https://arxiv.org/abs/2606.12563v2)] [[Notes](docs/catalog.en.md#arbor)]<br>
-  `Memory` `Search & Evolution` — Organizes configuration, framework and kernel changes in an optimization tree and knowledge ledger, including failed attempts. Accumulated evidence reorders later search, with controlled comparisons holding the agent, tools and evaluator fixed to isolate search-policy effects.
-
-- **Autopoiesis: A Self-Evolving System Paradigm for LLM Serving Under Runtime Dynamics**. HKUST / SJTU · arXiv · 2026-04. [[Paper](https://arxiv.org/abs/2604.07144v1)] [[Notes](docs/catalog.en.md#autopoiesis)]<br>
-  `Built-in Agent` `Search & Evolution` — Treats serving policies as evolving code, revising scheduling and rescheduling functions asynchronously from recent runtime traces. Previous policy populations warm-start each cycle, and replay-selected improvements are hot-swapped into the serving data plane as workload conditions change.
-
-- **GEAK v4**. AMD · Project. [[Code](https://github.com/AMD-AGI/GEAK/tree/v4.0.0)] [[Blog](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[Notes](docs/catalog.en.md#geak)]<br>
-  `External Agent` `Memory` `Search & Evolution` — Profiles whole-model serving to prioritize bottlenecks, then invokes kernel optimization according to their impact on end-to-end throughput. Accepted runs update workflow memory, insights and experience cards that guide later rounds and subsequent runs.
-
-- **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · Project. [[Code](https://github.com/InferMatrixLab/InferRSI)] [[Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[Notes](docs/catalog.en.md#inferrsi)]<br>
-  `External Agent` `Memory` `Search & Evolution` — Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Box supports atomic multi-module candidate search in resident services, with local campaign approvals bound to frozen gate contents. Search screening remains separate from independent cold-process final tests.
-
-- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · Project. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Notes](docs/catalog.en.md#kern)]<br>
-  `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps preserve input/output and state bytes for numerical experiments. Accepted changes feed later rounds through revised briefs and regression gates, with separate forward and end-to-end measurements.
-
-**Related applications:** [ModelBlaster](docs/catalog.en.md#modelblaster)
 
 <a id="training"></a>
 
