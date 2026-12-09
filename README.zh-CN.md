@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-08
+更新于 2026-12-09
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -201,7 +201,7 @@
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src="assets/venues/icml-2025.svg" alt="ICML ’25" height="20" align="absmiddle"></a> · 2025-02. [[论文](https://arxiv.org/abs/2502.02534v2)] [[代码](https://github.com/zhang677/PCL-lite)] [[博客](https://zhang677.github.io/blog_md/aspl.html)] [[详注](docs/catalog.md#aspl-agent)]<br>
   `内置 Agent` `经验记忆` — 面向架构专用机器学习算子库，用功能正确性筛选可复用实现，再去重、分层组织为示例。后续未解决或新增任务读取这些示例，逐轮积累成功经验。
 
-**相关应用：** [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [GEAK v4](docs/catalog.md#geak) · [kern](docs/catalog.md#kern)
+**相关应用：** [Anydev-Auto](docs/catalog.md#anydev-auto) · [Armil](docs/catalog.md#armil) · [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [GEAK v4](docs/catalog.md#geak) · [kern](docs/catalog.md#kern)
 
 <a id="compilers"></a>
 
@@ -223,7 +223,13 @@
 
 ## 推理系统
 
-- **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v1)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
+- **Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure**. Anydevice AI · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.10445v1)] [[博客](https://anydevice.ai/blogs/anydev-auto/)] [[产物](https://github.com/flashrt-project/FlashRT)] [[详注](docs/catalog.md#anydev-auto)]<br>
+  `外部 Agent` `经验记忆` `Harness 进化` `评测反馈` — 在 FlashRT 上优化 Physical AI 推理部署。有状态 Verifier 保留测量与否决记录，跨运行的认知代理把指导缺口改写为 Harness 规则，经配对回放与人工批准后供后续优化复用。
+
+- **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.11567v1)] [[产物](https://github.com/INTOSYN/aritheia)] [[详注](docs/catalog.md#armil)]<br>
+  `经验记忆` `搜索进化` `评测反馈` — 运行在自身推理栈上的优化器检索历史试验，提出内核与运行时改动。独立算子验证和自动晋级、回滚决定下一轮采用的执行栈，并用自身优化任务的推理回放测量反哺收益。
+
+- **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v2)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
   `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，支撑代理反复修改运行中的推理栈。事务式多 Rank 更新、回滚与冷启动复验降低迭代开销，已接受的引擎版本用于后续优化活动。
 
 - **ARSI: Infra Optimization**. ARSI-LAB · 项目 · 2026-11. [[代码](https://github.com/ARSI-LAB/ARSI)] [[技术说明](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[详注](docs/catalog.md#arsi-infra)]<br>
@@ -268,6 +274,8 @@
 - **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. DAGroup-PKU · 项目 · 2026-10. [[代码](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[博客](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[技术说明](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[详注](docs/catalog.md#researchboost-agent)]<br>
   `外部 Agent` `搜索进化` `评测反馈` — 在冻结裁判下支撑持续的训练代码优化。代理剖析热点、从保留的最佳实现继续改写，并独立复验最终候选。提供持久运行证据、会话恢复及多个真实训练工作负载的社区集成。
 
+**相关应用：** [Armil](docs/catalog.md#armil)
+
 <a id="scheduling"></a>
 
 ## 资源调度
@@ -287,8 +295,8 @@
 - **OpenRSI-AI-Infra-Bench**. OpenRSI Foundation · 项目 · 2026-11. [[代码](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench)] [[技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md)] [[项目](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)] [[详注](docs/catalog.md#openrsi-ai-infra-bench)]<br>
   `外部 Agent` `评测反馈` — 在八项 TTS/ASR 任务中评测固定模型权重下的 SGLang-Omni 吞吐优化。独立容器裁判按冻结基线检查质量、时延与流式连续性，代理复用已验证的运行时改动继续迭代。
 
-- **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** ByteDance / Tsinghua AIR · arXiv · 2026-11. [[论文](https://arxiv.org/abs/2611.24395v2)] [[项目](https://rsibench-infra.github.io/)] [[详注](docs/catalog.md#rsibench-infra)]<br>
-  `评测反馈` — 评测代理在训练与推理软件栈中对引擎、算子和指令层的改动。通过独立部署、质量约束及端到端计时，检验修改能否改善跨模型、跨加速器的生产规模工作负载。
+- **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** ByteDance / Tsinghua AIR · arXiv · 2026-11. [[论文](https://arxiv.org/abs/2611.24395v2)] [[代码](https://github.com/GenSI-THUAIR/RSIBench-Infra)] [[项目](https://rsibench-infra.github.io/)] [[详注](docs/catalog.md#rsibench-infra)]<br>
+  `评测反馈` — 评测代理对训练与推理软件栈的引擎、算子和指令层改动，以独立部署、质量约束及端到端计时检验收益。公开 Lite 实现覆盖五个单卡 H200 推理任务，使用 OCI 提交与隔离验证。
 
 - **MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code**. Westlake / SJTU · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2610.05014v1)] [[代码](https://github.com/YIGE24/MetaKernelBench)] [[项目](https://yige24.github.io/MetaKernelBench)] [[详注](docs/catalog.md#metakernelbench)]<br>
   `评测反馈` — 用同一问题的 CuTe DSL 与 TIRx 变体测量经验迁移，只传递自然语言技能并隐藏源实现。与相同预算的独立尝试配对比较，直接检验记忆和技能复用带来的收益与负迁移。

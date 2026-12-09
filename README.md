@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-08
+Updated 2026-12-09
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -201,7 +201,7 @@ Updated 2026-12-08
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src="assets/venues/icml-2025.svg" alt="ICML ’25" height="20" align="absmiddle"></a> · 2025-02. [[Paper](https://arxiv.org/abs/2502.02534v2)] [[Code](https://github.com/zhang677/PCL-lite)] [[Blog](https://zhang677.github.io/blog_md/aspl.html)] [[Notes](docs/catalog.en.md#aspl-agent)]<br>
   `Built-in Agent` `Memory` — Builds architecture-specific ML operator libraries by selecting, deduplicating and stratifying verified implementations into demonstrations for unsolved or new tasks, using functional correctness to screen reusable experience.
 
-**Related applications:** [HyperInfraRSI](docs/catalog.en.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.en.md#arsi-infra) · [InfraRSI](docs/catalog.en.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.en.md#researchboost-agent) · [Hyperloom](docs/catalog.en.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.en.md#cake-compiler) · [Arbor](docs/catalog.en.md#arbor) · [GEAK v4](docs/catalog.en.md#geak) · [kern](docs/catalog.en.md#kern)
+**Related applications:** [Anydev-Auto](docs/catalog.en.md#anydev-auto) · [Armil](docs/catalog.en.md#armil) · [HyperInfraRSI](docs/catalog.en.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.en.md#arsi-infra) · [InfraRSI](docs/catalog.en.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.en.md#researchboost-agent) · [Hyperloom](docs/catalog.en.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.en.md#cake-compiler) · [Arbor](docs/catalog.en.md#arbor) · [GEAK v4](docs/catalog.en.md#geak) · [kern](docs/catalog.en.md#kern)
 
 <a id="compilers"></a>
 
@@ -223,7 +223,13 @@ Updated 2026-12-08
 
 ## Inference Systems
 
-- **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v1)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
+- **Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure**. Anydevice AI · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.10445v1)] [[Blog](https://anydevice.ai/blogs/anydev-auto/)] [[Artifacts](https://github.com/flashrt-project/FlashRT)] [[Notes](docs/catalog.en.md#anydev-auto)]<br>
+  `External Agent` `Memory` `Harness Evolution` `Evaluation Feedback` — Optimizes Physical AI deployment on FlashRT. A stateful Verifier retains measurements and rejection records, while a cognitive agent turns guidance gaps into harness revisions across runs. Paired replay and human approval gate the revisions reused in later optimization.
+
+- **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.11567v1)] [[Artifacts](https://github.com/INTOSYN/aritheia)] [[Notes](docs/catalog.en.md#armil)]<br>
+  `Memory` `Search & Evolution` `Evaluation Feedback` — Runs the improver on the serving stack it modifies, reusing trial history to propose runtime and kernel changes. Independent operator checks gate promotion and rollback, with accepted stacks executing later optimization rounds and self-task replay measuring the resulting execution gains.
+
+- **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v2)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
   `Search & Evolution` `Evaluation Feedback` — Supports repeated agent edits to live inference stacks by separating mutable serving logic from persistent GPU state. Transactional multi-rank updates, rollback and cold-start verification reduce iteration overhead, with accepted engine versions retained for subsequent optimization campaigns.
 
 - **ARSI: Infra Optimization**. ARSI-LAB · Project · 2026-11. [[Code](https://github.com/ARSI-LAB/ARSI)] [[Write-up](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[Notes](docs/catalog.en.md#arsi-infra)]<br>
@@ -268,6 +274,8 @@ Updated 2026-12-08
 - **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. DAGroup-PKU · Project · 2026-10. [[Code](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[Blog](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[Write-up](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[Notes](docs/catalog.en.md#researchboost-agent)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Provides sustained training-code optimization campaigns under a frozen judge. Agents profile hotspots, refine the best retained implementation and independently recheck final candidates, with persistent run evidence, resumable sessions and community integrations across real training workloads.
 
+**Related applications:** [Armil](docs/catalog.en.md#armil)
+
 <a id="scheduling"></a>
 
 ## Resource Scheduling
@@ -287,8 +295,8 @@ Updated 2026-12-08
 - **OpenRSI-AI-Infra-Bench**. OpenRSI Foundation · Project · 2026-11. [[Code](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench)] [[Write-up](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md)] [[Project](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)] [[Notes](docs/catalog.en.md#openrsi-ai-infra-bench)]<br>
   `External Agent` `Evaluation Feedback` — Benchmarks SGLang-Omni throughput optimization across eight TTS/ASR tasks with fixed weights. Clean-image judges enforce quality, latency and streaming gates against a frozen baseline, while agents reuse verified runtime changes across rounds.
 
-- **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** ByteDance / Tsinghua AIR · arXiv · 2026-11. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
-  `Evaluation Feedback` — Benchmarks agent changes to training and inference stacks at engine, kernel and instruction levels. Independent deployment, quality constraints and end-to-end timing test whether edits improve production-scale workloads across model families and accelerators.
+- **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** ByteDance / Tsinghua AIR · arXiv · 2026-11. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Code](https://github.com/GenSI-THUAIR/RSIBench-Infra)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
+  `Evaluation Feedback` — Benchmarks agent edits to training and inference stacks through independent deployment, quality constraints and end-to-end timing. The public Lite implementation covers five single-H200 inference tasks with OCI submissions and isolated verification.
 
 - **MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code**. Westlake / SJTU · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2610.05014v1)] [[Code](https://github.com/YIGE24/MetaKernelBench)] [[Project](https://yige24.github.io/MetaKernelBench)] [[Notes](docs/catalog.en.md#metakernelbench)]<br>
   `Evaluation Feedback` — Measures experience transfer between CuTe DSL and TIRx variants of the same problem, passing only distilled natural-language skills while withholding source implementations. Matched-budget solo comparisons reveal both gains and negative transfer from retained optimization knowledge.

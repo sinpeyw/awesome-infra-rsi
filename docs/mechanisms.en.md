@@ -45,6 +45,8 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [STARK](catalog.en.md#stark) | Kernel Optimization | Methods & Systems |
 | [CUDA-L1](catalog.en.md#cuda-l1) | Kernel Optimization | Methods & Systems |
 | [ASPL Agent (V1)](catalog.en.md#aspl-agent) | Kernel Optimization | Methods & Systems |
+| [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
+| [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platforms & Tools |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
@@ -97,6 +99,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Methods & Systems |
 | [Reasoning Compiler](catalog.en.md#reasoning-compiler) | Compiler Optimization | Methods & Systems |
+| [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platforms & Tools |
@@ -144,6 +147,7 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | [GEPA · Kernel scope](catalog.en.md#gepa-kernels) | Kernel Optimization | Methods & Systems |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Methods & Systems |
 | [QiMeng-NeuComBack](catalog.en.md#qimeng-neucomback) | Compiler Optimization | Methods & Systems |
+| [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
@@ -189,6 +193,8 @@ Select improvements through correctness checks, reliable timing and independent 
 | [robust-kbench · AI CUDA Engineer](catalog.en.md#ai-cuda-engineer) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBench](catalog.en.md#kernelbench) | Kernel Optimization | Evaluation / Analysis |
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
+| [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
+| [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
 | [RSIBench-Infra](catalog.en.md#rsibench-infra) | Inference Systems (also: Training Systems / Kernel Optimization) | Evaluation / Analysis |

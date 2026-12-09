@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -1493,30 +1493,46 @@
         "en": "Evaluates agent changes across engine, kernel and instruction levels through independent deployment, quality constraints and end-to-end timing."
       },
       "finding": {
-        "zh": "面向多模型、多模态和多加速器任务。评价对象与主题直接相交。",
-        "en": "Covers multiple model families, modalities and accelerators, directly evaluating the infrastructure-improvement component."
+        "zh": "完整基准覆盖多模型、多模态和多加速器。12 月 8 日公开的 Lite 实现提供五个推理任务、固定协议、基线收据与 Harbor Hub 运行流程。",
+        "en": "The full benchmark spans model families, modalities and accelerators. The December 8 Lite release provides five inference tasks, pinned protocols, baseline receipts and a Harbor Hub execution path."
       },
       "limitation": {
-        "zh": "训练、推理子集与任务覆盖需分开比较。已有公开项目页，完整评测实现未确认。",
-        "en": "Training and inference subsets and task coverage need separate comparison. A public project page is available, but the complete benchmark implementation is not confirmed."
+        "zh": "公开实现限 Lite 的五个推理任务，完整训练与推理集的实现尚未确认公开。训练、推理子集及任务覆盖须分开比较，网页派生榜单与代码中的 reward、SOL 计分口径也需分别核对。",
+        "en": "Public implementation covers only the five Lite inference tasks. A complete release of the full training/inference suite was not confirmed. Compare task subsets separately and distinguish the website’s derived leaderboard from the code’s reward and SOL scoring rules."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2611.24395v2",
-        "project": "https://rsibench-infra.github.io/"
+        "project": "https://rsibench-infra.github.io/",
+        "code": "https://github.com/GenSI-THUAIR/RSIBench-Infra"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2611.24395v2",
           "locator": "Author affiliations (p. 1) · Benchmark tasks · OCI submission protocol · independent evaluation",
           "version": "arXiv v2"
+        },
+        {
+          "url": "https://rsibench-infra.github.io/",
+          "locator": "Official Code & benchmark link · Lite five-task coverage versus Full twenty-task results · derived leaderboard normalization",
+          "version": "checked 2026-12-09"
+        },
+        {
+          "url": "https://github.com/GenSI-THUAIR/RSIBench-Infra/blob/bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f/README.md",
+          "locator": "Lite task table · one H200 per task · pinned workloads, OCI submissions and Harbor Hub dataset · baseline and compliance scope",
+          "version": "commit bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f"
+        },
+        {
+          "url": "https://github.com/GenSI-THUAIR/RSIBench-Infra/blob/bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f/docs/evaluation.md",
+          "locator": "Isolated evaluation and scoring · frozen task snapshots · correctness/compliance gates · baseline receipts and SOL-score validity",
+          "version": "commit bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-09",
       "reproduced": false,
       "arxiv": "2611.24395",
       "version": "v2",
       "publication": "arXiv",
-      "code_status": "artifacts",
+      "code_status": "public",
       "authors": [
         "Hanlin Wu",
         "Yifei Wang",
@@ -1530,8 +1546,8 @@
         "Hao Zhou"
       ],
       "summary": {
-        "en": "Benchmarks agent changes to training and inference stacks at engine, kernel and instruction levels. Independent deployment, quality constraints and end-to-end timing test whether edits improve production-scale workloads across model families and accelerators.",
-        "zh": "评测代理在训练与推理软件栈中对引擎、算子和指令层的改动。通过独立部署、质量约束及端到端计时，检验修改能否改善跨模型、跨加速器的生产规模工作负载。"
+        "zh": "评测代理对训练与推理软件栈的引擎、算子和指令层改动，以独立部署、质量约束及端到端计时检验收益。公开 Lite 实现覆盖五个单卡 H200 推理任务，使用 OCI 提交与隔离验证。",
+        "en": "Benchmarks agent edits to training and inference stacks through independent deployment, quality constraints and end-to-end timing. The public Lite implementation covers five single-H200 inference tasks with OCI submissions and isolated verification."
       },
       "institutions": [
         "ByteDance",
@@ -2887,14 +2903,14 @@
         "en": "The external optimization agent is fixed. Safe mutation and engine evolution do not establish recursively growing optimizer capability. Evaluation centers on the stated Blackwell workloads."
       },
       "links": {
-        "paper": "https://arxiv.org/abs/2612.05815v1",
+        "paper": "https://arxiv.org/abs/2612.05815v2",
         "code": "https://github.com/open-agent-infra/RSInfer"
       },
       "sources": [
         {
-          "url": "https://arxiv.org/html/2612.05815v1",
+          "url": "https://arxiv.org/html/2612.05815v2",
           "locator": "Author affiliations (p. 1) · §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5",
-          "version": "arXiv v1"
+          "version": "arXiv v2"
         },
         {
           "url": "https://github.com/open-agent-infra/RSInfer/blob/master/README.md",
@@ -2902,10 +2918,10 @@
           "version": "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-09",
       "reproduced": false,
       "arxiv": "2612.05815",
-      "version": "v1",
+      "version": "v2",
       "authors": [
         "Tianyuan Wu",
         "Wei Gao",
@@ -2959,12 +2975,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "提供知识开关配对流程与独立进程终测。12 月 7 日主分支增加原子多模块 Box 搜索，并核对审批对应的冻结门禁文件内容，文件改变后需要重新批准。",
-        "en": "Provides paired knowledge-on/off workflows and fresh-process final tests. The December 7 main branch adds atomic multi-module Box search and verifies approvals against frozen local-gate contents, requiring renewed approval after file changes."
+        "zh": "驻留搜索与冻结门禁支撑多轮实验。12 月 8 日的 v0.4.7 预发布加入成对阶段热点排序规则，支持参数冻结、摘要校验和离线确定性回放。",
+        "en": "Resident search and frozen gates support repeated experiments. The December 8 v0.4.7 prerelease adds paired stage-hotspot ranking rules with frozen parameters, digest checks and deterministic offline replay."
       },
       "limitation": {
-        "zh": "知识晋级仍需审阅，配对流程不等于已证明普遍学习收益。多模块功能按主分支提交记录，不能归为 v0.4.5 的发布范围。search_only 筛选仍不能替代独立冷启动验收。",
-        "en": "Knowledge promotion requires review, and paired workflows do not establish general learning gains. Multi-module features are pinned to main-branch commits rather than the v0.4.5 release. Search_only screening does not replace independent cold-process acceptance."
+        "zh": "知识晋级仍需审阅，配对流程不等于已证明普遍学习收益。v0.4.7 是预发布，热点排序只提供离线规则原语，在线 Manager 冻结与采纳跟踪尚待实现。search_only 筛选仍不能替代独立冷启动验收。",
+        "en": "Knowledge promotion requires review, and paired workflows do not establish general learning gains. Version 0.4.7 is a prerelease, with hotspot ranking limited to offline rule primitives. Live Manager freezing and adoption tracking remain deferred. Search_only screening does not replace independent cold-process acceptance."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -2987,9 +3003,9 @@
           "version": "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.5",
-          "locator": "2026-12-07 release · optional ad_hoc_local_search_only and NativeVllmServeLab single-module screening · software release distinguished from formal campaign acceptance",
-          "version": "v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29"
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.7",
+          "locator": "December 8 prerelease · source snapshot a87c21c · paired Analyzer ranking policy and space · software changes are not campaign acceptance or performance evidence",
+          "version": "v0.4.7 prerelease · source commit a87c21cf5818751b098a04bbd0c1f569f836afe9"
         },
         {
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md",
@@ -3010,9 +3026,14 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/docs/guides/task-intake.md",
           "locator": "Local frozen-gate SHA-256 binding · approval rechecks and renewed approval after gate changes · independent cold baseline/round/final remain mandatory",
           "version": "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/a87c21cf5818751b098a04bbd0c1f569f836afe9/src/inferrsi/harness/analyzer/analysis_policy.py",
+          "locator": "Module contract · AnalysisPolicy receipts and configuration replay · AnalysisSpace bounded parameters · offline-only scope and deferred live adoption",
+          "version": "commit a87c21cf5818751b098a04bbd0c1f569f836afe9"
         }
       ],
-      "reviewed_on": "2026-12-08",
+      "reviewed_on": "2026-12-09",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -5199,8 +5220,8 @@
         "en": "Records profiling, accepted kernels and iteration memory. When progress stalls, it selectively masks memory while retaining the baseline and evidence for restarted search."
       },
       "finding": {
-        "zh": "基准研究生产形状、正确性漏洞和硬件效率差距，并用 AKA 的迭代及记忆遮蔽实验检验反馈驱动的优化。",
-        "en": "Studies production shapes, correctness loopholes and hardware-efficiency gaps, with AKA iteration and memory-masking experiments examining feedback-driven optimization."
+        "zh": "基准研究生产形状、正确性漏洞和硬件效率差距，并用 AKA 的迭代及记忆遮蔽实验检验反馈驱动优化。12 月 8 日 Light 的 Performance 模式对照同谱系最佳已接受版本，向无提升的提交返回改进反馈并跳过独立源码审查。",
+        "en": "Studies production shapes, correctness loopholes and hardware-efficiency gaps through AKA iteration and memory-masking experiments. The December 8 Light Performance mode compares fully evaluated submissions with the best accepted version in their lineage, returning feedback and skipping independent source review when they do not improve."
       },
       "limitation": {
         "zh": "GPU Wiki 的静态参考不自动算作自学习。论文案例与当前 AKA v0.4 的 Git 历史和多代理协议分开看待，不能混用结果。",
@@ -5221,9 +5242,14 @@
           "url": "https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md",
           "locator": "AKA v0.4 accepted full-evaluation Git history, private runs and peer refs · Overview and Override the Agent and Reviewer model: Claude, Qoder, Codex, Pi and DSH coding-agent backends",
           "version": "blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/alibaba/atrex-kernel-agent/blob/aee38a67e4888f9c6fbc888aca0678f54facb65c/src/aka/workflow/light/orchestration/supervisor_runtime.py",
+          "locator": "_review_submitted_kernel: Performance mode only, passing full-evaluation evidence, best accepted lineage latency and optional minimum-improvement threshold · non_improving_submission returns before final-source review",
+          "version": "commit aee38a67e4888f9c6fbc888aca0678f54facb65c"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-09",
       "reproduced": false,
       "arxiv": "2607.14541",
       "version": "v1",
@@ -7436,6 +7462,182 @@
       "institutions": [
         "ByteDance Seed",
         "CUHK-Shenzhen"
+      ]
+    },
+    {
+      "id": "armil",
+      "name": "Armil",
+      "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+      "date": "2026-12",
+      "category": "inference",
+      "contribution": "method",
+      "secondary_categories": [
+        "training",
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "核心是优化器在自身推理栈上跨轮运行，另研究训练执行验证、算子检查和多代错误继承。",
+        "en": "The central experiment runs the improver across successive versions of its own serving stack, with additional training-execution checks, operator verification and multi-generation inheritance experiments."
+      },
+      "hardware": [
+        "NVIDIA A100",
+        "Google TPU v5e"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "system-bootstrap"
+      ],
+      "target": {
+        "zh": "承载优化器自身的推理栈，以及训练执行与算子实现",
+        "en": "The improver’s own serving stack, with training-execution and operator experiments"
+      },
+      "state": {
+        "zh": "已晋级的执行栈、历史试验与失败经验、算子契约及绑定实现身份的验证记录",
+        "en": "Promoted execution stacks, trial and failure history, operator contracts and implementation-bound verification records"
+      },
+      "update": {
+        "zh": "自托管模型检索试验经验并提出运行时和内核改动。独立验证与自动控制器决定晋级或回滚，下一轮在已接受的执行栈上继续优化。",
+        "en": "The self-hosted model retrieves trial experience and proposes runtime and kernel edits. Independent verification and an automated controller decide promotion or rollback, and the accepted stack executes the next optimization round."
+      },
+      "finding": {
+        "zh": "在八张 A100 上跨 11 个晋级版本运行 DeepSeek V4.1 Flash。128 个优化任务的推理回放从 493.3 秒降至 56.7 秒（8.70×），另以受控三代实验研究错误优化被继承后的锁定效应。",
+        "en": "DeepSeek V4.1 Flash runs through 11 promoted versions on eight A100s. Inference replay of 128 optimization tasks falls from 493.3 to 56.7 seconds (8.70×), with separate controlled three-generation experiments examining lock-in after faulty optimizations are inherited."
+      },
+      "limitation": {
+        "zh": "回放不计工具执行、验证和重启。服务吞吐结果包含精度降低与自适应试验长度，基于固定问答集。训练实验固定提案模型权重。公开代码是 Aritheia 验证器，闭环实验使用 beta 扩展，VRSI-Bench 仍计划发布，完整 Armil 控制流程未确认开源。",
+        "en": "Replay excludes tools, verification and restarts. Serving throughput results include reduced precision and adaptive trial lengths on fixed questions. Training tests keep proposer weights fixed. Public code is the Aritheia verifier, while loop experiments use beta extensions and VRSI-Bench is planned. A complete Armil control-loop release was not confirmed."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.11567v1",
+        "artifact": "https://github.com/INTOSYN/aritheia"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.11567v1",
+          "locator": "Author affiliations · §3.1 self-hosting and independent promotion · §4.1–4.3 experience library, operator contracts and rollback · §5.1–5.4 self-replay and inheritance · §6 code availability · E1 and S9/S14 measurement scope",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://github.com/INTOSYN/aritheia/blob/main/README.md",
+          "locator": "Release status: Aritheia 0.1.0 · exact/bounded operator checks and plugin templates · public release distinguished from private beta features",
+          "version": "blob 270bdcb723e7a7bf6ae5a7b6c051535eecb92310 · checked 2026-12-09"
+        }
+      ],
+      "reviewed_on": "2026-12-09",
+      "reproduced": false,
+      "arxiv": "2612.11567",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "artifacts",
+      "authors": [
+        "Xingyu Yi",
+        "Chen Zhao",
+        "Yunshen Zhou",
+        "Xin Guo"
+      ],
+      "summary": {
+        "zh": "运行在自身推理栈上的优化器检索历史试验，提出内核与运行时改动。独立算子验证和自动晋级、回滚决定下一轮采用的执行栈，并用自身优化任务的推理回放测量反哺收益。",
+        "en": "Runs the improver on the serving stack it modifies, reusing trial history to propose runtime and kernel changes. Independent operator checks gate promotion and rollback, with accepted stacks executing later optimization rounds and self-task replay measuring the resulting execution gains."
+      },
+      "institutions": [
+        "INTOSYN",
+        "Microsoft"
+      ]
+    },
+    {
+      "id": "anydev-auto",
+      "name": "Anydev-Auto",
+      "title": "Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure",
+      "date": "2026-12",
+      "category": "inference",
+      "contribution": "method",
+      "agent_driver": "external",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "主要优化 Physical AI 的完整推理部署，内核、数值精度与图调度共同服务于模型周期时延。",
+        "en": "The main target is complete Physical AI inference deployment, with kernels, precision and graph scheduling optimized for model-cycle latency."
+      },
+      "hardware": [
+        "NVIDIA Jetson AGX Thor",
+        "NVIDIA RTX 5090"
+      ],
+      "mechanisms": [
+        "memory",
+        "harness",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "cross-run"
+      ],
+      "target": {
+        "zh": "FlashRT 上的 Physical AI 推理部署与指导优化的 Harness",
+        "en": "Physical AI deployment on FlashRT and the harness guiding its optimization"
+      },
+      "state": {
+        "zh": "实现版本、测量条件、否决原因、待完成比较与已采纳的 Verifier 规则",
+        "en": "Implementation versions, measurement conditions, rejection reasons, pending comparisons and adopted Verifier rules"
+      },
+      "update": {
+        "zh": "有状态 Verifier 在测量、上下文压缩和退出时检查证据。跨运行的认知代理诊断指导缺口，修改许可范围内的规则与工具，经隔离配对回放及人工批准后供后续运行复用。",
+        "en": "A stateful Verifier checks evidence after measurements, compaction and attempted exit. Across runs, a cognitive agent diagnoses guidance gaps and revises permitted rules and tools, with isolated paired replay and human approval preceding reuse."
+      },
+      "finding": {
+        "zh": "固定初始运行时和同一优化代理的对照中，演化后的 Verifier 使最终引擎比早期 Verifier 快 1.97×。认知代理的一次已采纳修订在八个历史状态上补出两个漏检，并保留六个先前正确决策。",
+        "en": "With a fixed starting runtime and worker agent, the evolved Verifier yields an engine 1.97× faster than the early Verifier. One adopted cognitive-agent revision catches two missed checks and preserves six earlier correct decisions across eight saved states."
+      },
+      "limitation": {
+        "zh": "Harness 修订仍需人工批准，全自动采纳是后续目标。主要部署端点包含工程师编写的早期修订，认知代理案例检验的是一次修订。每个端点来自一次优化运行，动作余弦也不等于任务成功率。公开 FlashRT 是被优化引擎，完整 Anydev-Auto Harness 未确认开源。",
+        "en": "Harness revisions still need human approval, with fully automatic adoption left for future work. Headline endpoints include engineer-authored revisions, while the cognitive-agent case tests one revision. Each endpoint comes from one optimization run, and action cosine is distinct from task success. Public FlashRT is the target engine, and a complete Anydev-Auto harness release was not confirmed."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.10445v1",
+        "blog": "https://anydevice.ai/blogs/anydev-auto/",
+        "artifact": "https://github.com/flashrt-project/FlashRT"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.10445v1",
+          "locator": "Author affiliation · §2 stateful Verifier · §3.1–3.4 protected gates, cognitive revision, paired replay and approval · §4 setup: Claude Code worker with Codex/OpenCode support · §4.2/4.4 controlled evidence · §6 and Appendix B limits",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://anydevice.ai/blogs/anydev-auto/",
+          "locator": "How Anydev-Auto works · What each part adds · From human-in-the-loop to fully automatic: engineer-authored Stage 1 and human-approved Stage 2",
+          "version": "checked 2026-12-09"
+        },
+        {
+          "url": "https://github.com/flashrt-project/FlashRT/blob/f0fdc36338d29bfd0ffe47f7c7f753ed912292b8/README.md",
+          "locator": "FlashRT runtime, model-specific execution and public deployment code · target engine rather than evidence of a complete Anydev-Auto harness release",
+          "version": "commit f0fdc36338d29bfd0ffe47f7c7f753ed912292b8"
+        }
+      ],
+      "reviewed_on": "2026-12-09",
+      "reproduced": false,
+      "arxiv": "2612.10445",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "artifacts",
+      "authors": [
+        "Liang Su",
+        "David Chen",
+        "Jason Li",
+        "Kevin Guo",
+        "Teresa Lv"
+      ],
+      "summary": {
+        "zh": "在 FlashRT 上优化 Physical AI 推理部署。有状态 Verifier 保留测量与否决记录，跨运行的认知代理把指导缺口改写为 Harness 规则，经配对回放与人工批准后供后续优化复用。",
+        "en": "Optimizes Physical AI deployment on FlashRT. A stateful Verifier retains measurements and rejection records, while a cognitive agent turns guidance gaps into harness revisions across runs. Paired replay and human approval gate the revisions reused in later optimization."
+      },
+      "institutions": [
+        "Anydevice AI"
       ]
     }
   ]

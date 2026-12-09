@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-08
+Updated 2026-12-09
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -848,6 +848,8 @@ Beihang / Zhejiang Lab · arXiv v3 · 2026-03 · `Built-in Agent` · Memory · W
 - [arXiv v3](https://arxiv.org/pdf/2603.10085v3 "arXiv v3") — Author affiliations, p. 1
 - [Snapshot cd22b9e14d](https://github.com/0satan0/KernelMem/blob/main/README.md "blob cd22b9e14d9fdeffacd9d0bdb4a6820b2b4a0943 · checked 2026-12-05") — Repository structure and Quick Start: agents/query_server.py connects model APIs and main_memory_latest.py drives iterative optimization
 
+Sources reviewed: 2026-12-08.
+
 <a id="kernelfoundry-isl"></a>
 
 ### KernelFoundry · ISL
@@ -1430,13 +1432,60 @@ Sources reviewed: 2026-12-05.
 
 ## Inference Systems
 
+<a id="anydev-auto"></a>
+
+### Anydev-Auto
+
+**Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure**
+
+Anydevice AI · arXiv v1 · 2026-12 · `External Agent` · Memory / Harness Evolution / Evaluation Feedback · Within task / Across runs
+
+- **Main Contribution**: Methods & Systems
+- **Target**: Physical AI deployment on FlashRT and the harness guiding its optimization
+- **Inherited State**: Implementation versions, measurement conditions, rejection reasons, pending comparisons and adopted Verifier rules
+- **Mechanism**: A stateful Verifier checks evidence after measurements, compaction and attempted exit. Across runs, a cognitive agent diagnoses guidance gaps and revises permitted rules and tools, with isolated paired replay and human approval preceding reuse.
+- **Evidence**: With a fixed starting runtime and worker agent, the evolved Verifier yields an engine 1.97× faster than the early Verifier. One adopted cognitive-agent revision catches two missed checks and preserves six earlier correct decisions across eight saved states.
+- **Limitations**: Harness revisions still need human approval, with fully automatic adoption left for future work. Headline endpoints include engineer-authored revisions, while the cognitive-agent case tests one revision. Each endpoint comes from one optimization run, and action cosine is distinct from task success. Public FlashRT is the target engine, and a complete Anydev-Auto harness release was not confirmed.
+- **Platforms**: NVIDIA Jetson AGX Thor, NVIDIA RTX 5090
+
+[Paper](https://arxiv.org/abs/2612.10445v1) · [Blog](https://anydevice.ai/blogs/anydev-auto/) · [Artifacts](https://github.com/flashrt-project/FlashRT)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2612.10445v1 "arXiv v1") — Author affiliation · §2 stateful Verifier · §3.1–3.4 protected gates, cognitive revision, paired replay and approval · §4 setup: Claude Code worker with Codex/OpenCode support · §4.2/4.4 controlled evidence · §6 and Appendix B limits
+- [Technical article](https://anydevice.ai/blogs/anydev-auto/ "checked 2026-12-09") — How Anydev-Auto works · What each part adds · From human-in-the-loop to fully automatic: engineer-authored Stage 1 and human-approved Stage 2
+- [commit f0fdc36338d29bfd0ffe47f7c7f753ed912292b8](https://github.com/flashrt-project/FlashRT/blob/f0fdc36338d29bfd0ffe47f7c7f753ed912292b8/README.md "commit f0fdc36338d29bfd0ffe47f7c7f753ed912292b8") — FlashRT runtime, model-specific execution and public deployment code · target engine rather than evidence of a complete Anydev-Auto harness release
+
+<a id="armil"></a>
+
+### Armil
+
+**Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**
+
+INTOSYN / Microsoft · arXiv v1 · 2026-12 · Memory / Search & Evolution / Evaluation Feedback · Within task / Deployed in the AI compute stack
+
+- **Main Contribution**: Methods & Systems
+- **Target**: The improver’s own serving stack, with training-execution and operator experiments
+- **Inherited State**: Promoted execution stacks, trial and failure history, operator contracts and implementation-bound verification records
+- **Mechanism**: The self-hosted model retrieves trial experience and proposes runtime and kernel edits. Independent verification and an automated controller decide promotion or rollback, and the accepted stack executes the next optimization round.
+- **Evidence**: DeepSeek V4.1 Flash runs through 11 promoted versions on eight A100s. Inference replay of 128 optimization tasks falls from 493.3 to 56.7 seconds (8.70×), with separate controlled three-generation experiments examining lock-in after faulty optimizations are inherited.
+- **Limitations**: Replay excludes tools, verification and restarts. Serving throughput results include reduced precision and adaptive trial lengths on fixed questions. Training tests keep proposer weights fixed. Public code is the Aritheia verifier, while loop experiments use beta extensions and VRSI-Bench is planned. A complete Armil control-loop release was not confirmed.
+- **Platforms**: NVIDIA A100, Google TPU v5e
+
+[Paper](https://arxiv.org/abs/2612.11567v1) · [Artifacts](https://github.com/INTOSYN/aritheia)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2612.11567v1 "arXiv v1") — Author affiliations · §3.1 self-hosting and independent promotion · §4.1–4.3 experience library, operator contracts and rollback · §5.1–5.4 self-replay and inheritance · §6 code availability · E1 and S9/S14 measurement scope
+- [Snapshot 270bdcb723](https://github.com/INTOSYN/aritheia/blob/main/README.md "blob 270bdcb723e7a7bf6ae5a7b6c051535eecb92310 · checked 2026-12-09") — Release status: Aritheia 0.1.0 · exact/bounded operator checks and plugin templates · public release distinguished from private beta features
+
 <a id="rsinfer"></a>
 
 ### RSInfer
 
 **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**
 
-HKUST / Alibaba · arXiv v1 · 2026-12 · Search & Evolution / Evaluation Feedback · Within task
+HKUST / Alibaba · arXiv v2 · 2026-12 · Search & Evolution / Evaluation Feedback · Within task
 
 - **Main Contribution**: Platforms & Tools
 - **Target**: An LLM serving engine supporting continued updates and rollback
@@ -1446,14 +1495,12 @@ HKUST / Alibaba · arXiv v1 · 2026-12 · Search & Evolution / Evaluation Feedba
 - **Limitations**: The external optimization agent is fixed. Safe mutation and engine evolution do not establish recursively growing optimizer capability. Evaluation centers on the stated Blackwell workloads.
 - **Platforms**: NVIDIA SM100 GPU, NVIDIA SM103 GPU
 
-[Paper](https://arxiv.org/abs/2612.05815v1) · [Code](https://github.com/open-agent-infra/RSInfer)
+[Paper](https://arxiv.org/abs/2612.05815v2) · [Code](https://github.com/open-agent-infra/RSInfer)
 
 **Sources**
 
-- [arXiv v1](https://arxiv.org/html/2612.05815v1 "arXiv v1") — Author affiliations (p. 1) · §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5
+- [arXiv v2](https://arxiv.org/html/2612.05815v2 "arXiv v2") — Author affiliations (p. 1) · §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5
 - [Snapshot 9edc1cdd8c](https://github.com/open-agent-infra/RSInfer/blob/master/README.md "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04") — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
-
-Sources reviewed: 2026-12-05.
 
 <a id="arsi-infra"></a>
 
@@ -1535,6 +1582,8 @@ AMD · Project · Blog 2026-09 · `External Agent` · Memory / Search & Evolutio
 - [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/docs/conceptual/optimization-loop.md "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — PRELUDE: non-LLM trace digest and profiler_digest feedback · CLOSE and feedback artifacts
 - [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/README.md "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — Validated recipe reuse and strict knowledge-base admission · in-house trace digest · external coding-agent backends
 - [commit d2d7df7aeab901fb85b677eadfa43a157eb49622](https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/src/hyperloom/orchestrator/trace_analysis/hl_trace/digest.py "commit d2d7df7aeab901fb85b677eadfa43a157eb49622") — Module contract and Coverage: trace_digest.json, ops.csv, digest.md, attribution limits and coverage warnings
+
+Sources reviewed: 2026-12-08.
 
 <a id="llm4llm"></a>
 
@@ -1648,8 +1697,8 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - **Target**: Inference engines, model bring-up and multimodal execution paths
 - **Inherited State**: Accepted engine changes, round-by-round evidence and reviewed knowledge-base findings
 - **Mechanism**: Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
-- **Evidence**: Provides paired knowledge-on/off workflows and fresh-process final tests. The December 7 main branch adds atomic multi-module Box search and verifies approvals against frozen local-gate contents, requiring renewed approval after file changes.
-- **Limitations**: Knowledge promotion requires review, and paired workflows do not establish general learning gains. Multi-module features are pinned to main-branch commits rather than the v0.4.5 release. Search_only screening does not replace independent cold-process acceptance.
+- **Evidence**: Resident search and frozen gates support repeated experiments. The December 8 v0.4.7 prerelease adds paired stage-hotspot ranking rules with frozen parameters, digest checks and deterministic offline replay.
+- **Limitations**: Knowledge promotion requires review, and paired workflows do not establish general learning gains. Version 0.4.7 is a prerelease, with hotspot ranking limited to offline rule primitives. Live Manager freezing and adoption tracking remain deferred. Search_only screening does not replace independent cold-process acceptance.
 - **Platforms**: Ascend NPU, NVIDIA GPU
 
 [Code](https://github.com/InferMatrixLab/InferRSI) · [Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)
@@ -1659,11 +1708,12 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - [Snapshot 57aef7b8cc](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/README.md "blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-05") — How It Works: frozen-protocol outer loop, reviewed knowledge promotion and paired campaigns · Selected Results and validation status
 - [Snapshot 9aa77f482b](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/architecture.md "blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-05") — Modular architecture · current-agent optimization session, frozen protocol and independent final execution · Modular architecture: external Agent chooses and edits candidates between round submissions
 - [Snapshot 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
-- [v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.5 "v0.4.5 · source commit a24801ed5de1245c0bbc0f7cbcdadba2e73f9a29") — 2026-12-07 release · optional ad_hoc_local_search_only and NativeVllmServeLab single-module screening · software release distinguished from formal campaign acceptance
+- [v0.4.7 prerelease · source commit a87c21cf5818751b098a04bbd0c1f569f836afe9](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.7 "v0.4.7 prerelease · source commit a87c21cf5818751b098a04bbd0c1f569f836afe9") — December 8 prerelease · source snapshot a87c21c · paired Analyzer ranking policy and space · software changes are not campaign acceptance or performance evidence
 - [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
 - [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/harness/executor/serving/box_search.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Compound module specifications and resident serving search · explicit search_only qualification for local results
 - [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/box/kernel/transaction.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Multi-module transaction staging, commit and rollback within registered module scope
 - [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/docs/guides/task-intake.md "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Local frozen-gate SHA-256 binding · approval rechecks and renewed approval after gate changes · independent cold baseline/round/final remain mandatory
+- [commit a87c21cf5818751b098a04bbd0c1f569f836afe9](https://github.com/InferMatrixLab/InferRSI/blob/a87c21cf5818751b098a04bbd0c1f569f836afe9/src/inferrsi/harness/analyzer/analysis_policy.py "commit a87c21cf5818751b098a04bbd0c1f569f836afe9") — Module contract · AnalysisPolicy receipts and configuration replay · AnalysisSpace bounded parameters · offline-only scope and deferred live adoption
 
 <a id="kern"></a>
 
@@ -1689,6 +1739,8 @@ PegaInfer · Project · Search & Evolution / Harness Evolution · Across runs
 - [Snapshot e55edaf260](https://github.com/pegainfer-project/kern/blob/master/README.md "blob e55edaf26008688188be17724b78bd2934f0db85 · checked 2026-12-04") — Publishing team · What agents have done with it · Architecture · Agents change the whole stack
 - [Snapshot 2a8cb2f02c](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md "blob 2a8cb2f02c4d74b6ed04299e039ad9ef68a10827 · checked 2026-12-05") — How the loop turns §§3–5 · Results · What the loop learned · Limits
 - [commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6](https://github.com/pegainfer-project/kern/blob/7d8922e80d51a87e588c88d9a0926e72b05e48b6/docs/dump.md "commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6") — Capture metadata · real invocation capture · replay_requirements, opaque state and completion limits
+
+Sources reviewed: 2026-12-08.
 
 <a id="training"></a>
 
@@ -1867,17 +1919,18 @@ ByteDance / Tsinghua AIR · arXiv v2 · 2026-11 · Evaluation Feedback
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Production-scale training and inference stacks
 - **Mechanism**: Evaluates agent changes across engine, kernel and instruction levels through independent deployment, quality constraints and end-to-end timing.
-- **Evidence**: Covers multiple model families, modalities and accelerators, directly evaluating the infrastructure-improvement component.
-- **Limitations**: Training and inference subsets and task coverage need separate comparison. A public project page is available, but the complete benchmark implementation is not confirmed.
+- **Evidence**: The full benchmark spans model families, modalities and accelerators. The December 8 Lite release provides five inference tasks, pinned protocols, baseline receipts and a Harbor Hub execution path.
+- **Limitations**: Public implementation covers only the five Lite inference tasks. A complete release of the full training/inference suite was not confirmed. Compare task subsets separately and distinguish the website’s derived leaderboard from the code’s reward and SOL scoring rules.
 - **Platforms**: NVIDIA GPU, Ascend NPU
 
-[Paper](https://arxiv.org/abs/2611.24395v2) · [Project](https://rsibench-infra.github.io/)
+[Paper](https://arxiv.org/abs/2611.24395v2) · [Project](https://rsibench-infra.github.io/) · [Code](https://github.com/GenSI-THUAIR/RSIBench-Infra)
 
 **Sources**
 
 - [arXiv v2](https://arxiv.org/abs/2611.24395v2 "arXiv v2") — Author affiliations (p. 1) · Benchmark tasks · OCI submission protocol · independent evaluation
-
-Sources reviewed: 2026-12-05.
+- [Technical article](https://rsibench-infra.github.io/ "checked 2026-12-09") — Official Code & benchmark link · Lite five-task coverage versus Full twenty-task results · derived leaderboard normalization
+- [commit bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f](https://github.com/GenSI-THUAIR/RSIBench-Infra/blob/bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f/README.md "commit bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f") — Lite task table · one H200 per task · pinned workloads, OCI submissions and Harbor Hub dataset · baseline and compliance scope
+- [commit bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f](https://github.com/GenSI-THUAIR/RSIBench-Infra/blob/bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f/docs/evaluation.md "commit bb77cf14c9b1e122db8c28256936fdf8ba0f7d2f") — Isolated evaluation and scoring · frozen task snapshots · correctness/compliance gates · baseline receipts and SOL-score validity
 
 <a id="metakernelbench"></a>
 
@@ -1997,7 +2050,7 @@ Alibaba · arXiv v1 · 2026-07 · `External Agent` · Evaluation Feedback
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Production inference kernels and traced shape distributions
 - **Mechanism**: Records profiling, accepted kernels and iteration memory. When progress stalls, it selectively masks memory while retaining the baseline and evidence for restarted search.
-- **Evidence**: Studies production shapes, correctness loopholes and hardware-efficiency gaps, with AKA iteration and memory-masking experiments examining feedback-driven optimization.
+- **Evidence**: Studies production shapes, correctness loopholes and hardware-efficiency gaps through AKA iteration and memory-masking experiments. The December 8 Light Performance mode compares fully evaluated submissions with the best accepted version in their lineage, returning feedback and skipping independent source review when they do not improve.
 - **Limitations**: Static GPU Wiki references are not themselves learning. Paper cases and current AKA v0.4 Git-history and multi-agent protocols have separate evidence.
 - **Platforms**: NVIDIA H20, XPU-A (anonymized)
 
@@ -2007,8 +2060,7 @@ Alibaba · arXiv v1 · 2026-07 · `External Agent` · Evaluation Feedback
 
 - [arXiv v1](https://arxiv.org/html/2607.14541v1 "arXiv v1") — Author affiliations · §3 Atrex-Bench · §4.3 correctness illusion · §5.2–5.3 retained run state and optimization dropout · §5.4–5.6 cases
 - [Snapshot e0001584e8](https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md "blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-05") — AKA v0.4 accepted full-evaluation Git history, private runs and peer refs · Overview and Override the Agent and Reviewer model: Claude, Qoder, Codex, Pi and DSH coding-agent backends
-
-Sources reviewed: 2026-12-05.
+- [commit aee38a67e4888f9c6fbc888aca0678f54facb65c](https://github.com/alibaba/atrex-kernel-agent/blob/aee38a67e4888f9c6fbc888aca0678f54facb65c/src/aka/workflow/light/orchestration/supervisor_runtime.py "commit aee38a67e4888f9c6fbc888aca0678f54facb65c") — _review_submitted_kernel: Performance mode only, passing full-evaluation evidence, best accepted lineage latency and optional minimum-improvement threshold · non_improving_submission returns before final-source review
 
 <a id="agentkernelarena"></a>
 
