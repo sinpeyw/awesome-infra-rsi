@@ -2867,7 +2867,7 @@
     {
       "id": "rsinfer",
       "name": "RSInfer",
-      "title": "RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement",
+      "title": "RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers",
       "date": "2026-12",
       "category": "inference",
       "contribution": "platform",
@@ -2916,6 +2916,11 @@
           "url": "https://github.com/open-agent-infra/RSInfer/blob/master/README.md",
           "locator": "Agent-native inference architecture, transactional updates and autonomous RSI campaigns",
           "version": "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.05815v2",
+          "locator": "Official citation title, author list and v2 revision date",
+          "version": "arXiv v2"
         }
       ],
       "reviewed_on": "2026-12-09",
@@ -2941,6 +2946,9 @@
       "institutions": [
         "HKUST",
         "Alibaba"
+      ],
+      "aliases": [
+        "RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement"
       ]
     },
     {

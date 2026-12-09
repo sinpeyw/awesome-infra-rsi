@@ -1483,7 +1483,7 @@ INTOSYN / Microsoft · arXiv v1 · 2026-12 · 经验记忆 / 搜索进化 / 评�
 
 ### RSInfer
 
-**RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**
+**RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**
 
 HKUST / Alibaba · arXiv v2 · 2026-12 · 搜索进化 / 评测反馈 · 任务内
 
@@ -1494,6 +1494,7 @@ HKUST / Alibaba · arXiv v2 · 2026-12 · 搜索进化 / 评测反馈 · 任务�
 - **证据**: 报告多模型自主 RSI 运行、更新时延、安全回退和跨配置的契约验证。
 - **限制**: 外部优化代理固定。支持安全变更和引擎进化不等于优化器自身能力递归增长。主要评测集中于所列 Blackwell 平台与工作负载。
 - **平台**: NVIDIA SM100 GPU, NVIDIA SM103 GPU
+- **别名**: RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement
 
 [论文](https://arxiv.org/abs/2612.05815v2) · [代码](https://github.com/open-agent-infra/RSInfer)
 
@@ -1501,6 +1502,7 @@ HKUST / Alibaba · arXiv v2 · 2026-12 · 搜索进化 / 评测反馈 · 任务�
 
 - [arXiv v2](https://arxiv.org/html/2612.05815v2 "arXiv v2") — Author affiliations (p. 1) · §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5
 - [仓库快照 9edc1cdd8c](https://github.com/open-agent-infra/RSInfer/blob/master/README.md "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04") — Agent-native inference architecture, transactional updates and autonomous RSI campaigns
+- [arXiv v2](https://arxiv.org/abs/2612.05815v2 "arXiv v2") — Official citation title, author list and v2 revision date
 
 <a id="arsi-infra"></a>
 
