@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-09
+更新于 2026-12-10
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -48,14 +48,14 @@
 
 ## 推理系统
 
-- **Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure**. Anydevice AI · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.10445v1)] [[博客](https://anydevice.ai/blogs/anydev-auto/)] [[产物](https://github.com/flashrt-project/FlashRT)] [[详注](docs/catalog.md#anydev-auto)]<br>
+- **Anydev-Auto: A Self-Improving System for AI Inference, from Human-in-the-Loop to Fully Automatic**. Anydevice AI · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.10445v2)] [[博客](https://anydevice.ai/blogs/anydev-auto/)] [[产物](https://github.com/flashrt-project/FlashRT)] [[详注](docs/catalog.md#anydev-auto)]<br>
   `外部 Agent` `经验记忆` `Harness 进化` `评测反馈` — 在 FlashRT 上优化 Physical AI 推理部署。有状态 Verifier 保留测量与否决记录，跨运行的认知代理把指导缺口改写为 Harness 规则，经配对回放与人工批准后供后续优化复用。
 
 - **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.11567v1)] [[产物](https://github.com/INTOSYN/aritheia)] [[详注](docs/catalog.md#armil)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 运行在自身推理栈上的优化器检索历史试验，提出内核与运行时改动。独立算子验证和自动晋级、回滚决定下一轮采用的执行栈，并用自身优化任务的推理回放测量反哺收益。
 
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v2)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
-  `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，支撑代理反复修改运行中的推理栈。事务式多 Rank 更新、回滚与冷启动复验降低迭代开销，已接受的引擎版本用于后续优化活动。
+  `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，以事务式多 Rank 更新、回退和冷启动复验支撑持续优化。最小核心框架与版本化模型、内核包支持隔离工作区，修改后的单元可导出为后续安装的包。
 
 - **ARSI: Infra Optimization**. ARSI-LAB · 项目 · 2026-11. [[代码](https://github.com/ARSI-LAB/ARSI)] [[技术说明](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[详注](docs/catalog.md#arsi-infra)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` — 以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索与 Triton-Ascend 算子优化。运行证据可用于修订提案提示词与插件资源，由后续调用启用并复用。
@@ -291,6 +291,9 @@
 
 - **KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**. ByteDance Seed / CUHK-Shenzhen · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05286v1)] [[详注](docs/catalog.md#kacobench)]<br>
   `评测反馈` — 以 203 项模型、模块和局部算子任务评测算法与内核联合优化。公开输入上的自检为代理提供质量和性能反馈，独立输入评价选定候选，并增加作弊审阅，研究质量约束下的迭代优化。
+
+- **RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research**. UNC · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.12838v1)] [[代码](https://github.com/aiming-lab/RSI-Exam)] [[项目](https://rsi-exam.ai/)] [[产物](https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0)] [[详注](docs/catalog.md#rsi-exam-infra)]<br>
+  `评测反馈` — 以分页变长 GQA 解码和变长 GQA 正反向任务评价内核迭代优化。代理依据可见反馈保留或回退实现，独立隐藏输入验证检验收益迁移。公开解码任务采用隔离进程的基线—候选—基线计时与数值门禁。
 
 - **OpenRSI-AI-Infra-Bench**. OpenRSI Foundation · 项目 · 2026-11. [[代码](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench)] [[技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/main/docs/how-it-works.md)] [[项目](https://openrsi.foundation/OpenRSI-AI-Infra-Bench/)] [[详注](docs/catalog.md#openrsi-ai-infra-bench)]<br>
   `外部 Agent` `评测反馈` — 在八项 TTS/ASR 任务中评测固定模型权重下的 SGLang-Omni 吞吐优化。独立容器裁判按冻结基线检查质量、时延与流式连续性，代理复用已验证的运行时改动继续迭代。

@@ -185,6 +185,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Methods & Systems |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
 | [KACoBench](catalog.en.md#kacobench) | Kernel Optimization | Evaluation / Analysis |
+| [RSI-Exam 1.0 · Kernel scope](catalog.en.md#rsi-exam-infra) | Kernel Optimization | Evaluation / Analysis |
 | [MetaKernelBench](catalog.en.md#metakernelbench) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBench-M](catalog.en.md#kernelbench-m) | Kernel Optimization | Evaluation / Analysis |
 | [OpenRSI Index · Infra Tasks](catalog.en.md#openrsi-index-infra) | Kernel Optimization | Evaluation / Analysis |

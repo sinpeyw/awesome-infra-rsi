@@ -185,6 +185,7 @@
 | [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
 | [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
 | [KACoBench](catalog.md#kacobench) | 内核优化 | 评测与分析 |
+| [RSI-Exam 1.0 · Kernel scope](catalog.md#rsi-exam-infra) | 内核优化 | 评测与分析 |
 | [MetaKernelBench](catalog.md#metakernelbench) | 内核优化 | 评测与分析 |
 | [KernelBench-M](catalog.md#kernelbench-m) | 内核优化 | 评测与分析 |
 | [OpenRSI Index · Infra Tasks](catalog.md#openrsi-index-infra) | 内核优化 | 评测与分析 |

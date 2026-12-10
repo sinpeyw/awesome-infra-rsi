@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -2895,12 +2895,12 @@
         "en": "Agents modify isolated engine units transactionally, promoting identified system versions after cold verification as baselines for further optimization."
       },
       "finding": {
-        "zh": "报告多模型自主 RSI 运行、更新时延、安全回退和跨配置的契约验证。",
-        "en": "Reports autonomous RSI campaigns across models, update latency, safe rollback and contract checks across configurations."
+        "zh": "论文报告多模型自主优化与更新验证。12 月 9 日主分支拆出模型、内核和可选 HiCache 包，提供官方注册表、工作区锁文件，以及修改状态查看、包导出和发布流程。",
+        "en": "The paper reports multi-model optimization and update verification. The December 9 main branch separates model, kernel and optional HiCache packages, with an official registry, workspace lockfiles, edit inspection, package export and publication workflows."
       },
       "limitation": {
-        "zh": "外部优化代理固定。支持安全变更和引擎进化不等于优化器自身能力递归增长。主要评测集中于所列 Blackwell 平台与工作负载。",
-        "en": "The external optimization agent is fixed. Safe mutation and engine evolution do not establish recursively growing optimizer capability. Evaluation centers on the stated Blackwell workloads."
+        "zh": "外部优化代理固定，主要实验集中于所列 Blackwell 平台与工作负载。模块化代码按 12 月 9 日提交记录，论文性能仍对应其实验版本。导出包后仍需相应工作负载的数值与性能复验。",
+        "en": "The external optimization agent is fixed, and main experiments center on the stated Blackwell workloads. Modular code is pinned to the December 9 snapshot, while paper performance remains tied to its experimental versions. Exported packages still need numerical and performance checks on their target workloads."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2612.05815v2",
@@ -2913,17 +2913,32 @@
           "version": "arXiv v2"
         },
         {
-          "url": "https://github.com/open-agent-infra/RSInfer/blob/master/README.md",
-          "locator": "Agent-native inference architecture, transactional updates and autonomous RSI campaigns",
-          "version": "blob 9edc1cdd8cd7c6f7378b60647ed8922ad9f0cce2 · checked 2026-12-04"
+          "url": "https://github.com/open-agent-infra/RSInfer/blob/760603cbd633477a0da9e63ddc9b50f70f000f7c/README.md",
+          "locator": "Bare-Core + Modular Package Ecosystem · long-lived state and reloadable logic · isolated workspaces and external RSI plane",
+          "version": "commit 760603cbd633477a0da9e63ddc9b50f70f000f7c"
         },
         {
           "url": "https://arxiv.org/abs/2612.05815v2",
           "locator": "Official citation title, author list and v2 revision date",
           "version": "arXiv v2"
+        },
+        {
+          "url": "https://github.com/open-agent-infra/RSInfer/blob/760603cbd633477a0da9e63ddc9b50f70f000f7c/doc/quickstart.md",
+          "locator": "Install packages in an editable workspace · live apply · pkg status/export/sync and locked-version restoration",
+          "version": "commit 760603cbd633477a0da9e63ddc9b50f70f000f7c"
+        },
+        {
+          "url": "https://github.com/open-agent-infra/RSInfer/blob/760603cbd633477a0da9e63ddc9b50f70f000f7c/deploy/pkg/workspace.py",
+          "locator": "Workspace assembly and lockfile · export_package_from_workspace merges live unit edits into a publishable versioned package",
+          "version": "commit 760603cbd633477a0da9e63ddc9b50f70f000f7c"
+        },
+        {
+          "url": "https://github.com/open-agent-infra/rsinfer-packages/blob/1abf82b1577acef24f4c74dcda6f4d9b8e81a42e/README.md",
+          "locator": "Official model/kernel/state/policy packages · immutable static registry · package CI and CODEOWNERS review",
+          "version": "commit 1abf82b1577acef24f4c74dcda6f4d9b8e81a42e"
         }
       ],
-      "reviewed_on": "2026-12-09",
+      "reviewed_on": "2026-12-10",
       "reproduced": false,
       "arxiv": "2612.05815",
       "version": "v2",
@@ -2940,8 +2955,8 @@
       "publication": "arXiv",
       "code_status": "public",
       "summary": {
-        "en": "Supports repeated agent edits to live inference stacks by separating mutable serving logic from persistent GPU state. Transactional multi-rank updates, rollback and cold-start verification reduce iteration overhead, with accepted engine versions retained for subsequent optimization campaigns.",
-        "zh": "分离可变服务逻辑与持久 GPU 状态，支撑代理反复修改运行中的推理栈。事务式多 Rank 更新、回滚与冷启动复验降低迭代开销，已接受的引擎版本用于后续优化活动。"
+        "zh": "分离可变服务逻辑与持久 GPU 状态，以事务式多 Rank 更新、回退和冷启动复验支撑持续优化。最小核心框架与版本化模型、内核包支持隔离工作区，修改后的单元可导出为后续安装的包。",
+        "en": "Separates mutable serving logic from persistent GPU state, supporting continued optimization through transactional multi-rank updates, rollback and cold-start checks. A minimal core and versioned model/kernel packages provide isolated workspaces and export of revised units as installable packages."
       },
       "institutions": [
         "HKUST",
@@ -2983,12 +2998,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "驻留搜索与冻结门禁支撑多轮实验。12 月 8 日的 v0.4.7 预发布加入成对阶段热点排序规则，支持参数冻结、摘要校验和离线确定性回放。",
-        "en": "Resident search and frozen gates support repeated experiments. The December 8 v0.4.7 prerelease adds paired stage-hotspot ranking rules with frozen parameters, digest checks and deterministic offline replay."
+        "zh": "v0.4.8 预发布新增项目尝试与 v1 交付包的离线复核。它重新检查冻结输入和文件摘要，复算保留尝试的评估，并单列交付包缺失的执行、测量或终测证据。",
+        "en": "The v0.4.8 prerelease adds offline checks of project attempts and v1 delivery bundles. It rechecks frozen inputs and file digests, recomputes retained-attempt assessments, and separately reports missing execution, measurement or final-test evidence."
       },
       "limitation": {
-        "zh": "知识晋级仍需审阅，配对流程不等于已证明普遍学习收益。v0.4.7 是预发布，热点排序只提供离线规则原语，在线 Manager 冻结与采纳跟踪尚待实现。search_only 筛选仍不能替代独立冷启动验收。",
-        "en": "Knowledge promotion requires review, and paired workflows do not establish general learning gains. Version 0.4.7 is a prerelease, with hotspot ranking limited to offline rule primitives. Live Manager freezing and adoption tracking remain deferred. Search_only screening does not replace independent cold-process acceptance."
+        "zh": "v0.4.8 是预发布。交付包完整性通过时仍可能缺少正式回放输入，离线复核也不重跑模型，不能替代独立冷启动验收。知识晋级仍需审阅，配对流程不等于已证明普遍学习收益。",
+        "en": "Version 0.4.8 is a prerelease. A structurally verified bundle may still lack formal-replay inputs, and offline checks do not rerun the model or replace independent cold-process acceptance. Knowledge promotion requires review, and paired workflows do not establish general learning gains."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3011,9 +3026,9 @@
           "version": "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.7",
-          "locator": "December 8 prerelease · source snapshot a87c21c · paired Analyzer ranking policy and space · software changes are not campaign acceptance or performance evidence",
-          "version": "v0.4.7 prerelease · source commit a87c21cf5818751b098a04bbd0c1f569f836afe9"
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.8",
+          "locator": "December 9 prerelease · project/delivery offline replay · vLLM public control endpoints, CUDA Diffusion and Ascend qualification · software release not campaign PASS",
+          "version": "v0.4.8 prerelease · source commit 74dbb7e5d755bf6755b80f2648b4bcb7edde9461"
         },
         {
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md",
@@ -3036,12 +3051,12 @@
           "version": "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/blob/a87c21cf5818751b098a04bbd0c1f569f836afe9/src/inferrsi/harness/analyzer/analysis_policy.py",
-          "locator": "Module contract · AnalysisPolicy receipts and configuration replay · AnalysisSpace bounded parameters · offline-only scope and deferred live adoption",
-          "version": "commit a87c21cf5818751b098a04bbd0c1f569f836afe9"
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/74dbb7e5d755bf6755b80f2648b4bcb7edde9461/src/inferrsi/harness/evaluator/project_replay.py",
+          "locator": "replay_project_attempt_evidence: frozen-record checks and offline assessment · replay_delivery_bundle_evidence: integrity versus replayability, missing external execution/measurement records and FINAL_NOT_RUN",
+          "version": "commit 74dbb7e5d755bf6755b80f2648b4bcb7edde9461"
         }
       ],
-      "reviewed_on": "2026-12-09",
+      "reviewed_on": "2026-12-10",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -7560,7 +7575,7 @@
     {
       "id": "anydev-auto",
       "name": "Anydev-Auto",
-      "title": "Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure",
+      "title": "Anydev-Auto: A Self-Improving System for AI Inference, from Human-in-the-Loop to Fully Automatic",
       "date": "2026-12",
       "category": "inference",
       "contribution": "method",
@@ -7606,15 +7621,15 @@
         "en": "Harness revisions still need human approval, with fully automatic adoption left for future work. Headline endpoints include engineer-authored revisions, while the cognitive-agent case tests one revision. Each endpoint comes from one optimization run, and action cosine is distinct from task success. Public FlashRT is the target engine, and a complete Anydev-Auto harness release was not confirmed."
       },
       "links": {
-        "paper": "https://arxiv.org/abs/2612.10445v1",
+        "paper": "https://arxiv.org/abs/2612.10445v2",
         "blog": "https://anydevice.ai/blogs/anydev-auto/",
         "artifact": "https://github.com/flashrt-project/FlashRT"
       },
       "sources": [
         {
-          "url": "https://arxiv.org/html/2612.10445v1",
+          "url": "https://arxiv.org/html/2612.10445v2",
           "locator": "Author affiliation · §2 stateful Verifier · §3.1–3.4 protected gates, cognitive revision, paired replay and approval · §4 setup: Claude Code worker with Codex/OpenCode support · §4.2/4.4 controlled evidence · §6 and Appendix B limits",
-          "version": "arXiv v1"
+          "version": "arXiv v2"
         },
         {
           "url": "https://anydevice.ai/blogs/anydev-auto/",
@@ -7625,12 +7640,17 @@
           "url": "https://github.com/flashrt-project/FlashRT/blob/f0fdc36338d29bfd0ffe47f7c7f753ed912292b8/README.md",
           "locator": "FlashRT runtime, model-specific execution and public deployment code · target engine rather than evidence of a complete Anydev-Auto harness release",
           "version": "commit f0fdc36338d29bfd0ffe47f7c7f753ed912292b8"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.10445v2",
+          "locator": "Official v2 citation title, unchanged author list and December 8 revision date",
+          "version": "arXiv v2"
         }
       ],
-      "reviewed_on": "2026-12-09",
+      "reviewed_on": "2026-12-10",
       "reproduced": false,
       "arxiv": "2612.10445",
-      "version": "v1",
+      "version": "v2",
       "publication": "arXiv",
       "code_status": "artifacts",
       "authors": [
@@ -7646,6 +7666,242 @@
       },
       "institutions": [
         "Anydevice AI"
+      ],
+      "aliases": [
+        "Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure"
+      ]
+    },
+    {
+      "id": "rsi-exam-infra",
+      "name": "RSI-Exam 1.0 · Kernel scope",
+      "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+      "date": "2026-12",
+      "category": "kernels",
+      "contribution": "evaluation",
+      "category_note": {
+        "zh": "本条仅覆盖公开分页 GQA 解码与私有变长 GQA 正反向内核任务，按单算子优化归内核类。",
+        "en": "This entry covers the public paged GQA decode task and private variable-length GQA forward/backward task, indexed as individual-kernel optimization."
+      },
+      "hardware": [
+        "NVIDIA H200"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "分页变长 GQA 解码与变长 GQA 正反向内核",
+        "en": "Paged ragged GQA decode and variable-length GQA forward/backward kernels"
+      },
+      "state": {
+        "zh": "继承实现、保留与回退快照、可见测量和最终提交",
+        "en": "Inherited implementations, kept and reverted snapshots, visible measurements and final submissions"
+      },
+      "update": {
+        "zh": "代理在最多 12 小时内依据可见自检反复修改实现并记录版本。独立容器在隐藏输入上执行最终提交，隐藏得分不返回优化循环。",
+        "en": "Agents revise implementations using visible self-checks and version logs for up to 12 hours. A separate container executes the final submission on hidden inputs without returning its score to the improvement loop."
+      },
+      "finding": {
+        "zh": "1.0 明确列出解码与正反向注意力提速任务。公开解码任务在全新隔离进程中做基线—候选—基线计时，以几何平均提速为原始指标，并核查数值、输入完整性、计时离散度及基线漂移。",
+        "en": "Version 1.0 lists decode and forward/backward attention speedup tasks. The public decode task brackets a candidate with baseline timings in fresh isolated processes, measures geometric-mean speedup, and checks numerics, input integrity, timing dispersion and baseline drift."
+      },
+      "limitation": {
+        "zh": "本条限定内核子集，80 项通用科研任务的总榜不能作为该子集的成绩。已核对公开解码任务实现，私有正反向任务的隐藏验证器未公开检查。评测期间模型与 Harness 固定。",
+        "en": "Scope is limited to the kernel subset, whose results must not be inferred from the overall 80-task research leaderboard. The public decode implementation was inspected, while the private forward/backward verifier was not publicly checked. Models and harnesses remain fixed during evaluation."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.12838v1",
+        "code": "https://github.com/aiming-lab/RSI-Exam",
+        "project": "https://rsi-exam.ai/",
+        "artifact": "https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.12838v1",
+          "locator": "Author and affiliation block: UNC · §3.2–3.4 inherited implementation, iterative feedback and sealed verification · §5.1 NVIDIA H200 setup · Appendix D public paged GQA decode and private variable-length GQA full-VJP tasks",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://github.com/aiming-lab/RSI-Exam/blob/f3b92fa9c95e8351a91b5ad0799ce1d2859ba444/README.md",
+          "locator": "December 8 release of 1.0 and its first paper · evaluation infrastructure · Inherit/Improve/Verify · separate 35-public and 45-private task distribution",
+          "version": "commit f3b92fa9c95e8351a91b5ad0799ce1d2859ba444"
+        },
+        {
+          "url": "https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0/resolve/9139a8a6076b5681debb95b75c30c665c4f09cd4/tasks/paged_ragged_gqa_decode_speedup/instruction.md",
+          "locator": "Hard Constraints · experiment ledger and version snapshots · visible self-check · hidden page tables/shapes/dtypes · baseline-candidate-baseline timing and whole-score rejection gates",
+          "version": "dataset commit 9139a8a6076b5681debb95b75c30c665c4f09cd4"
+        },
+        {
+          "url": "https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0/resolve/9139a8a6076b5681debb95b75c30c665c4f09cd4/tasks/paged_ragged_gqa_decode_speedup/task.toml",
+          "locator": "Task and raw_speedup objective · 43,200-second agent budget · separate verifier environment",
+          "version": "dataset commit 9139a8a6076b5681debb95b75c30c665c4f09cd4"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "reproduced": false,
+      "arxiv": "2612.12838",
+      "version": "v1",
+      "publication": "arXiv",
+      "code_status": "public",
+      "authors": [
+        "Xinyu Ye",
+        "Kaiwen Xiong",
+        "Haoqin Tu",
+        "Siwei Han",
+        "Haonian Ji",
+        "Junlin Chen",
+        "Meng Chen",
+        "Jianwen Chen",
+        "Shi Qiu",
+        "Wenhao Zheng",
+        "Zhaoyang Wang",
+        "Huichi Zhou",
+        "Sicong Jiang",
+        "Haoting Zhang",
+        "Jiaqi Liu",
+        "Xingbo Du",
+        "Yanqing Liu",
+        "Nuo Yi",
+        "Peng Xia",
+        "Xiaoke Huang",
+        "Lei Cai",
+        "Fang Wu",
+        "Zijun Wang",
+        "Juncheng Wu",
+        "Siyu Lin",
+        "Yixuan Wang",
+        "Yiyang Zhou",
+        "Brian R. Bartoldson",
+        "Mingyu Chen",
+        "Sasha Cui",
+        "Haoyue Dai",
+        "Daize Dong",
+        "Jiawen Du",
+        "Zhenbang Du",
+        "Ansel Kaplan Erol",
+        "Shicheng Fan",
+        "Yangzhenyu Gao",
+        "Yifeng Guan",
+        "Qijun Han",
+        "Yuwei Han",
+        "Jinghai He",
+        "Thorben Jansen",
+        "Nanshan Jia",
+        "Yingxin Jia",
+        "Yanqiong Jiang",
+        "Bhavya Kailkhura",
+        "Chenxin Li",
+        "Hangqi Li",
+        "Jiahan Li",
+        "Kaican Li",
+        "Shangzhe Li",
+        "Yiyao Li",
+        "Yuchen Li",
+        "Zhi Li",
+        "Zhixu Li",
+        "Zhongzhi Li",
+        "Zongxia Li",
+        "Yuanze Lin",
+        "Yue Liu",
+        "Zhiwei Liu",
+        "Mengyao Lu",
+        "Yifan Lu",
+        "Nanqing Luo",
+        "Satya Sai Srinath Namburi GNVV",
+        "Junzhi Ning",
+        "Peizhi Niu",
+        "Mika Okamoto",
+        "Shu Pu",
+        "Tianhao Qi",
+        "Sucheng Ren",
+        "Chandan Singh",
+        "Haoran Sun",
+        "Jiankai Sun",
+        "Yehui Tang",
+        "Bo Wang",
+        "Chao Wang",
+        "Feng Wang",
+        "Jiayu Wang",
+        "Kangrui Wang",
+        "Tianfu Wang",
+        "Yuhan Wang",
+        "Dongxia Wu",
+        "Huaijin Wu",
+        "Xiyang Wu",
+        "Renqiu Xia",
+        "Zhiqiu Xia",
+        "Weihang Xiao",
+        "Hao Xiong",
+        "Xinyu Yang",
+        "Yaolong Yu",
+        "Long Yuan",
+        "Kaide Zeng",
+        "Congyu Zhang",
+        "Rongzhi Zhang",
+        "Tiezheng Zhang",
+        "Yuhui Zhang",
+        "Zhixian Zhang",
+        "Zongzheng Zhang",
+        "Bingchen Zhao",
+        "Haoyu Zhao",
+        "Yusheng Zhao",
+        "Jie Zhu",
+        "Rojin Ziaei",
+        "Meng Fang",
+        "Jingshen Wang",
+        "Zilong Zheng",
+        "Yu An",
+        "Hector Liu",
+        "Jiawei Zhou",
+        "Yuejiang Liu",
+        "Weitong Zhang",
+        "Xiao Wang",
+        "Ying Wei",
+        "Yao Lu",
+        "Tong Xie",
+        "Sheng Wang",
+        "Dongruo Zhou",
+        "Ningyu Zhang",
+        "Jiaheng Zhang",
+        "Manling Li",
+        "Linjie Li",
+        "Zhen-Yu Zhang",
+        "Calvin Xiao",
+        "Huan-ang Gao",
+        "Patrick Diamond",
+        "Jianqing Fan",
+        "Peter Glynn",
+        "Yun Li",
+        "Tengyu Ma",
+        "Yejin Choi",
+        "David Pennock",
+        "Jun Wang",
+        "Lei Xing",
+        "Alan Yuille",
+        "James Zou",
+        "Chaithanya Bandi",
+        "Vincent Sunn Chen",
+        "Steven Dillmann",
+        "Zhen Dong",
+        "Yuyin Zhou",
+        "Junchi Yan",
+        "Hongyi Wang",
+        "Linjun Zhang",
+        "Zeyu Zheng",
+        "Cihang Xie",
+        "Huaxiu Yao"
+      ],
+      "aliases": [
+        "RSI-Exam"
+      ],
+      "summary": {
+        "zh": "以分页变长 GQA 解码和变长 GQA 正反向任务评价内核迭代优化。代理依据可见反馈保留或回退实现，独立隐藏输入验证检验收益迁移。公开解码任务采用隔离进程的基线—候选—基线计时与数值门禁。",
+        "en": "Tests iterative kernel optimization on paged ragged GQA decoding and variable-length GQA forward/backward. Agents retain or revert implementations using visible feedback, with hidden-input verification testing transfer. The public decode task uses isolated baseline-candidate-baseline timing and numerical gates."
+      },
+      "institutions": [
+        "UNC"
       ]
     }
   ]
