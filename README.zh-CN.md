@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-10
+更新于 2026-12-11
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -57,6 +57,9 @@
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v2)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
   `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，以事务式多 Rank 更新、回退和冷启动复验支撑持续优化。最小核心框架与版本化模型、内核包支持隔离工作区，修改后的单元可导出为后续安装的包。
 
+- **ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation**. SJTU / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.14428v1)] [[详注](docs/catalog.md#shadowsched)]<br>
+  `模型引导` `搜索进化` `评测反馈` — 通过逐模块生产误差反馈，引导编码代理迭代校准集群模拟器，并以模拟时延指导路由代码进化。离线轨迹搜索与在线影子验证连接策略开发和生产环境。初步代理策略在模拟中降低均值与 P95 TTFT，尚未上线。
+
 - **ARSI: Infra Optimization**. ARSI-LAB · 项目 · 2026-11. [[代码](https://github.com/ARSI-LAB/ARSI)] [[技术说明](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[详注](docs/catalog.md#arsi-infra)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` — 以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索与 Triton-Ascend 算子优化。运行证据可用于修订提案提示词与插件资源，由后续调用启用并复用。
 
@@ -79,10 +82,10 @@
   `外部 Agent` `经验记忆` `搜索进化` — 先剖析整模型服务并按端到端吞吐影响排序瓶颈，再调用内核优化。验收后的运行结果更新工作流记忆、洞察和经验卡片，供后续轮次与后续运行检索并继续改进。
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · 项目. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[详注](docs/catalog.md#inferrsi)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` — 以冻结质量与性能协议、审核后的知识复用支撑推理优化。Box 支持驻留服务中的原子多模块候选搜索，本地实验审批绑定冻结门禁文件。搜索筛选与独立冷启动终测分开进行。
+  `外部 Agent` `经验记忆` `搜索进化` — 以冻结的质量与性能协议组织推理优化，并复用经审阅的知识。通过准入的托管轮次可保留常驻服务与补丁栈，不适合热更新时回退冷启动。可选复合事务协调多个 vLLM-Omni 阶段的改动，终测仍独立冷启动验收。
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · 项目. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
-  `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样保留输入、输出和状态字节，供后续数值实验使用。已接受改动通过修订简报与回归门槛进入后续轮次，并分别测量前向执行与端到端服务。
+  `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样供数值实验使用，HTTP 精度门禁以可信端点的 token 和 logprob 记录核验候选，并校准负载噪声。已接受改动随修订简报和回归门槛进入后续轮次。
 
 **相关应用：** [ModelBlaster](docs/catalog.md#modelblaster)
 
@@ -291,6 +294,12 @@
 
 - **KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**. ByteDance Seed / CUHK-Shenzhen · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05286v1)] [[详注](docs/catalog.md#kacobench)]<br>
   `评测反馈` — 以 203 项模型、模块和局部算子任务评测算法与内核联合优化。公开输入上的自检为代理提供质量和性能反馈，独立输入评价选定候选，并增加作弊审阅，研究质量约束下的迭代优化。
+
+- **MARS — On the science of autonomous research and discovery I**. Meta / Princeton · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.15488v1)] [[详注](docs/catalog.md#mars-kernel-analysis)]<br>
+  `评测反馈` — 以 H100 上的固定 FP32 矩阵乘研究内核迭代搜索，对比保留当前程序和奖励的 Metropolis 循环、独立采样与多样性提示。多代理实验分别衡量搜索时延和算力开销，揭示该任务达到评测目标后继续增加代理的收益限制。
+
+- **Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels**. Stanford / EPFL · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.14258v1)] [[详注](docs/catalog.md#revolta)]<br>
+  `评测反馈` — 为生成的机器学习内核提供跨 NVIDIA PTX、AMD ISA 与 Trainium NKI 的核验组件。事件图检查同步和竞争，共享表达式转换结合快速规范化与 Lean 证明。可复用重写降低重复核验成本，为后续内核生成提供反馈。
 
 - **RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research**. UNC · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.12838v1)] [[代码](https://github.com/aiming-lab/RSI-Exam)] [[项目](https://rsi-exam.ai/)] [[产物](https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0)] [[详注](docs/catalog.md#rsi-exam-infra)]<br>
   `评测反馈` — 以分页变长 GQA 解码和变长 GQA 正反向任务评价内核迭代优化。代理依据可见反馈保留或回退实现，独立隐藏输入验证检验收益迁移。公开解码任务采用隔离进程的基线—候选—基线计时与数值门禁。

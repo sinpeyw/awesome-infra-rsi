@@ -67,6 +67,7 @@
 | --- | --- | --- |
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
+| [ShadowSched](catalog.md#shadowsched) | 推理系统 | 方法与系统 |
 | [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [SEIS](catalog.md#seis) | 推理系统 | 平台与工具 |
 | [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 方法与系统 |
@@ -121,6 +122,7 @@
 
 | 工作 | Infra 优化对象 | 主要贡献 |
 | --- | --- | --- |
+| [ShadowSched](catalog.md#shadowsched) | 推理系统 | 方法与系统 |
 | [K-Search](catalog.md#k-search) | 内核优化 | 方法与系统 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [Agentic CPU-GPU Scheduling](catalog.md#agentic-cpu-gpu-scheduling) | 资源调度 | 方法与系统 |
@@ -179,12 +181,15 @@
 | [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
+| [ShadowSched](catalog.md#shadowsched) | 推理系统 | 方法与系统 |
 | [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |
 | [RSIBench-Infra](catalog.md#rsibench-infra) | 推理系统（兼及：训练系统 / 内核优化） | 评测与分析 |
 | [RSI-Inference Bench](catalog.md#rsi-inference-bench) | 推理系统 | 评测与分析 |
 | [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
 | [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
 | [KACoBench](catalog.md#kacobench) | 内核优化 | 评测与分析 |
+| [MARS · Kernel analysis](catalog.md#mars-kernel-analysis) | 内核优化 | 评测与分析 |
+| [Revolta](catalog.md#revolta) | 内核优化 | 评测与分析 |
 | [RSI-Exam 1.0 · Kernel scope](catalog.md#rsi-exam-infra) | 内核优化 | 评测与分析 |
 | [MetaKernelBench](catalog.md#metakernelbench) | 内核优化 | 评测与分析 |
 | [KernelBench-M](catalog.md#kernelbench-m) | 内核优化 | 评测与分析 |

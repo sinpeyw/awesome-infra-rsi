@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -2998,12 +2998,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.8 预发布新增项目尝试与 v1 交付包的离线复核。它重新检查冻结输入和文件摘要，复算保留尝试的评估，并单列交付包缺失的执行、测量或终测证据。",
-        "en": "The v0.4.8 prerelease adds offline checks of project attempts and v1 delivery bundles. It rechecks frozen inputs and file digests, recomputes retained-attempt assessments, and separately reports missing execution, measurement or final-test evidence."
+        "zh": "v0.4.9 预发布支持跨轮保留已选定服务，以及以冻结 Manifest 协调多阶段复合更新。部分提交失败时回退已提交阶段，并逐 Rank 核查被移除模块确已消失。保留尝试与交付包仍可离线复核。",
+        "en": "The v0.4.9 prerelease retains selected services across rounds and coordinates compound multi-stage updates through a frozen manifest. Partial commit failures roll back committed stages, with per-rank checks that removed modules are absent. Retained attempts and delivery bundles remain available for offline checks."
       },
       "limitation": {
-        "zh": "v0.4.8 是预发布。交付包完整性通过时仍可能缺少正式回放输入，离线复核也不重跑模型，不能替代独立冷启动验收。知识晋级仍需审阅，配对流程不等于已证明普遍学习收益。",
-        "en": "Version 0.4.8 is a prerelease. A structurally verified bundle may still lack formal-replay inputs, and offline checks do not rerun the model or replace independent cold-process acceptance. Knowledge promotion requires review, and paired workflows do not establish general learning gains."
+        "zh": "v0.4.9 是软件预发布，不代表已证明服务提速。复合模式需显式启用并声明非空基线 Manifest，设备资格范围受后端约束。离线复核不重跑模型，不能替代独立冷启动终测。知识晋级仍需审阅。",
+        "en": "Version 0.4.9 is a software prerelease, not evidence of service speedup. Compound mode is opt-in with a required nonempty baseline manifest, and device qualification is backend-specific. Offline checks do not rerun models or replace independent cold-process final tests. Knowledge promotion requires review."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3026,9 +3026,9 @@
           "version": "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.8",
-          "locator": "December 9 prerelease · project/delivery offline replay · vLLM public control endpoints, CUDA Diffusion and Ascend qualification · software release not campaign PASS",
-          "version": "v0.4.8 prerelease · source commit 74dbb7e5d755bf6755b80f2648b4bcb7edde9461"
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.9",
+          "locator": "December 10 prerelease · cross-round managed Box reuse · simultaneous multi-stage activation · software changes distinguished from campaign PASS and performance results",
+          "version": "v0.4.9 prerelease · source commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e"
         },
         {
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md",
@@ -3054,9 +3054,24 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/74dbb7e5d755bf6755b80f2648b4bcb7edde9461/src/inferrsi/harness/evaluator/project_replay.py",
           "locator": "replay_project_attempt_evidence: frozen-record checks and offline assessment · replay_delivery_bundle_evidence: integrity versus replayability, missing external execution/measurement records and FINAL_NOT_RUN",
           "version": "commit 74dbb7e5d755bf6755b80f2648b4bcb7edde9461"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e/docs/guides/service-reuse-campaigns.md",
+          "locator": "Native managed rounds · selected resident service and patch-stack carryover · comparison-parent matching, admission and cold fallback",
+          "version": "commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e/src/inferrsi/harness/manager/_service_box.py",
+          "locator": "execute/run: assessment-based settlement, resident retention/retirement and verified cold fallback",
+          "version": "commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e/src/inferrsi/box/repos/vllm_omni/README.md",
+          "locator": "Multi-stage coordinator · allow_compound and baseline_modules · per-rank absence checks and failure isolation · CPU contract versus device qualification scope",
+          "version": "commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e"
         }
       ],
-      "reviewed_on": "2026-12-10",
+      "reviewed_on": "2026-12-11",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -3069,8 +3084,8 @@
         "source": "https://github.com/InferMatrixLab/InferRSI"
       },
       "summary": {
-        "zh": "以冻结质量与性能协议、审核后的知识复用支撑推理优化。Box 支持驻留服务中的原子多模块候选搜索，本地实验审批绑定冻结门禁文件。搜索筛选与独立冷启动终测分开进行。",
-        "en": "Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Box supports atomic multi-module candidate search in resident services, with local campaign approvals bound to frozen gate contents. Search screening remains separate from independent cold-process final tests."
+        "zh": "以冻结的质量与性能协议组织推理优化，并复用经审阅的知识。通过准入的托管轮次可保留常驻服务与补丁栈，不适合热更新时回退冷启动。可选复合事务协调多个 vLLM-Omni 阶段的改动，终测仍独立冷启动验收。",
+        "en": "Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Admitted managed rounds retain a resident service and patch stack, with cold fallback when hot updates are inadmissible. Opt-in compound activation coordinates changes across multiple vLLM-Omni stages. Independent cold-process tests gate final acceptance."
       },
       "institutions": [
         "InferMatrixLab"
@@ -3189,12 +3204,12 @@
         "en": "Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates."
       },
       "finding": {
-        "zh": "公开 Qwen3.8-27B/GB300 三轮优化案例，并区分前向与服务指标。12 月 7 日新增调用边界字节采样，记录真实输入、输出、状态及重放依赖。",
-        "en": "Publishes a three-round Qwen3.8-27B/GB300 campaign with separate forward and serving metrics. December 7 adds call-boundary byte capture of real inputs, outputs, state and replay dependencies."
+        "zh": "公开 Qwen3.8-27B/GB300 三轮优化案例，并区分前向与服务指标。12 月 10 日新增 HTTP 精度门禁，以可信端点的 token 与 top-20 logprob 记录核验候选，覆盖批量变化、状态槽复用和前缀恢复。",
+        "en": "Publishes a three-round Qwen3.8-27B/GB300 campaign with separate forward and serving metrics. The December 10 HTTP accuracy gate checks candidates against trusted token and top-20 logprob recordings across batch changes, state-slot reuse and prefix resume."
       },
       "limitation": {
-        "zh": "该案例限于单模型、单卡和一种流量。基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。 dump 完成只证明文件写入，缺少权重等依赖时不能独立重放。",
-        "en": "The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution. Stock vLLM retains better tail latency. A human set the budget and stopped the run. Cross-task learning is not established. Dump completion proves file creation, not self-contained replay when dependencies such as weights are missing."
+        "zh": "该案例限于单模型、单卡和一种流量。基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。 dump 完成只证明文件写入，缺少权重等依赖时不能独立重放。 新门禁的 --changed 模式尚无已知通过的真实数值改动案例，局部错误在该模式下仍可能被平均。",
+        "en": "The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution. Stock vLLM retains better tail latency. A human set the budget and stopped the run. Cross-task learning is not established. Dump completion proves file creation, not self-contained replay when dependencies such as weights are missing. The new gate has no known passing real numerical-change case for --changed, where localized defects can still be averaged away."
       },
       "links": {
         "code": "https://github.com/pegainfer-project/kern",
@@ -3215,9 +3230,19 @@
           "url": "https://github.com/pegainfer-project/kern/blob/7d8922e80d51a87e588c88d9a0926e72b05e48b6/docs/dump.md",
           "locator": "Capture metadata · real invocation capture · replay_requirements, opaque state and completion limits",
           "version": "commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6"
+        },
+        {
+          "url": "https://github.com/pegainfer-project/kern/blob/ad9a48d78a742fe831d051ae7fd24895b34bfe44/tools/gate/README.md",
+          "locator": "HTTP-only recording/calibration/check workflow · batch ladder, churn and prefix resume · Not done yet: --changed validation and localized-error limits",
+          "version": "commit ad9a48d78a742fe831d051ae7fd24895b34bfe44"
+        },
+        {
+          "url": "https://github.com/pegainfer-project/kern/blob/ad9a48d78a742fe831d051ae7fd24895b34bfe44/tools/gate/check.py",
+          "locator": "Required capacity inputs, manifest-derived cases, calibration noise, fail verdicts and settle exactness inference",
+          "version": "commit ad9a48d78a742fe831d051ae7fd24895b34bfe44"
         }
       ],
-      "reviewed_on": "2026-12-08",
+      "reviewed_on": "2026-12-11",
       "reproduced": false,
       "publication": "Project case study",
       "code_status": "public",
@@ -3234,8 +3259,8 @@
         "en": "The campaign ran on 2026-09-25–26. The first project release date is unconfirmed."
       },
       "summary": {
-        "zh": "以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样保留输入、输出和状态字节，供后续数值实验使用。已接受改动通过修订简报与回归门槛进入后续轮次，并分别测量前向执行与端到端服务。",
-        "en": "Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps preserve input/output and state bytes for numerical experiments. Accepted changes feed later rounds through revised briefs and regression gates, with separate forward and end-to-end measurements."
+        "zh": "以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样供数值实验使用，HTTP 精度门禁以可信端点的 token 和 logprob 记录核验候选，并校准负载噪声。已接受改动随修订简报和回归门槛进入后续轮次。",
+        "en": "Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps support numerical experiments, while an HTTP accuracy gate checks candidates against trusted token/logprob recordings with load-noise calibration. Accepted changes enter later rounds through revised briefs and regression gates."
       },
       "institutions": [
         "PegaInfer"
@@ -7903,6 +7928,251 @@
       "institutions": [
         "UNC"
       ]
+    },
+    {
+      "id": "mars-kernel-analysis",
+      "name": "MARS · Kernel analysis",
+      "title": "On the science of autonomous research and discovery I",
+      "date": "2026-12",
+      "arxiv": "2612.15488",
+      "version": "v1",
+      "publication": "arXiv",
+      "authors": [
+        "Tianze Jiang",
+        "Dayal Singh Kalra",
+        "Dhruva Karkada",
+        "Ethan Lake",
+        "Noam Levi",
+        "Boris Shigida",
+        "Sanae Lotfi",
+        "Andrey Gromov"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.15488v1"
+      },
+      "reviewed_on": "2026-12-11",
+      "reproduced": false,
+      "code_status": "not-linked",
+      "category": "kernels",
+      "contribution": "evaluation",
+      "institutions": [
+        "Meta",
+        "Princeton"
+      ],
+      "hardware": [
+        "NVIDIA H100 80GB"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "aliases": [
+        "MARS"
+      ],
+      "category_note": {
+        "zh": "本条限定矩阵乘内核实验与相关搜索分析，不包括论文的其他算法和模型剪枝任务。",
+        "en": "This entry covers the matrix-multiplication kernel experiments and related search analysis, excluding the paper's other algorithmic and model-pruning tasks."
+      },
+      "target": {
+        "zh": "H100 上固定 FP32 矩阵乘内核的迭代搜索",
+        "en": "Iterative search for a fixed FP32 matrix-multiplication kernel on H100"
+      },
+      "state": {
+        "zh": "当前已接受内核及其奖励、最优记录和按种子保存的轨迹",
+        "en": "The current accepted kernel and reward, best records and seed-indexed trajectories"
+      },
+      "update": {
+        "zh": "代理根据当前内核与实测奖励提出下一实现。Metropolis 规则按温度接受或拒绝有效候选，允许暂时退步以探索其他方案。论文将此循环与独立采样、多样性提示及多代理队列比较。",
+        "en": "The agent proposes a revision from the current kernel and measured reward. A temperature-controlled Metropolis rule accepts or rejects valid candidates, allowing temporary setbacks for exploration. The study compares this loop with independent sampling, diversity prompts and agent cohorts."
+      },
+      "finding": {
+        "zh": "在所测矩阵乘设置中，8 个及以上代理约两步达到论文定义的最高目标，再增加代理主要增加算力开销。32 代理的相应开销为单代理的 2.6 倍，表明搜索时延与算力效率需要分别衡量。",
+        "en": "On the tested matmul, cohorts of eight or more agents reach the paper's highest target in about two steps, after which more agents mainly add compute cost. The corresponding 32-agent cost is 2.6 times the single-agent cost, separating search latency from compute efficiency."
+      },
+      "limitation": {
+        "zh": "仅测试 H100 上固定 4096×4096 FP32 矩阵乘，以关闭 TF32 的 eager PyTorch 为参考。模型和 Harness 不做元学习，反馈上下文不含完整历史或无效尝试错误。多样性提示选择含探索性筛选，结果不能泛化为多代理或 RSI 的普遍增益。",
+        "en": "Tests only fixed 4096×4096 FP32 matmul on H100 against eager PyTorch with TF32 disabled. Models and harnesses do not undergo meta-learning, and feedback context omits full history and invalid-attempt errors. Diversity-prompt selection is exploratory. Results do not establish general multi-agent or RSI gains."
+      },
+      "summary": {
+        "zh": "以 H100 上的固定 FP32 矩阵乘研究内核迭代搜索，对比保留当前程序和奖励的 Metropolis 循环、独立采样与多样性提示。多代理实验分别衡量搜索时延和算力开销，揭示该任务达到评测目标后继续增加代理的收益限制。",
+        "en": "Studies iterative Triton search for a fixed FP32 matmul on H100, comparing a Metropolis loop retaining the current program and reward with independent sampling and diversity prompts. Agent-cohort experiments separate search latency from compute cost and expose limited gains from adding agents once this task reaches the evaluation target."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15488v1",
+          "locator": "Author affiliations: Meta and Princeton · §1.1 Metropolis harness · §2.1 fixed-harness scope · §4.2/Figure 14 matmul cohort saturation and compute cost · Appendix C.4 fixed H100 task, correctness, timing and feedback context",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.15488v1",
+          "locator": "Official title, complete author list and December 9 first-submission timestamp",
+          "version": "arXiv v1"
+        }
+      ]
+    },
+    {
+      "id": "shadowsched",
+      "name": "ShadowSched",
+      "title": "ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation",
+      "date": "2026-12",
+      "arxiv": "2612.14428",
+      "version": "v1",
+      "publication": "arXiv",
+      "authors": [
+        "Jiahao Wang",
+        "Kaixi Zhang",
+        "Shitong Chen",
+        "Xingda Wei",
+        "Sijie Shen",
+        "Jinyu Gu",
+        "Chenguang Fang",
+        "Wenyuan Yu",
+        "Rong Chen"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.14428v1"
+      },
+      "reviewed_on": "2026-12-11",
+      "reproduced": false,
+      "code_status": "not-linked",
+      "category": "inference",
+      "contribution": "method",
+      "institutions": [
+        "SJTU",
+        "Alibaba"
+      ],
+      "hardware": [
+        "GPU clusters",
+        "CPU simulation"
+      ],
+      "mechanisms": [
+        "model-guidance",
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "LLM 请求路由策略及用于策略开发的集群模拟器",
+        "en": "LLM request-routing policies and the cluster simulator used to develop them"
+      },
+      "state": {
+        "zh": "已校准模拟器、GPU 执行时间模型、记录轨迹与候选路由代码",
+        "en": "Calibrated simulator, GPU execution-time models, recorded traces and candidate router code"
+      },
+      "update": {
+        "zh": "逐模块比较模拟与生产日志，将误差报告、部署代码和轨迹交给编码代理反复修改与重放。策略搜索使用校准后的模拟器，初步代理模式进一步按模拟时延迭代路由代码。",
+        "en": "Module-level comparisons with production logs supply discrepancies, deployment code and traces to coding agents for repeated edits and replay. Policy search uses the calibrated simulator, with an exploratory agent mode additionally revising router code from simulated latency."
+      },
+      "finding": {
+        "zh": "Case 4 的代理策略在 Qwen-Plus short 模拟中，相比已调优策略进一步降低均值和 P95 TTFT 8% 与 13%。论文另报告逐模块误差定位有助于避免代理错误缩放 GPU 时间模型，并支持一天内重校准。",
+        "en": "In Case 4, the agent policy reduces simulated mean and P95 TTFT on Qwen-Plus short by a further 8% and 13% over the tuned policy. Module-level discrepancy localization also avoids erroneous agent scaling of GPU-time models and supports recalibration within a day."
+      },
+      "limitation": {
+        "zh": "默认流程调优已有策略及超参数。代理生成策略仅在离线模拟中评估，尚未部署，不能将生产自动调优收益归因于该代码进化案例。模拟器仍需随部署变化校准，未确认完整实现公开。",
+        "en": "The default workflow tunes existing policies and hyperparameters. Agent-generated policies are evaluated only in offline simulation and are not deployed, so production autotuning gains must not be attributed to that code-evolution case. Simulation requires recalibration as deployments change. A complete public implementation was not confirmed."
+      },
+      "summary": {
+        "zh": "通过逐模块生产误差反馈，引导编码代理迭代校准集群模拟器，并以模拟时延指导路由代码进化。离线轨迹搜索与在线影子验证连接策略开发和生产环境。初步代理策略在模拟中降低均值与 P95 TTFT，尚未上线。",
+        "en": "Uses module-level production discrepancies to guide coding agents in iteratively recalibrating cluster simulation and explores router-code evolution from simulated latency feedback. Offline trace search and online shadow validation connect policy development to production. The exploratory agent policy reduces simulated mean and P95 TTFT but has not been deployed."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14428v1",
+          "locator": "Author affiliations: SJTU and Alibaba · §4 default autotuning versus agent mode · §5.2 module-level agent calibration and overfitting example · §6.2 Case 4 simulated 8%/13% TTFT gains and no deployment · Appendix D agent-developed policies",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.14428v1",
+          "locator": "Official title, authors and December 9 first submission",
+          "version": "arXiv v1"
+        }
+      ]
+    },
+    {
+      "id": "revolta",
+      "name": "Revolta",
+      "title": "Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels",
+      "date": "2026-12",
+      "arxiv": "2612.14258",
+      "version": "v1",
+      "publication": "arXiv",
+      "authors": [
+        "Francois Costa",
+        "Mark Chen",
+        "Merritt Vassallo",
+        "Christos Kozyrakis",
+        "Thomas Bourgeat",
+        "Alex Aiken",
+        "Charly Castes",
+        "Azalia Mirhoseini"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.14258v1"
+      },
+      "reviewed_on": "2026-12-11",
+      "reproduced": false,
+      "code_status": "not-linked",
+      "category": "kernels",
+      "contribution": "evaluation",
+      "institutions": [
+        "Stanford",
+        "EPFL"
+      ],
+      "hardware": [
+        "NVIDIA PTX",
+        "AMD GPU ISA",
+        "AWS Trainium NKI"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "生成与优化过程中的机器学习内核核验",
+        "en": "Verification of ML kernels during generation and optimization"
+      },
+      "state": {
+        "zh": "事件图、类型化表达式、可复用重写规则与已检查的证明义务",
+        "en": "Event graphs, typed expressions, reusable rewrite rules and checked proof obligations"
+      },
+      "update": {
+        "zh": "将候选内核转为事件图和符号表达式，检查同步与竞争，再以规范化或代理生成、Lean 检查的证明核验等价性。复用表达式重写减少重复证明，为后续内核生成提供核验反馈。",
+        "en": "Converts candidate kernels into event graphs and symbolic expressions, checks synchronization and races, then verifies equivalence through canonicalization or agent-produced, Lean-checked proofs. Reusable expression rewrites reduce repeated proof work and supply verification feedback for further kernel generation."
+      },
+      "finding": {
+        "zh": "论文在 841 个内核上评估，报告发现 111 个问题，28 项修复已被维护者接受。四个构造融合 GEMM 示例中，复用重写将验证耗时降至 9.72–21.2 秒，相比直接 Lean 证明快 57.4–149 倍。",
+        "en": "Evaluated on 841 kernels, the paper reports 111 defects and 28 maintainer-accepted fixes. On four constructed fused-GEMM examples, reusable rewrites reduce verification to 9.72–21.2 seconds, 57.4–149 times faster than direct Lean proofs."
+      },
+      "limitation": {
+        "zh": "核验依赖 ISA 建模与理想实数等假设，完整 IEEE-754 误差和跨块、多内核同步不在保证范围内。数据相关地址、动态循环和原子操作不受支持。本条收录核验组件，论文未展示完整内核进化闭环，未确认完整实现公开。",
+        "en": "Verification depends on ISA models and assumptions including idealized reals. Full IEEE-754 error and cross-block or multi-kernel synchronization are outside its guarantees. Data-dependent addressing, dynamic loops and atomics are unsupported. This entry covers a verification component, not a demonstrated complete kernel-evolution loop. A complete public implementation was not confirmed."
+      },
+      "summary": {
+        "zh": "为生成的机器学习内核提供跨 NVIDIA PTX、AMD ISA 与 Trainium NKI 的核验组件。事件图检查同步和竞争，共享表达式转换结合快速规范化与 Lean 证明。可复用重写降低重复核验成本，为后续内核生成提供反馈。",
+        "en": "Provides a verification component for generated ML kernels across NVIDIA PTX, AMD ISA and Trainium NKI. Event graphs check synchronization and races, while shared expression lifting combines fast canonicalization with Lean proofs. Reusable rewrites reduce repeated verification cost and supply feedback for further kernel generation."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14258v1",
+          "locator": "Author affiliations: Stanford and EPFL · §1 verification inside agent loops · §3.4 solver policy and Accept/Reject/Unknown · §3.5 modeling limits · §5 reusable rewrites · §7.1–7.2 coverage and reported maintainer fixes · §7.3 repeated verification costs and feedback for generation/training",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.14258v1",
+          "locator": "Official title, authors and December 9 first submission",
+          "version": "arXiv v1"
+        }
+      ],
+      "category_note": {
+        "zh": "本条聚焦生成内核的核验可靠性与重复验证成本，按内核评测收录。",
+        "en": "This entry focuses on verification reliability and repeated-check cost for generated kernels, indexed as kernel evaluation."
+      }
     }
   ]
 }

@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-10
+Updated 2026-12-11
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -57,6 +57,9 @@ Updated 2026-12-10
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v2)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates mutable serving logic from persistent GPU state, supporting continued optimization through transactional multi-rank updates, rollback and cold-start checks. A minimal core and versioned model/kernel packages provide isolated workspaces and export of revised units as installable packages.
 
+- **ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation**. SJTU / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.14428v1)] [[Notes](docs/catalog.en.md#shadowsched)]<br>
+  `Model Guidance` `Search & Evolution` `Evaluation Feedback` — Uses module-level production discrepancies to guide coding agents in iteratively recalibrating cluster simulation and explores router-code evolution from simulated latency feedback. Offline trace search and online shadow validation connect policy development to production. The exploratory agent policy reduces simulated mean and P95 TTFT but has not been deployed.
+
 - **ARSI: Infra Optimization**. ARSI-LAB · Project · 2026-11. [[Code](https://github.com/ARSI-LAB/ARSI)] [[Write-up](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[Notes](docs/catalog.en.md#arsi-infra)]<br>
   `External Agent` `Memory` `Search & Evolution` `Harness Evolution` — Provides an experiment framework with versioned Memory and Reflection for vLLM setting search and Triton-Ascend operator refinement. Runtime evidence can revise proposer prompts and plugin resources, which later calls activate and reuse.
 
@@ -79,10 +82,10 @@ Updated 2026-12-10
   `External Agent` `Memory` `Search & Evolution` — Profiles whole-model serving to prioritize bottlenecks, then invokes kernel optimization according to their impact on end-to-end throughput. Accepted runs update workflow memory, insights and experience cards that guide later rounds and subsequent runs.
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · Project. [[Code](https://github.com/InferMatrixLab/InferRSI)] [[Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[Notes](docs/catalog.en.md#inferrsi)]<br>
-  `External Agent` `Memory` `Search & Evolution` — Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Box supports atomic multi-module candidate search in resident services, with local campaign approvals bound to frozen gate contents. Search screening remains separate from independent cold-process final tests.
+  `External Agent` `Memory` `Search & Evolution` — Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Admitted managed rounds retain a resident service and patch stack, with cold fallback when hot updates are inadmissible. Opt-in compound activation coordinates changes across multiple vLLM-Omni stages. Independent cold-process tests gate final acceptance.
 
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · Project. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Notes](docs/catalog.en.md#kern)]<br>
-  `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps preserve input/output and state bytes for numerical experiments. Accepted changes feed later rounds through revised briefs and regression gates, with separate forward and end-to-end measurements.
+  `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps support numerical experiments, while an HTTP accuracy gate checks candidates against trusted token/logprob recordings with load-noise calibration. Accepted changes enter later rounds through revised briefs and regression gates.
 
 **Related applications:** [ModelBlaster](docs/catalog.en.md#modelblaster)
 
@@ -291,6 +294,12 @@ Updated 2026-12-10
 
 - **KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**. ByteDance Seed / CUHK-Shenzhen · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05286v1)] [[Notes](docs/catalog.en.md#kacobench)]<br>
   `Evaluation Feedback` — Evaluates joint algorithm–kernel optimization through 203 model, module and local-operation cases. Public-input self-check provides quality and performance feedback, followed by separate-input evaluation and cheating review of selected candidates, studying iterative optimization under quality constraints.
+
+- **MARS — On the science of autonomous research and discovery I**. Meta / Princeton · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.15488v1)] [[Notes](docs/catalog.en.md#mars-kernel-analysis)]<br>
+  `Evaluation Feedback` — Studies iterative Triton search for a fixed FP32 matmul on H100, comparing a Metropolis loop retaining the current program and reward with independent sampling and diversity prompts. Agent-cohort experiments separate search latency from compute cost and expose limited gains from adding agents once this task reaches the evaluation target.
+
+- **Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels**. Stanford / EPFL · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.14258v1)] [[Notes](docs/catalog.en.md#revolta)]<br>
+  `Evaluation Feedback` — Provides a verification component for generated ML kernels across NVIDIA PTX, AMD ISA and Trainium NKI. Event graphs check synchronization and races, while shared expression lifting combines fast canonicalization with Lean proofs. Reusable rewrites reduce repeated verification cost and supply feedback for further kernel generation.
 
 - **RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research**. UNC · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.12838v1)] [[Code](https://github.com/aiming-lab/RSI-Exam)] [[Project](https://rsi-exam.ai/)] [[Artifacts](https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0)] [[Notes](docs/catalog.en.md#rsi-exam-infra)]<br>
   `Evaluation Feedback` — Tests iterative kernel optimization on paged ragged GQA decoding and variable-length GQA forward/backward. Agents retain or revert implementations using visible feedback, with hidden-input verification testing transfer. The public decode task uses isolated baseline-candidate-baseline timing and numerical gates.

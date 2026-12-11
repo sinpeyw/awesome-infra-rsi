@@ -67,6 +67,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | --- | --- | --- |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
+| [ShadowSched](catalog.en.md#shadowsched) | Inference Systems | Methods & Systems |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platforms & Tools |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
@@ -121,6 +122,7 @@ Calibrate predictions of performance, memory or action outcomes using execution 
 
 | Work | Infra Target | Main Contribution |
 | --- | --- | --- |
+| [ShadowSched](catalog.en.md#shadowsched) | Inference Systems | Methods & Systems |
 | [K-Search](catalog.en.md#k-search) | Kernel Optimization | Methods & Systems |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [Agentic CPU-GPU Scheduling](catalog.en.md#agentic-cpu-gpu-scheduling) | Resource Scheduling | Methods & Systems |
@@ -179,12 +181,15 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
+| [ShadowSched](catalog.en.md#shadowsched) | Inference Systems | Methods & Systems |
 | [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
 | [RSIBench-Infra](catalog.en.md#rsibench-infra) | Inference Systems (also: Training Systems / Kernel Optimization) | Evaluation / Analysis |
 | [RSI-Inference Bench](catalog.en.md#rsi-inference-bench) | Inference Systems | Evaluation / Analysis |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Methods & Systems |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
 | [KACoBench](catalog.en.md#kacobench) | Kernel Optimization | Evaluation / Analysis |
+| [MARS · Kernel analysis](catalog.en.md#mars-kernel-analysis) | Kernel Optimization | Evaluation / Analysis |
+| [Revolta](catalog.en.md#revolta) | Kernel Optimization | Evaluation / Analysis |
 | [RSI-Exam 1.0 · Kernel scope](catalog.en.md#rsi-exam-infra) | Kernel Optimization | Evaluation / Analysis |
 | [MetaKernelBench](catalog.en.md#metakernelbench) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBench-M](catalog.en.md#kernelbench-m) | Kernel Optimization | Evaluation / Analysis |
