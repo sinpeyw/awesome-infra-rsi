@@ -18,6 +18,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | --- | --- | --- |
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
+| [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platforms & Tools |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
@@ -66,6 +67,8 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | Work | Infra Target | Main Contribution |
 | --- | --- | --- |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
+| [FleetRSI](catalog.en.md#fleetrsi) | Inference Systems | Platforms & Tools |
+| [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [ShadowSched](catalog.en.md#shadowsched) | Inference Systems | Methods & Systems |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
@@ -136,6 +139,7 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | Work | Infra Target | Main Contribution |
 | --- | --- | --- |
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
+| [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [CompoundingKernel](catalog.en.md#compoundingkernel) | Kernel Optimization | Methods & Systems |
@@ -180,6 +184,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | --- | --- | --- |
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
+| [FleetRSI](catalog.en.md#fleetrsi) | Inference Systems | Platforms & Tools |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [ShadowSched](catalog.en.md#shadowsched) | Inference Systems | Methods & Systems |
 | [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
@@ -187,6 +192,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [RSI-Inference Bench](catalog.en.md#rsi-inference-bench) | Inference Systems | Evaluation / Analysis |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Methods & Systems |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
+| [Auto-KForge](catalog.en.md#auto-kforge-analysis) | Kernel Optimization | Evaluation / Analysis |
 | [KACoBench](catalog.en.md#kacobench) | Kernel Optimization | Evaluation / Analysis |
 | [MARS · Kernel analysis](catalog.en.md#mars-kernel-analysis) | Kernel Optimization | Evaluation / Analysis |
 | [Revolta](catalog.en.md#revolta) | Kernel Optimization | Evaluation / Analysis |

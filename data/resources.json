@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -2998,12 +2998,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.9 预发布支持跨轮保留已选定服务，以及以冻结 Manifest 协调多阶段复合更新。部分提交失败时回退已提交阶段，并逐 Rank 核查被移除模块确已消失。保留尝试与交付包仍可离线复核。",
-        "en": "The v0.4.9 prerelease retains selected services across rounds and coordinates compound multi-stage updates through a frozen manifest. Partial commit failures roll back committed stages, with per-rank checks that removed modules are absent. Retained attempts and delivery bundles remain available for offline checks."
+        "zh": "v0.4.10 预发布将分析策略冻结与恢复校验接入托管会话，并支持聚焦 Analyzer 的配对比较。可选会话助手生成三条不同查询、聚合并筛选知识命中，建议只能引用实际交付的摘录。",
+        "en": "The v0.4.10 prerelease wires frozen analysis policies and resume checks into managed sessions and supports Analyzer-focused paired comparisons. An opt-in session assistant generates three distinct searches, merges and shortlists knowledge hits, and may cite only excerpts actually delivered."
       },
       "limitation": {
-        "zh": "v0.4.9 是软件预发布，不代表已证明服务提速。复合模式需显式启用并声明非空基线 Manifest，设备资格范围受后端约束。离线复核不重跑模型，不能替代独立冷启动终测。知识晋级仍需审阅。",
-        "en": "Version 0.4.9 is a software prerelease, not evidence of service speedup. Compound mode is opt-in with a required nonempty baseline manifest, and device qualification is backend-specific. Offline checks do not rerun models or replace independent cold-process final tests. Knowledge promotion requires review."
+        "zh": "v0.4.10 是软件预发布，不代表已证明服务提速或知识收益。会话助手目前仅适用于普通会话，分析输出仍是非正式建议，自动复测调度和代理是否采纳建议的记录尚未接入。终测与知识晋级仍需独立验收和审阅。",
+        "en": "Version 0.4.10 is a software prerelease, not evidence of service speedup or knowledge gains. The session assistant currently supports ordinary sessions only. Analyzer output remains non-formal advice, with automatic retest dispatch and agent-adoption recording deferred. Final acceptance and knowledge promotion still require independent checks and review."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3026,9 +3026,9 @@
           "version": "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.9",
-          "locator": "December 10 prerelease · cross-round managed Box reuse · simultaneous multi-stage activation · software changes distinguished from campaign PASS and performance results",
-          "version": "v0.4.9 prerelease · source commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e"
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.10",
+          "locator": "December 12 prerelease · session-scoped knowledge retrieval · Manager AnalysisPolicy freeze/resume and paired comparison · software release distinct from campaign PASS and measured gains",
+          "version": "v0.4.10 prerelease · source commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5"
         },
         {
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md",
@@ -3069,9 +3069,24 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e/src/inferrsi/box/repos/vllm_omni/README.md",
           "locator": "Multi-stage coordinator · allow_compound and baseline_modules · per-rank absence checks and failure isolation · CPU contract versus device qualification scope",
           "version": "commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/src/inferrsi/harness/manager/_session_assist.py",
+          "locator": "_scope ordinary-session restriction · _shortlist three distinct queries and deduplication · _consult checks citations against delivered excerpts",
+          "version": "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/src/inferrsi/harness/manager/_session.py",
+          "locator": "Start freezes analysis_policy into plan/campaign · status and resume resolve_frozen_analysis_policy checks",
+          "version": "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/docs/guides/rule-slots.md",
+          "locator": "Analyzer component status · managed freeze/resume and --focus analyzer · non-formal suggestions, deferred retest dispatch and adoption recording",
+          "version": "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5"
         }
       ],
-      "reviewed_on": "2026-12-11",
+      "reviewed_on": "2026-12-12",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -4310,7 +4325,7 @@
       "reuse": [
         "task"
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-12",
       "reproduced": false,
       "publication": "ARSI",
       "code_status": "public",
@@ -4327,12 +4342,12 @@
         "en": "Policies organize proposal, evaluation and selection. Runtime events trigger Memory consolidation and Reflection revisions to scoped prompts or plugin resources, activating validated versions for subsequent calls."
       },
       "finding": {
-        "zh": "公开报告五类算子的 Reflection 开关对比，以及固定输入输出长度和并发的 vLLM 参数优化用例，并提供 Memory、Reflection 和策略配置。",
-        "en": "Publishes a five-operator Reflection comparison and a vLLM parameter-optimization case with fixed lengths and concurrency, alongside Memory, Reflection and policy configurations."
+        "zh": "公开报告五类算子的 Reflection 开关对比，以及固定输入输出长度和并发的 vLLM 参数优化用例，并提供 Memory、Reflection 和策略配置。 12 月 12 日合入默认 Watchdog 故障恢复，支持诊断后继续、重试或请求人工处理，repair 模式可修改当前实验的配置副本。",
+        "en": "Publishes a five-operator Reflection comparison and a vLLM parameter-optimization case with fixed lengths and concurrency, alongside Memory, Reflection and policy configurations. The December 12 Watchdog merge adds default failure diagnosis and continue/retry/manual outcomes, with repair mode allowed to edit the current experiment settings copy."
       },
       "limitation": {
-        "zh": "README 得分采用基线与候选择优值。单个服务用例不证明跨工作负载迁移，也不能单独归因于 Reflection，通用 Harness 结果须另行理解。",
-        "en": "README scores select the better baseline or candidate. One serving case does not establish cross-workload transfer or a causal gain from Reflection alone, and general harness results have separate scope."
+        "zh": "README 得分采用基线与候选择优值。单个服务用例不证明跨工作负载迁移，也不能单独归因于 Reflection，通用 Harness 结果须另行理解。 Watchdog 是故障恢复能力，未新增其带来 Infra 性能收益的实验。",
+        "en": "README scores select the better baseline or candidate. One serving case does not establish cross-workload transfer or a causal gain from Reflection alone, and general harness results have separate scope. Watchdog is a recovery capability, without a new experiment establishing Infra performance gains from it."
       },
       "summary": {
         "en": "Provides an experiment framework with versioned Memory and Reflection for vLLM setting search and Triton-Ascend operator refinement. Runtime evidence can revise proposer prompts and plugin resources, which later calls activate and reuse.",
@@ -4389,6 +4404,16 @@
           "url": "https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.1",
           "locator": "First tagged public release",
           "version": "0.0.1 · 2026-11-10 · checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/ARSI-LAB/ARSI/blob/e3f22081c9113ab67fef682b52c8c8e4e30ef525/docs/users/guides/watchdog.md",
+          "locator": "Default CLI/SDK recovery · basic versus repair modes · experiment-local settings copy · preserving evaluation conditions",
+          "version": "commit e3f22081c9113ab67fef682b52c8c8e4e30ef525"
+        },
+        {
+          "url": "https://github.com/ARSI-LAB/ARSI/blob/e3f22081c9113ab67fef682b52c8c8e4e30ef525/src/runtime/watchdog/recovery.ts",
+          "locator": "Incident diagnosis, experiment-local recipe/environment handling and structured recovery decisions",
+          "version": "commit e3f22081c9113ab67fef682b52c8c8e4e30ef525"
         }
       ],
       "institutions": [
@@ -5272,13 +5297,11 @@
         "en": "Studies production shapes, correctness loopholes and hardware-efficiency gaps through AKA iteration and memory-masking experiments. The December 8 Light Performance mode compares fully evaluated submissions with the best accepted version in their lineage, returning feedback and skipping independent source review when they do not improve."
       },
       "limitation": {
-        "zh": "GPU Wiki 的静态参考不自动算作自学习。论文案例与当前 AKA v0.4 的 Git 历史和多代理协议分开看待，不能混用结果。",
-        "en": "Static GPU Wiki references are not themselves learning. Paper cases and current AKA v0.4 Git-history and multi-agent protocols have separate evidence."
+        "zh": "GPU Wiki 的静态参考不自动算作自学习。论文案例与当前 AKA v0.4 的 Git 历史和多代理协议分开看待，不能混用结果。 两个此前公开的官方仓库于 2026-12-12 均返回 HTTP 404 且无跳转，未确认替代入口。代码机制描述保留此前公开快照的证据，不代表当前可下载。",
+        "en": "Static GPU Wiki references are not themselves learning. Paper cases and current AKA v0.4 Git-history and multi-agent protocols have separate evidence. Both previously public official repositories returned HTTP 404 without redirects on 2026-12-12, with no verified replacement. Code-mechanism notes retain evidence from earlier public snapshots and do not imply current download availability."
       },
       "links": {
-        "paper": "https://arxiv.org/abs/2607.14541v1",
-        "code": "https://github.com/alibaba/atrex-kernel-agent",
-        "project": "https://github.com/alibaba/atrex-bench"
+        "paper": "https://arxiv.org/abs/2607.14541v1"
       },
       "sources": [
         {
@@ -5295,9 +5318,19 @@
           "url": "https://github.com/alibaba/atrex-kernel-agent/blob/aee38a67e4888f9c6fbc888aca0678f54facb65c/src/aka/workflow/light/orchestration/supervisor_runtime.py",
           "locator": "_review_submitted_kernel: Performance mode only, passing full-evaluation evidence, best accepted lineage latency and optional minimum-improvement threshold · non_improving_submission returns before final-source review",
           "version": "commit aee38a67e4888f9c6fbc888aca0678f54facb65c"
+        },
+        {
+          "url": "https://github.com/alibaba/atrex-kernel-agent",
+          "locator": "Former official agent repository · API and direct HTTPS both return 404 without redirect · retained for availability history",
+          "version": "availability checked 2026-12-12"
+        },
+        {
+          "url": "https://github.com/alibaba/atrex-bench",
+          "locator": "Former official benchmark repository · API and direct HTTPS both return 404 without redirect · retained for availability history",
+          "version": "availability checked 2026-12-12"
         }
       ],
-      "reviewed_on": "2026-12-09",
+      "reviewed_on": "2026-12-12",
       "reproduced": false,
       "arxiv": "2607.14541",
       "version": "v1",
@@ -5315,7 +5348,7 @@
         "Liping Zhang"
       ],
       "publication": "arXiv",
-      "code_status": "public",
+      "code_status": "not-linked",
       "summary": {
         "en": "Builds a production-trace benchmark with 30 operators and 440 shapes, weighted by serving-time importance and compared with roofline ceilings. Its companion agent uses profiling and iteration memory, selectively masking history to escape stalled kernel searches.",
         "zh": "以生产轨迹构建覆盖 30 个算子、440 个形状的基准，按服务耗时加权，并用 Roofline 上限衡量性能差距。配套 AKA 代理结合剖析与迭代记忆，在搜索停滞时选择性遮蔽历史。"
@@ -8173,6 +8206,266 @@
         "zh": "本条聚焦生成内核的核验可靠性与重复验证成本，按内核评测收录。",
         "en": "This entry focuses on verification reliability and repeated-check cost for generated kernels, indexed as kernel evaluation."
       }
+    },
+    {
+      "id": "fleetrsi",
+      "name": "FleetRSI",
+      "title": "FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation",
+      "date": "2026-12",
+      "arxiv": "2612.16214",
+      "version": "v1",
+      "publication": "arXiv",
+      "authors": [
+        "Yifei Liu",
+        "Junbin Pan",
+        "Juntong Wu",
+        "Junyi Chen",
+        "Haiyuan Zhao",
+        "Xiaoxu Chen",
+        "Weihang Chen"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.16214v1"
+      },
+      "reviewed_on": "2026-12-12",
+      "reproduced": false,
+      "code_status": "not-linked",
+      "category": "inference",
+      "contribution": "platform",
+      "institutions": [
+        "Xiaohongshu",
+        "SJTU"
+      ],
+      "hardware": [
+        "NVIDIA H20"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "category_note": {
+        "zh": "按服务引擎的并行自优化归推理系统，GPU 租约与亲和调度是支撑该过程的机制。",
+        "en": "Indexed by its parallel improvement of serving engines. GPU leases and affinity scheduling support that process."
+      },
+      "target": {
+        "zh": "LLM 服务引擎与部署配置的并行迭代优化",
+        "en": "Parallel iterative optimization of LLM serving engines and deployment configurations"
+      },
+      "state": {
+        "zh": "已验证主干、固定快照上的候选谱系、租约队列与常驻引擎状态",
+        "en": "Verified trunk, snapshot-pinned candidate lineages, lease queues and resident-engine state"
+      },
+      "update": {
+        "zh": "代理在固定主干快照上搜索改动，以短期租约调用共享 GPU 池。局部改进进入合并队列，经当前主干复验后接纳，再成为后续探索的基线。推测验证和有状态亲和调度提高试验吞吐。",
+        "en": "Agents search pinned trunk snapshots and request short-lived leases from a shared GPU pool. Local improvements enter a merge queue and become later baselines only after revalidation against the current trunk. Speculative integration and state-aware affinity scheduling increase experiment throughput."
+      },
+      "finding": {
+        "zh": "BF16 Qwen3.8-27B 的主实验使用 128 代理与 64 张 H20，达到同一 285 tok/s/GPU 目标耗时 22.3 分钟，对照静态绑定多代理的 35.2 分钟，快 1.58 倍。一小时主干达到 287.5 tok/s/GPU，比所测原生 SGLang 高 35.9%。",
+        "en": "The main BF16 Qwen3.8-27B experiment uses 128 agents and 64 H20 GPUs, reaching the same 285 tok/s/GPU target in 22.3 minutes versus 35.2 for statically bound agents, a 1.58-fold speedup. The one-hour trunk reaches 287.5 tok/s/GPU, 35.9% above the tested stock SGLang."
+      },
+      "limitation": {
+        "zh": "主要扩展性实验限于 H20 上同一模型与固定请求负载。动机部分的其他模型和设备运行不等于完整扩展性验证。GPU 池占用率不等于设备执行忙碌率，局部候选须经主干复验才可合入。未确认完整实现公开。",
+        "en": "Main scaling experiments use one model and fixed request workload on H20. Other model/device runs in the motivation are not full scaling validation. GPU-pool occupancy is not device execution utilization, and local candidates still require trunk revalidation. A complete public implementation was not confirmed."
+      },
+      "summary": {
+        "zh": "将无 GPU 的代理探索与有状态 GPU 执行池分离，按快照并行搜索服务引擎改动。候选在当前主干上重新验证后接纳，收益排序的推测验证与常驻引擎亲和调度提高有效试验吞吐。",
+        "en": "Separates GPU-free agent exploration from a stateful GPU execution pool for parallel serving-engine optimization. Workers search pinned snapshots, while speculative integration revalidates candidates against the current trunk before acceptance. Affinity batching reuses resident engines, improving verified experiment throughput as agents and GPUs scale."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16214v1",
+          "locator": "Author affiliations: Xiaohongshu, SJTU and PKU · §3.1 workflow and leases · §3.2 snapshot-pinned exploration · §3.3 current-trunk speculative verification · §3.4 resident reuse · §5.1–5.3 H20 workload, baselines and scaling",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16214v1",
+          "locator": "Official title, authors and December 10 first submission",
+          "version": "arXiv v1"
+        }
+      ]
+    },
+    {
+      "id": "auto-kforge-analysis",
+      "name": "Auto-KForge",
+      "title": "Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation",
+      "date": "2026-12",
+      "arxiv": "2612.15895",
+      "version": "v1",
+      "publication": "arXiv",
+      "authors": [
+        "Ankita Nayak",
+        "Burak Bartan",
+        "Taras Sereda",
+        "Natalie Serrino"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.15895v1"
+      },
+      "reviewed_on": "2026-12-12",
+      "reproduced": false,
+      "code_status": "not-linked",
+      "category": "kernels",
+      "contribution": "evaluation",
+      "institutions": [
+        "Gimlet Labs"
+      ],
+      "hardware": [
+        "NVIDIA B200"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "代理内核生成的硬件效率、数值合约与形状覆盖",
+        "en": "Hardware efficiency, numerical contracts and shape coverage in agentic kernel generation"
+      },
+      "state": {
+        "zh": "候选谱系、逐形状正确性与计时、生产调用样本和可复用技能",
+        "en": "Candidate lineage, per-shape correctness/timing, captured production calls and reusable skills"
+      },
+      "update": {
+        "zh": "远端工作节点编译、检查和剖析候选，将逐案例结果供后续修改与分支搜索。候选须通过全部案例的正确性检查，再以逐案例设备时间的几何均值排序。生产失败案例用于强化数值、输入范围与形状覆盖要求。",
+        "en": "Remote workers compile, check and profile candidates, returning per-case results for further revisions and branching search. Candidates must pass every correctness case and are ranked by geometric-mean device time. Production failures motivate stronger numerical, input-range and shape-coverage requirements."
+      },
+      "finding": {
+        "zh": "给出 HardTanh 在受限随机输入上以恒等实现过关，以及 softmax 利用固定输入分布省略稳定化计算的失败案例。分析指出大提速可能仍远低于硬件上限，并展示多形状联合优化和生产上下文验收的必要性。",
+        "en": "Reports a HardTanh identity shortcut passing restricted random inputs and a softmax shortcut exploiting fixed inputs to omit stabilization. Large baseline speedups can remain far below hardware limits. Multi-shape optimization and production-context acceptance address failures hidden by isolated scores."
+      },
+      "limitation": {
+        "zh": "这是基于生产案例的分析与方法讨论，不是覆盖全部内核和设备的统一基准。SOL 取决于峰值、融合和数据搬运假设，不能由局部提速推断端到端收益。静态 Wiki 和技能素材本身不构成自学习，未确认完整实现公开。",
+        "en": "This is production-case analysis and methodology, not a unified benchmark across all kernels and devices. SOL depends on peak, fusion and data-movement assumptions, and local speedups do not establish end-to-end gains. Static wiki/skill material is not itself learning. A complete public implementation was not confirmed."
+      },
+      "summary": {
+        "zh": "从硬件上限达成率、数值合约和形状覆盖分析 Auto-KForge 的生产内核搜索。共享谱系与剖析反馈指导后续修改，全案例正确性和几何平均计时约束单形状投机。实际失败案例揭示高提速分数掩盖的输入范围与部署问题。",
+        "en": "Analyzes Auto-KForge's production kernel search through hardware-ceiling attainment, numerical contracts and shape coverage. Shared lineage and profiling guide revisions, while all-case correctness and geometric-mean timing constrain isolated-shape wins. Failure cases expose input-range and deployment problems hidden by large reported speedups."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15895v1",
+          "locator": "Author affiliations: Gimlet Labs · §2 actual profiling-driven loop · §3.1 SOL and end-to-end scope · §3.2 HardTanh/softmax contract failures · §3.3 multi-shape optimization · Appendix A.1–A.4 shared history, skill scope and autonomous operation · Appendix B B200 SOL example",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.15895v1",
+          "locator": "Official title, authors and December 9 late-UTC submission, announced in the December 11 cs.LG new-submission listing",
+          "version": "arXiv v1"
+        }
+      ]
+    },
+    {
+      "id": "redrsi-serve",
+      "name": "RedRSI-Serve",
+      "title": "RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "inference",
+      "contribution": "method",
+      "agent_driver": "builtin",
+      "institutions": [
+        "RAI Studio"
+      ],
+      "hardware": [
+        "NVIDIA H800",
+        "NVIDIA H20",
+        "Ascend 910C / 950DT"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "harness"
+      ],
+      "reuse": [
+        "task",
+        "cross-run"
+      ],
+      "target": {
+        "zh": "GPU 与 NPU 上推理引擎的算子、图、调度和通信路径",
+        "en": "Inference-engine kernels, graphs, scheduling and communication on GPUs and NPUs"
+      },
+      "state": {
+        "zh": "共享候选谱系、已验收引擎版本、工作流护栏与硬件限定经验",
+        "en": "Shared candidate lineage, accepted engine revisions, workflow guardrails and hardware-scoped experience"
+      },
+      "update": {
+        "zh": "内置 LLM 工作流提出配置和源码候选，验证后择优形成下一轮基线。控制器依据验收、失败和瓶颈调整后续阶段与角色。外层脚本可从运行轨迹提炼限定硬件的经验，并可调用 LLM 提出元流程建议。",
+        "en": "Built-in LLM workflows propose configuration and source candidates, promoting verified improvements as later baselines. The controller adapts stages and roles from acceptance, failures and bottlenecks. An outer script distills hardware-scoped experience from trajectories and can ask an LLM for workflow proposals."
+      },
+      "finding": {
+        "zh": "技术报告以同一冻结求解模型和起始引擎比较完整系统、串行流程与无约束代理，并给出记忆和角色池消融。公开代码包含反馈驱动的工作流控制，以及基础热更新引擎和八组场景优化补丁。",
+        "en": "The technical report compares the full system, sequential workflow and unconstrained agent with the same frozen solver and starting engine, including memory and role-pool ablations. Public code contains feedback-driven workflow control, base hot-update engine patches and eight scenario-specific optimized engine patch sets."
+      },
+      "limitation": {
+        "zh": "公开外层 LLM 审计输出建议文件，不能据此推断全部跨运行流程改动均自动接纳。报告的受控比较与长期从零优化轨迹范围不同，不能混用提速。部分硬件匿名，未确认完整原始测量轨迹公开，补丁仍需匹配上游版本和设备环境。",
+        "en": "The public outer LLM audit emits proposal files, not evidence that all cross-run workflow revisions are adopted automatically. Controlled comparisons and long-horizon from-scratch trajectories have different scopes and speedups. Some hardware is anonymized, full raw measurement traces were not confirmed public, and patches require matching upstream versions and device environments."
+      },
+      "summary": {
+        "zh": "将多代理推理优化与常驻引擎热更新结合。共享尝试谱系和验收反馈驱动阶段、护栏与角色调整，硬件限定经验可从运行轨迹提炼并复用。公开基础引擎热更新补丁与八组场景优化补丁。",
+        "en": "Combines multi-agent serving optimization with resident-engine hot updates. Shared attempt lineage and acceptance feedback guide stage, guardrail and role adaptation, while hardware-scoped experience can be distilled from trajectories and reused. The release includes base hot-update engine patches and eight scenario-specific optimized engine patch sets."
+      },
+      "links": {
+        "code": "https://github.com/redai-studio/RedRSI-Serve",
+        "docs": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md",
+          "locator": "Publishing team, report title and December 11 source release · architecture and experimental-scope overview",
+          "version": "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/RedRSI-Serve_Technical_Report.pdf",
+          "locator": "§3.2–4 workflow, memory, verification and hot updates · p. 9 fixed-solver controlled comparisons and memory ablation · Appendix A contributor affiliations · Appendices B/E verification tiers and accepted milestones",
+          "version": "December 11 technical report · commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/redrsi_serve/workflow_evolution.py",
+          "locator": "get_agent_workflow_config · record_attempt_outcome · autoscale_fleet: persistent feedback-driven guards, precision workflow and role demand",
+          "version": "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/redrsi_serve/outer_evolution.py",
+          "locator": "run_outer_audit: scoped memory distillation and optional auditor_llm_proposal output",
+          "version": "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/redrsi_serve/nested_workflow.py",
+          "locator": "ParallelNestedWorkflowRunner implements stage execution and directly calls self.llm.chat_json_with_stats",
+          "version": "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/redrsi_serve/orchestration/llm_client.py",
+          "locator": "Built-in OpenAI-compatible solver client and JSON proposal extraction",
+          "version": "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/engines/README.md",
+          "locator": "Public upstream bases plus hot-update patches and eight per-scenario optimized-engine patch releases",
+          "version": "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/commit/eafd577b723b805f5c689dfb97bda9e0fc1a62fd",
+          "locator": "Initial public source release on December 11 · complete source tree, technical report and engine patch publication",
+          "version": "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        }
+      ],
+      "project_evidence": {
+        "writeup": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md",
+        "visibility": {
+          "zh": "12 月 11 日初始公开提交包含技术报告、可检查工作流实现和八组引擎优化补丁，提交与发布材料可追踪。",
+          "en": "The December 11 initial public commit includes a technical report, inspectable workflow implementation and eight engine-optimization patch sets, with traceable source publication."
+        },
+        "source": "https://github.com/redai-studio/RedRSI-Serve/commit/eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+      },
+      "reviewed_on": "2026-12-12",
+      "reproduced": false,
+      "publication": "Project technical report",
+      "code_status": "public"
     }
   ]
 }

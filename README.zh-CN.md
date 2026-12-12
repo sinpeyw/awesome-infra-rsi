@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-11
+更新于 2026-12-12
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -53,6 +53,12 @@
 
 - **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.11567v1)] [[产物](https://github.com/INTOSYN/aritheia)] [[详注](docs/catalog.md#armil)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 运行在自身推理栈上的优化器检索历史试验，提出内核与运行时改动。独立算子验证和自动晋级、回滚决定下一轮采用的执行栈，并用自身优化任务的推理回放测量反哺收益。
+
+- **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.16214v1)] [[详注](docs/catalog.md#fleetrsi)]<br>
+  `搜索进化` `评测反馈` — 将无 GPU 的代理探索与有状态 GPU 执行池分离，按快照并行搜索服务引擎改动。候选在当前主干上重新验证后接纳，收益排序的推测验证与常驻引擎亲和调度提高有效试验吞吐。
+
+- **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. RAI Studio · 项目 · 2026-12. [[代码](https://github.com/redai-studio/RedRSI-Serve)] [[技术说明](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[详注](docs/catalog.md#redrsi-serve)]<br>
+  `内置 Agent` `经验记忆` `搜索进化` `Harness 进化` — 将多代理推理优化与常驻引擎热更新结合。共享尝试谱系和验收反馈驱动阶段、护栏与角色调整，硬件限定经验可从运行轨迹提炼并复用。公开基础引擎热更新补丁与八组场景优化补丁。
 
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v2)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
   `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，以事务式多 Rank 更新、回退和冷启动复验支撑持续优化。最小核心框架与版本化模型、内核包支持隔离工作区，修改后的单元可导出为后续安装的包。
@@ -292,6 +298,9 @@
 
 ## 评测基准
 
+- **Auto-KForge — Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation**. Gimlet Labs · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.15895v1)] [[详注](docs/catalog.md#auto-kforge-analysis)]<br>
+  `评测反馈` — 从硬件上限达成率、数值合约和形状覆盖分析 Auto-KForge 的生产内核搜索。共享谱系与剖析反馈指导后续修改，全案例正确性和几何平均计时约束单形状投机。实际失败案例揭示高提速分数掩盖的输入范围与部署问题。
+
 - **KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**. ByteDance Seed / CUHK-Shenzhen · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05286v1)] [[详注](docs/catalog.md#kacobench)]<br>
   `评测反馈` — 以 203 项模型、模块和局部算子任务评测算法与内核联合优化。公开输入上的自检为代理提供质量和性能反馈，独立输入评价选定候选，并增加作弊审阅，研究质量约束下的迭代优化。
 
@@ -322,7 +331,7 @@
 - **OpenRSI Index: Infra Optimization Tasks**. OpenRSI Foundation · 项目 · 2026-09. [[代码](https://github.com/OpenRSI-Foundation/OpenRSI-Index)] [[技术说明](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/RSI-Harness/README.md)] [[详注](docs/catalog.md#openrsi-index-infra)]<br>
   `外部 Agent` `评测反馈` — 提供 GEMM、融合交叉熵和稀疏 Prefill 的可执行内核优化任务。RSI-Harness 组织候选提交、独立裁判反馈与逐轮日志，在任务规定的正确性、负载和计时约束下评价代理的持续优化。
 
-- **Atrex-Bench — Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent**. Alibaba · arXiv · 2026-07. [[论文](https://arxiv.org/abs/2607.14541v1)] [[代码](https://github.com/alibaba/atrex-kernel-agent)] [[项目](https://github.com/alibaba/atrex-bench)] [[详注](docs/catalog.md#atrex-aka)]<br>
+- **Atrex-Bench — Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent**. Alibaba · arXiv · 2026-07. [[论文](https://arxiv.org/abs/2607.14541v1)] [[详注](docs/catalog.md#atrex-aka)]<br>
   `外部 Agent` `评测反馈` — 以生产轨迹构建覆盖 30 个算子、440 个形状的基准，按服务耗时加权，并用 Roofline 上限衡量性能差距。配套 AKA 代理结合剖析与迭代记忆，在搜索停滞时选择性遮蔽历史。
 
 - **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**. AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="assets/venues/neurips-2026.svg" alt="NeurIPS ’26" height="20" align="absmiddle"></a> · 2026-05. [[论文](https://arxiv.org/abs/2605.16819v1)] [[代码](https://github.com/AMD-AGI/AgentKernelArena)] [[详注](docs/catalog.md#agentkernelarena)]<br>

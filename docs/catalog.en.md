@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-11
+Updated 2026-12-12
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -67,6 +67,58 @@ INTOSYN / Microsoft · arXiv v1 · 2026-12 · Memory / Search & Evolution / Eval
 
 Sources reviewed: 2026-12-09.
 
+<a id="fleetrsi"></a>
+
+### FleetRSI
+
+**FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**
+
+Xiaohongshu / SJTU · arXiv v1 · 2026-12 · Search & Evolution / Evaluation Feedback · Within task
+
+- **Main Contribution**: Platforms & Tools
+- **Target**: Parallel iterative optimization of LLM serving engines and deployment configurations
+- **Inherited State**: Verified trunk, snapshot-pinned candidate lineages, lease queues and resident-engine state
+- **Mechanism**: Agents search pinned trunk snapshots and request short-lived leases from a shared GPU pool. Local improvements enter a merge queue and become later baselines only after revalidation against the current trunk. Speculative integration and state-aware affinity scheduling increase experiment throughput.
+- **Evidence**: The main BF16 Qwen3.8-27B experiment uses 128 agents and 64 H20 GPUs, reaching the same 285 tok/s/GPU target in 22.3 minutes versus 35.2 for statically bound agents, a 1.58-fold speedup. The one-hour trunk reaches 287.5 tok/s/GPU, 35.9% above the tested stock SGLang.
+- **Limitations**: Main scaling experiments use one model and fixed request workload on H20. Other model/device runs in the motivation are not full scaling validation. GPU-pool occupancy is not device execution utilization, and local candidates still require trunk revalidation. A complete public implementation was not confirmed.
+- **Platforms**: NVIDIA H20
+
+[Paper](https://arxiv.org/abs/2612.16214v1)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2612.16214v1 "arXiv v1") — Author affiliations: Xiaohongshu, SJTU and PKU · §3.1 workflow and leases · §3.2 snapshot-pinned exploration · §3.3 current-trunk speculative verification · §3.4 resident reuse · §5.1–5.3 H20 workload, baselines and scaling
+- [arXiv v1](https://arxiv.org/abs/2612.16214v1 "arXiv v1") — Official title, authors and December 10 first submission
+
+<a id="redrsi-serve"></a>
+
+### RedRSI-Serve
+
+**RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**
+
+RAI Studio · Project · 2026-12 · `Built-in Agent` · Memory / Search & Evolution / Harness Evolution · Within task / Across runs
+
+- **Main Contribution**: Methods & Systems
+- **Target**: Inference-engine kernels, graphs, scheduling and communication on GPUs and NPUs
+- **Inherited State**: Shared candidate lineage, accepted engine revisions, workflow guardrails and hardware-scoped experience
+- **Mechanism**: Built-in LLM workflows propose configuration and source candidates, promoting verified improvements as later baselines. The controller adapts stages and roles from acceptance, failures and bottlenecks. An outer script distills hardware-scoped experience from trajectories and can ask an LLM for workflow proposals.
+- **Evidence**: The technical report compares the full system, sequential workflow and unconstrained agent with the same frozen solver and starting engine, including memory and role-pool ablations. Public code contains feedback-driven workflow control, base hot-update engine patches and eight scenario-specific optimized engine patch sets.
+- **Limitations**: The public outer LLM audit emits proposal files, not evidence that all cross-run workflow revisions are adopted automatically. Controlled comparisons and long-horizon from-scratch trajectories have different scopes and speedups. Some hardware is anonymized, full raw measurement traces were not confirmed public, and patches require matching upstream versions and device environments.
+- **Platforms**: NVIDIA H800, NVIDIA H20, Ascend 910C / 950DT
+
+[Code](https://github.com/redai-studio/RedRSI-Serve) · [Write-up](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)
+
+**Sources**
+
+- [commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd") — Publishing team, report title and December 11 source release · architecture and experimental-scope overview
+- [December 11 technical report · commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/RedRSI-Serve_Technical_Report.pdf "December 11 technical report · commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd") — §3.2–4 workflow, memory, verification and hot updates · p. 9 fixed-solver controlled comparisons and memory ablation · Appendix A contributor affiliations · Appendices B/E verification tiers and accepted milestones
+- [commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/redrsi_serve/workflow_evolution.py "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd") — get_agent_workflow_config · record_attempt_outcome · autoscale_fleet: persistent feedback-driven guards, precision workflow and role demand
+- [commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/redrsi_serve/outer_evolution.py "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd") — run_outer_audit: scoped memory distillation and optional auditor_llm_proposal output
+- [commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/redrsi_serve/nested_workflow.py "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd") — ParallelNestedWorkflowRunner implements stage execution and directly calls self.llm.chat_json_with_stats
+- [commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/redrsi_serve/orchestration/llm_client.py "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd") — Built-in OpenAI-compatible solver client and JSON proposal extraction
+- [commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/engines/README.md "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd") — Public upstream bases plus hot-update patches and eight per-scenario optimized-engine patch releases
+- [commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd](https://github.com/redai-studio/RedRSI-Serve/commit/eafd577b723b805f5c689dfb97bda9e0fc1a62fd "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd") — Initial public source release on December 11 · complete source tree, technical report and engine patch publication
+
 <a id="rsinfer"></a>
 
 ### RSInfer
@@ -120,6 +172,8 @@ SJTU / Alibaba · arXiv v1 · 2026-12 · Model Guidance / Search & Evolution / E
 - [arXiv v1](https://arxiv.org/html/2612.14428v1 "arXiv v1") — Author affiliations: SJTU and Alibaba · §4 default autotuning versus agent mode · §5.2 module-level agent calibration and overfitting example · §6.2 Case 4 simulated 8%/13% TTFT gains and no deployment · Appendix D agent-developed policies
 - [arXiv v1](https://arxiv.org/abs/2612.14428v1 "arXiv v1") — Official title, authors and December 9 first submission
 
+Sources reviewed: 2026-12-11.
+
 <a id="arsi-infra"></a>
 
 ### ARSI · Infra
@@ -132,8 +186,8 @@ ARSI-LAB · Project · 2026-11 · `External Agent` · Memory / Search & Evolutio
 - **Target**: vLLM serving parameters and Triton-Ascend operators
 - **Inherited State**: Candidates, evaluation records, immutable memory versions and plugin-resource revisions
 - **Mechanism**: Policies organize proposal, evaluation and selection. Runtime events trigger Memory consolidation and Reflection revisions to scoped prompts or plugin resources, activating validated versions for subsequent calls.
-- **Evidence**: Publishes a five-operator Reflection comparison and a vLLM parameter-optimization case with fixed lengths and concurrency, alongside Memory, Reflection and policy configurations.
-- **Limitations**: README scores select the better baseline or candidate. One serving case does not establish cross-workload transfer or a causal gain from Reflection alone, and general harness results have separate scope.
+- **Evidence**: Publishes a five-operator Reflection comparison and a vLLM parameter-optimization case with fixed lengths and concurrency, alongside Memory, Reflection and policy configurations. The December 12 Watchdog merge adds default failure diagnosis and continue/retry/manual outcomes, with repair mode allowed to edit the current experiment settings copy.
+- **Limitations**: README scores select the better baseline or candidate. One serving case does not establish cross-workload transfer or a causal gain from Reflection alone, and general harness results have separate scope. Watchdog is a recovery capability, without a new experiment establishing Infra performance gains from it.
 - **Platforms**: Triton-Ascend and vLLM environments
 - **Date note**: Dated by the first public release, 0.0.1 on 2026-11-10. Mechanisms and results follow the reviewed December repository snapshot.
 
@@ -146,8 +200,8 @@ ARSI-LAB · Project · 2026-11 · `External Agent` · Memory / Search & Evolutio
 - [Snapshot 1e489027a7](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/docs/users/guides/reflection.md "blob 1e489027a759ff1d40e15173c3b7629f334b2d41 · checked 2026-12-05") — Scoped resource revisions · Validation and activation for subsequent calls
 - [Repository docs](https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.2 "0.0.2 · 2026-12-01 · checked 2026-12-05") — Runtime Memory/Reflection unification and public release record
 - [Repository docs](https://github.com/ARSI-LAB/ARSI/releases/tag/0.0.1 "0.0.1 · 2026-11-10 · checked 2026-12-05") — First tagged public release
-
-Sources reviewed: 2026-12-05.
+- [commit e3f22081c9113ab67fef682b52c8c8e4e30ef525](https://github.com/ARSI-LAB/ARSI/blob/e3f22081c9113ab67fef682b52c8c8e4e30ef525/docs/users/guides/watchdog.md "commit e3f22081c9113ab67fef682b52c8c8e4e30ef525") — Default CLI/SDK recovery · basic versus repair modes · experiment-local settings copy · preserving evaluation conditions
+- [commit e3f22081c9113ab67fef682b52c8c8e4e30ef525](https://github.com/ARSI-LAB/ARSI/blob/e3f22081c9113ab67fef682b52c8c8e4e30ef525/src/runtime/watchdog/recovery.ts "commit e3f22081c9113ab67fef682b52c8c8e4e30ef525") — Incident diagnosis, experiment-local recipe/environment handling and structured recovery decisions
 
 <a id="seis"></a>
 
@@ -315,8 +369,8 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - **Target**: Inference engines, model bring-up and multimodal execution paths
 - **Inherited State**: Accepted engine changes, round-by-round evidence and reviewed knowledge-base findings
 - **Mechanism**: Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
-- **Evidence**: The v0.4.9 prerelease retains selected services across rounds and coordinates compound multi-stage updates through a frozen manifest. Partial commit failures roll back committed stages, with per-rank checks that removed modules are absent. Retained attempts and delivery bundles remain available for offline checks.
-- **Limitations**: Version 0.4.9 is a software prerelease, not evidence of service speedup. Compound mode is opt-in with a required nonempty baseline manifest, and device qualification is backend-specific. Offline checks do not rerun models or replace independent cold-process final tests. Knowledge promotion requires review.
+- **Evidence**: The v0.4.10 prerelease wires frozen analysis policies and resume checks into managed sessions and supports Analyzer-focused paired comparisons. An opt-in session assistant generates three distinct searches, merges and shortlists knowledge hits, and may cite only excerpts actually delivered.
+- **Limitations**: Version 0.4.10 is a software prerelease, not evidence of service speedup or knowledge gains. The session assistant currently supports ordinary sessions only. Analyzer output remains non-formal advice, with automatic retest dispatch and agent-adoption recording deferred. Final acceptance and knowledge promotion still require independent checks and review.
 - **Platforms**: Ascend NPU, NVIDIA GPU
 
 [Code](https://github.com/InferMatrixLab/InferRSI) · [Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)
@@ -326,7 +380,7 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - [Snapshot 57aef7b8cc](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/README.md "blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-05") — How It Works: frozen-protocol outer loop, reviewed knowledge promotion and paired campaigns · Selected Results and validation status
 - [Snapshot 9aa77f482b](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/architecture.md "blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-05") — Modular architecture · current-agent optimization session, frozen protocol and independent final execution · Modular architecture: external Agent chooses and edits candidates between round submissions
 - [Snapshot 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
-- [v0.4.9 prerelease · source commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.9 "v0.4.9 prerelease · source commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e") — December 10 prerelease · cross-round managed Box reuse · simultaneous multi-stage activation · software changes distinguished from campaign PASS and performance results
+- [v0.4.10 prerelease · source commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.10 "v0.4.10 prerelease · source commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5") — December 12 prerelease · session-scoped knowledge retrieval · Manager AnalysisPolicy freeze/resume and paired comparison · software release distinct from campaign PASS and measured gains
 - [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
 - [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/harness/executor/serving/box_search.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Compound module specifications and resident serving search · explicit search_only qualification for local results
 - [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/box/kernel/transaction.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Multi-module transaction staging, commit and rollback within registered module scope
@@ -335,6 +389,9 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - [commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e](https://github.com/InferMatrixLab/InferRSI/blob/c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e/docs/guides/service-reuse-campaigns.md "commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e") — Native managed rounds · selected resident service and patch-stack carryover · comparison-parent matching, admission and cold fallback
 - [commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e](https://github.com/InferMatrixLab/InferRSI/blob/c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e/src/inferrsi/harness/manager/_service_box.py "commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e") — execute/run: assessment-based settlement, resident retention/retirement and verified cold fallback
 - [commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e](https://github.com/InferMatrixLab/InferRSI/blob/c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e/src/inferrsi/box/repos/vllm_omni/README.md "commit c8a62d1b0b0c29c9abef8b0689e6ca3d227d5f9e") — Multi-stage coordinator · allow_compound and baseline_modules · per-rank absence checks and failure isolation · CPU contract versus device qualification scope
+- [commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5](https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/src/inferrsi/harness/manager/_session_assist.py "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5") — _scope ordinary-session restriction · _shortlist three distinct queries and deduplication · _consult checks citations against delivered excerpts
+- [commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5](https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/src/inferrsi/harness/manager/_session.py "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5") — Start freezes analysis_policy into plan/campaign · status and resume resolve_frozen_analysis_policy checks
+- [commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5](https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/docs/guides/rule-slots.md "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5") — Analyzer component status · managed freeze/resume and --focus analyzer · non-formal suggestions, deferred retest dispatch and adoption recording
 
 <a id="kern"></a>
 
@@ -362,6 +419,8 @@ PegaInfer · Project · Search & Evolution / Harness Evolution · Across runs
 - [commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6](https://github.com/pegainfer-project/kern/blob/7d8922e80d51a87e588c88d9a0926e72b05e48b6/docs/dump.md "commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6") — Capture metadata · real invocation capture · replay_requirements, opaque state and completion limits
 - [commit ad9a48d78a742fe831d051ae7fd24895b34bfe44](https://github.com/pegainfer-project/kern/blob/ad9a48d78a742fe831d051ae7fd24895b34bfe44/tools/gate/README.md "commit ad9a48d78a742fe831d051ae7fd24895b34bfe44") — HTTP-only recording/calibration/check workflow · batch ladder, churn and prefix resume · Not done yet: --changed validation and localized-error limits
 - [commit ad9a48d78a742fe831d051ae7fd24895b34bfe44](https://github.com/pegainfer-project/kern/blob/ad9a48d78a742fe831d051ae7fd24895b34bfe44/tools/gate/check.py "commit ad9a48d78a742fe831d051ae7fd24895b34bfe44") — Required capacity inputs, manifest-derived cases, calibration noise, fail verdicts and settle exactness inference
+
+Sources reviewed: 2026-12-11.
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a><a id="kernels"></a>
 
@@ -1892,6 +1951,28 @@ Sources reviewed: 2026-12-07.
 
 ## Benchmarks
 
+<a id="auto-kforge-analysis"></a>
+
+### Auto-KForge
+
+**Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation**
+
+Gimlet Labs · arXiv v1 · 2026-12 · Evaluation Feedback
+
+- **Main Contribution**: Evaluation / Analysis
+- **Target**: Hardware efficiency, numerical contracts and shape coverage in agentic kernel generation
+- **Mechanism**: Remote workers compile, check and profile candidates, returning per-case results for further revisions and branching search. Candidates must pass every correctness case and are ranked by geometric-mean device time. Production failures motivate stronger numerical, input-range and shape-coverage requirements.
+- **Evidence**: Reports a HardTanh identity shortcut passing restricted random inputs and a softmax shortcut exploiting fixed inputs to omit stabilization. Large baseline speedups can remain far below hardware limits. Multi-shape optimization and production-context acceptance address failures hidden by isolated scores.
+- **Limitations**: This is production-case analysis and methodology, not a unified benchmark across all kernels and devices. SOL depends on peak, fusion and data-movement assumptions, and local speedups do not establish end-to-end gains. Static wiki/skill material is not itself learning. A complete public implementation was not confirmed.
+- **Platforms**: NVIDIA B200
+
+[Paper](https://arxiv.org/abs/2612.15895v1)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/html/2612.15895v1 "arXiv v1") — Author affiliations: Gimlet Labs · §2 actual profiling-driven loop · §3.1 SOL and end-to-end scope · §3.2 HardTanh/softmax contract failures · §3.3 multi-shape optimization · Appendix A.1–A.4 shared history, skill scope and autonomous operation · Appendix B B200 SOL example
+- [arXiv v1](https://arxiv.org/abs/2612.15895v1 "arXiv v1") — Official title, authors and December 9 late-UTC submission, announced in the December 11 cs.LG new-submission listing
+
 <a id="kacobench"></a>
 
 ### KACoBench
@@ -1938,6 +2019,8 @@ Meta / Princeton · arXiv v1 · 2026-12 · Evaluation Feedback
 - [arXiv v1](https://arxiv.org/html/2612.15488v1 "arXiv v1") — Author affiliations: Meta and Princeton · §1.1 Metropolis harness · §2.1 fixed-harness scope · §4.2/Figure 14 matmul cohort saturation and compute cost · Appendix C.4 fixed H100 task, correctness, timing and feedback context
 - [arXiv v1](https://arxiv.org/abs/2612.15488v1 "arXiv v1") — Official title, complete author list and December 9 first-submission timestamp
 
+Sources reviewed: 2026-12-11.
+
 <a id="revolta"></a>
 
 ### Revolta
@@ -1959,6 +2042,8 @@ Stanford / EPFL · arXiv v1 · 2026-12 · Evaluation Feedback
 
 - [arXiv v1](https://arxiv.org/html/2612.14258v1 "arXiv v1") — Author affiliations: Stanford and EPFL · §1 verification inside agent loops · §3.4 solver policy and Accept/Reject/Unknown · §3.5 modeling limits · §5 reusable rewrites · §7.1–7.2 coverage and reported maintainer fixes · §7.3 repeated verification costs and feedback for generation/training
 - [arXiv v1](https://arxiv.org/abs/2612.14258v1 "arXiv v1") — Official title, authors and December 9 first submission
+
+Sources reviewed: 2026-12-11.
 
 <a id="rsi-exam-infra"></a>
 
@@ -2164,18 +2249,18 @@ Alibaba · arXiv v1 · 2026-07 · `External Agent` · Evaluation Feedback
 - **Target**: Production inference kernels and traced shape distributions
 - **Mechanism**: Records profiling, accepted kernels and iteration memory. When progress stalls, it selectively masks memory while retaining the baseline and evidence for restarted search.
 - **Evidence**: Studies production shapes, correctness loopholes and hardware-efficiency gaps through AKA iteration and memory-masking experiments. The December 8 Light Performance mode compares fully evaluated submissions with the best accepted version in their lineage, returning feedback and skipping independent source review when they do not improve.
-- **Limitations**: Static GPU Wiki references are not themselves learning. Paper cases and current AKA v0.4 Git-history and multi-agent protocols have separate evidence.
+- **Limitations**: Static GPU Wiki references are not themselves learning. Paper cases and current AKA v0.4 Git-history and multi-agent protocols have separate evidence. Both previously public official repositories returned HTTP 404 without redirects on 2026-12-12, with no verified replacement. Code-mechanism notes retain evidence from earlier public snapshots and do not imply current download availability.
 - **Platforms**: NVIDIA H20, XPU-A (anonymized)
 
-[Paper](https://arxiv.org/abs/2607.14541v1) · [Code](https://github.com/alibaba/atrex-kernel-agent) · [Project](https://github.com/alibaba/atrex-bench)
+[Paper](https://arxiv.org/abs/2607.14541v1)
 
 **Sources**
 
 - [arXiv v1](https://arxiv.org/html/2607.14541v1 "arXiv v1") — Author affiliations · §3 Atrex-Bench · §4.3 correctness illusion · §5.2–5.3 retained run state and optimization dropout · §5.4–5.6 cases
 - [Snapshot e0001584e8](https://github.com/alibaba/atrex-kernel-agent/blob/main/README.md "blob e0001584e8960c59b2cffe1e32a1cb5cf83677d4 · checked 2026-12-05") — AKA v0.4 accepted full-evaluation Git history, private runs and peer refs · Overview and Override the Agent and Reviewer model: Claude, Qoder, Codex, Pi and DSH coding-agent backends
 - [commit aee38a67e4888f9c6fbc888aca0678f54facb65c](https://github.com/alibaba/atrex-kernel-agent/blob/aee38a67e4888f9c6fbc888aca0678f54facb65c/src/aka/workflow/light/orchestration/supervisor_runtime.py "commit aee38a67e4888f9c6fbc888aca0678f54facb65c") — _review_submitted_kernel: Performance mode only, passing full-evaluation evidence, best accepted lineage latency and optional minimum-improvement threshold · non_improving_submission returns before final-source review
-
-Sources reviewed: 2026-12-09.
+- [Repository docs](https://github.com/alibaba/atrex-kernel-agent "availability checked 2026-12-12") — Former official agent repository · API and direct HTTPS both return 404 without redirect · retained for availability history
+- [Repository docs](https://github.com/alibaba/atrex-bench "availability checked 2026-12-12") — Former official benchmark repository · API and direct HTTPS both return 404 without redirect · retained for availability history
 
 <a id="agentkernelarena"></a>
 
