@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-12
+更新于 2026-12-13
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -90,8 +90,8 @@
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · 项目. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[详注](docs/catalog.md#inferrsi)]<br>
   `外部 Agent` `经验记忆` `搜索进化` — 以冻结的质量与性能协议组织推理优化，并复用经审阅的知识。通过准入的托管轮次可保留常驻服务与补丁栈，不适合热更新时回退冷启动。可选复合事务协调多个 vLLM-Omni 阶段的改动，终测仍独立冷启动验收。
 
-- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · 项目. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[详注](docs/catalog.md#kern)]<br>
-  `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样供数值实验使用，HTTP 精度门禁以可信端点的 token 和 logprob 记录核验候选，并校准负载噪声。已接受改动随修订简报和回归门槛进入后续轮次。
+- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · 项目. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[产物](https://github.com/xiaguan/kern-bench)] [[详注](docs/catalog.md#kern)]<br>
+  `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样与 HTTP 精度门禁支持数值检查，已接受改动随修订简报和回归门槛进入后续轮次。公开限时试验区分搜索过程中的最佳成绩与独立终测结果。
 
 **相关应用：** [ModelBlaster](docs/catalog.md#modelblaster)
 

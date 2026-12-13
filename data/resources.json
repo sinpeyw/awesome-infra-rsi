@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -2998,12 +2998,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.10 预发布将分析策略冻结与恢复校验接入托管会话，并支持聚焦 Analyzer 的配对比较。可选会话助手生成三条不同查询、聚合并筛选知识命中，建议只能引用实际交付的摘录。",
-        "en": "The v0.4.10 prerelease wires frozen analysis policies and resume checks into managed sessions and supports Analyzer-focused paired comparisons. An opt-in session assistant generates three distinct searches, merges and shortlists knowledge hits, and may cite only excerpts actually delivered."
+        "zh": "v0.4.10 接入分析策略冻结与恢复校验，以及三路知识检索助手。12 月 13 日主分支新增逐条 Record v2 决策读取原语，交付前按锁定快照复核适用条件、审阅有效期、权限与依赖，并区分来源核验和实测证据。",
+        "en": "Version 0.4.10 provides frozen analysis-policy resume checks and a three-query knowledge assistant. The December 13 snapshot adds per-item Record v2 reader primitives that recheck scope, review windows, grants and dependencies against a pinned snapshot before delivery, distinguishing source checks from measurement evidence."
       },
       "limitation": {
-        "zh": "v0.4.10 是软件预发布，不代表已证明服务提速或知识收益。会话助手目前仅适用于普通会话，分析输出仍是非正式建议，自动复测调度和代理是否采纳建议的记录尚未接入。终测与知识晋级仍需独立验收和审阅。",
-        "en": "Version 0.4.10 is a software prerelease, not evidence of service speedup or knowledge gains. The session assistant currently supports ordinary sessions only. Analyzer output remains non-formal advice, with automatic retest dispatch and agent-adoption recording deferred. Final acceptance and knowledge promotion still require independent checks and review."
+        "zh": "v0.4.10 是软件预发布，不代表已证明服务提速或知识收益。Record v2 仍被通用目录暂缓交付，生成器拒绝发布相关记录，新增证据限于受限读取组件。原会话助手仅适用于普通会话，Analyzer 仍是非正式建议，自动复测调度和建议采纳记录尚未接入。",
+        "en": "Version 0.4.10 is a software prerelease, not evidence of service speedup or knowledge gains. The generic catalog still withholds Record v2 and the generation builder rejects its publication, limiting the new evidence to a scoped reader component. The session assistant supports ordinary sessions only. Analyzer advice remains non-formal, with automatic retest dispatch and adoption recording deferred."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3084,9 +3084,24 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/docs/guides/rule-slots.md",
           "locator": "Analyzer component status · managed freeze/resume and --focus analyzer · non-formal suggestions, deferred retest dispatch and adoption recording",
           "version": "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/docs/knowledge-base.md",
+          "locator": "Reviewed Record items: current catalog withholding and publication restriction · Scoped decisions: target/purpose/time, source versus measurement review, dependencies, grants and historical reads",
+          "version": "commit a2bb058919de63771033efc9cfbdce1bf18bbb87"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/src/inferrsi/knowledge/atomic/eligibility.py",
+          "locator": "AuthorizedSnapshot and evaluate: review state/deadline, declared scope, measurement requirements and dependency decisions",
+          "version": "commit a2bb058919de63771033efc9cfbdce1bf18bbb87"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/src/inferrsi/knowledge/atomic/decision_view.py",
+          "locator": "Grant-checked snapshot, newly reopened exact source bytes, dependency closure and repeated scope/time checks before selected content delivery",
+          "version": "commit a2bb058919de63771033efc9cfbdce1bf18bbb87"
         }
       ],
-      "reviewed_on": "2026-12-12",
+      "reviewed_on": "2026-12-13",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -3197,7 +3212,8 @@
         "en": "Classified as inference-system optimization of forward execution and manifests under serving load. Kernels are another target. Serving gains do not establish individual kernel gains."
       },
       "hardware": [
-        "NVIDIA GB300"
+        "NVIDIA GB300",
+        "NVIDIA RTX PRO 5000 72GB"
       ],
       "mechanisms": [
         "search",
@@ -3219,16 +3235,17 @@
         "en": "Promotes accepted manifests and kernels into subsequent serving rounds, using run evidence to revise dispatch briefs, profiling and regression gates."
       },
       "finding": {
-        "zh": "公开 Qwen3.8-27B/GB300 三轮优化案例，并区分前向与服务指标。12 月 10 日新增 HTTP 精度门禁，以可信端点的 token 与 top-20 logprob 记录核验候选，覆盖批量变化、状态槽复用和前缀恢复。",
-        "en": "Publishes a three-round Qwen3.8-27B/GB300 campaign with separate forward and serving metrics. The December 10 HTTP accuracy gate checks candidates against trusted token and top-20 logprob recordings across batch changes, state-slot reuse and prefix resume."
+        "zh": "公开 Qwen3.8-27B/GB300 三轮案例，以及 12 月 12 日发布的 Inkling-2-Mini 限时试点。试点中三个代理各用单 GPU 一小时，独立复验报告 2.694×、1.221× 加权耗时提速，另一提交因 Greedy 不一致未通过。补丁和逐场景计时公开。",
+        "en": "Publishes a three-round Qwen3.8-27B/GB300 case and the December 12 Inkling-2-Mini timed pilot. Three agents each receive one GPU and one hour. Independent grading reports 2.694x and 1.221x weighted-cost speedups, while the third submission fails greedy parity. Patches and per-scenario timings are public."
       },
       "limitation": {
-        "zh": "该案例限于单模型、单卡和一种流量。基准主要计前向执行，原生 vLLM 仍有更好的尾延迟。人工设定预算并停止运行，不能据此推断跨任务学习。 dump 完成只证明文件写入，缺少权重等依赖时不能独立重放。 新门禁的 --changed 模式尚无已知通过的真实数值改动案例，局部错误在该模式下仍可能被平均。",
-        "en": "The case covers one model, one GPU and one traffic source. The benchmark mainly prices forward execution. Stock vLLM retains better tail latency. A human set the budget and stopped the run. Cross-task learning is not established. Dump completion proves file creation, not self-contained replay when dependencies such as weights are missing. The new gate has no known passing real numerical-change case for --changed, where localized defects can still be averaged away."
+        "zh": "新试点的 case 文件仍标为 draft，各代理仅一次且 CLI 设置不同。33 场景的调用次数加权耗时分数不能直接当作 HTTP 吞吐。完整 GPU 复现需未打包的镜像、权重和参考文件，离线核算不重跑质量门禁。原 vLLM 用例存在尾延迟限制。HTTP 门禁的 --changed 模式仍无已知通过的真实数值改动案例，局部错误可能被平均。",
+        "en": "The pilot case remains labelled draft, with one run per agent and different CLI settings. Scores measure call-weighted cost across 33 scenarios, not HTTP throughput. GPU reproduction needs unbundled images, weights and reference files. Offline score checks do not rerun quality gates. The original vLLM case has tail-latency limits. The HTTP gate still has no known passing real numerical-change case for --changed, where localized defects can be averaged away."
       },
       "links": {
         "code": "https://github.com/pegainfer-project/kern",
-        "docs": "https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md"
+        "docs": "https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md",
+        "artifact": "https://github.com/xiaguan/kern-bench"
       },
       "sources": [
         {
@@ -3247,17 +3264,32 @@
           "version": "commit 7d8922e80d51a87e588c88d9a0926e72b05e48b6"
         },
         {
-          "url": "https://github.com/pegainfer-project/kern/blob/ad9a48d78a742fe831d051ae7fd24895b34bfe44/tools/gate/README.md",
-          "locator": "HTTP-only recording/calibration/check workflow · batch ladder, churn and prefix resume · Not done yet: --changed validation and localized-error limits",
-          "version": "commit ad9a48d78a742fe831d051ae7fd24895b34bfe44"
+          "url": "https://github.com/pegainfer-project/kern/blob/2319364ccef36e85e2d10137d96cf90ce09dda8e/tools/gate/README.md",
+          "locator": "Recording/calibration/check workflow · batch/churn/prefix coverage · current --changed validation and localized-error limits",
+          "version": "commit 2319364ccef36e85e2d10137d96cf90ce09dda8e"
         },
         {
           "url": "https://github.com/pegainfer-project/kern/blob/ad9a48d78a742fe831d051ae7fd24895b34bfe44/tools/gate/check.py",
           "locator": "Required capacity inputs, manifest-derived cases, calibration noise, fail verdicts and settle exactness inference",
           "version": "commit ad9a48d78a742fe831d051ae7fd24895b34bfe44"
+        },
+        {
+          "url": "https://github.com/xiaguan/kern-bench/blob/a857450dc166eed38d6498a3dc6b5f5a351e27e5/README.md",
+          "locator": "December 12 single-GPU pilot · First trials: one run per agent, 2.694x/invalid/1.221x final grading versus development-best scores · offline scoring and external-artifact reproduction limits",
+          "version": "commit a857450dc166eed38d6498a3dc6b5f5a351e27e5"
+        },
+        {
+          "url": "https://github.com/xiaguan/kern-bench/blob/a857450dc166eed38d6498a3dc6b5f5a351e27e5/inkling-sm120/case.toml",
+          "locator": "Draft pilot status · 3,600-second last-commit submission · RTX PRO 5000 · 33 scenarios/371,201 calls · ABBA order · 34,893-position quality reference and provisional mean-KL limit 0.012",
+          "version": "commit a857450dc166eed38d6498a3dc6b5f5a351e27e5"
+        },
+        {
+          "url": "https://github.com/xiaguan/kern-bench/blob/a857450dc166eed38d6498a3dc6b5f5a351e27e5/results/check.py",
+          "locator": "Artifact digest checks and recomputation of weighted per-scenario ABBA medians · original GPU correctness verdicts are inputs, not rerun",
+          "version": "commit a857450dc166eed38d6498a3dc6b5f5a351e27e5"
         }
       ],
-      "reviewed_on": "2026-12-11",
+      "reviewed_on": "2026-12-13",
       "reproduced": false,
       "publication": "Project case study",
       "code_status": "public",
@@ -3274,8 +3306,8 @@
         "en": "The campaign ran on 2026-09-25–26. The first project release date is unconfirmed."
       },
       "summary": {
-        "zh": "以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样供数值实验使用，HTTP 精度门禁以可信端点的 token 和 logprob 记录核验候选，并校准负载噪声。已接受改动随修订简报和回归门槛进入后续轮次。",
-        "en": "Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps support numerical experiments, while an HTTP accuracy gate checks candidates against trusted token/logprob recordings with load-noise calibration. Accepted changes enter later rounds through revised briefs and regression gates."
+        "zh": "以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样与 HTTP 精度门禁支持数值检查，已接受改动随修订简报和回归门槛进入后续轮次。公开限时试验区分搜索过程中的最佳成绩与独立终测结果。",
+        "en": "Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call capture and an HTTP accuracy gate support numerical checks, while accepted changes enter later rounds through revised briefs and regression gates. Published timed trials separate development-best scores from independent final results."
       },
       "institutions": [
         "PegaInfer"

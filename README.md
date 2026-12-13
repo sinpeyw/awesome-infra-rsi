@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-12
+Updated 2026-12-13
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -90,8 +90,8 @@ Updated 2026-12-12
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · Project. [[Code](https://github.com/InferMatrixLab/InferRSI)] [[Write-up](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[Notes](docs/catalog.en.md#inferrsi)]<br>
   `External Agent` `Memory` `Search & Evolution` — Runs inference optimization with frozen quality/performance protocols and reviewed knowledge reuse. Admitted managed rounds retain a resident service and patch stack, with cold fallback when hot updates are inadmissible. Opt-in compound activation coordinates changes across multiple vLLM-Omni stages. Independent cold-process tests gate final acceptance.
 
-- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · Project. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Notes](docs/catalog.en.md#kern)]<br>
-  `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call dumps support numerical experiments, while an HTTP accuracy gate checks candidates against trusted token/logprob recordings with load-noise calibration. Accepted changes enter later rounds through revised briefs and regression gates.
+- **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · Project. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Artifacts](https://github.com/xiaguan/kern-bench)] [[Notes](docs/catalog.en.md#kern)]<br>
+  `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call capture and an HTTP accuracy gate support numerical checks, while accepted changes enter later rounds through revised briefs and regression gates. Published timed trials separate development-best scores from independent final results.
 
 **Related applications:** [ModelBlaster](docs/catalog.en.md#modelblaster)
 
