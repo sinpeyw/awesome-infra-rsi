@@ -114,6 +114,7 @@
 | [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 方法与系统 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 方法与系统 |
 | [Reasoning Compiler](catalog.md#reasoning-compiler) | 编译优化 | 方法与系统 |
+| [GPU Speedrun](catalog.md#gpu-speedrun) | 训练系统（兼及：内核优化） | 平台与工具 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
 
@@ -213,5 +214,6 @@
 | [robust-kbench · AI CUDA Engineer](catalog.md#ai-cuda-engineer) | 内核优化 | 评测与分析 |
 | [KernelBench](catalog.md#kernelbench) | 内核优化 | 评测与分析 |
 | [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 方法与系统 |
+| [GPU Speedrun](catalog.md#gpu-speedrun) | 训练系统（兼及：内核优化） | 平台与工具 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |

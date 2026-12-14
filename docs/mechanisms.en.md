@@ -114,6 +114,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Methods & Systems |
 | [Reasoning Compiler](catalog.en.md#reasoning-compiler) | Compiler Optimization | Methods & Systems |
+| [GPU Speedrun](catalog.en.md#gpu-speedrun) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 
@@ -213,5 +214,6 @@ Select improvements through correctness checks, reliable timing and independent 
 | [robust-kbench · AI CUDA Engineer](catalog.en.md#ai-cuda-engineer) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBench](catalog.en.md#kernelbench) | Kernel Optimization | Evaluation / Analysis |
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
+| [GPU Speedrun](catalog.en.md#gpu-speedrun) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |

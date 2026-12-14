@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-13
+更新于 2026-12-14
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -252,7 +252,7 @@
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src="assets/venues/icml-2025.svg" alt="ICML ’25" height="20" align="absmiddle"></a> · 2025-02. [[论文](https://arxiv.org/abs/2502.02534v2)] [[代码](https://github.com/zhang677/PCL-lite)] [[博客](https://zhang677.github.io/blog_md/aspl.html)] [[详注](docs/catalog.md#aspl-agent)]<br>
   `内置 Agent` `经验记忆` — 面向架构专用机器学习算子库，用功能正确性筛选可复用实现，再去重、分层组织为示例。后续未解决或新增任务读取这些示例，逐轮积累成功经验。
 
-**相关应用：** [Anydev-Auto](docs/catalog.md#anydev-auto) · [Armil](docs/catalog.md#armil) · [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [GEAK v4](docs/catalog.md#geak) · [kern](docs/catalog.md#kern)
+**相关应用：** [Anydev-Auto](docs/catalog.md#anydev-auto) · [Armil](docs/catalog.md#armil) · [GPU Speedrun](docs/catalog.md#gpu-speedrun) · [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [GEAK v4](docs/catalog.md#geak) · [kern](docs/catalog.md#kern)
 
 <a id="compilers"></a>
 
@@ -273,6 +273,9 @@
 <a id="training"></a>
 
 ## 训练系统
+
+- **GPU Speedrun: Automated GPU Experiment Loops for Coding Agents**. bangzhehuang · 项目 · 2026-12. [[代码](https://github.com/bangzhehuang/gpu-speedrun)] [[技术说明](https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/README.md)] [[产物](https://github.com/bangzhehuang/modded-nanogpt/tree/fc772cfb7ba811c417d8c83e88ffb8defc417359/records/track_1_short/2026-12-13_H100Kernels)] [[详注](docs/catalog.md#gpu-speedrun)]<br>
+  `外部 Agent` `搜索进化` `评测反馈` — 让编码 Agent 设计实现族，由脚本批量生成、校验、测量和变异候选，把逐候选推理移出实验内循环。经筛选的内核与执行调度在完整训练中联合复验，公开 nanoGPT 案例报告同一 8×H100 节点平均训练计时缩短 5.07%。
 
 - **HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training**. PCL / Huawei · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05885v1)] [[详注](docs/catalog.md#hyperinfrarsi)]<br>
   `经验记忆` `Harness 进化` `评测反馈` — 以固定工作量下的完整训练更新计时为准，先核对数值行为和实际执行路径，再保留代码或配置改进。跨任务积累版本化经验和可执行检查，用固定检查集对比库版本来验证复用价值。

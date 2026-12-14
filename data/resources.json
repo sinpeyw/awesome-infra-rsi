@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -2998,12 +2998,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.10 接入分析策略冻结与恢复校验，以及三路知识检索助手。12 月 13 日主分支新增逐条 Record v2 决策读取原语，交付前按锁定快照复核适用条件、审阅有效期、权限与依赖，并区分来源核验和实测证据。",
-        "en": "Version 0.4.10 provides frozen analysis-policy resume checks and a three-query knowledge assistant. The December 13 snapshot adds per-item Record v2 reader primitives that recheck scope, review windows, grants and dependencies against a pinned snapshot before delivery, distinguishing source checks from measurement evidence."
+        "zh": "v0.4.11 为 48 条已编写 Record 补全适用范围，同时保留原发布快照。12 月 13 日后续主分支支持将受限 Record 封装为 format 3，核验安装后实际交付的来源与字节，并增加常驻 Box 异步轮次和只读进度等待。",
+        "en": "Version 0.4.11 scopes all 48 authored Records while preserving the previous release snapshot. Later December 13 source supports format 3 packaging of scoped Records and verifies the provenance and bytes actually delivered by installed readers. It also adds asynchronous resident Box rounds with read-only progress waits."
       },
       "limitation": {
-        "zh": "v0.4.10 是软件预发布，不代表已证明服务提速或知识收益。Record v2 仍被通用目录暂缓交付，生成器拒绝发布相关记录，新增证据限于受限读取组件。原会话助手仅适用于普通会话，Analyzer 仍是非正式建议，自动复测调度和建议采纳记录尚未接入。",
-        "en": "Version 0.4.10 is a software prerelease, not evidence of service speedup or knowledge gains. The generic catalog still withholds Record v2 and the generation builder rejects its publication, limiting the new evidence to a scoped reader component. The session assistant supports ordinary sessions only. Analyzer advice remains non-formal, with automatic retest dispatch and adoption recording deferred."
+        "zh": "v0.4.11 是软件预发布，不代表已证明服务提速或知识收益。新封装格式和异步接口对应发布后的源码。Record v2 交付需包含对应记录的封装快照，旧 v1 快照不提供该能力。进度记录不是验收结论，Analyzer 建议仍非正式，自动复测调度和建议采纳记录尚未接入。",
+        "en": "Version 0.4.11 is a software prerelease, not evidence of service speedup or knowledge gains. The new packaging format and asynchronous interface are post-release source changes. Record v2 delivery requires a sealed snapshot containing those Records, which old v1 snapshots do not provide. Progress records are not acceptance verdicts. Analyzer advice remains non-formal, with automatic retest dispatch and adoption recording deferred."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3026,9 +3026,9 @@
           "version": "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.10",
-          "locator": "December 12 prerelease · session-scoped knowledge retrieval · Manager AnalysisPolicy freeze/resume and paired comparison · software release distinct from campaign PASS and measured gains",
-          "version": "v0.4.10 prerelease · source commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5"
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.11",
+          "locator": "December 13 prerelease: scope all 48 authored Records, preserve the pinned release, offline lifecycle audit and cross-CLI delivery verification. Software changes do not establish campaign PASS or performance gains.",
+          "version": "v0.4.11 prerelease · source commit 61f486ddf6225a66eb75fae9eab37845e8521b47"
         },
         {
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md",
@@ -3086,9 +3086,9 @@
           "version": "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/docs/knowledge-base.md",
-          "locator": "Reviewed Record items: current catalog withholding and publication restriction · Scoped decisions: target/purpose/time, source versus measurement review, dependencies, grants and historical reads",
-          "version": "commit a2bb058919de63771033efc9cfbdce1bf18bbb87"
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/54f2fb7630b6f52637e20651b76889db469fed72/docs/knowledge-operations.md",
+          "locator": "Scoped Record discovery requires a sealed Record v2 generation. Find supplies pinned read arguments, and receipts record actual delivered UTF-8 bytes rather than treating search hits or historical originals as current decisions.",
+          "version": "commit 54f2fb7630b6f52637e20651b76889db469fed72"
         },
         {
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/src/inferrsi/knowledge/atomic/eligibility.py",
@@ -3099,9 +3099,24 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/src/inferrsi/knowledge/atomic/decision_view.py",
           "locator": "Grant-checked snapshot, newly reopened exact source bytes, dependency closure and repeated scope/time checks before selected content delivery",
           "version": "commit a2bb058919de63771033efc9cfbdce1bf18bbb87"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/54f2fb7630b6f52637e20651b76889db469fed72/src/inferrsi/knowledge/atomic/build.py",
+          "locator": "_record_parts, _prepare and build_generation: validate original Record pins and publication rights, derive individually addressable parts, and emit format 3 without duplicate canonical Record bytes.",
+          "version": "commit 54f2fb7630b6f52637e20651b76889db469fed72"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/54f2fb7630b6f52637e20651b76889db469fed72/src/inferrsi/knowledge/atomic/generation.py",
+          "locator": "InstalledGeneration: verify format 2/3 seals, exact bundled generation pins, original Record bytes and derived parts before installed delivery.",
+          "version": "commit 54f2fb7630b6f52637e20651b76889db469fed72"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/ef17e50769a6745382c63d395b8028449a4af2b6/src/inferrsi/harness/manager/_async_round.py",
+          "locator": "ProgressEmitter records non-authoritative progress with no verdict. wait_service_round uses read-only state and supports waiting for an identified attempt.",
+          "version": "commit ef17e50769a6745382c63d395b8028449a4af2b6"
         }
       ],
-      "reviewed_on": "2026-12-13",
+      "reviewed_on": "2026-12-14",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -8498,6 +8513,104 @@
       "reproduced": false,
       "publication": "Project technical report",
       "code_status": "public"
+    },
+    {
+      "id": "gpu-speedrun",
+      "name": "GPU Speedrun",
+      "title": "GPU Speedrun: Automated GPU Experiment Loops for Coding Agents",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "training",
+      "contribution": "platform",
+      "agent_driver": "external",
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "流程覆盖单内核与完整工作负载，主要公开案例是 nanoGPT 全训练步的内核、反向执行与通信重叠联合优化。",
+        "en": "The workflow spans individual kernels and full workloads. Its main public case jointly optimizes kernels, backward execution and communication overlap across a complete nanoGPT training run."
+      },
+      "hardware": [
+        "NVIDIA H100 GPU"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "GPU 内核与端到端训练执行时间",
+        "en": "GPU kernels and end-to-end training execution time"
+      },
+      "state": {
+        "zh": "有来源标识的候选实现、逐次正确性与性能记录，以及晋级的实现组合",
+        "en": "Identified candidate implementations, per-trial correctness and timing records, and promoted implementation combinations"
+      },
+      "update": {
+        "zh": "外部编码 Agent 设计实现族与实验循环，由任务脚本批量生成、校验、测量和变异候选。结果用于筛选后续实现，再回到完整训练流程验证组合收益。",
+        "en": "An external coding agent designs implementation families and experiment loops. Task-specific scripts generate, check, measure and mutate variants in batches. Results select later implementations, followed by full-workload checks of combined changes."
+      },
+      "finding": {
+        "zh": "12 月 13 日公开的 nanoGPT 案例在同一 8×H100 节点完成 22 次交错全流程运行。作者报告平均训练计时由 29.32283 秒降至 27.83744 秒，缩短 5.07%，六个配对种子均更快。模型、训练步数和优化器超参数保持不变。",
+        "en": "The December 13 nanoGPT case includes 22 interleaved full runs on the same 8×H100 node. The author reports mean training time falling from 29.32283 to 27.83744 seconds, a 5.07% reduction, with all six paired seeds faster. The model, step count and optimizer hyperparameters remain fixed."
+      },
+      "limitation": {
+        "zh": "公开交付是 Agent Skill、流程说明及案例代码，搜索器需按任务生成，案例有人参与。基线 6 次、优化版本 16 次，分别有 1 次和 3 次验证 CE 高于 3.28，均计入统计。浮点归约不逐位等价，峰值显存增加 1,382 MiB。PR 尚未合并，未证明跨任务收益或 Agent 改进能力增长。",
+        "en": "The release provides an agent skill, workflow and case code. Search runners are task-specific, and the case involved a human. The six baseline and sixteen optimized runs include one and three validation CE values above 3.28, respectively, with all runs retained. Reductions are not bitwise equivalent and peak allocation rises by 1,382 MiB. The PR is unmerged, with no established cross-task gain or growth in the agent's improvement ability."
+      },
+      "links": {
+        "code": "https://github.com/bangzhehuang/gpu-speedrun",
+        "docs": "https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/README.md",
+        "artifact": "https://github.com/bangzhehuang/modded-nanogpt/tree/fc772cfb7ba811c417d8c83e88ffb8defc417359/records/track_1_short/2026-12-13_H100Kernels"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/README.md",
+          "locator": "Publishing account and first December 13 public commits · One idea, many experiments · Try it: local Codex skill installation · Initial single-run result is distinct from later PR confirmation.",
+          "version": "commit b14186b8beb6b5ad12de6b9955d2fa311d59e443"
+        },
+        {
+          "url": "https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/SKILL.md",
+          "locator": "Take the agent out of the inner loop · generate, check, rank and mutate batches · full-workload checks and evidence-driven changes to the implementation family.",
+          "version": "commit b14186b8beb6b5ad12de6b9955d2fa311d59e443"
+        },
+        {
+          "url": "https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/references/infra-search.md",
+          "locator": "Rounds 0–2: fixed comparison contract, immutable source/trial receipts and feedback-driven batch evolution · later combination and independent confirmation stages.",
+          "version": "commit b14186b8beb6b5ad12de6b9955d2fa311d59e443"
+        },
+        {
+          "url": "https://github.com/KellerJordan/modded-nanogpt/pull/422",
+          "locator": "December 13 submission and methodology: GPT-6.3 Astra plus human, generated candidate families and scripted selection · 22 full runs, fixed training recipe, numerical limits and unmerged state.",
+          "version": "observed 2026-12-14 · head fc772cfb7ba811c417d8c83e88ffb8defc417359"
+        },
+        {
+          "url": "https://github.com/bangzhehuang/modded-nanogpt/blob/fc772cfb7ba811c417d8c83e88ffb8defc417359/records/track_1_short/2026-12-13_H100Kernels/README.md",
+          "locator": "Confirmation: 22 full runs with 6 baseline and 16 optimized runs, all failures retained · distinct initial observations · unchanged recipe, hardware and quality limits.",
+          "version": "commit fc772cfb7ba811c417d8c83e88ffb8defc417359"
+        }
+      ],
+      "reviewed_on": "2026-12-14",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/README.md",
+        "visibility": {
+          "zh": "12 月 13 日首次公开代码与双语技术说明，作者在 nanoGPT PR #422 记录了使用该流程的实现、训练日志与确认实验。",
+          "en": "Code and bilingual technical documentation first published December 13, with the author's nanoGPT PR #422 documenting workflow use, implementation, training logs and confirmation runs."
+        },
+        "source": "https://github.com/KellerJordan/modded-nanogpt/pull/422"
+      },
+      "summary": {
+        "zh": "让编码 Agent 设计实现族，由脚本批量生成、校验、测量和变异候选，把逐候选推理移出实验内循环。经筛选的内核与执行调度在完整训练中联合复验，公开 nanoGPT 案例报告同一 8×H100 节点平均训练计时缩短 5.07%。",
+        "en": "Moves per-candidate reasoning out of the experiment loop: a coding agent designs implementation families while scripts generate, check, time and mutate variants. Selected kernels and schedules are jointly retested in full training. A public nanoGPT case reports 5.07% less mean training time on the same 8×H100 node."
+      },
+      "institutions": [
+        "bangzhehuang"
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib) · [机制索引](mechanisms.md)
 
-更新于 2026-12-13
+更新于 2026-12-14
 
 性能结果来自原作者，本仓库尚未独立复现。
 
@@ -375,8 +375,8 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - **对象**: 推理引擎、模型接入与多模态执行路径
 - **继承状态**: 已验收引擎改动、逐轮证据与经审阅的知识库发现
 - **机制**: 冻结质量与性能协议，以逐轮证据指导引擎改动。经审阅的发现写入知识库，供后续优化运行检索。
-- **证据**: v0.4.10 接入分析策略冻结与恢复校验，以及三路知识检索助手。12 月 13 日主分支新增逐条 Record v2 决策读取原语，交付前按锁定快照复核适用条件、审阅有效期、权限与依赖，并区分来源核验和实测证据。
-- **限制**: v0.4.10 是软件预发布，不代表已证明服务提速或知识收益。Record v2 仍被通用目录暂缓交付，生成器拒绝发布相关记录，新增证据限于受限读取组件。原会话助手仅适用于普通会话，Analyzer 仍是非正式建议，自动复测调度和建议采纳记录尚未接入。
+- **证据**: v0.4.11 为 48 条已编写 Record 补全适用范围，同时保留原发布快照。12 月 13 日后续主分支支持将受限 Record 封装为 format 3，核验安装后实际交付的来源与字节，并增加常驻 Box 异步轮次和只读进度等待。
+- **限制**: v0.4.11 是软件预发布，不代表已证明服务提速或知识收益。新封装格式和异步接口对应发布后的源码。Record v2 交付需包含对应记录的封装快照，旧 v1 快照不提供该能力。进度记录不是验收结论，Analyzer 建议仍非正式，自动复测调度和建议采纳记录尚未接入。
 - **平台**: Ascend NPU, NVIDIA GPU
 
 [代码](https://github.com/InferMatrixLab/InferRSI) · [技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)
@@ -386,7 +386,7 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - [仓库快照 57aef7b8cc](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/README.md "blob 57aef7b8cce9b0dbf4d800c9a7355e65848730f1 · checked 2026-12-05") — How It Works: frozen-protocol outer loop, reviewed knowledge promotion and paired campaigns · Selected Results and validation status
 - [仓库快照 9aa77f482b](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/architecture.md "blob 9aa77f482be81939cd95624c7989e2fb34fa29ac · checked 2026-12-05") — Modular architecture · current-agent optimization session, frozen protocol and independent final execution · Modular architecture: external Agent chooses and edits candidates between round submissions
 - [仓库快照 1edfb66cec](https://github.com/InferMatrixLab/InferRSI/blob/276c5f34758b1ccb93a06b1560ec7afac86ec5bd/docs/benchmarks/benchmark-comparison.md "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05") — Paired knowledge-on/off campaigns · frozen configuration · diagnosis, independent retests and corpus-isolation limits
-- [v0.4.10 prerelease · source commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.10 "v0.4.10 prerelease · source commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5") — December 12 prerelease · session-scoped knowledge retrieval · Manager AnalysisPolicy freeze/resume and paired comparison · software release distinct from campaign PASS and measured gains
+- [v0.4.11 prerelease · source commit 61f486ddf6225a66eb75fae9eab37845e8521b47](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.11 "v0.4.11 prerelease · source commit 61f486ddf6225a66eb75fae9eab37845e8521b47") — December 13 prerelease: scope all 48 authored Records, preserve the pinned release, offline lifecycle audit and cross-CLI delivery verification. Software changes do not establish campaign PASS or performance gains.
 - [commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2](https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md "commit 51282aa876c203cd842f7b0ccbdf85a6d02716b2") — Entry points: replay_joint_close_evidence recomputes promote/retain from frozen inputs and refuses missing or mismatched evidence
 - [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/harness/executor/serving/box_search.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Compound module specifications and resident serving search · explicit search_only qualification for local results
 - [commit 8b9df65092ca528ec73603e6e1153e9fadf6db68](https://github.com/InferMatrixLab/InferRSI/blob/8b9df65092ca528ec73603e6e1153e9fadf6db68/src/inferrsi/box/kernel/transaction.py "commit 8b9df65092ca528ec73603e6e1153e9fadf6db68") — Multi-module transaction staging, commit and rollback within registered module scope
@@ -398,9 +398,12 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - [commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5](https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/src/inferrsi/harness/manager/_session_assist.py "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5") — _scope ordinary-session restriction · _shortlist three distinct queries and deduplication · _consult checks citations against delivered excerpts
 - [commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5](https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/src/inferrsi/harness/manager/_session.py "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5") — Start freezes analysis_policy into plan/campaign · status and resume resolve_frozen_analysis_policy checks
 - [commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5](https://github.com/InferMatrixLab/InferRSI/blob/47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5/docs/guides/rule-slots.md "commit 47c8b60dabfa6557fb170a2a4ce0e9d6c632a7e5") — Analyzer component status · managed freeze/resume and --focus analyzer · non-formal suggestions, deferred retest dispatch and adoption recording
-- [commit a2bb058919de63771033efc9cfbdce1bf18bbb87](https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/docs/knowledge-base.md "commit a2bb058919de63771033efc9cfbdce1bf18bbb87") — Reviewed Record items: current catalog withholding and publication restriction · Scoped decisions: target/purpose/time, source versus measurement review, dependencies, grants and historical reads
+- [commit 54f2fb7630b6f52637e20651b76889db469fed72](https://github.com/InferMatrixLab/InferRSI/blob/54f2fb7630b6f52637e20651b76889db469fed72/docs/knowledge-operations.md "commit 54f2fb7630b6f52637e20651b76889db469fed72") — Scoped Record discovery requires a sealed Record v2 generation. Find supplies pinned read arguments, and receipts record actual delivered UTF-8 bytes rather than treating search hits or historical originals as current decisions.
 - [commit a2bb058919de63771033efc9cfbdce1bf18bbb87](https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/src/inferrsi/knowledge/atomic/eligibility.py "commit a2bb058919de63771033efc9cfbdce1bf18bbb87") — AuthorizedSnapshot and evaluate: review state/deadline, declared scope, measurement requirements and dependency decisions
 - [commit a2bb058919de63771033efc9cfbdce1bf18bbb87](https://github.com/InferMatrixLab/InferRSI/blob/a2bb058919de63771033efc9cfbdce1bf18bbb87/src/inferrsi/knowledge/atomic/decision_view.py "commit a2bb058919de63771033efc9cfbdce1bf18bbb87") — Grant-checked snapshot, newly reopened exact source bytes, dependency closure and repeated scope/time checks before selected content delivery
+- [commit 54f2fb7630b6f52637e20651b76889db469fed72](https://github.com/InferMatrixLab/InferRSI/blob/54f2fb7630b6f52637e20651b76889db469fed72/src/inferrsi/knowledge/atomic/build.py "commit 54f2fb7630b6f52637e20651b76889db469fed72") — _record_parts, _prepare and build_generation: validate original Record pins and publication rights, derive individually addressable parts, and emit format 3 without duplicate canonical Record bytes.
+- [commit 54f2fb7630b6f52637e20651b76889db469fed72](https://github.com/InferMatrixLab/InferRSI/blob/54f2fb7630b6f52637e20651b76889db469fed72/src/inferrsi/knowledge/atomic/generation.py "commit 54f2fb7630b6f52637e20651b76889db469fed72") — InstalledGeneration: verify format 2/3 seals, exact bundled generation pins, original Record bytes and derived parts before installed delivery.
+- [commit ef17e50769a6745382c63d395b8028449a4af2b6](https://github.com/InferMatrixLab/InferRSI/blob/ef17e50769a6745382c63d395b8028449a4af2b6/src/inferrsi/harness/manager/_async_round.py "commit ef17e50769a6745382c63d395b8028449a4af2b6") — ProgressEmitter records non-authoritative progress with no verdict. wait_service_round uses read-only state and supports waiting for an identified attempt.
 
 <a id="kern"></a>
 
@@ -431,6 +434,8 @@ PegaInfer · 项目 · 搜索进化 / Harness 进化 · 跨运行
 - [commit a857450dc166eed38d6498a3dc6b5f5a351e27e5](https://github.com/xiaguan/kern-bench/blob/a857450dc166eed38d6498a3dc6b5f5a351e27e5/README.md "commit a857450dc166eed38d6498a3dc6b5f5a351e27e5") — December 12 single-GPU pilot · First trials: one run per agent, 2.694x/invalid/1.221x final grading versus development-best scores · offline scoring and external-artifact reproduction limits
 - [commit a857450dc166eed38d6498a3dc6b5f5a351e27e5](https://github.com/xiaguan/kern-bench/blob/a857450dc166eed38d6498a3dc6b5f5a351e27e5/inkling-sm120/case.toml "commit a857450dc166eed38d6498a3dc6b5f5a351e27e5") — Draft pilot status · 3,600-second last-commit submission · RTX PRO 5000 · 33 scenarios/371,201 calls · ABBA order · 34,893-position quality reference and provisional mean-KL limit 0.012
 - [commit a857450dc166eed38d6498a3dc6b5f5a351e27e5](https://github.com/xiaguan/kern-bench/blob/a857450dc166eed38d6498a3dc6b5f5a351e27e5/results/check.py "commit a857450dc166eed38d6498a3dc6b5f5a351e27e5") — Artifact digest checks and recomputation of weighted per-scenario ABBA medians · original GPU correctness verdicts are inputs, not rerun
+
+来源核对: 2026-12-13.
 
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a><a id="kernels"></a>
 
@@ -1853,6 +1858,32 @@ UCSD · <a href="https://nips.cc/virtual/2025/poster/120162"><img src="../assets
 <a id="training"></a>
 
 ## 训练系统
+
+<a id="gpu-speedrun"></a>
+
+### GPU Speedrun
+
+**GPU Speedrun: Automated GPU Experiment Loops for Coding Agents**
+
+bangzhehuang · 项目 · 2026-12 · `外部 Agent` · 搜索进化 / 评测反馈 · 任务内
+
+- **主要贡献**: 平台与工具
+- **对象**: GPU 内核与端到端训练执行时间
+- **继承状态**: 有来源标识的候选实现、逐次正确性与性能记录，以及晋级的实现组合
+- **机制**: 外部编码 Agent 设计实现族与实验循环，由任务脚本批量生成、校验、测量和变异候选。结果用于筛选后续实现，再回到完整训练流程验证组合收益。
+- **证据**: 12 月 13 日公开的 nanoGPT 案例在同一 8×H100 节点完成 22 次交错全流程运行。作者报告平均训练计时由 29.32283 秒降至 27.83744 秒，缩短 5.07%，六个配对种子均更快。模型、训练步数和优化器超参数保持不变。
+- **限制**: 公开交付是 Agent Skill、流程说明及案例代码，搜索器需按任务生成，案例有人参与。基线 6 次、优化版本 16 次，分别有 1 次和 3 次验证 CE 高于 3.28，均计入统计。浮点归约不逐位等价，峰值显存增加 1,382 MiB。PR 尚未合并，未证明跨任务收益或 Agent 改进能力增长。
+- **平台**: NVIDIA H100 GPU
+
+[代码](https://github.com/bangzhehuang/gpu-speedrun) · [技术说明](https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/README.md) · [产物](https://github.com/bangzhehuang/modded-nanogpt/tree/fc772cfb7ba811c417d8c83e88ffb8defc417359/records/track_1_short/2026-12-13_H100Kernels)
+
+**来源**
+
+- [commit b14186b8beb6b5ad12de6b9955d2fa311d59e443](https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/README.md "commit b14186b8beb6b5ad12de6b9955d2fa311d59e443") — Publishing account and first December 13 public commits · One idea, many experiments · Try it: local Codex skill installation · Initial single-run result is distinct from later PR confirmation.
+- [commit b14186b8beb6b5ad12de6b9955d2fa311d59e443](https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/SKILL.md "commit b14186b8beb6b5ad12de6b9955d2fa311d59e443") — Take the agent out of the inner loop · generate, check, rank and mutate batches · full-workload checks and evidence-driven changes to the implementation family.
+- [commit b14186b8beb6b5ad12de6b9955d2fa311d59e443](https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/references/infra-search.md "commit b14186b8beb6b5ad12de6b9955d2fa311d59e443") — Rounds 0–2: fixed comparison contract, immutable source/trial receipts and feedback-driven batch evolution · later combination and independent confirmation stages.
+- [observed 2026-12-14 · head fc772cfb7ba811c417d8c83e88ffb8defc417359](https://github.com/KellerJordan/modded-nanogpt/pull/422 "observed 2026-12-14 · head fc772cfb7ba811c417d8c83e88ffb8defc417359") — December 13 submission and methodology: GPT-6.3 Astra plus human, generated candidate families and scripted selection · 22 full runs, fixed training recipe, numerical limits and unmerged state.
+- [commit fc772cfb7ba811c417d8c83e88ffb8defc417359](https://github.com/bangzhehuang/modded-nanogpt/blob/fc772cfb7ba811c417d8c83e88ffb8defc417359/records/track_1_short/2026-12-13_H100Kernels/README.md "commit fc772cfb7ba811c417d8c83e88ffb8defc417359") — Confirmation: 22 full runs with 6 baseline and 16 optimized runs, all failures retained · distinct initial observations · unchanged recipe, hardware and quality limits.
 
 <a id="hyperinfrarsi"></a>
 

@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-13
+Updated 2026-12-14
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -252,7 +252,7 @@ Updated 2026-12-13
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src="assets/venues/icml-2025.svg" alt="ICML ’25" height="20" align="absmiddle"></a> · 2025-02. [[Paper](https://arxiv.org/abs/2502.02534v2)] [[Code](https://github.com/zhang677/PCL-lite)] [[Blog](https://zhang677.github.io/blog_md/aspl.html)] [[Notes](docs/catalog.en.md#aspl-agent)]<br>
   `Built-in Agent` `Memory` — Builds architecture-specific ML operator libraries by selecting, deduplicating and stratifying verified implementations into demonstrations for unsolved or new tasks, using functional correctness to screen reusable experience.
 
-**Related applications:** [Anydev-Auto](docs/catalog.en.md#anydev-auto) · [Armil](docs/catalog.en.md#armil) · [HyperInfraRSI](docs/catalog.en.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.en.md#arsi-infra) · [InfraRSI](docs/catalog.en.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.en.md#researchboost-agent) · [Hyperloom](docs/catalog.en.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.en.md#cake-compiler) · [Arbor](docs/catalog.en.md#arbor) · [GEAK v4](docs/catalog.en.md#geak) · [kern](docs/catalog.en.md#kern)
+**Related applications:** [Anydev-Auto](docs/catalog.en.md#anydev-auto) · [Armil](docs/catalog.en.md#armil) · [GPU Speedrun](docs/catalog.en.md#gpu-speedrun) · [HyperInfraRSI](docs/catalog.en.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.en.md#arsi-infra) · [InfraRSI](docs/catalog.en.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.en.md#researchboost-agent) · [Hyperloom](docs/catalog.en.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.en.md#cake-compiler) · [Arbor](docs/catalog.en.md#arbor) · [GEAK v4](docs/catalog.en.md#geak) · [kern](docs/catalog.en.md#kern)
 
 <a id="compilers"></a>
 
@@ -273,6 +273,9 @@ Updated 2026-12-13
 <a id="training"></a>
 
 ## Training Systems
+
+- **GPU Speedrun: Automated GPU Experiment Loops for Coding Agents**. bangzhehuang · Project · 2026-12. [[Code](https://github.com/bangzhehuang/gpu-speedrun)] [[Write-up](https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/README.md)] [[Artifacts](https://github.com/bangzhehuang/modded-nanogpt/tree/fc772cfb7ba811c417d8c83e88ffb8defc417359/records/track_1_short/2026-12-13_H100Kernels)] [[Notes](docs/catalog.en.md#gpu-speedrun)]<br>
+  `External Agent` `Search & Evolution` `Evaluation Feedback` — Moves per-candidate reasoning out of the experiment loop: a coding agent designs implementation families while scripts generate, check, time and mutate variants. Selected kernels and schedules are jointly retested in full training. A public nanoGPT case reports 5.07% less mean training time on the same 8×H100 node.
 
 - **HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training**. PCL / Huawei · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05885v1)] [[Notes](docs/catalog.en.md#hyperinfrarsi)]<br>
   `Memory` `Harness Evolution` `Evaluation Feedback` — Retains training code and configuration gains only after fixed-work complete-update timing, numerical checks and dispatch verification. Versioned procedures and executable checks carry experience forward, with frozen-suite comparisons testing whether repository revisions improve later model bring-up.
