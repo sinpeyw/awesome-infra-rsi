@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -1141,8 +1141,8 @@
         "en": "Sessions replay validated recipes and write back configuration, patches, measurements and failure lessons for later sessions."
       },
       "finding": {
-        "zh": "以端到端验收、配方库和运行条件复测组织跨会话优化。12 月 7 日主分支新增内置 trace 摘要，并将可读摘要及原始 trace 路径保留在分析快照中。",
-        "en": "Combines end-to-end acceptance, recipe memory and operating-point sweeps. The December 7 main branch introduces an in-house trace digest, retaining a readable summary and raw-trace paths in analysis snapshots."
+        "zh": "12 月 14 日主分支统一为多分支搜索，Judge 调整分支与测量配额，Integrator 逐项验证合并。候选与父版本比较时还须保持冻结启动条件下的评测 Harness 参数一致，否则拒绝该候选。",
+        "en": "December 14 main consolidates search into a multi-branch implementation. A judge controls branches and measurement quotas, while an integrator tests each merge. Candidate comparisons also require benchmark-harness flags to match the parent under the frozen base launch, otherwise the candidate is refused."
       },
       "limitation": {
         "zh": "项目功能与 Arbor 论文实验按各自版本记录。trace 摘要受步骤标注和图捕获覆盖限制，缺失信息会留下警告，不能视为完整执行画像。",
@@ -1172,9 +1172,24 @@
           "url": "https://github.com/AMD-AGI/Hyperloom/blob/d2d7df7aeab901fb85b677eadfa43a157eb49622/src/hyperloom/orchestrator/trace_analysis/hl_trace/digest.py",
           "locator": "Module contract and Coverage: trace_digest.json, ops.csv, digest.md, attribution limits and coverage warnings",
           "version": "commit d2d7df7aeab901fb85b677eadfa43a157eb49622"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/3cbd625e29db8a155f94684ca29d198e13034f8e/README.md",
+          "locator": "Four phases: Prelude, Explore, Final and Close · isolated specialist branches · final integration-versus-best-branch choice · Recipe KB reuse.",
+          "version": "commit 3cbd625e29db8a155f94684ca29d198e13034f8e"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/3cbd625e29db8a155f94684ca29d198e13034f8e/docs/conceptual/optimization-loop.md",
+          "locator": "Scheduler, specialist, toolbox, rule gate, judge, integrator and blackboard contracts. Cold-start final checks and persistent recipe writeback.",
+          "version": "commit 3cbd625e29db8a155f94684ca29d198e13034f8e"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/1550ce234b33af9020c1eeeeca95b3ec15137356/src/hyperloom_multibranch/toolbox/acceptance.py",
+          "locator": "AcceptanceSetup.served_base and _check_fake_gain compare the candidate's benchmark-harness flags with its parent's effective frozen launch.",
+          "version": "commit 1550ce234b33af9020c1eeeeca95b3ec15137356"
         }
       ],
-      "reviewed_on": "2026-12-08",
+      "reviewed_on": "2026-12-15",
       "reproduced": false,
       "publication": "ROCm technical blog",
       "code_status": "public",
@@ -1192,8 +1207,8 @@
         "source": "https://github.com/AMD-AGI/Hyperloom"
       },
       "summary": {
-        "zh": "跨会话重放已验证的 AMD 服务配方，保留配置、补丁、测量与失败经验。内置 trace 摘要把阶段、算子耗时和覆盖警告传回规划代理，改动经端到端验收与不同运行条件复测后再复用。",
-        "en": "Replays validated AMD serving recipes across sessions, retaining configurations, patches, measurements and failure experience. An in-house trace digest feeds phases, operator timings and coverage warnings to planning. End-to-end checks retest accepted changes across operating points before reuse."
+        "zh": "在隔离工作区中并行搜索 AMD 服务配置、框架与内核，按验收反馈保留分支并集成可组合的改动。最终用冷启动、并发扫描和回归比较集成版本与最佳单分支，将胜出配方及失败经验写回知识库。",
+        "en": "Searches AMD serving configurations, framework code and kernels in parallel isolated worktrees. Acceptance feedback retains branches and combines compatible improvements. Cold-start, concurrency-sweep and regression checks compare the integration head with the best single branch, then write the winning recipe and failure lessons back to the knowledge base."
       },
       "institutions": [
         "AMD"
@@ -2903,14 +2918,14 @@
         "en": "The external optimization agent is fixed, and main experiments center on the stated Blackwell workloads. Modular code is pinned to the December 9 snapshot, while paper performance remains tied to its experimental versions. Exported packages still need numerical and performance checks on their target workloads."
       },
       "links": {
-        "paper": "https://arxiv.org/abs/2612.05815v2",
+        "paper": "https://arxiv.org/abs/2612.05815v3",
         "code": "https://github.com/open-agent-infra/RSInfer"
       },
       "sources": [
         {
-          "url": "https://arxiv.org/html/2612.05815v2",
+          "url": "https://arxiv.org/html/2612.05815v3",
           "locator": "Author affiliations (p. 1) · §3.1 Three Key Designs · §4.1–4.3 isolation, transactional updates and state identity · §6.2–6.5",
-          "version": "arXiv v2"
+          "version": "arXiv v3"
         },
         {
           "url": "https://github.com/open-agent-infra/RSInfer/blob/760603cbd633477a0da9e63ddc9b50f70f000f7c/README.md",
@@ -2918,9 +2933,9 @@
           "version": "commit 760603cbd633477a0da9e63ddc9b50f70f000f7c"
         },
         {
-          "url": "https://arxiv.org/abs/2612.05815v2",
+          "url": "https://arxiv.org/abs/2612.05815v3",
           "locator": "Official citation title, author list and v2 revision date",
-          "version": "arXiv v2"
+          "version": "arXiv v3"
         },
         {
           "url": "https://github.com/open-agent-infra/RSInfer/blob/760603cbd633477a0da9e63ddc9b50f70f000f7c/doc/quickstart.md",
@@ -2938,10 +2953,10 @@
           "version": "commit 1abf82b1577acef24f4c74dcda6f4d9b8e81a42e"
         }
       ],
-      "reviewed_on": "2026-12-10",
+      "reviewed_on": "2026-12-15",
       "reproduced": false,
       "arxiv": "2612.05815",
-      "version": "v2",
+      "version": "v3",
       "authors": [
         "Tianyuan Wu",
         "Wei Gao",
@@ -2998,12 +3013,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.11 为 48 条已编写 Record 补全适用范围，同时保留原发布快照。12 月 13 日后续主分支支持将受限 Record 封装为 format 3，核验安装后实际交付的来源与字节，并增加常驻 Box 异步轮次和只读进度等待。",
-        "en": "Version 0.4.11 scopes all 48 authored Records while preserving the previous release snapshot. Later December 13 source supports format 3 packaging of scoped Records and verifies the provenance and bytes actually delivered by installed readers. It also adds asynchronous resident Box rounds with read-only progress waits."
+        "zh": "v0.4.12 预发布纳入受限 Record 封装与安装后交付核验，以及常驻 Box 异步轮次。新增经控制器 UDS 启停和清空验证的诊断采集，并按各 Rank 自身时钟汇总设备活跃时长。",
+        "en": "The v0.4.12 prerelease includes scoped Record packaging, installed-delivery verification and asynchronous resident Box rounds. New diagnostic capture uses controller UDS start/stop with verified trace-directory draining. Cross-rank summaries aggregate device-active durations within each member's own clock."
       },
       "limitation": {
-        "zh": "v0.4.11 是软件预发布，不代表已证明服务提速或知识收益。新封装格式和异步接口对应发布后的源码。Record v2 交付需包含对应记录的封装快照，旧 v1 快照不提供该能力。进度记录不是验收结论，Analyzer 建议仍非正式，自动复测调度和建议采纳记录尚未接入。",
-        "en": "Version 0.4.11 is a software prerelease, not evidence of service speedup or knowledge gains. The new packaging format and asynchronous interface are post-release source changes. Record v2 delivery requires a sealed snapshot containing those Records, which old v1 snapshots do not provide. Progress records are not acceptance verdicts. Analyzer advice remains non-formal, with automatic retest dispatch and adoption recording deferred."
+        "zh": "预发布与接口检查不证明服务提速或知识收益。Record v2 交付需包含对应记录的封装快照。进度与跨 Rank 摘要均非验收结论，独立时钟不能据此推导全局执行重叠或关键路径。Analyzer 建议仍非正式，自动复测调度和建议采纳记录尚未接入。",
+        "en": "Prerelease and interface checks do not establish service speedup or knowledge gains. Record v2 delivery needs a sealed snapshot containing those Records. Progress and cross-rank summaries are non-formal diagnostics. Independent clocks do not establish global execution overlap or a critical path. Analyzer advice remains non-formal, with automatic retest dispatch and adoption recording deferred."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3026,9 +3041,9 @@
           "version": "blob 1edfb66cec43998d7366e040e86d3199050d131d · checked 2026-12-05"
         },
         {
-          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.11",
-          "locator": "December 13 prerelease: scope all 48 authored Records, preserve the pinned release, offline lifecycle audit and cross-CLI delivery verification. Software changes do not establish campaign PASS or performance gains.",
-          "version": "v0.4.11 prerelease · source commit 61f486ddf6225a66eb75fae9eab37845e8521b47"
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.12",
+          "locator": "December 14 prerelease: scoped installed Knowledge, async resident Box rounds, controller-UDS diagnostics and clock-safe cross-rank summaries. Software changes are separate from campaign PASS or measured gains.",
+          "version": "v0.4.12 prerelease · source commit c7bd174d5aa95005f486a6aa28b117650c991bc7"
         },
         {
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/51282aa876c203cd842f7b0ccbdf85a6d02716b2/src/inferrsi/harness/README.md",
@@ -3114,9 +3129,24 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/ef17e50769a6745382c63d395b8028449a4af2b6/src/inferrsi/harness/manager/_async_round.py",
           "locator": "ProgressEmitter records non-authoritative progress with no verdict. wait_service_round uses read-only state and supports waiting for an identified attempt.",
           "version": "commit ef17e50769a6745382c63d395b8028449a4af2b6"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/c7bd174d5aa95005f486a6aa28b117650c991bc7/src/inferrsi/harness/profiler/summary.py",
+          "locator": "summarize_archive: own-clock device-active durations, no cross-member timestamp comparison, coverage and straggler fields, formal_evidence false.",
+          "version": "commit c7bd174d5aa95005f486a6aa28b117650c991bc7"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/c7bd174d5aa95005f486a6aa28b117650c991bc7/src/inferrsi/harness/profiler/capture.py",
+          "locator": "Resident UDS capture lifecycle, dedicated controller-owned trace directories and verified empty-directory drain.",
+          "version": "commit c7bd174d5aa95005f486a6aa28b117650c991bc7"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/c7bd174d5aa95005f486a6aa28b117650c991bc7/src/inferrsi/harness/executor/serving/box_resident.py",
+          "locator": "profile_start/profile_stop/profile_clear actions bind profiling to the active resident attempt and isolation state.",
+          "version": "commit c7bd174d5aa95005f486a6aa28b117650c991bc7"
         }
       ],
-      "reviewed_on": "2026-12-14",
+      "reviewed_on": "2026-12-15",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -4372,7 +4402,7 @@
       "reuse": [
         "task"
       ],
-      "reviewed_on": "2026-12-12",
+      "reviewed_on": "2026-12-15",
       "reproduced": false,
       "publication": "ARSI",
       "code_status": "public",
@@ -4389,16 +4419,16 @@
         "en": "Policies organize proposal, evaluation and selection. Runtime events trigger Memory consolidation and Reflection revisions to scoped prompts or plugin resources, activating validated versions for subsequent calls."
       },
       "finding": {
-        "zh": "公开报告五类算子的 Reflection 开关对比，以及固定输入输出长度和并发的 vLLM 参数优化用例，并提供 Memory、Reflection 和策略配置。 12 月 12 日合入默认 Watchdog 故障恢复，支持诊断后继续、重试或请求人工处理，repair 模式可修改当前实验的配置副本。",
-        "en": "Publishes a five-operator Reflection comparison and a vLLM parameter-optimization case with fixed lengths and concurrency, alongside Memory, Reflection and policy configurations. The December 12 Watchdog merge adds default failure diagnosis and continue/retry/manual outcomes, with repair mode allowed to edit the current experiment settings copy."
+        "zh": "公开报告五类算子的 Reflection 对比与固定负载的 vLLM 用例。12 月 14 日新增 Ascend C 搜索及 bias-GELU 回放，独立交付计时恢复原输出，并检查存储地址、视图、只读输入和逐元素结果。",
+        "en": "Reports five-operator Reflection comparisons and a fixed-workload vLLM case. December 14 adds Ascend C search and bias-GELU replay. Independent delivery timing restores original outputs and checks storage addresses, views, read-only inputs and elementwise results."
       },
       "limitation": {
-        "zh": "README 得分采用基线与候选择优值。单个服务用例不证明跨工作负载迁移，也不能单独归因于 Reflection，通用 Harness 结果须另行理解。 Watchdog 是故障恢复能力，未新增其带来 Infra 性能收益的实验。",
-        "en": "README scores select the better baseline or candidate. One serving case does not establish cross-workload transfer or a causal gain from Reflection alone, and general harness results have separate scope. Watchdog is a recovery capability, without a new experiment establishing Infra performance gains from it."
+        "zh": "单个服务用例不证明跨负载迁移或 Reflection 的独立因果收益。Ascend C 演示依赖外部算子包、记录张量和可用 NPU 环境，CPU 回归不等于设备性能复现。通用 Harness 与 Watchdog 结果仍须和 Infra 性能证据分开。",
+        "en": "One serving case does not establish cross-workload transfer or Reflection's causal gain. The Ascend C example needs an external operator package, recorded tensors and a working NPU environment. CPU regressions are not device-performance reproduction. General harness and Watchdog outcomes remain separate from Infra performance evidence."
       },
       "summary": {
-        "en": "Provides an experiment framework with versioned Memory and Reflection for vLLM setting search and Triton-Ascend operator refinement. Runtime evidence can revise proposer prompts and plugin resources, which later calls activate and reuse.",
-        "zh": "以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索与 Triton-Ascend 算子优化。运行证据可用于修订提案提示词与插件资源，由后续调用启用并复用。"
+        "zh": "以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索，以及 Triton-Ascend、Ascend C 算子优化。运行证据可修订提案提示词与插件资源，由后续调用启用。Ascend C 路径支持记录调用的完整回放和独立交付评测。",
+        "en": "Provides versioned Memory and Reflection for vLLM setting search and Triton-Ascend or Ascend C operator refinement. Runtime evidence can revise proposer prompts and plugin resources for later calls. The Ascend C path supports recorded full-call replay and independent delivery assessment."
       },
       "category_note": {
         "zh": "按公开的 vLLM 服务优化用例归推理系统，并交叉引用 Triton-Ascend 算子实验。通用 Harness 的任务通过率不作为 Infra 证据。",
@@ -4461,6 +4491,16 @@
           "url": "https://github.com/ARSI-LAB/ARSI/blob/e3f22081c9113ab67fef682b52c8c8e4e30ef525/src/runtime/watchdog/recovery.ts",
           "locator": "Incident diagnosis, experiment-local recipe/environment handling and structured recovery decisions",
           "version": "commit e3f22081c9113ab67fef682b52c8c8e4e30ef525"
+        },
+        {
+          "url": "https://github.com/ARSI-LAB/ARSI/blob/6ec1de75c0a110860889d9a13282ea98871df08e/README.md",
+          "locator": "Applications now cover Triton-Ascend and Ascend C. Operator-search recipes select independent delivery assessment.",
+          "version": "commit 6ec1de75c0a110860889d9a13282ea98871df08e"
+        },
+        {
+          "url": "https://github.com/ARSI-LAB/ARSI/blob/6ec1de75c0a110860889d9a13282ea98871df08e/examples/artifacts/kernel/bias-gelu-ascendc/README.md",
+          "locator": "Recorded full-call replay, external package/tensor prerequisites, preserved storage/view contracts, frozen Ascend C baseline and CPU-only regression scope.",
+          "version": "commit 6ec1de75c0a110860889d9a13282ea98871df08e"
         }
       ],
       "institutions": [
@@ -4481,7 +4521,7 @@
       "reuse": [
         "evaluation"
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-15",
       "reproduced": false,
       "publication": "NeurIPS 2026",
       "code_status": "public",
@@ -4498,12 +4538,12 @@
         "en": "Agents compile, profile and revise kernels in controlled tasks. An independent evaluator supplies correctness/performance signals and rechecks unseen input configurations. Current releases also expose rewards for external RL systems."
       },
       "finding": {
-        "zh": "论文评测 196 项 HIP/Triton/翻译任务及未见形状。当前 v1.0.0 已重建为 schema-v3 生产场景任务，并引入冷缓存计时和独立基线重测。",
-        "en": "The paper evaluates 196 HIP/Triton/translation tasks and unseen shapes. Current v1.0.0 rebuilds the suite as schema-v3 production scenarios with cold-cache timing and independent baseline remeasurement."
+        "zh": "论文评测 196 项 HIP/Triton/翻译任务及未见形状，当前代码采用 schema-v3 场景和独立基线重测。12 月 14 日内核任务改为逐案例 roofline 进展评分，加入 2% 死区和最慢案例折扣，记录 score_method 及参考版本。",
+        "en": "The paper evaluates 196 HIP/Triton/translation tasks and unseen shapes. Current code uses schema-v3 scenarios and independent baseline remeasurement. December 14 kernel scoring changes to per-case roofline progress, with a 2% dead band, slowest-case discount, score_method and versioned references."
       },
       "limitation": {
-        "en": "Evaluates optimization campaigns and output generalization, not recursive growth in the improver. Runs are isolated from other tasks and prior runs. The frozen paper artifact and current repository protocol differ and their results must be kept separate.",
-        "zh": "评价优化活动及输出泛化，不检验改进器能力的递归增长。各次运行无法读取其他任务或先前运行。论文冻结产物与当前仓库协议不同，结果须分开记录。"
+        "zh": "评价优化活动与泛化，不检验改进器能力的递归增长。论文产物、旧 speedup 分数和当前 roofline 分数不可混用，混合公式及不同参考版本也不可直接比较。端到端服务、未见形状及其他 GPU 架构仍可走 speedup 公式。",
+        "en": "Evaluates optimization campaigns and generalization, not recursive growth in the improver. Frozen paper results, historical speedup scores and current roofline scores are distinct. Mixed formulas and different roofline versions are not directly comparable. End-to-end serving, held-out shapes and other GPU architectures can still use speedup scoring."
       },
       "summary": {
         "en": "Evaluates complete tool-using kernel-optimization agents in isolated workspaces, allowing compilation, testing, profiling and successive edits. Independent gated scoring and unseen input configurations assess whether campaign outputs remain correct and fast beyond the configurations available during optimization.",
@@ -4567,6 +4607,16 @@
           "url": "https://neurips.cc/virtual/2026/poster/139376",
           "locator": "NeurIPS 2026 main-conference poster · accepted title and matching authors",
           "version": "checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/blob/26ff06254a8a5110b03c4a16ece19f810fc557e0/README.md",
+          "locator": "December 14 change from thresholded speedup reward to per-case roofline progress for kernel tasks, keeping correctness and performance credit distinct.",
+          "version": "commit 26ff06254a8a5110b03c4a16ece19f810fc557e0"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/blob/26ff06254a8a5110b03c4a16ece19f810fc557e0/docs/reference/api-reference.md",
+          "locator": "Scoring: roofline progress formula, blank-template credit, slowest-case discount, score_method, reference version, speedup fallback and incomparable run handling.",
+          "version": "commit 26ff06254a8a5110b03c4a16ece19f810fc557e0"
         }
       ],
       "institutions": [
@@ -8410,12 +8460,13 @@
       "name": "RedRSI-Serve",
       "title": "RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving",
       "date": "2026-12",
-      "date_kind": "release",
+      "date_kind": "paper",
       "category": "inference",
       "contribution": "method",
       "agent_driver": "builtin",
       "institutions": [
-        "RAI Studio"
+        "Xiaohongshu",
+        "PKU"
       ],
       "hardware": [
         "NVIDIA H800",
@@ -8444,8 +8495,8 @@
         "en": "Built-in LLM workflows propose configuration and source candidates, promoting verified improvements as later baselines. The controller adapts stages and roles from acceptance, failures and bottlenecks. An outer script distills hardware-scoped experience from trajectories and can ask an LLM for workflow proposals."
       },
       "finding": {
-        "zh": "技术报告以同一冻结求解模型和起始引擎比较完整系统、串行流程与无约束代理，并给出记忆和角色池消融。公开代码包含反馈驱动的工作流控制，以及基础热更新引擎和八组场景优化补丁。",
-        "en": "The technical report compares the full system, sequential workflow and unconstrained agent with the same frozen solver and starting engine, including memory and role-pool ablations. Public code contains feedback-driven workflow control, base hot-update engine patches and eight scenario-specific optimized engine patch sets."
+        "zh": "arXiv v1 提供冻结求解模型下的受控比较、经验库与角色池消融。12 月 14 日源码修复类方法和静态方法的调用计数，并更新 950DT 场景的公开引擎版本与复现指引。",
+        "en": "The arXiv v1 paper provides fixed-solver controlled comparisons and memory/role-pool ablations. December 14 source fixes classmethod and staticmethod call counters and updates the public engine versions and reproduction guide for the 950DT case."
       },
       "limitation": {
         "zh": "公开外层 LLM 审计输出建议文件，不能据此推断全部跨运行流程改动均自动接纳。报告的受控比较与长期从零优化轨迹范围不同，不能混用提速。部分硬件匿名，未确认完整原始测量轨迹公开，补丁仍需匹配上游版本和设备环境。",
@@ -8457,7 +8508,8 @@
       },
       "links": {
         "code": "https://github.com/redai-studio/RedRSI-Serve",
-        "docs": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md"
+        "docs": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md",
+        "paper": "https://arxiv.org/abs/2612.18163v1"
       },
       "sources": [
         {
@@ -8499,20 +8551,48 @@
           "url": "https://github.com/redai-studio/RedRSI-Serve/commit/eafd577b723b805f5c689dfb97bda9e0fc1a62fd",
           "locator": "Initial public source release on December 11 · complete source tree, technical report and engine patch publication",
           "version": "commit eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.18163v1",
+          "locator": "Official title, author list and December 11 first submission, newly announced in the December 14 cs.AI listing.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18163v1",
+          "locator": "§3–4 workflow/runtime design · §5 controlled versus long-horizon experiments · Appendix A contributor affiliations.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/d09e5b16ab5767191825be498931bc3f5a496353/redrsi_serve/sglang_hot_hook.py",
+          "locator": "Preserve classmethod/staticmethod descriptor semantics when comparing, wrapping and restoring runtime call counters.",
+          "version": "commit d09e5b16ab5767191825be498931bc3f5a496353"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-Serve/blob/8339176fb2668b36c3ddae8497784cc7814cb855/engines/releases/vllm-ascend-16xAscend950DT-Qwen-VL/README.md",
+          "locator": "Updated public vLLM-Ascend v0.32.0rc / v0.34.0rc1 reproduction references. This documentation change does not supply a new performance result.",
+          "version": "commit 8339176fb2668b36c3ddae8497784cc7814cb855"
         }
       ],
-      "project_evidence": {
-        "writeup": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md",
-        "visibility": {
-          "zh": "12 月 11 日初始公开提交包含技术报告、可检查工作流实现和八组引擎优化补丁，提交与发布材料可追踪。",
-          "en": "The December 11 initial public commit includes a technical report, inspectable workflow implementation and eight engine-optimization patch sets, with traceable source publication."
-        },
-        "source": "https://github.com/redai-studio/RedRSI-Serve/commit/eafd577b723b805f5c689dfb97bda9e0fc1a62fd"
-      },
-      "reviewed_on": "2026-12-12",
+      "reviewed_on": "2026-12-15",
       "reproduced": false,
-      "publication": "Project technical report",
-      "code_status": "public"
+      "publication": "arXiv",
+      "code_status": "public",
+      "arxiv": "2612.18163",
+      "version": "v1",
+      "authors": [
+        "Juntong Wu",
+        "Junyi Chen",
+        "Yifei Liu",
+        "Rongqian Wang",
+        "Xuwei Li",
+        "Hao Zeng",
+        "Junbin Pan",
+        "Siqi Fan",
+        "Minghao Li",
+        "Liujie Zhang",
+        "Xianwei Zhao",
+        "Weihang Chen"
+      ]
     },
     {
       "id": "gpu-speedrun",
@@ -8610,6 +8690,281 @@
       },
       "institutions": [
         "bangzhehuang"
+      ]
+    },
+    {
+      "id": "qimeng-kernelagent",
+      "name": "QiMeng-KernelAgent",
+      "title": "QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation",
+      "date": "2026-12",
+      "category": "kernels",
+      "contribution": "method",
+      "hardware": [
+        "NVIDIA A800 GPU",
+        "NVIDIA H100 GPU",
+        "Cambricon MLU-590"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "institutions": [
+        "ISCAS",
+        "ICT CAS"
+      ],
+      "arxiv": "2612.18369",
+      "version": "v1",
+      "authors": [
+        "Wenyi Li",
+        "Shaohui Peng",
+        "Jiangwei Liu",
+        "Rulan Ai",
+        "Yuanbo Wen",
+        "Pucheng Dang",
+        "Qi Guo",
+        "Yunji Chen",
+        "Ling Li"
+      ],
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.18369v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.18369v1",
+          "locator": "Official title, authors and December 11 submission, newly announced in the December 14 listings.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18369v1",
+          "locator": "§3.4–3.5 separate planning and implementation loops · §4 fixed-subset evaluation and ablations · Conclusion: reverse cross-level feedback is future work.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.18369v1",
+          "locator": "Page 1 author affiliations: Institute of Software CAS and Institute of Computing Technology CAS. Appendix: benchmark protocol, prompts and MLU-590 portability case.",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-15",
+      "reproduced": false,
+      "target": {
+        "zh": "GPU 内核的硬件执行计划与 CUDA 实现",
+        "en": "GPU-kernel hardware execution plans and CUDA implementations"
+      },
+      "state": {
+        "zh": "最佳有效 PlanDSL 计划、通过对齐和数值检查的实现，以及分析与测量反馈",
+        "en": "Best valid PlanDSL plans, alignment- and correctness-checked implementations, and analytical/measured feedback"
+      },
+      "update": {
+        "zh": "上层依据解析性能分析迭代 PlanDSL，选定后冻结计划。下层反复检查计划对齐、编译和数值正确性，再用实测与 NCU 反馈修改实现并保留最快候选。",
+        "en": "The upper loop revises PlanDSL from analytical performance feedback and freezes the selected plan. The lower loop checks plan alignment, compilation and correctness, then uses timing and NCU feedback to refine implementations and retain the fastest candidate."
+      },
+      "finding": {
+        "zh": "在固定 FlashInferBench 与 KernelBench 子集上，作者报告 A800 相对 FlashInfer、torch.compile 的几何平均加速分别为 5.24×、1.77×，H100 分别为 4.40×、1.53×。DSA 案例的 Token 用量较最强对照减少 87.9%。",
+        "en": "On fixed FlashInferBench and KernelBench subsets, reported geomean speedups over FlashInfer and torch.compile are 5.24× and 1.77× on A800, and 4.40× and 1.53× on H100. The DSA case uses 87.9% fewer tokens than the strongest comparison."
+      },
+      "limitation": {
+        "zh": "结果限于所选任务与预算，不是完整基准或端到端服务收益。FPA 是性能模型，不是内核正确性证明。实现反馈回传上层计划仍属未来工作。未确认公开代码或 AAAI 2027 官方录用条目，暂按 arXiv 记录。",
+        "en": "Results cover selected tasks and budgets, not full benchmarks or end-to-end serving. FPA is a performance model, not a kernel-correctness proof. Feeding implementation feedback back into upper-level planning remains future work. Public code and an official AAAI 2027 acceptance record were not confirmed, so publication remains arXiv."
+      },
+      "summary": {
+        "zh": "先用 PlanDSL 与解析性能反馈迭代执行结构，再冻结计划并搜索具体 CUDA 实现。对齐、数值检查和 NCU 分析共同指导后续修订，将结构决策与底层调优分开，减少缺乏方向的反复试错。",
+        "en": "Iteratively refines execution structure through PlanDSL and analytical performance feedback, then freezes the plan for CUDA implementation search. Alignment checks, numerical tests and NCU analysis guide later revisions, separating structural decisions from low-level tuning to reduce unguided trial and error."
+      }
+    },
+    {
+      "id": "kcert",
+      "name": "KCert",
+      "title": "KCert: A Verified Optimizing Compiler for GPU Kernels",
+      "date": "2026-12",
+      "category": "compilers",
+      "contribution": "method",
+      "hardware": [
+        "NVIDIA A100 GPU",
+        "NVIDIA GH200"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "cross-task"
+      ],
+      "institutions": [
+        "UT Austin"
+      ],
+      "arxiv": "2612.18795",
+      "version": "v1",
+      "authors": [
+        "Aananth Venkatesh",
+        "Saurabh Agarwal",
+        "Yoga Sri Varshan Varadharajan",
+        "Aditya Akella"
+      ],
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.18795v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.18795v1",
+          "locator": "Official title, authors and December 11 submission, newly announced in the December 14 listings.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18795v1",
+          "locator": "Author block · §3.5 trust boundary and optional range checks · §4.1 feedback-driven pass search · §4.2 measured/proved library growth · §5.3 single-run 25-task comparisons.",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-15",
+      "reproduced": false,
+      "target": {
+        "zh": "GPU 内核编译变换库与优化 Pass 序列",
+        "en": "GPU-kernel compiler transformations and optimization-pass schedules"
+      },
+      "state": {
+        "zh": "可跨任务复用的已证明 Pass 库，以及带验证与测量结果的候选编译序列",
+        "en": "A cross-task library of proved passes and candidate schedules with validation and measurement outcomes"
+      },
+      "update": {
+        "zh": "LLM 根据 IR、硬件遥测和拒绝原因提出 Pass 序列，分层筛选后实测候选。搜索停滞时，先原型验证可复用变换，再由编译代理证明并加入长期 Pass 库。",
+        "en": "An LLM proposes pass schedules from IR, hardware telemetry and rejection feedback. Tiered checks precede GPU timing. When search stalls, a reusable rewrite is prototyped and measured, then proved by a compiler agent and added to the persistent pass library."
+      },
+      "finding": {
+        "zh": "作者以 KernelBench 扩充至 96 个已验证 Pass。将 AccelOpt 与 CudaForge 改为搜索 Pass 序列后，A100 上 25 项任务均通过隐藏检查，报告 API 费用分别下降约 41% 与 30%。",
+        "en": "The authors grow 96 verified passes using KernelBench. AccelOpt and CudaForge adapted to search pass schedules pass hidden checks on all 25 A100 tasks, with reported API-cost reductions of about 41% and 30%, respectively."
+      },
+      "limitation": {
+        "zh": "保证以输入契约、硬件指令误差假设和可信编译后端为前提，部分数值范围检查可由调用方承担。代理对比每任务仅运行一次，吞吐并非全面超过原 CUDA 搜索。未确认作者公开代码链接。",
+        "en": "Guarantees depend on input contracts, hardware-instruction error assumptions and trusted compiler backends. Some numeric-range checks can become caller obligations. Agent comparisons use one run per task, and throughput does not uniformly exceed raw-CUDA search. No author code link was confirmed."
+      },
+      "summary": {
+        "zh": "让代理搜索经 Rocq 证明的 MLIR Pass 组合，以分层验证淘汰无效序列，再实测保留高性能候选。搜索暴露缺失优化时，可先验证收益、证明新变换并扩充跨任务 Pass 库，将可复用的正确性保证带入后续搜索。",
+        "en": "Lets agents search combinations of Rocq-proved MLIR passes, filtering invalid schedules before measuring and retaining fast candidates. Missing optimizations can be prototyped for benefit, proved and added to a cross-task pass library, carrying reusable correctness guarantees into later searches."
+      }
+    },
+    {
+      "id": "redrsi-rl",
+      "name": "RedRSI-RL",
+      "title": "RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design",
+      "date": "2026-12",
+      "category": "training",
+      "contribution": "method",
+      "hardware": [
+        "NVIDIA H800 GPU",
+        "NVIDIA H20 GPU",
+        "Ascend 910C NPU"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "harness"
+      ],
+      "reuse": [
+        "task",
+        "cross-run"
+      ],
+      "institutions": [
+        "Xiaohongshu",
+        "SJTU"
+      ],
+      "arxiv": "2612.18215",
+      "version": "v1",
+      "authors": [
+        "Junyi Chen",
+        "Juntong Wu",
+        "Rui Yang",
+        "Benzhe Ning",
+        "Siqi Fan",
+        "Yifei Liu",
+        "Junbin Pan",
+        "Liujie Zhang",
+        "Weihang Chen"
+      ],
+      "publication": "arXiv",
+      "code_status": "public",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.18215v1",
+        "code": "https://github.com/redai-studio/RedRSI-RL",
+        "docs": "https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.18215v1",
+          "locator": "Official title, authors and December 11 submission, newly announced in the December 14 listings.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18215v1",
+          "locator": "§3 mutable workflows, cross-run memory and live tuning · §4 and Appendix B full-stack RL versus data-quality metrics · Appendix A affiliations.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/README.md",
+          "locator": "Four recipes default to the external Codex CLI backend, with separate OpenAI/Anthropic API options. Requires a separate Relax checkout and workload environment.",
+          "version": "commit ad8ba7bac6747e849553eeb49ab87dcdd6450c6e"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/core/workflow_evolver.py",
+          "locator": "WorkflowEvolver: telemetry-driven DAG edits, disjoint scopes, probe insertion, fork-width adaptation and empirical rollback.",
+          "version": "commit ad8ba7bac6747e849553eeb49ab87dcdd6450c6e"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/core/memory_bank.py",
+          "locator": "Sanitized local JSON memory plus optional external memory center, per-round query/writeback provenance and persistent experience.",
+          "version": "commit ad8ba7bac6747e849553eeb49ab87dcdd6450c6e"
+        },
+        {
+          "url": "https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/core/relax_autotune.py",
+          "locator": "Protocol-exact client for the separate Relax codex/sft-operator-hot-swap branch, revision-bound plan/apply/status/rollback operations and SFT trial policy.",
+          "version": "commit ad8ba7bac6747e849553eeb49ab87dcdd6450c6e"
+        }
+      ],
+      "reviewed_on": "2026-12-15",
+      "reproduced": false,
+      "secondary_categories": [
+        "inference"
+      ],
+      "category_note": {
+        "zh": "主要优化后训练与 RL 完整执行，SGLang rollout 是其中的推理路径。数据构造的问答准确率实验不作为 Infra 收录依据。",
+        "en": "Primarily optimizes full post-training and RL execution, including the SGLang rollout inference path. Its QA-accuracy data-construction experiment is not the basis for Infra inclusion."
+      },
+      "agent_driver": "external",
+      "target": {
+        "zh": "Megatron、SGLang、Ray 与权重同步组成的后训练执行栈",
+        "en": "The post-training execution stack spanning Megatron, SGLang, Ray and weight synchronization"
+      },
+      "state": {
+        "zh": "经验证的配置与改动、跨运行经验、工作流 DAG 及调度和失败记录",
+        "en": "Verified configurations and patches, cross-run experience, workflow DAGs, and scheduling/failure records"
+      },
+      "update": {
+        "zh": "Agent 在隔离工作区提出候选，以正确性与吞吐反馈选择改动。控制器根据等待、写冲突和收益调整 DAG、并行范围和预筛阶段，验收后的经验写回。配套 Relax 接口支持部分运行中调优。",
+        "en": "Agents propose isolated-worktree candidates and select changes from correctness and throughput feedback. The controller adapts the DAG, parallel scopes and prefilters from waiting, write conflicts and gains, writing accepted experience back. A companion Relax interface supports selected live-tuning operations."
+      },
+      "finding": {
+        "zh": "主实验比较五种完整 8 卡 RL 工作负载。DAPO 在 H800 上的端到端步时由 139.95 秒降至 104.39 秒，报告 1.34× 加速与 46.8% 训练阶段 MFU。另有工作流、记忆和热调优消融及动态训练案例。",
+        "en": "Main experiments compare five complete eight-GPU RL workloads. DAPO on H800 drops from 139.95 to 104.39 seconds per end-to-end step, reporting 1.34× speedup and 46.8% training-stage MFU. Separate studies cover workflow, memory, hot-tuning ablations and changing training workloads."
+      },
+      "limitation": {
+        "zh": "生产记忆中心不随仓库发布，公开代码提供净化后的本地经验与外部适配器。热调优需匹配独立 Relax 分支和环境。RL 主指标不含一次性冷初始化，训练 MFU 不是整套流程利用率。数据质量收益不等同于 Infra 提速，亦未独立复现。",
+        "en": "The production memory center is not bundled. Public code supplies sanitized local experience and external adapters. Live tuning requires a matching separate Relax branch and environment. Main RL metrics exclude one-time cold initialization, and training MFU is not whole-pipeline utilization. Data-quality gains are separate from Infra speedups and were not independently reproduced."
+      },
+      "summary": {
+        "zh": "把后训练优化经验与可变工作流 DAG 结合，依据 GPU 等待、改动冲突和验证结果调整多 Agent 分工与搜索阶段。通过隔离工作区、分层验收和配套 Relax 热调优接口，联合改进训练、rollout 与同步路径，并将有效经验用于后续运行。",
+        "en": "Combines post-training experience with a mutable workflow DAG, adapting agent scopes and search stages from GPU waiting, patch conflicts and verification feedback. Isolated worktrees, tiered checks and a companion Relax live-tuning interface jointly improve training, rollout and synchronization, retaining useful experience for later runs."
+      },
+      "related": [
+        "redrsi-serve"
       ]
     }
   ]

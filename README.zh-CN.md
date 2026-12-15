@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-14
+更新于 2026-12-15
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -57,23 +57,23 @@
 - **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.16214v1)] [[详注](docs/catalog.md#fleetrsi)]<br>
   `搜索进化` `评测反馈` — 将无 GPU 的代理探索与有状态 GPU 执行池分离，按快照并行搜索服务引擎改动。候选在当前主干上重新验证后接纳，收益排序的推测验证与常驻引擎亲和调度提高有效试验吞吐。
 
-- **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. RAI Studio · 项目 · 2026-12. [[代码](https://github.com/redai-studio/RedRSI-Serve)] [[技术说明](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[详注](docs/catalog.md#redrsi-serve)]<br>
+- **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18163v1)] [[代码](https://github.com/redai-studio/RedRSI-Serve)] [[技术说明](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[详注](docs/catalog.md#redrsi-serve)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `Harness 进化` — 将多代理推理优化与常驻引擎热更新结合。共享尝试谱系和验收反馈驱动阶段、护栏与角色调整，硬件限定经验可从运行轨迹提炼并复用。公开基础引擎热更新补丁与八组场景优化补丁。
 
-- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v2)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
+- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v3)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
   `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，以事务式多 Rank 更新、回退和冷启动复验支撑持续优化。最小核心框架与版本化模型、内核包支持隔离工作区，修改后的单元可导出为后续安装的包。
 
 - **ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation**. SJTU / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.14428v1)] [[详注](docs/catalog.md#shadowsched)]<br>
   `模型引导` `搜索进化` `评测反馈` — 通过逐模块生产误差反馈，引导编码代理迭代校准集群模拟器，并以模拟时延指导路由代码进化。离线轨迹搜索与在线影子验证连接策略开发和生产环境。初步代理策略在模拟中降低均值与 P95 TTFT，尚未上线。
 
 - **ARSI: Infra Optimization**. ARSI-LAB · 项目 · 2026-11. [[代码](https://github.com/ARSI-LAB/ARSI)] [[技术说明](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[详注](docs/catalog.md#arsi-infra)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` — 以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索与 Triton-Ascend 算子优化。运行证据可用于修订提案提示词与插件资源，由后续调用启用并复用。
+  `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` — 以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索，以及 Triton-Ascend、Ascend C 算子优化。运行证据可修订提案提示词与插件资源，由后续调用启用。Ascend C 路径支持记录调用的完整回放和独立交付评测。
 
 - **SEIS: Self-Evolving Inference Systems**. UChicago · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2610.04646v1)] [[项目](https://github.com/nehzux/SEIS)] [[产物](https://github.com/smth-fun/self-evolving-inference-system)] [[详注](docs/catalog.md#seis)]<br>
   `外部 Agent` `搜索进化` `经验记忆` — 为整推理引擎优化提供数值与下游质量验收。新会话继承已接受的 mini-sglang 代码、进展报告与评价，并通过继承式会话和独立尝试的比较，检验继续已有工作的价值。
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · 项目 · 博客 2026-09. [[代码](https://github.com/AMD-AGI/Hyperloom)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[详注](docs/catalog.md#hyperloom)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` — 跨会话重放已验证的 AMD 服务配方，保留配置、补丁、测量与失败经验。内置 trace 摘要把阶段、算子耗时和覆盖警告传回规划代理，改动经端到端验收与不同运行条件复测后再复用。
+  `外部 Agent` `经验记忆` `搜索进化` — 在隔离工作区中并行搜索 AMD 服务配置、框架与内核，按验收反馈保留分支并集成可组合的改动。最终用冷启动、并发扫描和回归比较集成版本与最佳单分支，将胜出配方及失败经验写回知识库。
 
 - **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[论文](https://arxiv.org/abs/2608.21836v1)] [[代码](https://github.com/hzeng2000/LLM4LLM)] [[详注](docs/catalog.md#llm4llm)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `评测反馈` — 从实际推理脚本提取带阶段约束的热点任务，通过经验摘要和上下文重启继续搜索。候选内核必须插回模型，检查真实路径是否触发，并以模型内正确性与端到端时延决定是否接受。
@@ -93,11 +93,14 @@
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · 项目. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[产物](https://github.com/xiaguan/kern-bench)] [[详注](docs/catalog.md#kern)]<br>
   `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样与 HTTP 精度门禁支持数值检查，已接受改动随修订简报和回归门槛进入后续轮次。公开限时试验区分搜索过程中的最佳成绩与独立终测结果。
 
-**相关应用：** [ModelBlaster](docs/catalog.md#modelblaster)
+**相关应用：** [RedRSI-RL](docs/catalog.md#redrsi-rl) · [ModelBlaster](docs/catalog.md#modelblaster)
 
 <a id="kernels"></a>
 
 ## 内核优化
+
+- **QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation**. ISCAS / ICT CAS · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18369v1)] [[详注](docs/catalog.md#qimeng-kernelagent)]<br>
+  `搜索进化` `评测反馈` — 先用 PlanDSL 与解析性能反馈迭代执行结构，再冻结计划并搜索具体 CUDA 实现。对齐、数值检查和 NCU 分析共同指导后续修订，将结构决策与底层调优分开，减少缺乏方向的反复试错。
 
 - **CompoundingKernel: Self-Improving from Zero to First**. Amazon · arXiv · 2026-11. [[论文](https://arxiv.org/abs/2611.19230v2)] [[产物](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer)] [[详注](docs/catalog.md#compoundingkernel)]<br>
   `外部 Agent` `搜索进化` `经验记忆` `Harness 进化` — 在保留内核谱系的搜索外，设置由负责人和辅助代理修复 Harness 的慢速循环。修改经人工批准后在热重启时生效，沿用已有搜索状态。一次修复使每小时评测数量提高至原来的 3.6 倍。
@@ -258,6 +261,9 @@
 
 ## 编译优化
 
+- **KCert: A Verified Optimizing Compiler for GPU Kernels**. UT Austin · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18795v1)] [[详注](docs/catalog.md#kcert)]<br>
+  `经验记忆` `搜索进化` `评测反馈` — 让代理搜索经 Rocq 证明的 MLIR Pass 组合，以分层验证淘汰无效序列，再实测保留高性能候选。搜索暴露缺失优化时，可先验证收益、证明新变换并扩充跨任务 Pass 库，将可复用的正确性保证带入后续搜索。
+
 - **Conjugate Compilation: Self-Improving Agentic Co-Compilation for Speculative Decoding**. UCSD / MIT · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2610.25012v1)] [[详注](docs/catalog.md#conjugate-compilation)]<br>
   `搜索进化` `评测反馈` — 围绕 Draft 与 Target 的共同执行搜索跨模型编译计划，用 MCTS 保留计划与奖励，并把编译诊断、局部内核门控和完整轮次配对计时反馈给后续提案，避免仅按孤立内核收益选计划。
 
@@ -279,6 +285,9 @@
 
 - **HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training**. PCL / Huawei · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05885v1)] [[详注](docs/catalog.md#hyperinfrarsi)]<br>
   `经验记忆` `Harness 进化` `评测反馈` — 以固定工作量下的完整训练更新计时为准，先核对数值行为和实际执行路径，再保留代码或配置改进。跨任务积累版本化经验和可执行检查，用固定检查集对比库版本来验证复用价值。
+
+- **RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design**. Xiaohongshu / SJTU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18215v1)] [[代码](https://github.com/redai-studio/RedRSI-RL)] [[技术说明](https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/README.md)] [[详注](docs/catalog.md#redrsi-rl)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` — 把后训练优化经验与可变工作流 DAG 结合，依据 GPU 等待、改动冲突和验证结果调整多 Agent 分工与搜索阶段。通过隔离工作区、分层验收和配套 Relax 热调优接口，联合改进训练、rollout 与同步路径，并将有效经验用于后续运行。
 
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. InfraRSI Team · arXiv · 2026-11. [[论文](https://arxiv.org/abs/2611.11558v1)] [[代码](https://github.com/TokenRhythm/InfraRSI)] [[详注](docs/catalog.md#infrarsi)]<br>
   `经验记忆` `搜索进化` `模型引导` — 联合搜索分布式训练的配置、算子和通信方案，用运行时间、OOM 与验证反馈修正在线先验及时间、内存模型。在冻结的工作负载协议下，结合跨硬件经验库指导后续试验。

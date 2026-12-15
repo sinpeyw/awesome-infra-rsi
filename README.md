@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-14
+Updated 2026-12-15
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -57,23 +57,23 @@ Updated 2026-12-14
 - **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.16214v1)] [[Notes](docs/catalog.en.md#fleetrsi)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates GPU-free agent exploration from a stateful GPU execution pool for parallel serving-engine optimization. Workers search pinned snapshots, while speculative integration revalidates candidates against the current trunk before acceptance. Affinity batching reuses resident engines, improving verified experiment throughput as agents and GPUs scale.
 
-- **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. RAI Studio · Project · 2026-12. [[Code](https://github.com/redai-studio/RedRSI-Serve)] [[Write-up](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[Notes](docs/catalog.en.md#redrsi-serve)]<br>
+- **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18163v1)] [[Code](https://github.com/redai-studio/RedRSI-Serve)] [[Write-up](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[Notes](docs/catalog.en.md#redrsi-serve)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Harness Evolution` — Combines multi-agent serving optimization with resident-engine hot updates. Shared attempt lineage and acceptance feedback guide stage, guardrail and role adaptation, while hardware-scoped experience can be distilled from trajectories and reused. The release includes base hot-update engine patches and eight scenario-specific optimized engine patch sets.
 
-- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v2)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
+- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v3)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates mutable serving logic from persistent GPU state, supporting continued optimization through transactional multi-rank updates, rollback and cold-start checks. A minimal core and versioned model/kernel packages provide isolated workspaces and export of revised units as installable packages.
 
 - **ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation**. SJTU / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.14428v1)] [[Notes](docs/catalog.en.md#shadowsched)]<br>
   `Model Guidance` `Search & Evolution` `Evaluation Feedback` — Uses module-level production discrepancies to guide coding agents in iteratively recalibrating cluster simulation and explores router-code evolution from simulated latency feedback. Offline trace search and online shadow validation connect policy development to production. The exploratory agent policy reduces simulated mean and P95 TTFT but has not been deployed.
 
 - **ARSI: Infra Optimization**. ARSI-LAB · Project · 2026-11. [[Code](https://github.com/ARSI-LAB/ARSI)] [[Write-up](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[Notes](docs/catalog.en.md#arsi-infra)]<br>
-  `External Agent` `Memory` `Search & Evolution` `Harness Evolution` — Provides an experiment framework with versioned Memory and Reflection for vLLM setting search and Triton-Ascend operator refinement. Runtime evidence can revise proposer prompts and plugin resources, which later calls activate and reuse.
+  `External Agent` `Memory` `Search & Evolution` `Harness Evolution` — Provides versioned Memory and Reflection for vLLM setting search and Triton-Ascend or Ascend C operator refinement. Runtime evidence can revise proposer prompts and plugin resources for later calls. The Ascend C path supports recorded full-call replay and independent delivery assessment.
 
 - **SEIS: Self-Evolving Inference Systems**. UChicago · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2610.04646v1)] [[Project](https://github.com/nehzux/SEIS)] [[Artifacts](https://github.com/smth-fun/self-evolving-inference-system)] [[Notes](docs/catalog.en.md#seis)]<br>
   `External Agent` `Search & Evolution` `Memory` — Provides whole-engine optimization campaigns with numerical and downstream-quality gates. Fresh sessions inherit accepted mini-sglang code, progress reports and evaluations, while inherited-session comparisons test the value of continuing prior work rather than starting independent attempts.
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · Project · Blog 2026-09. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
-  `External Agent` `Memory` `Search & Evolution` — Replays validated AMD serving recipes across sessions, retaining configurations, patches, measurements and failure experience. An in-house trace digest feeds phases, operator timings and coverage warnings to planning. End-to-end checks retest accepted changes across operating points before reuse.
+  `External Agent` `Memory` `Search & Evolution` — Searches AMD serving configurations, framework code and kernels in parallel isolated worktrees. Acceptance feedback retains branches and combines compatible improvements. Cold-start, concurrency-sweep and regression checks compare the integration head with the best single branch, then write the winning recipe and failure lessons back to the knowledge base.
 
 - **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[Paper](https://arxiv.org/abs/2608.21836v1)] [[Code](https://github.com/hzeng2000/LLM4LLM)] [[Notes](docs/catalog.en.md#llm4llm)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Extracts phase-aware hotspots from real inference scripts and continues search through compact experience summaries and context restarts. Candidate kernels must be reintegrated into the model, with actual-path engagement, in-model correctness and end-to-end latency determining acceptance.
@@ -93,11 +93,14 @@ Updated 2026-12-14
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · Project. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Artifacts](https://github.com/xiaguan/kern-bench)] [[Notes](docs/catalog.en.md#kern)]<br>
   `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call capture and an HTTP accuracy gate support numerical checks, while accepted changes enter later rounds through revised briefs and regression gates. Published timed trials separate development-best scores from independent final results.
 
-**Related applications:** [ModelBlaster](docs/catalog.en.md#modelblaster)
+**Related applications:** [RedRSI-RL](docs/catalog.en.md#redrsi-rl) · [ModelBlaster](docs/catalog.en.md#modelblaster)
 
 <a id="kernels"></a>
 
 ## Kernel Optimization
+
+- **QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation**. ISCAS / ICT CAS · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18369v1)] [[Notes](docs/catalog.en.md#qimeng-kernelagent)]<br>
+  `Search & Evolution` `Evaluation Feedback` — Iteratively refines execution structure through PlanDSL and analytical performance feedback, then freezes the plan for CUDA implementation search. Alignment checks, numerical tests and NCU analysis guide later revisions, separating structural decisions from low-level tuning to reduce unguided trial and error.
 
 - **CompoundingKernel: Self-Improving from Zero to First**. Amazon · arXiv · 2026-11. [[Paper](https://arxiv.org/abs/2611.19230v2)] [[Artifacts](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer)] [[Notes](docs/catalog.en.md#compoundingkernel)]<br>
   `External Agent` `Search & Evolution` `Memory` `Harness Evolution` — Combines archived kernel search with a slower loop in which lead and helper agents repair the harness. Human-approved fixes take effect at warm restarts without losing search state, including a reported 3.6× increase in evaluations per hour.
@@ -258,6 +261,9 @@ Updated 2026-12-14
 
 ## Compiler Optimization
 
+- **KCert: A Verified Optimizing Compiler for GPU Kernels**. UT Austin · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18795v1)] [[Notes](docs/catalog.en.md#kcert)]<br>
+  `Memory` `Search & Evolution` `Evaluation Feedback` — Lets agents search combinations of Rocq-proved MLIR passes, filtering invalid schedules before measuring and retaining fast candidates. Missing optimizations can be prototyped for benefit, proved and added to a cross-task pass library, carrying reusable correctness guarantees into later searches.
+
 - **Conjugate Compilation: Self-Improving Agentic Co-Compilation for Speculative Decoding**. UCSD / MIT · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2610.25012v1)] [[Notes](docs/catalog.en.md#conjugate-compilation)]<br>
   `Search & Evolution` `Evaluation Feedback` — Searches cross-model compilation plans for shared draft–target execution, retaining plans and rewards in MCTS. Compiler diagnostics, kernel-level gates and paired full-round timings guide subsequent proposals, preventing isolated kernel improvements from determining which joint plans survive.
 
@@ -279,6 +285,9 @@ Updated 2026-12-14
 
 - **HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training**. PCL / Huawei · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05885v1)] [[Notes](docs/catalog.en.md#hyperinfrarsi)]<br>
   `Memory` `Harness Evolution` `Evaluation Feedback` — Retains training code and configuration gains only after fixed-work complete-update timing, numerical checks and dispatch verification. Versioned procedures and executable checks carry experience forward, with frozen-suite comparisons testing whether repository revisions improve later model bring-up.
+
+- **RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design**. Xiaohongshu / SJTU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18215v1)] [[Code](https://github.com/redai-studio/RedRSI-RL)] [[Write-up](https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/README.md)] [[Notes](docs/catalog.en.md#redrsi-rl)]<br>
+  `External Agent` `Memory` `Search & Evolution` `Harness Evolution` — Combines post-training experience with a mutable workflow DAG, adapting agent scopes and search stages from GPU waiting, patch conflicts and verification feedback. Isolated worktrees, tiered checks and a companion Relax live-tuning interface jointly improve training, rollout and synchronization, retaining useful experience for later runs.
 
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. InfraRSI Team · arXiv · 2026-11. [[Paper](https://arxiv.org/abs/2611.11558v1)] [[Code](https://github.com/TokenRhythm/InfraRSI)] [[Notes](docs/catalog.en.md#infrarsi)]<br>
   `Memory` `Search & Evolution` `Model Guidance` — Jointly searches distributed-training configurations, kernels and communication choices. Runtime, OOM and verification feedback revise online priors and time/memory models, while a cross-hardware experience bank guides subsequent trials under a frozen workload contract.

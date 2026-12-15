@@ -55,7 +55,9 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [STARK](catalog.en.md#stark) | Kernel Optimization | Methods & Systems |
 | [CUDA-L1](catalog.en.md#cuda-l1) | Kernel Optimization | Methods & Systems |
 | [ASPL Agent (V1)](catalog.en.md#aspl-agent) | Kernel Optimization | Methods & Systems |
+| [KCert](catalog.en.md#kcert) | Compiler Optimization | Methods & Systems |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
+| [RedRSI-RL](catalog.en.md#redrsi-rl) | Training Systems (also: Inference Systems) | Methods & Systems |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 
 <a id="search"></a>
@@ -80,6 +82,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [GEAK v4](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platforms & Tools |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
+| [QiMeng-KernelAgent](catalog.en.md#qimeng-kernelagent) | Kernel Optimization | Methods & Systems |
 | [CompoundingKernel](catalog.en.md#compoundingkernel) | Kernel Optimization | Methods & Systems |
 | [ForgeKernel](catalog.en.md#forgekernel) | Kernel Optimization | Methods & Systems |
 | [KernelSeek](catalog.en.md#kernelseek) | Kernel Optimization | Methods & Systems |
@@ -111,10 +114,12 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [Kevin](catalog.en.md#kevin) | Kernel Optimization | Methods & Systems |
 | [AlphaEvolve · Infra](catalog.en.md#alphaevolve) | Kernel Optimization (also: Resource Scheduling) | Methods & Systems |
 | [OpenEvolve · Metal case](catalog.en.md#openevolve-metal) | Kernel Optimization | Methods & Systems |
+| [KCert](catalog.en.md#kcert) | Compiler Optimization | Methods & Systems |
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Methods & Systems |
 | [Reasoning Compiler](catalog.en.md#reasoning-compiler) | Compiler Optimization | Methods & Systems |
 | [GPU Speedrun](catalog.en.md#gpu-speedrun) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
+| [RedRSI-RL](catalog.en.md#redrsi-rl) | Training Systems (also: Inference Systems) | Methods & Systems |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 
@@ -158,6 +163,7 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Methods & Systems |
 | [QiMeng-NeuComBack](catalog.en.md#qimeng-neucomback) | Compiler Optimization | Methods & Systems |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
+| [RedRSI-RL](catalog.en.md#redrsi-rl) | Training Systems (also: Inference Systems) | Methods & Systems |
 
 <a id="parameter-learning"></a>
 
@@ -196,6 +202,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Auto-KForge](catalog.en.md#auto-kforge-analysis) | Kernel Optimization | Evaluation / Analysis |
 | [KACoBench](catalog.en.md#kacobench) | Kernel Optimization | Evaluation / Analysis |
 | [MARS · Kernel analysis](catalog.en.md#mars-kernel-analysis) | Kernel Optimization | Evaluation / Analysis |
+| [QiMeng-KernelAgent](catalog.en.md#qimeng-kernelagent) | Kernel Optimization | Methods & Systems |
 | [Revolta](catalog.en.md#revolta) | Kernel Optimization | Evaluation / Analysis |
 | [RSI-Exam 1.0 · Kernel scope](catalog.en.md#rsi-exam-infra) | Kernel Optimization | Evaluation / Analysis |
 | [MetaKernelBench](catalog.en.md#metakernelbench) | Kernel Optimization | Evaluation / Analysis |
@@ -213,6 +220,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [CudaForge](catalog.en.md#cudaforge) | Kernel Optimization | Methods & Systems |
 | [robust-kbench · AI CUDA Engineer](catalog.en.md#ai-cuda-engineer) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBench](catalog.en.md#kernelbench) | Kernel Optimization | Evaluation / Analysis |
+| [KCert](catalog.en.md#kcert) | Compiler Optimization | Methods & Systems |
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
 | [GPU Speedrun](catalog.en.md#gpu-speedrun) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
