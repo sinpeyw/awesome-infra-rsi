@@ -202,9 +202,10 @@
 | [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
+| [inferdiff](catalog.md#inferdiff) | 推理系统 | 评测与分析 |
+| [Inference Arena](catalog.md#inference-arena) | 推理系统（兼及：内核优化） | 评测与分析 |
 | [InfraMaint](catalog.md#inframaint) | 推理系统（兼及：编译优化） | 评测与分析 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
-| [Omni-RSI-Bench](catalog.md#omni-rsi-bench) | 推理系统 | 评测与分析 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
 | [ShadowSched](catalog.md#shadowsched) | 推理系统 | 方法与系统 |
 | [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |

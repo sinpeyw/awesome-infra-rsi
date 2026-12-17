@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -3033,12 +3033,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.13 预发布增加独立 Indexer 回放、Ascend 物理设备视图限制及更广的 Box 热更新支持。随后主分支加入默认关闭、仅限可信 eager CPU 的非持久 buffer 事务附加。Omni-RSI-Bench 另公开了一组固定知识包的八小时配对结果。",
-        "en": "The v0.4.13 prerelease adds standalone Indexer replay, Ascend physical-device confinement and broader Box hot updates. Subsequent main adds default-off transactional attachment of non-persistent buffers for trusted eager CPU participants only. Omni-RSI-Bench separately publishes one eight-hour paired fixed-knowledge-pack result."
+        "zh": "v0.4.14 预发布在冻结的分析空间内用配对 Profile 回放迭代四个 Analyzer 规则参数，执行等预算对照、复跑及独立留出验收。封装任务可选停滞后的 UCB 方向策略。随后主分支接入 OpenRSI 的八项语音任务，并支持按完整分配回执累计设备秒数。",
+        "en": "The v0.4.14 prerelease tunes four Analyzer policy parameters within a frozen analysis space using paired profile replay, equal-budget controls, reruns and a separate held-out gate. Packaged tasks can opt into UCB direction selection after a plateau. Later main adds the eight OpenRSI speech tasks and device-second accounting from complete allocation receipts."
       },
       "limitation": {
-        "zh": "预发布和接口检查不证明性能收益。Indexer 回放使用部分标注的开发案例，不是在线优化收益。Omni 配对同时引入流程、策略与 H3 经验，不能单独归因于检索或记忆。跨 Rank 汇总仍非验收证据，Analyzer 自动复测与建议采纳记录尚未接入。",
-        "en": "Prerelease and interface checks do not establish performance gains. Indexer replay uses partially labeled development cases, not online optimization outcomes. The Omni pair bundles procedures, policy and H3 findings, without isolating retrieval or memory. Cross-rank summaries remain non-formal, with Analyzer automatic retest/adoption tracking deferred."
+        "zh": "Analyzer 的采纳结论限于离线 CPU 回放及既定参数空间，线上服务收益仍待独立实测。UCB 策略默认关闭，最终验收协议继续冻结。OpenRSI 适配器沿用上游判分，设备秒数依赖分配方提供完整记录。",
+        "en": "Analyzer adoption applies to offline CPU replay within the specified parameter space, with live serving gains awaiting independent measurement. UCB is opt-in under the frozen final acceptance protocol. The OpenRSI adapter uses upstream grading, and device-seconds require complete allocator records."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3181,12 +3181,32 @@
           "version": "commit 85d2f2e264bfe4c0cffee2cb4c95c027a15e3842"
         },
         {
-          "url": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/evidence/main-8h/README.md",
-          "locator": "One paired fixed-knowledge-pack outcome, 1.4902× versus 1.5610×, with bundled guidance and single-pair limits.",
-          "version": "commit 2b684874bf3dc792f49e792217a2b5832aebad08"
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.14",
+          "locator": "December 16 prerelease pins 6f96334a015a513cfa0a988d3a782a8b79bd7622 and lists the offline Analyzer, optional direction policy and campaign trace changes.",
+          "version": "v0.4.14"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/6f96334a015a513cfa0a988d3a782a8b79bd7622/docs/guides/operations.md",
+          "locator": "Bounded P2 Analyzer evolution with four policy parameters, a frozen analysis space, disjoint suites, equal-budget H0, a mandatory rerun and a single-use held-out gate.",
+          "version": "commit 6f96334a015a513cfa0a988d3a782a8b79bd7622"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/8f57ac6f0388fb48448ef40d0a462af48454a938/docs/guides/optimization-direction-policy.md",
+          "locator": "Opt-in packaged-task policy with plateau detection, reproducible UCB selection, mechanism decision receipts and the existing final retest.",
+          "version": "commit 8f57ac6f0388fb48448ef40d0a462af48454a938"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/5b67dd66a5ef4dcd5a45547aac902dffc155bd06/docs/benchmarks/public-benchmarks.md",
+          "locator": "Post-release OpenRSI-AI-Infra-Bench adapter for five TTS and three ASR packages, oracle self-check, and RSI-Harness-owned grading.",
+          "version": "commit 5b67dd66a5ef4dcd5a45547aac902dffc155bd06"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/1e84fc7a5a49765a8b625e6c1a7cb1a738c42ec8/docs/benchmarks/benchmark-comparison.md",
+          "locator": "Optional device allocation receipts merge overlaps per device and include failed attempts. Incomplete coverage yields unknown totals.",
+          "version": "commit 1e84fc7a5a49765a8b625e6c1a7cb1a738c42ec8"
         }
       ],
-      "reviewed_on": "2026-12-16",
+      "reviewed_on": "2026-12-17",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -3206,7 +3226,7 @@
         "InferMatrixLab"
       ],
       "related": [
-        "omni-rsi-bench"
+        "openrsi-ai-infra-bench"
       ]
     },
     {
@@ -4564,7 +4584,7 @@
       "reuse": [
         "evaluation"
       ],
-      "reviewed_on": "2026-12-16",
+      "reviewed_on": "2026-12-17",
       "reproduced": false,
       "publication": "NeurIPS 2026",
       "code_status": "public",
@@ -4581,8 +4601,8 @@
         "en": "Agents compile, profile and revise kernels in controlled tasks. An independent evaluator supplies correctness/performance signals and rechecks unseen input configurations. Current releases also expose rewards for external RL systems."
       },
       "finding": {
-        "zh": "论文评测 196 项 HIP/Triton/翻译任务，当前代码采用 schema-v3 和独立基线重测。内核按逐案例 roofline 进展评分，含 2% 死区和最慢案例折扣。新增任务相关的计算量边界，并支持不改变主分数的独立 PyTorch 诊断基线。",
-        "en": "The paper evaluates 196 HIP/Triton/translation tasks, while current code uses schema-v3 and independent baseline remeasurement. Kernel scores measure per-case roofline progress with a 2% dead band and slowest-case discount. New task-aware work bounds and an optional PyTorch diagnostic baseline leave the main score separate."
+        "zh": "论文评测 196 项 HIP、Triton 与翻译任务。12 月 16 日（UTC）代码合入 14 项 gfx950 内核任务，包括 9 项以 Triton 为基线的服务内核及 5 项 PyTorch 基线样例。逐案例 roofline 评分采用 2% 死区和最慢案例折扣。",
+        "en": "The paper evaluates 196 HIP, Triton and translation tasks. December 16 UTC main adds 14 gfx950 kernel tasks, with nine serving kernels using Triton baselines and five samples using PyTorch baselines. Per-case roofline scoring applies a 2% dead band and slowest-case discount."
       },
       "limitation": {
         "zh": "评价优化活动与泛化，不检验改进器能力的递归增长。论文产物、旧 speedup 分数和当前 roofline 分数不可混用，混合公式及不同参考版本也不可直接比较。端到端服务、未见形状及其他 GPU 架构仍可走 speedup 公式。",
@@ -4670,6 +4690,16 @@
           "url": "https://github.com/AMD-AGI/AgentKernelArena/blob/8d6a604e2404dac3d429b9b2dee42b2b67833337/docs/reference/release-notes.md",
           "locator": "Optional pytorch_baseline_speedup and explicit failures, task performance timeout, unchanged primary scoring and no new task-count claim.",
           "version": "commit 8d6a604e2404dac3d429b9b2dee42b2b67833337"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/commit/d4bf5d012441d43d9c3b98bcd9172874b45d63b3",
+          "locator": "PR #176 adds nine gfx950 schema-v3 Triton serving kernel task definitions, inputs, references, baselines and rooflines.",
+          "version": "commit d4bf5d012441d43d9c3b98bcd9172874b45d63b3"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/commit/2023d7a0a8a7478631a4803c88af5bc4045df1e9",
+          "locator": "PR #174 adds five gfx950 schema-v3 samples with PyTorch baselines, including attention forward/backward, paged prefill, fused FFN backward and MoE.",
+          "version": "commit 2023d7a0a8a7478631a4803c88af5bc4045df1e9"
         }
       ],
       "institutions": [
@@ -9587,8 +9617,8 @@
         "en": "TileProver iteratively constructs proofs using Lean errors and remaining goals, a lemma library and specialized tactics, followed by independent checking. Floating-point rewrites are proved or statistically tested and retained as explicit assumptions."
       },
       "finding": {
-        "zh": "518 项任务中形式化 417 项，证明 176/177 个实数正确性目标。浮点目标中证明 364 对等价并反驳 27 对错误实现，共解决 391/417 项。引理与策略消融检验其对多种代理的帮助。",
-        "en": "Formalizes 417 of 518 tasks and proves 176/177 real-arithmetic correctness goals. For floating-point goals, it proves 364 equivalences and refutes 27 buggy pairs, settling 391/417. Lemma/tactic ablations test their value across agent configurations."
+        "zh": "论文形式化 417/518 项任务，证明 176/177 个实数正确性目标，并对浮点目标证明 364 对等价、反驳 27 对错误实现。12 月 16 日（UTC）公开 DSL 校正了窄整数写入的低位截断和部分混合符号整数提升，论文统计对应 v1 实验。",
+        "en": "The paper formalizes 417/518 tasks, proves 176/177 real-arithmetic correctness goals, and resolves floating-point goals with 364 equivalence proofs and 27 refutations. December 16 UTC DSL changes correct narrow-integer stores and selected mixed-sign promotions. The reported counts are from the v1 experiment."
       },
       "limitation": {
         "zh": "保证限定于支持的语言、输入契约和显式规则，不涵盖并发执行或编译后机器代码。经测试的浮点规则仍是假设，不能等同于无条件位级等价。消融不跨尝试共享新生成引理。",
@@ -9617,9 +9647,19 @@
           "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/da8b75124e6f20519474e3ec7f3143361a9bb69b/README.md",
           "locator": "Public Lean DSL, proof interfaces and explicit real-arithmetic/GapPolicy trust boundaries.",
           "version": "commit da8b75124e6f20519474e3ec7f3143361a9bb69b"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/340ea34f86735ae3aa5ffb6d408ffb39f82c531c/documents/TritonSubset.md",
+          "locator": "Supported Triton 3.7.1 integer-store conversion rules, low-bit truncation and current DSL boundaries.",
+          "version": "commit 340ea34f86735ae3aa5ffb6d408ffb39f82c531c"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/commit/2ffdd7922c2c38877f4664404775503a96de6f84",
+          "locator": "Mixed-sign narrow-integer promotion changes with dedicated Lean cases. The source change is distinct from a new paper evaluation.",
+          "version": "commit 2ffdd7922c2c38877f4664404775503a96de6f84"
         }
       ],
-      "reviewed_on": "2026-12-16",
+      "reviewed_on": "2026-12-17",
       "reproduced": false
     },
     {
@@ -9869,97 +9909,6 @@
       }
     },
     {
-      "id": "omni-rsi-bench",
-      "name": "Omni-RSI-Bench",
-      "title": "Omni-RSI-Bench: MiniMax-H3 DiT optimization with and without InferRSI knowledge",
-      "date": "2026-12",
-      "date_kind": "release",
-      "category": "inference",
-      "contribution": "evaluation",
-      "institutions": [
-        "InferMatrixLab"
-      ],
-      "hardware": [
-        "2 × NVIDIA B300 per search arm"
-      ],
-      "mechanisms": [
-        "evaluation"
-      ],
-      "reuse": [
-        "evaluation"
-      ],
-      "target": {
-        "zh": "MiniMax-H3 FL2VA 的 50 层稠密 Transformer 主干推理",
-        "en": "Inference through the 50-block dense transformer trunk of MiniMax-H3 FL2VA"
-      },
-      "state": {
-        "zh": "任务内优胜实现、近期尝试、固定知识包与封存终选候选",
-        "en": "Task-local incumbents, recent attempts, a fixed knowledge pack and frozen finalists"
-      },
-      "update": {
-        "zh": "同一 Codex 配置分别在有无 InferRSI 知识包的条件下优化八小时。主机控制测量与保留，终测在同一对 B300 上以新输入和六组交替配对计时独立重跑。",
-        "en": "The same Codex configuration optimizes for eight hours with and without an InferRSI knowledge pack. A host controls measurements and retention. Finalists are independently replayed on the same B300 pair using fresh inputs and six alternating timing pairs."
-      },
-      "finding": {
-        "zh": "一组主实验的终测提速为 1.4902 倍与 1.5610 倍，知识包组归一化得分高 4.75%。48 次输出检查均通过。公开轨迹、候选哈希和原始计时支持核查。",
-        "en": "One main comparison yields final speedups of 1.4902× and 1.5610×, a 4.75% higher normalized score with the pack. All 48 output checks pass. Public traces, candidate hashes and raw timings support inspection."
-      },
-      "limitation": {
-        "zh": "仅一组八小时搜索，不能估计普遍收益。知识包混合流程、策略与 H3 经验，不是 Indexer 或记忆的单变量消融。计时只含主干前向与通信，排除视频编解码、外层采样及排队，合成激活不支持感知质量结论。",
-        "en": "Only one eight-hour search pair is available, insufficient to estimate a typical effect. The pack combines procedures, search policy and H3 findings rather than isolating Indexer or memory. Timing covers trunk forward and communication, excluding video encoding/decoding, outer sampling and queues. Synthetic activations do not establish perceptual quality."
-      },
-      "summary": {
-        "zh": "用真实 H3 权重对照同一代理有无 InferRSI 知识包的八小时优化。封存候选在同一对 B300 上以新输入独立复测，公开轨迹与原始计时。一组实验中知识包组归一化得分高 4.75%，但混合干预与单组搜索限制了归因及泛化。",
-        "en": "Compares eight-hour optimization by the same agent with and without a fixed InferRSI knowledge pack on real H3 weights. Frozen finalists receive fresh-input replay on the same B300 pair, with public traces and raw timings. One pair shows a 4.75% higher normalized score, limited by the bundled intervention and single search pair."
-      },
-      "links": {
-        "code": "https://github.com/InferMatrixLab/omni-rsi-bench",
-        "docs": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/docs/protocol.md"
-      },
-      "sources": [
-        {
-          "url": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/README.md",
-          "locator": "December 15 first public release, task scope, main comparison and separate pilot.",
-          "version": "commit 2b684874bf3dc792f49e792217a2b5832aebad08"
-        },
-        {
-          "url": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/docs/protocol.md",
-          "locator": "Fixed host/agent, eight-hour search clock, knowledge-pack intervention, quality thresholds and independent final replay.",
-          "version": "commit 2b684874bf3dc792f49e792217a2b5832aebad08"
-        },
-        {
-          "url": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/evidence/main-8h/README.md",
-          "locator": "One main search pair, 72/135 attempts, frozen candidates, 48 checks, token imbalance and sensitivity versus independent-search replication.",
-          "version": "commit 2b684874bf3dc792f49e792217a2b5832aebad08"
-        },
-        {
-          "url": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/evidence/main-8h/astra/report.json",
-          "locator": "Standalone finalist: four sequence lengths, six paired trials each, candidate hash and 1.490195742153364 score.",
-          "version": "commit 2b684874bf3dc792f49e792217a2b5832aebad08"
-        },
-        {
-          "url": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/evidence/main-8h/inferrsi/report.json",
-          "locator": "Knowledge-pack finalist: matched final replay and 1.5610054899623391 score.",
-          "version": "commit 2b684874bf3dc792f49e792217a2b5832aebad08"
-        }
-      ],
-      "project_evidence": {
-        "writeup": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/docs/protocol.md",
-        "visibility": {
-          "zh": "12 月 15 日公开发布，含运行代码、任务契约及八小时配对实验的候选与原始报告。",
-          "en": "Published December 15 with runner code, task contracts, finalists and raw reports for an eight-hour paired experiment."
-        },
-        "source": "https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/evidence/main-8h/README.md"
-      },
-      "publication": "Project technical write-up",
-      "code_status": "public",
-      "reviewed_on": "2026-12-16",
-      "reproduced": false,
-      "related": [
-        "inferrsi"
-      ]
-    },
-    {
       "id": "kern-edge-skills",
       "name": "kern-edge-skills",
       "title": "kern-edge-skills: Resumable heterogeneous inference optimization",
@@ -10064,6 +10013,186 @@
       "related": [
         "kern"
       ]
+    },
+    {
+      "id": "inference-arena",
+      "name": "Inference Arena",
+      "title": "Inference Arena",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "inference",
+      "contribution": "evaluation",
+      "institutions": [
+        "gowthamsundaresan"
+      ],
+      "hardware": [
+        "CPU policy replay",
+        "One or two CUDA GPUs"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "推理请求调度、KV 路由、推测解码及分页注意力和 MoE 分派实现",
+        "en": "Inference scheduling, KV routing, speculative decoding, paged attention and MoE dispatch"
+      },
+      "state": {
+        "zh": "冻结输入与计分契约、开发与迁移划分、候选策略和验证结果",
+        "en": "Pinned inputs and scoring contracts, development and transfer splits, candidate policies and verification results"
+      },
+      "update": {
+        "zh": "代理基于开发反馈修订策略或内核，验证器重算得分并与对照及当前优胜策略比较。CPU 重放约束策略只能看到当前状态，GPU 任务独立验证输出、输入完整性与耗时。",
+        "en": "Agents refine policies or kernels using development feedback, and verifiers recompute scores against controls and the incumbent policy. CPU replay limits policies to current state. GPU tasks independently check outputs, input integrity and timing."
+      },
+      "finding": {
+        "zh": "五项任务中，三项用 CPU 模拟服务策略，两项在 CUDA 上实测算子或层。KV 路由用固定 Mooncake 轨迹，分页注意力另提供 Lean 公式检查与 PTX 签名检查。",
+        "en": "Three of the five tasks simulate serving policies on CPU, and two measure kernels or layers on CUDA. KV routing uses pinned Mooncake traces. Paged attention also provides Lean formula checks and PTX signature checks."
+      },
+      "limitation": {
+        "zh": "CPU 分数取决于模拟代价和截止时间参数，GPU 耗时限定于算子或层。迁移集对外公开，反复调参可能过拟合。Lean 检查限定于已陈述公式和接口属性，内核成绩由实机验证决定。",
+        "en": "CPU scores depend on simulated costs and deadlines, while GPU times cover only kernels or layers. Public transfer splits are susceptible to repeated tuning. Lean checks cover stated formulas and interface properties. Device verification determines kernel scores."
+      },
+      "summary": {
+        "zh": "以五项可执行任务评测推理迭代优化。调度、KV 路由和推测解码以固定流量回放比较候选策略，分页注意力与 MoE 分派独立执行数值和计时检查。Agent Swarm 可将测得的候选成绩用于后续搜索。",
+        "en": "Evaluates iterative inference optimization through five executable tasks. Fixed-traffic replays compare scheduling, KV routing and speculative decoding policies. Independent numerical and timing checks cover paged attention and MoE dispatch. Agent Swarm can carry candidate scores into subsequent search."
+      },
+      "links": {
+        "code": "https://github.com/gowthamsundaresan/inference-arena",
+        "docs": "https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/docs/research.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/README.md",
+          "locator": "Five released Harbor tasks, comparison workflow and hardware boundaries.",
+          "version": "commit 7c28424a527a0f9a91e2c081e5323f781aa7294c"
+        },
+        {
+          "url": "https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/docs/research.md",
+          "locator": "CPU policy interpreter, controls and development/league/transfer splits, pinned Mooncake inputs, GPU task methods and limitations.",
+          "version": "commit 7c28424a527a0f9a91e2c081e5323f781aa7294c"
+        },
+        {
+          "url": "https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/docs/verification.md",
+          "locator": "Paged-attention proof scope, PTX metadata, actual CUDA verification and timing boundaries.",
+          "version": "commit 7c28424a527a0f9a91e2c081e5323f781aa7294c"
+        },
+        {
+          "url": "https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/configs/league.yaml",
+          "locator": "Optional Agent Swarm workflow using external Codex and Claude harnesses for candidate refinement.",
+          "version": "commit 7c28424a527a0f9a91e2c081e5323f781aa7294c"
+        },
+        {
+          "url": "https://github.com/gowthamsundaresan/inference-arena/commit/7c28424a527a0f9a91e2c081e5323f781aa7294c",
+          "locator": "December 16 public source snapshot with tasks, runners and verification code.",
+          "version": "commit 7c28424a527a0f9a91e2c081e5323f781aa7294c"
+        }
+      ],
+      "reviewed_on": "2026-12-17",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/docs/research.md",
+        "visibility": {
+          "zh": "12 月 16 日（UTC）首次公开，提供五项 Harbor 任务、策略解释器、GPU 验证器和 Agent Swarm 入口。",
+          "en": "Public from December 16 UTC with five Harbor tasks, a policy interpreter, GPU verifiers and Agent Swarm entry points."
+        },
+        "source": "https://github.com/gowthamsundaresan/inference-arena/commit/7c28424a527a0f9a91e2c081e5323f781aa7294c"
+      },
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "主类涵盖三项服务策略任务，分页注意力与 MoE 分派提供内核方向的交叉应用。",
+        "en": "Inference is the primary target for the three serving-policy tasks, with paged attention and MoE dispatch also covering kernel optimization."
+      },
+      "agent_driver": "external"
+    },
+    {
+      "id": "inferdiff",
+      "name": "inferdiff",
+      "title": "inferdiff",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "inference",
+      "contribution": "evaluation",
+      "institutions": [
+        "SubaruNatsuki01"
+      ],
+      "hardware": [
+        "CPU (reported real-model check)"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "推理后端、内核与精度改动后的数值回归",
+        "en": "Numerical regressions after inference-backend, kernel and precision changes"
+      },
+      "state": {
+        "zh": "固定文本、参考 logits 摘要、批形状噪声标定与首个差异位置",
+        "en": "Fixed texts, reference-logit digests, batch-shape noise calibration and first divergent positions"
+      },
+      "update": {
+        "zh": "冻结参考后逐位置重测候选。整行 logits 哈希用于位级比对，参考批形状变化标定近似阈值。支持模块探针的后端还可定位首处差异，供 CI 决定候选是否通过。",
+        "en": "Replays candidates position by position against a frozen reference. Full-row logit hashes support bitwise checks, and reference batch-shape changes calibrate approximate thresholds. Backends with module probes can locate the first divergence, and CI can gate candidates on the verdict."
+      },
+      "finding": {
+        "zh": "公开 CPU 实例用六段文本检查 682 个位置。同配置获位级一致，切换 eager attention 落在校准噪声范围，BF16 候选越过阈值。作者同时发布差异定位与故意退化样例测试。",
+        "en": "The public CPU example checks 682 positions across six texts. Same settings give bitwise agreement, eager attention falls within calibrated noise, and the BF16 candidate crosses the threshold. The repository includes divergence localization and deliberately degraded test cases."
+      },
+      "limitation": {
+        "zh": "结论限于所测文本、模式和指标。截断分布的 KL 是完整 KL 的下界，近似通过依赖参考噪声标定。模块定位需要后端暴露相应张量。",
+        "en": "Conclusions are bounded by the tested texts, mode and metrics. KL on the truncated distribution lower-bounds full KL, and approximate acceptance depends on reference-noise calibration. Module localization requires backends that expose the relevant tensors."
+      },
+      "summary": {
+        "zh": "为推理优化提供数值回归反馈。它逐位置比较候选与冻结参考，用完整 logits 哈希和跨批形状标定的噪声阈值区分精确匹配、近似匹配与超阈值差异，并可将结果用于 CI 准入或定位首个变化模块。",
+        "en": "Provides numerical-regression feedback for inference optimization. Position-wise comparison uses full-logit hashes and noise thresholds calibrated across reference batch shapes to distinguish exact matches, approximate matches and threshold violations. The verdict can gate CI, and supported backends expose the first divergent module."
+      },
+      "links": {
+        "code": "https://github.com/SubaruNatsuki01/inferdiff",
+        "docs": "https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/docs/design.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/README.md",
+          "locator": "CI verdict use and December 16 Qwen2.5-0.5B CPU comparison across same settings, eager attention and BF16.",
+          "version": "commit 756ac2ea4019e00481afdbbadfede17bfd3430d1"
+        },
+        {
+          "url": "https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/docs/design.md",
+          "locator": "Fixed-token reference, hashes, calibrated noise band, supported backends and truncated-KL bound.",
+          "version": "commit 756ac2ea4019e00481afdbbadfede17bfd3430d1"
+        },
+        {
+          "url": "https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/src/inferdiff/metrics.py",
+          "locator": "Implemented comparison metrics, compatibility and calibrated verdict handling.",
+          "version": "commit 756ac2ea4019e00481afdbbadfede17bfd3430d1"
+        },
+        {
+          "url": "https://github.com/SubaruNatsuki01/inferdiff/commit/756ac2ea4019e00481afdbbadfede17bfd3430d1",
+          "locator": "December 16 public source snapshot with CLI, calibration, localization and regression tests.",
+          "version": "commit 756ac2ea4019e00481afdbbadfede17bfd3430d1"
+        }
+      ],
+      "reviewed_on": "2026-12-17",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/docs/design.md",
+        "visibility": {
+          "zh": "12 月 16 日（UTC）公开比较工具、CI 验收示例与真实 Qwen2.5-0.5B 的 CPU 数值对照。",
+          "en": "Public from December 16 UTC with a comparison tool, CI gate example and real-model CPU comparison on Qwen2.5-0.5B."
+        },
+        "source": "https://github.com/SubaruNatsuki01/inferdiff/commit/756ac2ea4019e00481afdbbadfede17bfd3430d1"
+      }
     }
   ]
 }

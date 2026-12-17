@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-16
+Updated 2026-12-17
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -328,6 +328,12 @@ Updated 2026-12-16
 - **Auto-KForge — Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation**. Gimlet Labs · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.15895v1)] [[Notes](docs/catalog.en.md#auto-kforge-analysis)]<br>
   `Evaluation Feedback` — Analyzes Auto-KForge's production kernel search through hardware-ceiling attainment, numerical contracts and shape coverage. Shared lineage and profiling guide revisions, while all-case correctness and geometric-mean timing constrain isolated-shape wins. Failure cases expose input-range and deployment problems hidden by large reported speedups.
 
+- **inferdiff**. SubaruNatsuki01 · Project · 2026-12. [[Code](https://github.com/SubaruNatsuki01/inferdiff)] [[Write-up](https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/docs/design.md)] [[Notes](docs/catalog.en.md#inferdiff)]<br>
+  `Evaluation Feedback` — Provides numerical-regression feedback for inference optimization. Position-wise comparison uses full-logit hashes and noise thresholds calibrated across reference batch shapes to distinguish exact matches, approximate matches and threshold violations. The verdict can gate CI, and supported backends expose the first divergent module.
+
+- **Inference Arena**. gowthamsundaresan · Project · 2026-12. [[Code](https://github.com/gowthamsundaresan/inference-arena)] [[Write-up](https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/docs/research.md)] [[Notes](docs/catalog.en.md#inference-arena)]<br>
+  `External Agent` `Evaluation Feedback` — Evaluates iterative inference optimization through five executable tasks. Fixed-traffic replays compare scheduling, KV routing and speculative decoding policies. Independent numerical and timing checks cover paged attention and MoE dispatch. Agent Swarm can carry candidate scores into subsequent search.
+
 - **InfraMaint: Can Coding Agents Maintain Low-Resource AI Infrastructure?** SJTU / SII · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.20437v1)] [[Notes](docs/catalog.en.md#inframaint)]<br>
   `Evaluation Feedback` — Evaluates multi-turn repository-level improvement of the low-resource Ascend stack, using real-device checks, oracle edit locations and failure traces to diagnose feedback barriers. Tasks span compilers, frameworks and serving, covering repairs and features as well as performance optimization, so resolution rates are not speedups.
 
@@ -339,9 +345,6 @@ Updated 2026-12-16
 
 - **MARS — On the science of autonomous research and discovery I**. Meta / Princeton · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.15488v1)] [[Notes](docs/catalog.en.md#mars-kernel-analysis)]<br>
   `Evaluation Feedback` — Studies iterative Triton search for a fixed FP32 matmul on H100, comparing a Metropolis loop retaining the current program and reward with independent sampling and diversity prompts. Agent-cohort experiments separate search latency from compute cost and expose limited gains from adding agents once this task reaches the evaluation target.
-
-- **Omni-RSI-Bench: MiniMax-H3 DiT optimization with and without InferRSI knowledge**. InferMatrixLab · Project · 2026-12. [[Code](https://github.com/InferMatrixLab/omni-rsi-bench)] [[Write-up](https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/docs/protocol.md)] [[Notes](docs/catalog.en.md#omni-rsi-bench)]<br>
-  `Evaluation Feedback` — Compares eight-hour optimization by the same agent with and without a fixed InferRSI knowledge pack on real H3 weights. Frozen finalists receive fresh-input replay on the same B300 pair, with public traces and raw timings. One pair shows a 4.75% higher normalized score, limited by the bundled intervention and single search pair.
 
 - **Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels**. Stanford / EPFL · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.14258v1)] [[Notes](docs/catalog.en.md#revolta)]<br>
   `Evaluation Feedback` — Provides a verification component for generated ML kernels across NVIDIA PTX, AMD ISA and Trainium NKI. Event graphs check synchronization and races, while shared expression lifting combines fast canonicalization with Lean proofs. Reusable rewrites reduce repeated verification cost and supply feedback for further kernel generation.

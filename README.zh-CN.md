@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-16
+更新于 2026-12-17
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -328,6 +328,12 @@
 - **Auto-KForge — Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation**. Gimlet Labs · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.15895v1)] [[详注](docs/catalog.md#auto-kforge-analysis)]<br>
   `评测反馈` — 从硬件上限达成率、数值合约和形状覆盖分析 Auto-KForge 的生产内核搜索。共享谱系与剖析反馈指导后续修改，全案例正确性和几何平均计时约束单形状投机。实际失败案例揭示高提速分数掩盖的输入范围与部署问题。
 
+- **inferdiff**. SubaruNatsuki01 · 项目 · 2026-12. [[代码](https://github.com/SubaruNatsuki01/inferdiff)] [[技术说明](https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/docs/design.md)] [[详注](docs/catalog.md#inferdiff)]<br>
+  `评测反馈` — 为推理优化提供数值回归反馈。它逐位置比较候选与冻结参考，用完整 logits 哈希和跨批形状标定的噪声阈值区分精确匹配、近似匹配与超阈值差异，并可将结果用于 CI 准入或定位首个变化模块。
+
+- **Inference Arena**. gowthamsundaresan · 项目 · 2026-12. [[代码](https://github.com/gowthamsundaresan/inference-arena)] [[技术说明](https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/docs/research.md)] [[详注](docs/catalog.md#inference-arena)]<br>
+  `外部 Agent` `评测反馈` — 以五项可执行任务评测推理迭代优化。调度、KV 路由和推测解码以固定流量回放比较候选策略，分页注意力与 MoE 分派独立执行数值和计时检查。Agent Swarm 可将测得的候选成绩用于后续搜索。
+
 - **InfraMaint: Can Coding Agents Maintain Low-Resource AI Infrastructure?** SJTU / SII · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.20437v1)] [[详注](docs/catalog.md#inframaint)]<br>
   `评测反馈` — 评测代理对低资源 Ascend 软件栈的多轮仓库级改进，并利用真实设备检查、编辑位置对照和失败轨迹分析定位反馈瓶颈。任务跨越编译、框架与服务，覆盖修复和功能改进，也包含性能优化，不能把解决率直接解释为加速。
 
@@ -339,9 +345,6 @@
 
 - **MARS — On the science of autonomous research and discovery I**. Meta / Princeton · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.15488v1)] [[详注](docs/catalog.md#mars-kernel-analysis)]<br>
   `评测反馈` — 以 H100 上的固定 FP32 矩阵乘研究内核迭代搜索，对比保留当前程序和奖励的 Metropolis 循环、独立采样与多样性提示。多代理实验分别衡量搜索时延和算力开销，揭示该任务达到评测目标后继续增加代理的收益限制。
-
-- **Omni-RSI-Bench: MiniMax-H3 DiT optimization with and without InferRSI knowledge**. InferMatrixLab · 项目 · 2026-12. [[代码](https://github.com/InferMatrixLab/omni-rsi-bench)] [[技术说明](https://github.com/InferMatrixLab/omni-rsi-bench/blob/2b684874bf3dc792f49e792217a2b5832aebad08/docs/protocol.md)] [[详注](docs/catalog.md#omni-rsi-bench)]<br>
-  `评测反馈` — 用真实 H3 权重对照同一代理有无 InferRSI 知识包的八小时优化。封存候选在同一对 B300 上以新输入独立复测，公开轨迹与原始计时。一组实验中知识包组归一化得分高 4.75%，但混合干预与单组搜索限制了归因及泛化。
 
 - **Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels**. Stanford / EPFL · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.14258v1)] [[详注](docs/catalog.md#revolta)]<br>
   `评测反馈` — 为生成的机器学习内核提供跨 NVIDIA PTX、AMD ISA 与 Trainium NKI 的核验组件。事件图检查同步和竞争，共享表达式转换结合快速规范化与 Lean 证明。可复用重写降低重复核验成本，为后续内核生成提供反馈。
