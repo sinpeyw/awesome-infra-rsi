@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-17
+Updated 2026-12-18
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -54,6 +54,9 @@ Updated 2026-12-17
 - **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.11567v1)] [[Artifacts](https://github.com/INTOSYN/aritheia)] [[Notes](docs/catalog.en.md#armil)]<br>
   `Memory` `Search & Evolution` `Evaluation Feedback` — Runs the improver on the serving stack it modifies, reusing trial history to propose runtime and kernel changes. Independent operator checks gate promotion and rollback, with accepted stacks executing later optimization rounds and self-task replay measuring the resulting execution gains.
 
+- **Bi-Level RSI for LLM Serving — Bi-Level Recursive Self-Improvement for Low-Budget LLM Serving Configuration Auto-Tuning**. CatCattle · Project · 2026-12. [[Code](https://github.com/CatCattle/bi-level-rsi-llm-serving)] [[Write-up](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/report_latex/neurips_2024.tex)] [[Notes](docs/catalog.en.md#bi-level-rsi-llm-serving)]<br>
+  `Memory` `Search & Evolution` `Harness Evolution` `Evaluation Feedback` — Separates low-budget serving trials from optimizer updates. The inner loop measures configurations, while the outer loop uses failure and ranking feedback to revise knowledge and executable rankers before replay-gated freezing. Public 910C and A100 records distinguish development runs from sealed checks.
+
 - **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.16214v1)] [[Notes](docs/catalog.en.md#fleetrsi)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates GPU-free agent exploration from a stateful GPU execution pool for parallel serving-engine optimization. Workers search pinned snapshots, while speculative integration revalidates candidates against the current trunk before acceptance. Affinity batching reuses resident engines, improving verified experiment throughput as agents and GPUs scale.
 
@@ -63,8 +66,14 @@ Updated 2026-12-17
 - **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18163v1)] [[Code](https://github.com/redai-studio/RedRSI-Serve)] [[Write-up](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[Notes](docs/catalog.en.md#redrsi-serve)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Harness Evolution` — Combines multi-agent serving optimization with resident-engine hot updates. Shared attempt lineage and acceptance feedback guide stage, guardrail and role adaptation, while hardware-scoped experience can be distilled from trajectories and reused. The release includes base hot-update engine patches and eight scenario-specific optimized engine patch sets.
 
+- **rsi-serve-rs**. awdemos · Project · 2026-12. [[Code](https://github.com/awdemos/rsi-serve-rs)] [[Write-up](https://github.com/awdemos/rsi-serve-rs/blob/efdb8a6c10c192edf7f95509feec4993ed42707c/docs/PORT_MAP.md)] [[Notes](docs/catalog.en.md#rsi-serve-rs)]<br>
+  `Search & Evolution` `Evaluation Feedback` — A third-party Rust port of RedRSI-Serve publishes candidate scheduling, durable board state, snapshots, retests and transactional switching. A deterministic mock engine exercises the trial lifecycle. Live starts and outer-loop evolution remain planned.
+
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v3)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates mutable serving logic from persistent GPU state, supporting continued optimization through transactional multi-rank updates, rollback and cold-start checks. A minimal core and versioned model/kernel packages provide isolated workspaces and export of revised units as installable packages.
+
+- **RSInferSkill**. shanhenianyuan · Project · 2026-12. [[Code](https://github.com/shanhenianyuan/RSInferSkill)] [[Write-up](https://github.com/shanhenianyuan/RSInferSkill/blob/325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d/README.md)] [[Notes](docs/catalog.en.md#rsinfer-skill)]<br>
+  `Memory` `Evaluation Feedback` — Retains inference optimization evidence by hardware, model, engine and workload. Paired measurements activate or retire configuration versions, and accepted records inform later plans. The public browser implementation makes these feedback-driven state changes inspectable.
 
 - **ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation**. SJTU / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.14428v1)] [[Notes](docs/catalog.en.md#shadowsched)]<br>
   `Model Guidance` `Search & Evolution` `Evaluation Feedback` — Uses module-level production discrepancies to guide coding agents in iteratively recalibrating cluster simulation and explores router-code evolution from simulated latency feedback. Offline trace search and online shadow validation connect policy development to production. The exploratory agent policy reduces simulated mean and P95 TTFT but has not been deployed.
@@ -101,6 +110,12 @@ Updated 2026-12-17
 <a id="kernels"></a>
 
 ## Kernel Optimization
+
+- **Agent-written tapeless adjoints: a rule-constrained writer-reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA**. Herts / RWTH Aachen · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.26419v1)] [[Code](https://github.com/greandrew/tad)] [[Notes](docs/catalog.en.md#agent-written-tapeless-adjoints)]<br>
+  `External Agent` `Search & Evolution` `Evaluation Feedback` `Memory` — Uses writer and independent reviewer agents to construct, verify and maintain C++ and CUDA reverse-mode kernels. Adjoint implementations and dependency records guide later changes. Hidden checks and deliberate primal-code mutations evaluate review and maintenance.
+
+- **Ascend Mega Kernel Orchestrator**. CANNBot Community · Project · 2026-12. [[Code](https://github.com/hicann/cannbot/tree/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator)] [[Write-up](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/README.md)] [[Notes](docs/catalog.en.md#ascend-mega-kernel-orchestrator)]<br>
+  `External Agent` `Search & Evolution` `Evaluation Feedback` — Organizes iterative Ascend fusion development from specifications through independent retests. Designs use cost estimates, pipeline plans and targeted device experiments. Measurements feed revisions, and pinned implementations receive numerical and device-timing checks.
 
 - **KernelFuser: Automating Kernel Fusion with LLM Agents**. Meta / Ohio State · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.21258v1)] [[Artifacts](https://github.com/facebookresearch/ads_model_kernel_library)] [[Notes](docs/catalog.en.md#kernelfuser)]<br>
   `Memory` `Search & Evolution` `Model Guidance` `Evaluation Feedback` — Prioritizes fusion plans using a historical performance ledger, then has agents generate, test and tune forward/backward kernels. Gradient checks, parameter updates and the fastest unfused baseline gate admission. Verified implementations carry across runs, with experiments covering production training gains and shape-dependent failures.
@@ -355,7 +370,7 @@ Updated 2026-12-17
 - **RSI-Index: Large-Scale Evaluation Infrastructure for Recursive Self-Improvement**. HKU / CUHK · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.23623v1)] [[Notes](docs/catalog.en.md#rsi-index-infra)]<br>
   `Evaluation Feedback` — Includes 25 AI-kernel tasks in a broader RSI evaluation, retaining upstream numerical/performance contracts while isolating final grading from agent research environments. This entry covers only that Infra subset, emphasizing frozen submissions, execution environments and trajectory analysis rather than interpreting a cross-domain composite as kernel self-improvement capability.
 
-- **Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study**. UGA · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.19294v1)] [[Notes](docs/catalog.en.md#silent-miscompilation)]<br>
+- **Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study**. UGA · <a href="https://aics.site/AICS2027/program.html"><img src="assets/venues/aaai-aics-workshop-2027.svg" alt="AAAI AICS Workshop ’27" height="20" align="absmiddle"></a> · 2026-12. [[Paper](https://arxiv.org/abs/2612.19294v1)] [[Notes](docs/catalog.en.md#silent-miscompilation)]<br>
   `Evaluation Feedback` — Audits Alive2 as both a training reward and an output gate, showing that default loop bounds can accept incorrect rewrites as successful optimizations. Deeper checking and execution witnesses distinguish checker approval from correctness, exposing how unreliable feedback can overstate optimization capability.
 
 - **SWE-KERNEL-BENCH: A Live Benchmark for GPU Kernel Generation**. IBM Research · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.21630v1)] [[Code](https://github.com/IBM/swe-kernel-bench)] [[Notes](docs/catalog.en.md#swe-kernel-bench)]<br>
@@ -369,6 +384,12 @@ Updated 2026-12-17
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** ByteDance / Tsinghua AIR · arXiv · 2026-11. [[Paper](https://arxiv.org/abs/2611.24395v2)] [[Code](https://github.com/GenSI-THUAIR/RSIBench-Infra)] [[Project](https://rsibench-infra.github.io/)] [[Notes](docs/catalog.en.md#rsibench-infra)]<br>
   `Evaluation Feedback` — Benchmarks agent edits to training and inference stacks through independent deployment, quality constraints and end-to-end timing. The public Lite implementation covers five single-H200 inference tasks with OCI submissions and isolated verification.
+
+- **AlignDiag: Stage-Aware Multi-Source Diagnosis for Cross-Hardware Training Migration**. SII / Fudan · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2612.25179v1)] [[Notes](docs/catalog.en.md#aligndiag)]<br>
+  `Evaluation Feedback` — Provides diagnosis and verification feedback for cross-hardware training migration. Stage-specific rules distinguish numerical drift from faults. Joint replacements and individual withdrawals test downstream recovery, with GPU and NPU case studies covering multiple simultaneous faults.
+
+- **AscendArena: Can Coding Agents Optimize Production-Grade NPU Kernels?** ECNU / Shenzhen Loop Area Institute · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2612.25206v1)] [[Project](https://ascend-arena.kernelhive.ai/)] [[Notes](docs/catalog.en.md#ascendarena)]<br>
+  `Evaluation Feedback` — Lets agents optimize 101 maintained CANN operators using frozen references, bindings and cases. Iterative validity and profiling feedback guide repository-level patches. Joint aggregate and per-case speedup constraints expose regressions hidden by overall gains.
 
 - **MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code**. Westlake / SJTU · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2610.05014v1)] [[Code](https://github.com/YIGE24/MetaKernelBench)] [[Project](https://yige24.github.io/MetaKernelBench)] [[Notes](docs/catalog.en.md#metakernelbench)]<br>
   `Evaluation Feedback` — Measures experience transfer between CuTe DSL and TIRx variants of the same problem, passing only distilled natural-language skills while withholding source implementations. Matched-budget solo comparisons reveal both gains and negative transfer from retained optimization knowledge.

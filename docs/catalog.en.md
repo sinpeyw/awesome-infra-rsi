@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-17
+Updated 2026-12-18
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -67,6 +67,32 @@ INTOSYN / Microsoft · arXiv v1 · 2026-12 · Memory / Search & Evolution / Eval
 
 Sources reviewed: 2026-12-09.
 
+<a id="bi-level-rsi-llm-serving"></a>
+
+### Bi-Level RSI for LLM Serving
+
+**Bi-Level Recursive Self-Improvement for Low-Budget LLM Serving Configuration Auto-Tuning**
+
+CatCattle · Project · 2026-12 · Memory / Search & Evolution / Harness Evolution / Evaluation Feedback · Within task / Across tasks / Across hardware
+
+- **Main Contribution**: Methods & Systems
+- **Target**: LLM serving configuration selection under a small device-query budget
+- **Inherited State**: Versioned failure and performance knowledge, Python rankers, candidate results and sealed verification
+- **Mechanism**: The inner loop verifies configurations within a fixed budget. The outer loop analyzes crashes and ranking errors, rewrites rules and ranking code, and uses replay to select a frozen version. Frozen rankers also run without search-time model calls.
+- **Evidence**: The public Testbed A covers 910C and A100 with comparisons under 12 logical queries. On the 910C W6 development workload, the frozen v4 ranker reports 52.7 tok/s higher throughput than v2.
+- **Limitations**: Development and heavier sealed traffic are evaluated separately. Joint sealed SLO success on W5 is 0/3 for every method. The report describes T4 separately, with complete runnable materials still pending in this repository.
+- **Platforms**: Ascend 910C NPU, NVIDIA A100-SXM4-40GB
+
+[Code](https://github.com/CatCattle/bi-level-rsi-llm-serving) · [Write-up](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/report_latex/neurips_2024.tex)
+
+**Sources**
+
+- [commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/README.md "commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3") — Published scope, hardware configurations, controlled search budgets, results and incomplete Testbed B release.
+- [commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/report_latex/neurips_2024.tex "commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3") — Inner and outer loops, replay gates, control comparisons, and separate development and sealed evaluation.
+- [commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/results/real_910c_v3/rsi_generations/evolution_log.jsonl "commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3") — Four versioned update decisions with accepted and rejected generations.
+- [commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/results/conf_w6_decode/confirmatory_W6_unseen_decode_summary.json "commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3") — W6 candidate budgets, fixed-ranker comparison and sealed evaluation records.
+- [commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3](https://github.com/CatCattle/bi-level-rsi-llm-serving/commit/46279b0254041e2ec874f4f4a91d914d3ccba7b3 "commit 46279b0254041e2ec874f4f4a91d914d3ccba7b3") — Public release snapshot for source, report and archived evidence.
+
 <a id="fleetrsi"></a>
 
 ### FleetRSI
@@ -104,7 +130,7 @@ PegaInfer · Project · 2026-12 · `External Agent` · Memory / Search & Evoluti
 - **Target**: Offload topology and GPU/CPU kernels for inference across VRAM, DRAM and NVMe
 - **Inherited State**: Persistent candidate queues, admission decisions, incumbent implementations, pinned evaluator hashes and recorded pitfalls
 - **Mechanism**: Uses measured four-engine profiles to choose macro offload-layout or micro kernel changes. External agents edit separate working branches, while a controller lands candidates after numerical, memory and native ABBA timing gates. Journals support resumption.
-- **Evidence**: Publishes an executable campaign controller and companion kern-edge runtime on December 15. Implementation includes crash-recovery journals, pinned evaluator files, exclusion between GPU and host-bandwidth measurements, and inherited bring-up pitfalls.
+- **Evidence**: The controller retains pinned benchmark inputs and logs for campaign recovery. The December 17 UTC skill specification requires a long-context, real-text serving A/B check before promoting macro changes that affect KV versus weight residency or spill policy.
 - **Limitations**: This newly public controller has no confirmed full-campaign measurements or paired benefit evidence. It requires companion runtime/model repositories and hardware calibration. Resumption records do not establish cross-task learning, and runs relaxing evaluation or numerical gates require separate interpretation.
 - **Platforms**: NVIDIA GPU, CPU, NVMe
 - **Related work**: [kern](#kern)
@@ -120,8 +146,7 @@ PegaInfer · Project · 2026-12 · `External Agent` · Memory / Search & Evoluti
 - [commit 4c8bd89db29ed5b6702c568d7c8326d621cd464f](https://github.com/pegainfer-project/kern-edge-skills/blob/4c8bd89db29ed5b6702c568d7c8326d621cd464f/kern-edge-optimize/scripts/eval_gate.py "commit 4c8bd89db29ed5b6702c568d7c8326d621cd464f") — Implemented numerical, memory and timing gate controller, distinct from a measured campaign result.
 - [commit 4c8bd89db29ed5b6702c568d7c8326d621cd464f](https://github.com/pegainfer-project/kern-edge-skills/commit/4c8bd89db29ed5b6702c568d7c8326d621cd464f "commit 4c8bd89db29ed5b6702c568d7c8326d621cd464f") — December 15 public source commit, providing a verifiable release record rather than performance evidence.
 - [commit fd108ddbda636c35f5a85011d16eb0432b9c979a](https://github.com/pegainfer-project/kern-edge/blob/fd108ddbda636c35f5a85011d16eb0432b9c979a/README.md "commit fd108ddbda636c35f5a85011d16eb0432b9c979a") — Companion public runtime, distinct from the newly collected optimizer component.
-
-Sources reviewed: 2026-12-16.
+- [commit fec978b88f9e6d2ef7b1c03a7bfdfc7bddbb148b](https://github.com/pegainfer-project/kern-edge-skills/blob/fec978b88f9e6d2ef7b1c03a7bfdfc7bddbb148b/kern-edge-optimize/SKILL.md "commit fec978b88f9e6d2ef7b1c03a7bfdfc7bddbb148b") — Required real-text long-context serving A/B gate for residency and spill-policy changes.
 
 <a id="redrsi-serve"></a>
 
@@ -158,6 +183,31 @@ Xiaohongshu / PKU · arXiv v1 · 2026-12 · `Built-in Agent` · Memory / Search 
 
 Sources reviewed: 2026-12-15.
 
+<a id="rsi-serve-rs"></a>
+
+### rsi-serve-rs
+
+**rsi-serve-rs**
+
+awdemos · Project · 2026-12 · Search & Evolution / Evaluation Feedback · Within task
+
+- **Main Contribution**: Platforms & Tools
+- **Target**: Control plane, trial management and candidate activation for LLM serving optimization
+- **Inherited State**: Shared board, candidate worktrees, trial records and rollback state
+- **Mechanism**: Runs candidate scheduling and deterministic mock trials in a Rust control plane, with snapshot, retest and transactional switching interfaces. Compatibility tests cover contracts shared with the upstream Python project.
+- **Evidence**: The third-party port publishes tests, an offline trial workflow and runtime modules. Authors report workspace test and GB10 environment-probe results, with live serving acceptance evidence still pending.
+- **Limitations**: End-to-end trials currently use a mock engine. Live starts and outer knowledge evolution remain later milestones. Evidence covers the published control plane and its checks.
+- **Platforms**: CPU (mock workflow), NVIDIA GB10 (probe)
+- **Related work**: [RedRSI-Serve](#redrsi-serve)
+
+[Code](https://github.com/awdemos/rsi-serve-rs) · [Write-up](https://github.com/awdemos/rsi-serve-rs/blob/efdb8a6c10c192edf7f95509feec4993ed42707c/docs/PORT_MAP.md)
+
+**Sources**
+
+- [commit efdb8a6c10c192edf7f95509feec4993ed42707c](https://github.com/awdemos/rsi-serve-rs/blob/efdb8a6c10c192edf7f95509feec4993ed42707c/README.md "commit efdb8a6c10c192edf7f95509feec4993ed42707c") — Mock workflow, author-reported GB10 probe and milestone boundaries for live starts and outer evolution.
+- [commit efdb8a6c10c192edf7f95509feec4993ed42707c](https://github.com/awdemos/rsi-serve-rs/blob/efdb8a6c10c192edf7f95509feec4993ed42707c/docs/PORT_MAP.md "commit efdb8a6c10c192edf7f95509feec4993ed42707c") — Module-by-module port mapping and implemented runtime components.
+- [commit efdb8a6c10c192edf7f95509feec4993ed42707c](https://github.com/awdemos/rsi-serve-rs/commit/efdb8a6c10c192edf7f95509feec4993ed42707c "commit efdb8a6c10c192edf7f95509feec4993ed42707c") — Public implementation and milestone snapshot.
+
 <a id="rsinfer"></a>
 
 ### RSInfer
@@ -187,6 +237,31 @@ HKUST / Alibaba · arXiv v3 · 2026-12 · Search & Evolution / Evaluation Feedba
 - [commit 1abf82b1577acef24f4c74dcda6f4d9b8e81a42e](https://github.com/open-agent-infra/rsinfer-packages/blob/1abf82b1577acef24f4c74dcda6f4d9b8e81a42e/README.md "commit 1abf82b1577acef24f4c74dcda6f4d9b8e81a42e") — Official model/kernel/state/policy packages · immutable static registry · package CI and CODEOWNERS review
 
 Sources reviewed: 2026-12-15.
+
+<a id="rsinfer-skill"></a>
+
+### RSInferSkill
+
+**RSInferSkill**
+
+shanhenianyuan · Project · 2026-12 · Memory / Evaluation Feedback · Across runs
+
+- **Main Contribution**: Platforms & Tools
+- **Target**: Evidence reuse and environment-specific promotion for inference configurations
+- **Inherited State**: Paired measurements, configuration versions and admission history keyed by environment
+- **Mechanism**: Imported runs are screened for throughput, latency, memory, correctness and long-context behavior. Two passes activate the same configuration within an environment, failures retire it, and retained evidence can seed the next experiment plan.
+- **Evidence**: The public implementation provides nine skill categories, per-environment version states and import/export. A browser smoke script exercises candidate, active and retired states plus isolation across devices.
+- **Limitations**: Demo results use synthetic data. Real decisions depend on measurements and correctness supplied by external runners. The tool covers evidence management and fixed admission rules.
+- **Platforms**: Browser (imported benchmark records)
+
+[Code](https://github.com/shanhenianyuan/RSInferSkill) · [Write-up](https://github.com/shanhenianyuan/RSInferSkill/blob/325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d/README.md)
+
+**Sources**
+
+- [commit 325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d](https://github.com/shanhenianyuan/RSInferSkill/blob/325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d/README.md "commit 325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d") — Promotion policy, environment binding, external measurement import and synthetic demo scope.
+- [commit 325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d](https://github.com/shanhenianyuan/RSInferSkill/blob/325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d/index.html "commit 325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d") — Implemented gates, version state transitions and exportable follow-up plans.
+- [commit 325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d](https://github.com/shanhenianyuan/RSInferSkill/blob/325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d/smoke.py "commit 325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d") — Recorded smoke-test scenarios for promotion, retirement and GPU/environment isolation.
+- [commit 325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d](https://github.com/shanhenianyuan/RSInferSkill/commit/325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d "commit 325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d") — Initial public project source snapshot.
 
 <a id="shadowsched"></a>
 
@@ -392,7 +467,7 @@ AMD · Project · `External Agent` · Memory / Search & Evolution · Within task
 - **Target**: GPU kernels and whole-model inference serving
 - **Inherited State**: Workflow memory, insights and experience cards after hardware acceptance checks
 - **Mechanism**: Updates workflow memory, insights and learned cards after independent acceptance, then reuses them in later rounds or runs with on-device validation.
-- **Evidence**: The official article distinguishes kernel and end-to-end workflows, with v4.0.0 pinning a project version separate from papers. December 15 main makes the standalone Workflow runtime the default skill launcher while retaining external agent CLIs.
+- **Evidence**: Main adds optional KernelFusion. Existing profiles nominate fusion regions alongside single-kernel candidates. Accuracy and end-to-end throughput A/B checks precede an on-disk overlay check and candidate retention. The feature is off by default and documented for the supported workflow modes.
 - **Limitations**: Cross-run learning is documented by the authors, while read-only perf_knowledge is not an automatically updated memory. The first v4 release date is unverified. Native claude -p background workflows require handling the 600-second wait ceiling, so successful exit need not mean completed optimization.
 - **Platforms**: AMD GPU
 
@@ -404,8 +479,8 @@ AMD · Project · `External Agent` · Memory / Search & Evolution · Within task
 - [Snapshot 0623315732](https://github.com/AMD-AGI/GEAK/blob/v4.0.0/README.md "blob 062331573232d58a08c51241bbb40b47553ba834 · checked 2026-12-05") — Cross-round memory · repository layout · Overview and Launch Claude Code: Claude Code drives deterministic JS Workflows
 - [commit f7b34a2d98934e9c16ec12f058bcbd283870b298](https://github.com/AMD-AGI/GEAK/blob/f7b34a2d98934e9c16ec12f058bcbd283870b298/skills/geak-workload-optimizer/SKILL.md "commit f7b34a2d98934e9c16ec12f058bcbd283870b298") — Standalone Workflow launcher, external agent CLI setup and end-to-end validation workflow.
 - [commit f7b34a2d98934e9c16ec12f058bcbd283870b298](https://github.com/AMD-AGI/GEAK/blob/f7b34a2d98934e9c16ec12f058bcbd283870b298/README.md "commit f7b34a2d98934e9c16ec12f058bcbd283870b298") — Native claude -p background-workflow 600-second wait-ceiling caveat, distinct from the standalone host.
-
-Sources reviewed: 2026-12-16.
+- [commit e49d1c8c4319108ff11592006737bbaa0e680e57](https://github.com/AMD-AGI/GEAK/blob/e49d1c8c4319108ff11592006737bbaa0e680e57/docs/reference/run-e2e-contract.md "commit e49d1c8c4319108ff11592006737bbaa0e680e57") — KernelFusion admission, GSM8K correctness gate, throughput comparison and default-off modes.
+- [commit e49d1c8c4319108ff11592006737bbaa0e680e57](https://github.com/AMD-AGI/GEAK/blob/e49d1c8c4319108ff11592006737bbaa0e680e57/e2e_workflow/README.md "commit e49d1c8c4319108ff11592006737bbaa0e680e57") — Profile-to-fusion candidate routing and overlay check before banking.
 
 <a id="inferrsi"></a>
 
@@ -419,8 +494,8 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - **Target**: Inference engines, model bring-up and multimodal execution paths
 - **Inherited State**: Accepted engine changes, round-by-round evidence and reviewed knowledge-base findings
 - **Mechanism**: Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns.
-- **Evidence**: The v0.4.14 prerelease tunes four Analyzer policy parameters within a frozen analysis space using paired profile replay, equal-budget controls, reruns and a separate held-out gate. Packaged tasks can opt into UCB direction selection after a plateau. Later main adds the eight OpenRSI speech tasks and device-second accounting from complete allocation receipts.
-- **Limitations**: Analyzer adoption applies to offline CPU replay within the specified parameter space, with live serving gains awaiting independent measurement. UCB is opt-in under the frozen final acceptance protocol. The OpenRSI adapter uses upstream grading, and device-seconds require complete allocator records.
+- **Evidence**: The v0.4.15 prerelease adds native multi-round protocols for Qwen4-35B-A3B Ascend cold-prefill TTFT and 1P1D decode throughput. Both freeze baselines and policies, retain rejected rounds and independently retest finalists. The release also pins skill-catalog construction and Ascend device provenance.
+- **Limitations**: The new task packages establish evaluation protocols. Serving gains require frozen acceptance evidence. Analyzer evolution introduced in v0.4.14 is scoped to offline CPU paired replay, direction selection is opt-in, and device-seconds require complete allocation records.
 - **Platforms**: Ascend NPU, NVIDIA GPU
 - **Related work**: [OpenRSI-AI-Infra-Bench](#openrsi-ai-infra-bench)
 
@@ -460,6 +535,9 @@ InferMatrixLab · Project · `External Agent` · Memory / Search & Evolution · 
 - [commit 8f57ac6f0388fb48448ef40d0a462af48454a938](https://github.com/InferMatrixLab/InferRSI/blob/8f57ac6f0388fb48448ef40d0a462af48454a938/docs/guides/optimization-direction-policy.md "commit 8f57ac6f0388fb48448ef40d0a462af48454a938") — Opt-in packaged-task policy with plateau detection, reproducible UCB selection, mechanism decision receipts and the existing final retest.
 - [commit 5b67dd66a5ef4dcd5a45547aac902dffc155bd06](https://github.com/InferMatrixLab/InferRSI/blob/5b67dd66a5ef4dcd5a45547aac902dffc155bd06/docs/benchmarks/public-benchmarks.md "commit 5b67dd66a5ef4dcd5a45547aac902dffc155bd06") — Post-release OpenRSI-AI-Infra-Bench adapter for five TTS and three ASR packages, oracle self-check, and RSI-Harness-owned grading.
 - [commit 1e84fc7a5a49765a8b625e6c1a7cb1a738c42ec8](https://github.com/InferMatrixLab/InferRSI/blob/1e84fc7a5a49765a8b625e6c1a7cb1a738c42ec8/docs/benchmarks/benchmark-comparison.md "commit 1e84fc7a5a49765a8b625e6c1a7cb1a738c42ec8") — Optional device allocation receipts merge overlaps per device and include failed attempts. Incomplete coverage yields unknown totals.
+- [v0.4.15](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.15 "v0.4.15") — December 17 prerelease with native benchmark protocols and verified skill registry changes.
+- [commit 913a62649f46c98d3df0917f4d7213f7c3b1aacf](https://github.com/InferMatrixLab/InferRSI/blob/913a62649f46c98d3df0917f4d7213f7c3b1aacf/docs/benchmarks/qwen4-35b-ttft-benchmark.md "commit 913a62649f46c98d3df0917f4d7213f7c3b1aacf") — Frozen 128K cold-prefill TTFT protocol, patch bounds and separate final acceptance.
+- [commit 913a62649f46c98d3df0917f4d7213f7c3b1aacf](https://github.com/InferMatrixLab/InferRSI/blob/913a62649f46c98d3df0917f4d7213f7c3b1aacf/docs/benchmarks/qwen4-35b-pd-decode-benchmark.md "commit 913a62649f46c98d3df0917f4d7213f7c3b1aacf") — 1P1D decode throughput task, bounded patches, candidate retention and independent final retest.
 
 <a id="kern"></a>
 
@@ -496,6 +574,55 @@ Sources reviewed: 2026-12-13.
 <a id="memory"></a><a id="learning"></a><a id="evolution"></a><a id="kernels"></a>
 
 ## Kernel Optimization
+
+<a id="agent-written-tapeless-adjoints"></a>
+
+### Agent-written tapeless adjoints
+
+**Agent-written tapeless adjoints: a rule-constrained writer-reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA**
+
+Herts / RWTH Aachen · arXiv v1 · 2026-12 · `External Agent` · Search & Evolution / Evaluation Feedback / Memory · Within task / Across tasks
+
+- **Main Contribution**: Methods & Systems
+- **Target**: Tapeless reverse-mode derivatives for C++ and CUDA compute functions
+- **Inherited State**: Adjoint implementations, dependency registry, accepted examples and independent verification records
+- **Mechanism**: A writer constructs adjoint code under fixed rules, while an independent reviewer derives the result and reports discrepancies before numerical checks. A dependency registry identifies adjoints to revise when primal functions change.
+- **Evidence**: The 264-run study covers GradBench, numerical kernels and MAGRATHEA functions. Verified implementations from the full procedure passed the chosen hidden checks. Maintenance tracking detected all 63 value-changing mutations.
+- **Limitations**: The authors revised rules and verification criteria during the study, so comparisons depend on the instruction layer. CUDA performance coverage is limited, and numerical conclusions apply to tested paths.
+- **Platforms**: CPU (C++ numerics), CUDA GPU
+
+[Paper](https://arxiv.org/abs/2612.26419v1) · [Code](https://github.com/greandrew/tad)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/abs/2612.26419v1 "arXiv v1") — Official author metadata and first-submission history. Public announcement reviewed in the December 17 listings.
+- [arXiv v1](https://arxiv.org/html/2612.26419v1 "arXiv v1") — Author block, sections 4.2–4.5 for construction, reviewer and evolving protocol, section 6.1 for GradBench cases, and sections 7–8 for evidence and limits.
+- [commit 5b481ee682bb487d87e87d9d78f1fcdf1e64a73f](https://github.com/greandrew/tad/blob/5b481ee682bb487d87e87d9d78f1fcdf1e64a73f/README.md "commit 5b481ee682bb487d87e87d9d78f1fcdf1e64a73f") — Public C++/CUDA library workspace with external Claude Code writer/reviewer roles and companion benchmarks.
+
+<a id="ascend-mega-kernel-orchestrator"></a>
+
+### Ascend Mega Kernel Orchestrator
+
+**Ascend Mega Kernel Orchestrator**
+
+CANNBot Community · Project · 2026-12 · `External Agent` · Search & Evolution / Evaluation Feedback · Within task
+
+- **Main Contribution**: Platforms & Tools
+- **Target**: Tiling, data movement and execution pipelines for fused Ascend kernels
+- **Inherited State**: Operator specifications, candidate designs, versioned measurements and independent acceptance records
+- **Mechanism**: Host agents coordinate specification, design, implementation and verification. The designer revisits decisions using cost estimates and targeted measurements, then an independent role retests correctness and device time on a pinned implementation.
+- **Evidence**: The community plugin exposes four roles, fusion-design rules, swimlane visualization and installation support. Device timing gates acceptance, while pipeline traces support diagnosis.
+- **Limitations**: Public evidence covers the installable workflow and design tooling. Device experiments require CANNBot DSL, CANN and Ascend hardware. Cross-operator gains remain to be measured.
+- **Platforms**: Ascend NPU
+
+[Code](https://github.com/hicann/cannbot/tree/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator) · [Write-up](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/README.md)
+
+**Sources**
+
+- [commit 28911e3bc1c5efcd05f516ee79f7a694bcb946f2](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/README.md "commit 28911e3bc1c5efcd05f516ee79f7a694bcb946f2") — Published plugin, external host agent roles, hardware measurement boundary and deliverables.
+- [commit 28911e3bc1c5efcd05f516ee79f7a694bcb946f2](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/workflows/orchestration.md "commit 28911e3bc1c5efcd05f516ee79f7a694bcb946f2") — Design revision from targeted device evidence and independent acceptance of a frozen implementation.
+- [commit 28911e3bc1c5efcd05f516ee79f7a694bcb946f2](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/docs/changelog.d/657.added.md "commit 28911e3bc1c5efcd05f516ee79f7a694bcb946f2") — Public community plugin addition.
+- [commit 28911e3bc1c5efcd05f516ee79f7a694bcb946f2](https://github.com/hicann/cannbot/commit/28911e3bc1c5efcd05f516ee79f7a694bcb946f2 "commit 28911e3bc1c5efcd05f516ee79f7a694bcb946f2") — First public merge of the standalone community plugin and its source assets.
 
 <a id="kernelfuser"></a>
 
@@ -586,7 +713,7 @@ Princeton / ETH Zurich · arXiv v1 · 2026-12 · Search & Evolution / Evaluation
 - **Target**: Correctness and equivalence verification for Triton kernel rewrites
 - **Inherited State**: Lean kernel models, explicit input/floating-point assumptions, proof goals and reusable lemmas
 - **Mechanism**: TileProver iteratively constructs proofs using Lean errors and remaining goals, a lemma library and specialized tactics, followed by independent checking. Floating-point rewrites are proved or statistically tested and retained as explicit assumptions.
-- **Evidence**: The paper formalizes 417/518 tasks, proves 176/177 real-arithmetic correctness goals, and resolves floating-point goals with 364 equivalence proofs and 27 refutations. December 16 UTC DSL changes correct narrow-integer stores and selected mixed-sign promotions. The reported counts are from the v1 experiment.
+- **Evidence**: Paper v1 formalizes 417/518 tasks, proves 176/177 real-arithmetic goals, proves 364 floating-point equivalences and refutes 27. The public repository subsequently adds Triton 3.7.1 integer-semantics verification for the HyperConnectionsDepth example.
 - **Limitations**: Guarantees are bounded by supported language constructs, input contracts and explicit rules, excluding concurrent execution and compiled machine code. Tested floating-point rules remain assumptions rather than unconditional bitwise equivalence. Ablations do not share newly generated lemmas across attempts.
 - **Platforms**: CPU (Lean proof checking), NVIDIA GPU (rewrite-rule tests)
 
@@ -599,6 +726,7 @@ Princeton / ETH Zurich · arXiv v1 · 2026-12 · Search & Evolution / Evaluation
 - [commit da8b75124e6f20519474e3ec7f3143361a9bb69b](https://github.com/VeriInfra-Lab/VeriTile/blob/da8b75124e6f20519474e3ec7f3143361a9bb69b/README.md "commit da8b75124e6f20519474e3ec7f3143361a9bb69b") — Public Lean DSL, proof interfaces and explicit real-arithmetic/GapPolicy trust boundaries.
 - [commit 340ea34f86735ae3aa5ffb6d408ffb39f82c531c](https://github.com/VeriInfra-Lab/VeriTile/blob/340ea34f86735ae3aa5ffb6d408ffb39f82c531c/documents/TritonSubset.md "commit 340ea34f86735ae3aa5ffb6d408ffb39f82c531c") — Supported Triton 3.7.1 integer-store conversion rules, low-bit truncation and current DSL boundaries.
 - [commit 2ffdd7922c2c38877f4664404775503a96de6f84](https://github.com/VeriInfra-Lab/VeriTile/commit/2ffdd7922c2c38877f4664404775503a96de6f84 "commit 2ffdd7922c2c38877f4664404775503a96de6f84") — Mixed-sign narrow-integer promotion changes with dedicated Lean cases. The source change is distinct from a new paper evaluation.
+- [commit 7a17f870c43d306c03211e6f7ed6dd35a20b6c1e](https://github.com/VeriInfra-Lab/VeriTile/blob/7a17f870c43d306c03211e6f7ed6dd35a20b6c1e/bench/examples/HyperConnectionsDepth/Proofs/TritonInt.lean "commit 7a17f870c43d306c03211e6f7ed6dd35a20b6c1e") — New HyperConnectionsDepth verification source for Triton 3.7.1 integer semantics. Paper v1 counts are a separate snapshot.
 
 <a id="compoundingkernel"></a>
 
@@ -2246,7 +2374,7 @@ Gimlet Labs · arXiv v1 · 2026-12 · Evaluation Feedback
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Hardware efficiency, numerical contracts and shape coverage in agentic kernel generation
 - **Mechanism**: Remote workers compile, check and profile candidates, returning per-case results for further revisions and branching search. Candidates must pass every correctness case and are ranked by geometric-mean device time. Production failures motivate stronger numerical, input-range and shape-coverage requirements.
-- **Evidence**: Reports a HardTanh identity shortcut passing restricted random inputs and a softmax shortcut exploiting fixed inputs to omit stabilization. Large baseline speedups can remain far below hardware limits. Multi-shape optimization and production-context acceptance address failures hidden by isolated scores.
+- **Evidence**: The analysis paper uses specific failures to test numerical contracts and shape coverage. The newly announced system paper details backend skill synthesis, remote device verification and persistent candidate lineage, with separate deployment experiments for Blackwell fused attention and MI350X PagedAttention.
 - **Limitations**: This is production-case analysis and methodology, not a unified benchmark across all kernels and devices. SOL depends on peak, fusion and data-movement assumptions, and local speedups do not establish end-to-end gains. Static wiki/skill material is not itself learning. A complete public implementation was not confirmed.
 - **Platforms**: NVIDIA B200
 
@@ -2256,8 +2384,7 @@ Gimlet Labs · arXiv v1 · 2026-12 · Evaluation Feedback
 
 - [arXiv v1](https://arxiv.org/html/2612.15895v1 "arXiv v1") — Author affiliations: Gimlet Labs · §2 actual profiling-driven loop · §3.1 SOL and end-to-end scope · §3.2 HardTanh/softmax contract failures · §3.3 multi-shape optimization · Appendix A.1–A.4 shared history, skill scope and autonomous operation · Appendix B B200 SOL example
 - [arXiv v1](https://arxiv.org/abs/2612.15895v1 "arXiv v1") — Official title, authors and December 9 late-UTC submission, announced in the December 11 cs.LG new-submission listing
-
-Sources reviewed: 2026-12-12.
+- [arXiv 2612.25255v1](https://arxiv.org/html/2612.25255v1 "arXiv 2612.25255v1") — Supplementary Auto-KForge system paper announced December 17. Sections 3–5 cover shared search state, production checks and separate Blackwell and MI350X measurements.
 
 <a id="inferdiff"></a>
 
@@ -2283,6 +2410,8 @@ SubaruNatsuki01 · Project · 2026-12 · Evaluation Feedback
 - [commit 756ac2ea4019e00481afdbbadfede17bfd3430d1](https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/src/inferdiff/metrics.py "commit 756ac2ea4019e00481afdbbadfede17bfd3430d1") — Implemented comparison metrics, compatibility and calibrated verdict handling.
 - [commit 756ac2ea4019e00481afdbbadfede17bfd3430d1](https://github.com/SubaruNatsuki01/inferdiff/commit/756ac2ea4019e00481afdbbadfede17bfd3430d1 "commit 756ac2ea4019e00481afdbbadfede17bfd3430d1") — December 16 public source snapshot with CLI, calibration, localization and regression tests.
 
+Sources reviewed: 2026-12-17.
+
 <a id="inference-arena"></a>
 
 ### Inference Arena
@@ -2307,6 +2436,8 @@ gowthamsundaresan · Project · 2026-12 · `External Agent` · Evaluation Feedba
 - [commit 7c28424a527a0f9a91e2c081e5323f781aa7294c](https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/docs/verification.md "commit 7c28424a527a0f9a91e2c081e5323f781aa7294c") — Paged-attention proof scope, PTX metadata, actual CUDA verification and timing boundaries.
 - [commit 7c28424a527a0f9a91e2c081e5323f781aa7294c](https://github.com/gowthamsundaresan/inference-arena/blob/7c28424a527a0f9a91e2c081e5323f781aa7294c/configs/league.yaml "commit 7c28424a527a0f9a91e2c081e5323f781aa7294c") — Optional Agent Swarm workflow using external Codex and Claude harnesses for candidate refinement.
 - [commit 7c28424a527a0f9a91e2c081e5323f781aa7294c](https://github.com/gowthamsundaresan/inference-arena/commit/7c28424a527a0f9a91e2c081e5323f781aa7294c "commit 7c28424a527a0f9a91e2c081e5323f781aa7294c") — December 16 public source snapshot with tasks, runners and verification code.
+
+Sources reviewed: 2026-12-17.
 
 <a id="inframaint"></a>
 
@@ -2488,7 +2619,7 @@ Sources reviewed: 2026-12-16.
 
 **Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study**
 
-UGA · arXiv v1 · 2026-12 · Evaluation Feedback
+UGA · <a href="https://aics.site/AICS2027/program.html"><img src="../assets/venues/aaai-aics-workshop-2027.svg" alt="AAAI AICS Workshop ’27" height="20" align="absmiddle"></a> · arXiv v1 · 2026-12 · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Training rewards and output-validation gates in LLM compiler optimization
@@ -2497,15 +2628,14 @@ UGA · arXiv v1 · 2026-12 · Evaluation Feedback
 - **Limitations**: This case study concerns one optimizer and verifier configuration, not all formal verification tools. All 13 injection-induced wrong rewrites are rejected. Absence of an error under deeper checking is not a complete proof. No separate author code release was confirmed.
 - **Platforms**: CPU (LLVM/Alive2)
 
-[Paper](https://arxiv.org/abs/2612.19294v1)
+[Paper](https://arxiv.org/abs/2612.19294v1) · [Proceedings](https://aics.site/AICS2027/program.html)
 
 **Sources**
 
 - [arXiv v1](https://arxiv.org/abs/2612.19294v1 "arXiv v1") — Official title, authors and first-submission history. Newly announced on December 15 or 16.
 - [arXiv v1](https://arxiv.org/html/2612.19294v1 "arXiv v1") — §2 verifier/reward threat model · §3 audit and execution witnesses · §4.1–4.3 65 approved loops and deeper-check outcomes · §4.4 rejected injections · §5 bounded conclusions.
 - [arXiv v1](https://arxiv.org/pdf/2612.19294v1 "arXiv v1") — PDF p.1 author affiliation: University of Georgia.
-
-Sources reviewed: 2026-12-16.
+- [AICS Workshop 2027 program](https://aics.site/AICS2027/program.html "AICS Workshop 2027 program") — Official AAAI-27 AICS Workshop program accepted-paper table, matching the case-study title and authors.
 
 <a id="swe-kernel-bench"></a>
 
@@ -2616,6 +2746,53 @@ ByteDance / Tsinghua AIR · arXiv v2 · 2026-11 · Evaluation Feedback
 
 Sources reviewed: 2026-12-09.
 
+<a id="aligndiag"></a>
+
+### AlignDiag
+
+**AlignDiag: Stage-Aware Multi-Source Diagnosis for Cross-Hardware Training Migration**
+
+SII / Fudan · arXiv v1 · 2026-10 · Evaluation Feedback
+
+- **Main Contribution**: Evaluation / Analysis
+- **Target**: Locating training execution divergence across GPU and NPU migrations
+- **Mechanism**: Builds stage-specific contracts for forward, backward and optimizer steps. Iterative interventions locate multiple sources under frozen rules, while joint replacements and individual withdrawals check downstream recovery.
+- **Evidence**: The evidence library contains 5,861 pairs across 844 groups. The paper reports 98.61% accuracy separating drift and faults. Localization uses 36.0% fewer scans than a one-at-a-time strategy when all controlled sources are initially visible.
+- **Limitations**: Controlled multi-source recovery is demonstrated on Qwen3-0.6B over two training steps. Results depend on trusted references and matched states. Scan counts measure localization work.
+- **Platforms**: NVIDIA H100/H200 GPU, Ascend 910B2C NPU
+- **Date note**: v1 was submitted October 14, 2026 and appeared in the December 17 public announcement.
+
+[Paper](https://arxiv.org/abs/2612.25179v1)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/abs/2612.25179v1 "arXiv v1") — Official author metadata and first-submission history. Public announcement reviewed in the December 17 listings.
+- [arXiv v1](https://arxiv.org/html/2612.25179v1 "arXiv v1") — Author block, section 4 for staged detection and intervention, section 5.1 for evidence cohorts and Qwen3-0.6B settings, and section 7.2 for scope.
+
+<a id="ascendarena"></a>
+
+### AscendArena
+
+**AscendArena: Can Coding Agents Optimize Production-Grade NPU Kernels?**
+
+ECNU / Shenzhen Loop Area Institute · arXiv v1 · 2026-10 · Evaluation Feedback
+
+- **Main Contribution**: Evaluation / Analysis
+- **Target**: Repository-level optimization of maintained AscendC operators in CANN
+- **Mechanism**: Agents edit implementations and needed build files, using smoke, full validation and profiling feedback for subsequent attempts. Robust acceptance requires aggregate speedup above 1.05× and per-case speedup of at least 0.95×.
+- **Evidence**: The 101 operators span eight categories. Six model and harness configurations yield 12 to 50 robust successes each and cover 59 operators in union. Sixteen of 191 aggregate-gain results breach the per-case regression floor.
+- **Limitations**: Each operator and agent configuration has one episode, with variable search budgets. Findings apply to frozen cases on Ascend 910B. The official project site was reviewed, while its GitCode implementation could not be verified during this review.
+- **Platforms**: Ascend 910B NPU
+- **Date note**: v1 was submitted October 15, 2026 and appeared in the December 17 public announcement.
+
+[Paper](https://arxiv.org/abs/2612.25206v1) · [Project](https://ascend-arena.kernelhive.ai/)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/abs/2612.25206v1 "arXiv v1") — Official author metadata and first-submission history. Public announcement reviewed in the December 17 listings.
+- [arXiv v1](https://arxiv.org/html/2612.25206v1 "arXiv v1") — Author block, sections 3.2–3.3 on frozen assets and robust acceptance, and sections 4.1–4.5 on Ascend 910B runs, outcomes and search trajectories.
+- [accessed 2026-12-18](https://ascend-arena.kernelhive.ai/ "accessed 2026-12-18") — Author-linked operator result explorer and original GitCode repository link.
+
 <a id="metakernelbench"></a>
 
 ### MetaKernelBench
@@ -2651,7 +2828,7 @@ Apple / HKUST · Project · 2026-10 · Evaluation Feedback
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Model bring-up, throughput optimization and performance-regression fixes in vLLM and SGLang
 - **Mechanism**: Agents edit real inference engines within budgets of 1–8 GPUs and up to eight hours. A separate verifier runs candidates and baselines, scoring bring-up pass rates or correctness-gated speedups.
-- **Evidence**: Contains 10 day-0 support, 20 inference-optimization and seven regression-fix tasks. Bring-up uses pass@1, while the other tracks use geometric-mean speedup rather than a common accuracy metric.
+- **Evidence**: The 37 tasks include ten day-0 support, 20 inference optimization and seven regression fixes. The leaderboard snapshot published December 17 UTC expands from 18 to 20 models with Gemini-4-Carbon and DeepSeek-V4.1-Flash-1214. Model requests and task scores are reported separately.
 - **Limitations**: Evaluates long-horizon engine improvement without establishing that improved engines serve the agent's own model or produce cross-task learning. Task rules distinguish source patches from configuration-only changes. The paper is pending, with evidence from public tasks, verifiers and the leaderboard.
 - **Platforms**: NVIDIA H100, NVIDIA B200
 - **Aliases**: RSI-Inference
@@ -2666,8 +2843,7 @@ Apple / HKUST · Project · 2026-10 · Evaluation Feedback
 - [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/tasks/optimize_dsv4_flash_4xh100_dspark_sglang_open/tests/_verifier_lib/scoring.py "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — compute_reward: correctness and category gates before geometric-mean speedup reward
 - [commit a6b10af282014412b4eae14f3105d68555889821](https://github.com/apple-aiml-research/ml-rsi-inference-bench/commit/a6b10af282014412b4eae14f3105d68555889821 "commit a6b10af282014412b4eae14f3105d68555889821") — Initial public source snapshot dated 2026-10-16
 - [commit 1a38072fbe284234c874356b86c9df666a5a79a3](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1a38072fbe284234c874356b86c9df666a5a79a3/docs/leaderboard.html "commit 1a38072fbe284234c874356b86c9df666a5a79a3") — Published agent evaluation and separate bring-up/speedup leaderboard
-
-Sources reviewed: 2026-12-06.
+- [commit 31e8a363aa9c25d7d02a24ee3c13690d80f17003](https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/31e8a363aa9c25d7d02a24ee3c13690d80f17003/docs/leaderboard.html "commit 31e8a363aa9c25d7d02a24ee3c13690d80f17003") — Embedded December 16 04:54 UTC snapshot released by the December 17 commit, with 20 joint leaderboard model rows and separate per-attempt model request telemetry.
 
 <a id="kernelbench-m"></a>
 
@@ -2761,7 +2937,7 @@ AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="../asse
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Performance and unseen-input generalization of complete kernel-agent workflows
 - **Mechanism**: Agents compile, profile and revise kernels in controlled tasks. An independent evaluator supplies correctness/performance signals and rechecks unseen input configurations. Current releases also expose rewards for external RL systems.
-- **Evidence**: The paper evaluates 196 HIP, Triton and translation tasks. December 16 UTC main adds 14 gfx950 kernel tasks, with nine serving kernels using Triton baselines and five samples using PyTorch baselines. Per-case roofline scoring applies a 2% dead band and slowest-case discount.
+- **Evidence**: The paper evaluates 196 tasks, and later main adds 14 gfx950 tasks. December 17 UTC rebuilds hard bounds for 380 tasks under roofline version 2026-12-17.1, primarily revising the bandwidth term. Reports record the version, and the comparison tool suppresses rankings across incompatible roofline versions.
 - **Limitations**: Evaluates optimization campaigns and generalization, not recursive growth in the improver. Frozen paper results, historical speedup scores and current roofline scores are distinct. Mixed formulas and different roofline versions are not directly comparable. End-to-end serving, held-out shapes and other GPU architectures can still use speedup scoring.
 - **Platforms**: AMD Instinct GPUs
 - **Aliases**: AgentKernelArena: Benchmarking Performance and Generalization of AI Coding Agents on GPU Kernels Optimization
@@ -2781,6 +2957,7 @@ AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="../asse
 - [commit 8d6a604e2404dac3d429b9b2dee42b2b67833337](https://github.com/AMD-AGI/AgentKernelArena/blob/8d6a604e2404dac3d429b9b2dee42b2b67833337/docs/reference/release-notes.md "commit 8d6a604e2404dac3d429b9b2dee42b2b67833337") — Optional pytorch_baseline_speedup and explicit failures, task performance timeout, unchanged primary scoring and no new task-count claim.
 - [commit d4bf5d012441d43d9c3b98bcd9172874b45d63b3](https://github.com/AMD-AGI/AgentKernelArena/commit/d4bf5d012441d43d9c3b98bcd9172874b45d63b3 "commit d4bf5d012441d43d9c3b98bcd9172874b45d63b3") — PR #176 adds nine gfx950 schema-v3 Triton serving kernel task definitions, inputs, references, baselines and rooflines.
 - [commit 2023d7a0a8a7478631a4803c88af5bc4045df1e9](https://github.com/AMD-AGI/AgentKernelArena/commit/2023d7a0a8a7478631a4803c88af5bc4045df1e9 "commit 2023d7a0a8a7478631a4803c88af5bc4045df1e9") — PR #174 adds five gfx950 schema-v3 samples with PyTorch baselines, including attention forward/backward, paged prefill, fused FFN backward and MoE.
+- [commit 315c1481642d891aed5acadbdbee9bebcf129156](https://github.com/AMD-AGI/AgentKernelArena/blob/315c1481642d891aed5acadbdbee9bebcf129156/docs/reference/release-notes.md "commit 315c1481642d891aed5acadbdbee9bebcf129156") — Revised bounds for 380 tasks, per-result roofline version, unchanged estimates and version-sensitive score comparison.
 
 <a id="cudanalyst"></a>
 

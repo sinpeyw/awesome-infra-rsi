@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-17
+更新于 2026-12-18
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -54,6 +54,9 @@
 - **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.11567v1)] [[产物](https://github.com/INTOSYN/aritheia)] [[详注](docs/catalog.md#armil)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 运行在自身推理栈上的优化器检索历史试验，提出内核与运行时改动。独立算子验证和自动晋级、回滚决定下一轮采用的执行栈，并用自身优化任务的推理回放测量反哺收益。
 
+- **Bi-Level RSI for LLM Serving — Bi-Level Recursive Self-Improvement for Low-Budget LLM Serving Configuration Auto-Tuning**. CatCattle · 项目 · 2026-12. [[代码](https://github.com/CatCattle/bi-level-rsi-llm-serving)] [[技术说明](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/report_latex/neurips_2024.tex)] [[详注](docs/catalog.md#bi-level-rsi-llm-serving)]<br>
+  `经验记忆` `搜索进化` `Harness 进化` `评测反馈` — 将低预算推理调优分成真机试验与优化器更新。内层评测服务参数，外层用失败及排序反馈修订知识和可执行排序器，回放后冻结版本。公开记录覆盖 Ascend 910C 与 A100，并单列开发流量和封存复验。
+
 - **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.16214v1)] [[详注](docs/catalog.md#fleetrsi)]<br>
   `搜索进化` `评测反馈` — 将无 GPU 的代理探索与有状态 GPU 执行池分离，按快照并行搜索服务引擎改动。候选在当前主干上重新验证后接纳，收益排序的推测验证与常驻引擎亲和调度提高有效试验吞吐。
 
@@ -63,8 +66,14 @@
 - **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18163v1)] [[代码](https://github.com/redai-studio/RedRSI-Serve)] [[技术说明](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[详注](docs/catalog.md#redrsi-serve)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `Harness 进化` — 将多代理推理优化与常驻引擎热更新结合。共享尝试谱系和验收反馈驱动阶段、护栏与角色调整，硬件限定经验可从运行轨迹提炼并复用。公开基础引擎热更新补丁与八组场景优化补丁。
 
+- **rsi-serve-rs**. awdemos · 项目 · 2026-12. [[代码](https://github.com/awdemos/rsi-serve-rs)] [[技术说明](https://github.com/awdemos/rsi-serve-rs/blob/efdb8a6c10c192edf7f95509feec4993ed42707c/docs/PORT_MAP.md)] [[详注](docs/catalog.md#rsi-serve-rs)]<br>
+  `搜索进化` `评测反馈` — RedRSI-Serve 的第三方 Rust 移植，公开候选调度、持久看板、快照、重测与事务切换组件。确定性模拟引擎支持检查候选试验生命周期，真实服务启动与外层演化仍在计划中。
+
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v3)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
   `搜索进化` `评测反馈` — 分离可变服务逻辑与持久 GPU 状态，以事务式多 Rank 更新、回退和冷启动复验支撑持续优化。最小核心框架与版本化模型、内核包支持隔离工作区，修改后的单元可导出为后续安装的包。
+
+- **RSInferSkill**. shanhenianyuan · 项目 · 2026-12. [[代码](https://github.com/shanhenianyuan/RSInferSkill)] [[技术说明](https://github.com/shanhenianyuan/RSInferSkill/blob/325c3e78ea9ca1a23061e80a1a64355e8a8a0b9d/README.md)] [[详注](docs/catalog.md#rsinfer-skill)]<br>
+  `经验记忆` `评测反馈` — 按硬件、模型、引擎和工作负载保存推理优化证据。成对测量推动配置版本启用或退役，已通过的记录可用于下一轮计划。公开浏览器实现把基准反馈复用落实为可检查的状态变化。
 
 - **ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation**. SJTU / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.14428v1)] [[详注](docs/catalog.md#shadowsched)]<br>
   `模型引导` `搜索进化` `评测反馈` — 通过逐模块生产误差反馈，引导编码代理迭代校准集群模拟器，并以模拟时延指导路由代码进化。离线轨迹搜索与在线影子验证连接策略开发和生产环境。初步代理策略在模拟中降低均值与 P95 TTFT，尚未上线。
@@ -101,6 +110,12 @@
 <a id="kernels"></a>
 
 ## 内核优化
+
+- **Agent-written tapeless adjoints: a rule-constrained writer-reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA**. Herts / RWTH Aachen · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.26419v1)] [[代码](https://github.com/greandrew/tad)] [[详注](docs/catalog.md#agent-written-tapeless-adjoints)]<br>
+  `外部 Agent` `搜索进化` `评测反馈` `经验记忆` — 用写作者和独立审核者构造、验证并维护 C++ 与 CUDA 反向计算内核。伴随实现与依赖记录供后续改动复用，隐藏检查和故意修改正向代码的实验检验审核与维护流程。
+
+- **Ascend Mega Kernel Orchestrator**. CANNBot Community · 项目 · 2026-12. [[代码](https://github.com/hicann/cannbot/tree/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator)] [[技术说明](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/README.md)] [[详注](docs/catalog.md#ascend-mega-kernel-orchestrator)]<br>
+  `外部 Agent` `搜索进化` `评测反馈` — 为昇腾融合算子组织从规格到独立复测的迭代开发。候选设计结合成本估算、流水计划和定向设备实验，并将实测差异交回设计者处理，最终固定版本核查精度与设备耗时。
 
 - **KernelFuser: Automating Kernel Fusion with LLM Agents**. Meta / Ohio State · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.21258v1)] [[产物](https://github.com/facebookresearch/ads_model_kernel_library)] [[详注](docs/catalog.md#kernelfuser)]<br>
   `经验记忆` `搜索进化` `模型引导` `评测反馈` — 由历史性能账本筛选融合计划，再让代理生成、测试与迭代调优正反向内核。梯度、参数更新及最强未融合基线共同决定准入，已验证实现可跨运行复用。实验同时报告生产训练收益与融合随形状失效的边界。
@@ -355,7 +370,7 @@
 - **RSI-Index: Large-Scale Evaluation Infrastructure for Recursive Self-Improvement**. HKU / CUHK · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.23623v1)] [[详注](docs/catalog.md#rsi-index-infra)]<br>
   `评测反馈` — 在通用 RSI 评测中单列 25 项 AI 内核任务，复用上游数值与性能契约，并把代理研究环境和最终评分隔离。此条仅覆盖该 Infra 子集，重点记录冻结提交、运行环境与轨迹分析，不把跨领域总榜当作内核自改进能力。
 
-- **Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study**. UGA · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.19294v1)] [[详注](docs/catalog.md#silent-miscompilation)]<br>
+- **Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study**. UGA · <a href="https://aics.site/AICS2027/program.html"><img src="assets/venues/aaai-aics-workshop-2027.svg" alt="AAAI AICS Workshop ’27" height="20" align="absmiddle"></a> · 2026-12. [[论文](https://arxiv.org/abs/2612.19294v1)] [[详注](docs/catalog.md#silent-miscompilation)]<br>
   `评测反馈` — 审计同时用于训练奖励与输出准入的 Alive2 检查器，发现默认循环边界可能把错误改写当成成功优化。通过更深检查和真实执行反例区分形式批准与实际正确性，揭示不可靠反馈会夸大优化能力的风险。
 
 - **SWE-KERNEL-BENCH: A Live Benchmark for GPU Kernel Generation**. IBM Research · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.21630v1)] [[代码](https://github.com/IBM/swe-kernel-bench)] [[详注](docs/catalog.md#swe-kernel-bench)]<br>
@@ -369,6 +384,12 @@
 
 - **RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?** ByteDance / Tsinghua AIR · arXiv · 2026-11. [[论文](https://arxiv.org/abs/2611.24395v2)] [[代码](https://github.com/GenSI-THUAIR/RSIBench-Infra)] [[项目](https://rsibench-infra.github.io/)] [[详注](docs/catalog.md#rsibench-infra)]<br>
   `评测反馈` — 评测代理对训练与推理软件栈的引擎、算子和指令层改动，以独立部署、质量约束及端到端计时检验收益。公开 Lite 实现覆盖五个单卡 H200 推理任务，使用 OCI 提交与隔离验证。
+
+- **AlignDiag: Stage-Aware Multi-Source Diagnosis for Cross-Hardware Training Migration**. SII / Fudan · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2612.25179v1)] [[详注](docs/catalog.md#aligndiag)]<br>
+  `评测反馈` — 为跨硬件训练迁移提供定位与复验反馈。按前向、反向及参数更新区分正常数值漂移与真实故障，并用联合替换和逐项撤回检查下游是否恢复。GPU 与 NPU 实验检验多处错误同时出现时的定位能力。
+
+- **AscendArena: Can Coding Agents Optimize Production-Grade NPU Kernels?** ECNU / Shenzhen Loop Area Institute · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2612.25206v1)] [[项目](https://ascend-arena.kernelhive.ai/)] [[详注](docs/catalog.md#ascendarena)]<br>
+  `评测反馈` — 让代理优化 101 个 CANN 现有算子，保留冻结的参考、绑定与测试集。它将逐轮验证和剖析反馈接到仓库级补丁搜索，并同时约束汇总提速与逐案例最低提速，使总体收益掩盖的局部回归可见。
 
 - **MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code**. Westlake / SJTU · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2610.05014v1)] [[代码](https://github.com/YIGE24/MetaKernelBench)] [[项目](https://yige24.github.io/MetaKernelBench)] [[详注](docs/catalog.md#metakernelbench)]<br>
   `评测反馈` — 用同一问题的 CuTe DSL 与 TIRx 变体测量经验迁移，只传递自然语言技能并隐藏源实现。与相同预算的独立尝试配对比较，直接检验记忆和技能复用带来的收益与负迁移。
