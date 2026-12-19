@@ -19,8 +19,11 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
 | [Bi-Level RSI for LLM Serving](catalog.en.md#bi-level-rsi-llm-serving) | Inference Systems | Methods & Systems |
+| [EvoServe](catalog.en.md#evoserve-pku) | Inference Systems | Methods & Systems |
 | [kern-edge-skills](catalog.en.md#kern-edge-skills) | Inference Systems | Platforms & Tools |
+| [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
+| [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInferSkill](catalog.en.md#rsinfer-skill) | Inference Systems | Platforms & Tools |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platforms & Tools |
@@ -66,6 +69,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [IterSim](catalog.en.md#itersim) | Training Systems | Platforms & Tools |
 | [RedRSI-RL](catalog.en.md#redrsi-rl) | Training Systems (also: Inference Systems) | Methods & Systems |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
+| [DeciTrain](catalog.en.md#decitrain) | Resource Scheduling (also: Training Systems) | Methods & Systems |
 
 <a id="search"></a>
 
@@ -77,8 +81,10 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | --- | --- | --- |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
 | [Bi-Level RSI for LLM Serving](catalog.en.md#bi-level-rsi-llm-serving) | Inference Systems | Methods & Systems |
+| [EvoServe](catalog.en.md#evoserve-pku) | Inference Systems | Methods & Systems |
 | [FleetRSI](catalog.en.md#fleetrsi) | Inference Systems | Platforms & Tools |
 | [kern-edge-skills](catalog.en.md#kern-edge-skills) | Inference Systems | Platforms & Tools |
+| [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
@@ -94,6 +100,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
 | [Ascend Mega Kernel Orchestrator](catalog.en.md#ascend-mega-kernel-orchestrator) | Kernel Optimization | Platforms & Tools |
+| [CuVerFlo](catalog.en.md#cuverflo) | Kernel Optimization | Platforms & Tools |
 | [KernelFuser](catalog.en.md#kernelfuser) | Kernel Optimization | Methods & Systems |
 | [MEAKO](catalog.en.md#meako) | Kernel Optimization | Methods & Systems |
 | [QiMeng-KernelAgent](catalog.en.md#qimeng-kernelagent) | Kernel Optimization | Methods & Systems |
@@ -164,6 +171,7 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Bi-Level RSI for LLM Serving](catalog.en.md#bi-level-rsi-llm-serving) | Inference Systems | Methods & Systems |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
+| [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [CompoundingKernel](catalog.en.md#compoundingkernel) | Kernel Optimization | Methods & Systems |
@@ -210,11 +218,13 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
 | [Bi-Level RSI for LLM Serving](catalog.en.md#bi-level-rsi-llm-serving) | Inference Systems | Methods & Systems |
+| [EvoServe](catalog.en.md#evoserve-pku) | Inference Systems | Methods & Systems |
 | [FleetRSI](catalog.en.md#fleetrsi) | Inference Systems | Platforms & Tools |
 | [inferdiff](catalog.en.md#inferdiff) | Inference Systems | Evaluation / Analysis |
 | [Inference Arena](catalog.en.md#inference-arena) | Inference Systems (also: Kernel Optimization) | Evaluation / Analysis |
 | [InfraMaint](catalog.en.md#inframaint) | Inference Systems (also: Compiler Optimization) | Evaluation / Analysis |
 | [kern-edge-skills](catalog.en.md#kern-edge-skills) | Inference Systems | Platforms & Tools |
+| [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [RSInferSkill](catalog.en.md#rsinfer-skill) | Inference Systems | Platforms & Tools |
@@ -227,6 +237,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
 | [Ascend Mega Kernel Orchestrator](catalog.en.md#ascend-mega-kernel-orchestrator) | Kernel Optimization | Platforms & Tools |
 | [Auto-KForge](catalog.en.md#auto-kforge-analysis) | Kernel Optimization | Evaluation / Analysis |
+| [CuVerFlo](catalog.en.md#cuverflo) | Kernel Optimization | Platforms & Tools |
 | [KACoBench](catalog.en.md#kacobench) | Kernel Optimization | Evaluation / Analysis |
 | [KernelFuser](catalog.en.md#kernelfuser) | Kernel Optimization | Methods & Systems |
 | [KernelRank](catalog.en.md#kernelrank) | Kernel Optimization | Evaluation / Analysis |
@@ -262,3 +273,4 @@ Select improvements through correctness checks, reliable timing and independent 
 | [IterSim](catalog.en.md#itersim) | Training Systems | Platforms & Tools |
 | [AlignDiag](catalog.en.md#aligndiag) | Training Systems | Evaluation / Analysis |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
+| [DeciTrain](catalog.en.md#decitrain) | Resource Scheduling (also: Training Systems) | Methods & Systems |

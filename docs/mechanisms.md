@@ -19,8 +19,11 @@
 | [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
+| [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
+| [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
+| [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInferSkill](catalog.md#rsinfer-skill) | 推理系统 | 平台与工具 |
 | [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [SEIS](catalog.md#seis) | 推理系统 | 平台与工具 |
@@ -66,6 +69,7 @@
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
 | [RedRSI-RL](catalog.md#redrsi-rl) | 训练系统（兼及：推理系统） | 方法与系统 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
+| [DeciTrain](catalog.md#decitrain) | 资源调度（兼及：训练系统） | 方法与系统 |
 
 <a id="search"></a>
 
@@ -77,8 +81,10 @@
 | --- | --- | --- |
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
+| [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
+| [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
@@ -94,6 +100,7 @@
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
 | [Ascend Mega Kernel Orchestrator](catalog.md#ascend-mega-kernel-orchestrator) | 内核优化 | 平台与工具 |
+| [CuVerFlo](catalog.md#cuverflo) | 内核优化 | 平台与工具 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
 | [MEAKO](catalog.md#meako) | 内核优化 | 方法与系统 |
 | [QiMeng-KernelAgent](catalog.md#qimeng-kernelagent) | 内核优化 | 方法与系统 |
@@ -164,6 +171,7 @@
 | [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
+| [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [CompoundingKernel](catalog.md#compoundingkernel) | 内核优化 | 方法与系统 |
@@ -210,11 +218,13 @@
 | [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
+| [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
 | [inferdiff](catalog.md#inferdiff) | 推理系统 | 评测与分析 |
 | [Inference Arena](catalog.md#inference-arena) | 推理系统（兼及：内核优化） | 评测与分析 |
 | [InfraMaint](catalog.md#inframaint) | 推理系统（兼及：编译优化） | 评测与分析 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
+| [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
 | [RSInferSkill](catalog.md#rsinfer-skill) | 推理系统 | 平台与工具 |
@@ -227,6 +237,7 @@
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
 | [Ascend Mega Kernel Orchestrator](catalog.md#ascend-mega-kernel-orchestrator) | 内核优化 | 平台与工具 |
 | [Auto-KForge](catalog.md#auto-kforge-analysis) | 内核优化 | 评测与分析 |
+| [CuVerFlo](catalog.md#cuverflo) | 内核优化 | 平台与工具 |
 | [KACoBench](catalog.md#kacobench) | 内核优化 | 评测与分析 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
 | [KernelRank](catalog.md#kernelrank) | 内核优化 | 评测与分析 |
@@ -262,3 +273,4 @@
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
 | [AlignDiag](catalog.md#aligndiag) | 训练系统 | 评测与分析 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
+| [DeciTrain](catalog.md#decitrain) | 资源调度（兼及：训练系统） | 方法与系统 |

@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-18
+Updated 2026-12-19
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -57,17 +57,23 @@ Updated 2026-12-18
 - **Bi-Level RSI for LLM Serving — Bi-Level Recursive Self-Improvement for Low-Budget LLM Serving Configuration Auto-Tuning**. CatCattle · Project · 2026-12. [[Code](https://github.com/CatCattle/bi-level-rsi-llm-serving)] [[Write-up](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/report_latex/neurips_2024.tex)] [[Notes](docs/catalog.en.md#bi-level-rsi-llm-serving)]<br>
   `Memory` `Search & Evolution` `Harness Evolution` `Evaluation Feedback` — Separates low-budget serving trials from optimizer updates. The inner loop measures configurations, while the outer loop uses failure and ranking feedback to revise knowledge and executable rankers before replay-gated freezing. Public 910C and A100 records distinguish development runs from sealed checks.
 
+- **EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement**. PKU / Kuaishou · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.27311v1)] [[Notes](docs/catalog.en.md#evoserve-pku)]<br>
+  `Memory` `Search & Evolution` `Evaluation Feedback` — Uses coding agents to profile and improve SGLang deployments over successive rounds, with researchers reviewing changes against stage goals and quality constraints. A persistent experiment skill carries configurations, measurements and failed attempts into later sessions. Two deployments report throughput rising from 1.14 to 2.14 QPS per instance and from 28.81 to 34.34 QPS at saturation, respectively.
+
 - **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.16214v1)] [[Notes](docs/catalog.en.md#fleetrsi)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates GPU-free agent exploration from a stateful GPU execution pool for parallel serving-engine optimization. Workers search pinned snapshots, while speculative integration revalidates candidates against the current trunk before acceptance. Affinity batching reuses resident engines, improving verified experiment throughput as agents and GPUs scale.
 
 - **kern-edge-skills: Resumable heterogeneous inference optimization**. PegaInfer · Project · 2026-12. [[Code](https://github.com/pegainfer-project/kern-edge-skills)] [[Write-up](https://github.com/pegainfer-project/kern-edge-skills/blob/4c8bd89db29ed5b6702c568d7c8326d621cd464f/kern-edge-optimize/SKILL.md)] [[Notes](docs/catalog.en.md#kern-edge-skills)]<br>
   `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Provides a resumable two-tier controller for heterogeneous edge inference, choosing offload-topology or kernel changes from measured GPU, PCIe, CPU and NVMe bottlenecks before external-agent search. Persistent queues, pitfalls and numerical/performance gates support later rounds, without confirmed public optimization-gain measurements.
 
+- **RecuRSInfer: Experience-Guided vLLM Scheduling on Ascend**. GML-Ascend · Project · 2026-12. [[Code](https://github.com/GML-Ascend/RecuRSInfer)] [[Write-up](https://github.com/GML-Ascend/RecuRSInfer/blob/3cd3eb0690609e6bc4962c39e25697b0a2f741d2/docs/EXPERIENCE.md)] [[Notes](docs/catalog.en.md#recursinfer)]<br>
+  `Memory` `Search & Evolution` `Evaluation Feedback` — Tunes vLLM batching and queueing from device-replayed throughput, time to first token and correctness. A Gaussian process reads past measurements, and an independent replay decides whether to replace the incumbent. In the public Ascend experiment, experience reuse beats cold start and the faster prior policy is retained.
+
 - **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18163v1)] [[Code](https://github.com/redai-studio/RedRSI-Serve)] [[Write-up](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[Notes](docs/catalog.en.md#redrsi-serve)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Harness Evolution` — Combines multi-agent serving optimization with resident-engine hot updates. Shared attempt lineage and acceptance feedback guide stage, guardrail and role adaptation, while hardware-scoped experience can be distilled from trajectories and reused. The release includes base hot-update engine patches and eight scenario-specific optimized engine patch sets.
 
-- **rsi-serve-rs**. awdemos · Project · 2026-12. [[Code](https://github.com/awdemos/rsi-serve-rs)] [[Write-up](https://github.com/awdemos/rsi-serve-rs/blob/efdb8a6c10c192edf7f95509feec4993ed42707c/docs/PORT_MAP.md)] [[Notes](docs/catalog.en.md#rsi-serve-rs)]<br>
-  `Search & Evolution` `Evaluation Feedback` — A third-party Rust port of RedRSI-Serve publishes candidate scheduling, durable board state, snapshots, retests and transactional switching. A deterministic mock engine exercises the trial lifecycle. Live starts and outer-loop evolution remain planned.
+- **rsi-serve-rs**. awdemos · Project · 2026-12. [[Code](https://github.com/awdemos/rsi-serve-rs)] [[Write-up](https://github.com/awdemos/rsi-serve-rs/blob/72df72fb04e6769d41a4f2ca4a3306d341e9935d/docs/PORT_MAP.md)] [[Notes](docs/catalog.en.md#rsi-serve-rs)]<br>
+  `Built-in Agent` `Memory` `Search & Evolution` `Harness Evolution` `Evaluation Feedback` — A third-party Rust control-plane port of RedRSI-Serve with candidate scheduling, transactional switching, durable state and retests. Main now includes a live-engine entry point, outer auditing and hardware-scoped experience reuse. Published evidence includes offline workflows and a GB10 probe.
 
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v3)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates mutable serving logic from persistent GPU state, supporting continued optimization through transactional multi-rank updates, rollback and cold-start checks. A minimal core and versioned model/kernel packages provide isolated workspaces and export of revised units as installable packages.
@@ -85,7 +91,7 @@ Updated 2026-12-18
   `External Agent` `Search & Evolution` `Memory` — Provides whole-engine optimization campaigns with numerical and downstream-quality gates. Fresh sessions inherit accepted mini-sglang code, progress reports and evaluations, while inherited-session comparisons test the value of continuing prior work rather than starting independent attempts.
 
 - **Hyperloom: A Multi-Agent Harness for Autonomous Inference Optimization on AMD GPUs**. AMD · Project · Blog 2026-09. [[Code](https://github.com/AMD-AGI/Hyperloom)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)] [[Notes](docs/catalog.en.md#hyperloom)]<br>
-  `External Agent` `Memory` `Search & Evolution` — Searches AMD serving configurations, framework code and kernels in parallel isolated worktrees. Acceptance feedback retains branches and combines compatible improvements. Cold-start, concurrency-sweep and regression checks compare the integration head with the best single branch, then write the winning recipe and failure lessons back to the knowledge base.
+  `External Agent` `Memory` `Search & Evolution` — Searches AMD serving configurations and framework changes in isolated branches, using independent measurements to select and combine candidates. Version 1.3.0 separates baseline repair, retains workspace experience and replayable recipes, and supports xDiT and custom framework targets.
 
 - **LLM4LLM: Bridging Kernel Benchmarks and Real Deployment via Closed-Loop Agentic Optimization**. Xidian / ZGC Academy · <a href="https://aclanthology.org/2026.emnlp-main.859/"><img src="assets/venues/emnlp-2026.svg" alt="EMNLP ’26" height="20" align="absmiddle"></a> · 2026-08. [[Paper](https://arxiv.org/abs/2608.21836v1)] [[Code](https://github.com/hzeng2000/LLM4LLM)] [[Notes](docs/catalog.en.md#llm4llm)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Extracts phase-aware hotspots from real inference scripts and continues search through compact experience summaries and context restarts. Candidate kernels must be reintegrated into the model, with actual-path engagement, in-model correctness and end-to-end latency determining acceptance.
@@ -117,13 +123,16 @@ Updated 2026-12-18
 - **Ascend Mega Kernel Orchestrator**. CANNBot Community · Project · 2026-12. [[Code](https://github.com/hicann/cannbot/tree/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator)] [[Write-up](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/README.md)] [[Notes](docs/catalog.en.md#ascend-mega-kernel-orchestrator)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Organizes iterative Ascend fusion development from specifications through independent retests. Designs use cost estimates, pipeline plans and targeted device experiments. Measurements feed revisions, and pinned implementations receive numerical and device-timing checks.
 
+- **CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels**. U. Dhaka / BUET · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.29125v1)] [[Code](https://github.com/meunaught/CuVerFlo)] [[Notes](docs/catalog.en.md#cuverflo)]<br>
+  `External Agent` `Search & Evolution` `Evaluation Feedback` — Guides coding agents through successive Rust CUDA kernel and proof revisions with a callable Verus verifier. Frozen specifications, compiled PTX checks and GPU reference tests gate acceptance. The best agent passes all 30 selected KernelBench Level 1 tasks within the fixed verifier budget.
+
 - **KernelFuser: Automating Kernel Fusion with LLM Agents**. Meta / Ohio State · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.21258v1)] [[Artifacts](https://github.com/facebookresearch/ads_model_kernel_library)] [[Notes](docs/catalog.en.md#kernelfuser)]<br>
   `Memory` `Search & Evolution` `Model Guidance` `Evaluation Feedback` — Prioritizes fusion plans using a historical performance ledger, then has agents generate, test and tune forward/backward kernels. Gradient checks, parameter updates and the fastest unfused baseline gate admission. Verified implementations carry across runs, with experiments covering production training gains and shape-dependent failures.
 
 - **MEAKO — Bundle Within, Hand Off Across: Decision Ownership for LLM Kernel Optimization**. CMU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.23217v1)] [[Notes](docs/catalog.en.md#meako)]<br>
   `Memory` `Search & Evolution` — Organizes kernel search around direction experts and cross-direction routing. Experts combine private mistake experience, implementation lineage and hardware profiles for local optimization. A router redirects stalled searches, testing whether coherent decision ownership preserves useful optimization context.
 
-- **QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation**. ISCAS / ICT CAS · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18369v1)] [[Notes](docs/catalog.en.md#qimeng-kernelagent)]<br>
+- **QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation**. ISCAS / ICT CAS · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18369v2)] [[Notes](docs/catalog.en.md#qimeng-kernelagent)]<br>
   `Search & Evolution` `Evaluation Feedback` — Iteratively refines execution structure through PlanDSL and analytical performance feedback, then freezes the plan for CUDA implementation search. Alignment checks, numerical tests and NCU analysis guide later revisions, separating structural decisions from low-level tuning to reduce unguided trial and error.
 
 - **VeriTile: Machine-Checked Verification of Triton Kernels with LLM Agents**. Princeton / ETH Zurich · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.23724v1)] [[Code](https://github.com/VeriInfra-Lab/VeriTile)] [[Notes](docs/catalog.en.md#veritile)]<br>
@@ -228,7 +237,7 @@ Updated 2026-12-18
 - **KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms**. Beihang / Zhejiang Lab · arXiv · 2026-03. [[Paper](https://arxiv.org/abs/2603.10085v3)] [[Code](https://github.com/0satan0/KernelMem)] [[Notes](docs/catalog.en.md#kernelclaw)]<br>
   `Built-in Agent` `Memory` — Combines static expert knowledge with dynamic memory of repairs, optimizations and failures. Planning agents consult the task-local trajectory across rounds to avoid repeating ineffective changes, coordinating correctness repair with GPU-kernel performance tuning.
 
-- **KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**. Intel · <a href="https://proceedings.mlr.press/v306/wiedemann26a.html"><img src="assets/venues/icml-2026.svg" alt="ICML ’26" height="20" align="absmiddle"></a> · 2026-03. [[Paper](https://arxiv.org/abs/2603.12440v2)] [[Code](https://github.com/isl-org/kernelfoundry)] [[Notes](docs/catalog.en.md#kernelfoundry-isl)]<br>
+- **KernelFoundry: Hardware-aware evolutionary GPU kernel optimization**. Intel · <a href="https://proceedings.mlr.press/v306/wiedemann26a.html"><img src="assets/venues/icml-2026.svg" alt="ICML ’26" height="20" align="absmiddle"></a> · 2026-03. [[Paper](https://arxiv.org/abs/2603.12440v2)] [[Code](https://github.com/intel/kernelfoundry)] [[Notes](docs/catalog.en.md#kernelfoundry-isl)]<br>
   `Search & Evolution` `Harness Evolution` — Combines MAP-Elites diversity search, prompt evolution from search trajectories and template-parameter tuning. Intel SYCL and NVIDIA CUDA experiments adapt candidates to inputs and hardware while preserving diverse implementations.
 
 - **CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation**. ByteDance / Tsinghua AIR · arXiv · 2026-02. [[Paper](https://arxiv.org/abs/2602.24286v1)] [[Project](https://cuda-agent.github.io/)] [[Artifacts](https://github.com/BytedTsinghua-SIA/CUDA-Agent)] [[Notes](docs/catalog.en.md#cuda-agent)]<br>
@@ -325,11 +334,14 @@ Updated 2026-12-18
 - **ResearchBoost-Agent: Training-Code Acceleration under Frozen Evaluation**. DAGroup-PKU · Project · 2026-10. [[Code](https://github.com/DAGroup-PKU/ResearchBoost-Agent)] [[Blog](https://ydove0324.github.io/hx_resume/blog/researchboost/)] [[Write-up](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/main/docs/goal-mode.md)] [[Notes](docs/catalog.en.md#researchboost-agent)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Provides sustained training-code optimization campaigns under a frozen judge. Agents profile hotspots, refine the best retained implementation and independently recheck final candidates, with persistent run evidence, resumable sessions and community integrations across real training workloads.
 
-**Related applications:** [Armil](docs/catalog.en.md#armil)
+**Related applications:** [Armil](docs/catalog.en.md#armil) · [DeciTrain](docs/catalog.en.md#decitrain)
 
 <a id="scheduling"></a>
 
 ## Resource Scheduling
+
+- **DeciTrain: Scheduling Decentralized LLM Training with Specialized Decision Models**. ZJU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.28692v1)] [[Notes](docs/catalog.en.md#decitrain)]<br>
+  `Memory` `Evaluation Feedback` — Selects training placements and parallel settings on heterogeneous GPU clusters. Matched replays of equal work under comparable load update the rules for invoking and following the decision model. On an eight-node cluster, mean completion time falls by 15.5% and 13.0% against the strongest baselines on communication-heavy and dynamic workloads, respectively.
 
 - **Agentic CPU-GPU Scheduling for Heterogeneous AI Workloads**. Brown · arXiv · 2026-07. [[Paper](https://arxiv.org/abs/2607.22242v1)] [[Notes](docs/catalog.en.md#agentic-cpu-gpu-scheduling)]<br>
   `Built-in Agent` `Model Guidance` — Studies how measured feedback guides CPU/GPU placement of AI tools. A monitor updates latency estimates and probes moves and swaps under memory constraints, enabling the LLM to revise later decisions. Thirteen four-tool scenarios test this feedback-to-planning design.
@@ -355,7 +367,7 @@ Updated 2026-12-18
 - **KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference**. ByteDance Seed / CUHK-Shenzhen · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05286v2)] [[Code](https://github.com/bytedance/KACoBench)] [[Project](https://kacobench.github.io/)] [[Notes](docs/catalog.en.md#kacobench)]<br>
   `Evaluation Feedback` — Evaluates joint algorithm–kernel optimization through 203 model, module and local-operation cases. Public-input self-check provides quality and performance feedback, followed by separate-input evaluation and optional cheating review of selected candidates, studying iterative optimization under quality constraints.
 
-- **KernelRank: Benchmarking LLM Kernel Optimization for RSI Infrastructure across GPU, PPU, and NPU**. ZJU / Li Auto · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.24105v1)] [[Notes](docs/catalog.en.md#kernelrank)]<br>
+- **KernelRank: Benchmarking LLM Kernel Optimization for RSI Infrastructure across GPU, PPU, and NPU**. ZJU / Li Auto · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.24105v2)] [[Write-up](https://kernelrank.github.io/)] [[Notes](docs/catalog.en.md#kernelrank)]<br>
   `Evaluation Feedback` — Compares iterative kernel search across GPU, PPU and NPU under equal opportunities for device feedback. Histories retain failures and slower revisions, with the winner independently retested after 80 judged candidates. Request and token logs separate search progress from one-shot generation scores.
 
 - **MARS — On the science of autonomous research and discovery I**. Meta / Princeton · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.15488v1)] [[Notes](docs/catalog.en.md#mars-kernel-analysis)]<br>
