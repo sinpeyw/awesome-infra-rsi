@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-19
+更新于 2026-12-20
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -63,6 +63,9 @@
 - **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.16214v1)] [[详注](docs/catalog.md#fleetrsi)]<br>
   `搜索进化` `评测反馈` — 将无 GPU 的代理探索与有状态 GPU 执行池分离，按快照并行搜索服务引擎改动。候选在当前主干上重新验证后接纳，收益排序的推测验证与常驻引擎亲和调度提高有效试验吞吐。
 
+- **GEAK v5**. AMD · 项目 · 2026-12. [[代码](https://github.com/AMD-AGI/GEAK)] [[博客](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[技术说明](https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/README.md)] [[详注](docs/catalog.md#geak)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` `评测反馈` — 用常驻规划代理优化 AMD 推理在多种并发下的吞吐与交互速度。代理根据剖析和模块实测重新分配 GPU 预算，协调服务配置与关键内核的搜索。v5 将规划技能与独立验收契约分开，支持在历史试验基础上修订优化方法。
+
 - **kern-edge-skills: Resumable heterogeneous inference optimization**. PegaInfer · 项目 · 2026-12. [[代码](https://github.com/pegainfer-project/kern-edge-skills)] [[技术说明](https://github.com/pegainfer-project/kern-edge-skills/blob/4c8bd89db29ed5b6702c568d7c8326d621cd464f/kern-edge-optimize/SKILL.md)] [[详注](docs/catalog.md#kern-edge-skills)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 为异构边缘推理提供可恢复的两层优化控制器，先依据 GPU、PCIe、CPU、NVMe 实测瓶颈选择卸载拓扑或内核改动，再由外部代理执行搜索。持久队列、问题记录与数值/性能门禁支持后续轮次继续，但尚未确认公开优化收益。
 
@@ -72,7 +75,7 @@
 - **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18163v1)] [[代码](https://github.com/redai-studio/RedRSI-Serve)] [[技术说明](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[详注](docs/catalog.md#redrsi-serve)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `Harness 进化` — 将多代理推理优化与常驻引擎热更新结合。共享尝试谱系和验收反馈驱动阶段、护栏与角色调整，硬件限定经验可从运行轨迹提炼并复用。公开基础引擎热更新补丁与八组场景优化补丁。
 
-- **rsi-serve-rs**. awdemos · 项目 · 2026-12. [[代码](https://github.com/awdemos/rsi-serve-rs)] [[技术说明](https://github.com/awdemos/rsi-serve-rs/blob/72df72fb04e6769d41a4f2ca4a3306d341e9935d/docs/PORT_MAP.md)] [[详注](docs/catalog.md#rsi-serve-rs)]<br>
+- **rsi-serve-rs**. awdemos · 项目 · 2026-12. [[代码](https://github.com/awdemos/rsi-serve-rs)] [[技术说明](https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md)] [[详注](docs/catalog.md#rsi-serve-rs)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `Harness 进化` `评测反馈` — RedRSI-Serve 的第三方 Rust 控制面移植，支持候选调度、事务切换、持久化状态和复验。新版加入真实引擎启动路径、外层审查与按硬件复用经验。公开材料包含离线流程及 GB10 探测。
 
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v3)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
@@ -101,9 +104,6 @@
 
 - **Autopoiesis: A Self-Evolving System Paradigm for LLM Serving Under Runtime Dynamics**. HKUST / SJTU · arXiv · 2026-04. [[论文](https://arxiv.org/abs/2604.07144v1)] [[详注](docs/catalog.md#autopoiesis)]<br>
   `内置 Agent` `搜索进化` — 把服务策略作为可持续演化的代码，在异步控制平面依据最新运行轨迹改写调度与重调度函数。上一轮策略种群用于热启动，回放选出的改进通过热替换进入服务数据平面。
-
-- **GEAK v4**. AMD · 项目. [[代码](https://github.com/AMD-AGI/GEAK)] [[博客](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)] [[详注](docs/catalog.md#geak)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` — 先剖析整模型服务并按端到端吞吐影响排序瓶颈，再调用内核优化。验收后的运行结果更新工作流记忆、洞察和经验卡片，供后续轮次与后续运行检索并继续改进。
 
 - **InferRSI: Evidence-driven inference optimization with reusable knowledge**. InferMatrixLab · 项目. [[代码](https://github.com/InferMatrixLab/InferRSI)] [[技术说明](https://github.com/InferMatrixLab/InferRSI/blob/main/docs/benchmarks/benchmark-comparison.md)] [[详注](docs/catalog.md#inferrsi)]<br>
   `外部 Agent` `经验记忆` `搜索进化` — 以冻结的质量与性能协议组织推理优化，并复用经审阅的知识。通过准入的托管轮次可保留常驻服务与补丁栈，不适合热更新时回退冷启动。可选复合事务协调多个 vLLM-Omni 阶段的改动，终测仍独立冷启动验收。
@@ -291,7 +291,7 @@
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src="assets/venues/icml-2025.svg" alt="ICML ’25" height="20" align="absmiddle"></a> · 2025-02. [[论文](https://arxiv.org/abs/2502.02534v2)] [[代码](https://github.com/zhang677/PCL-lite)] [[博客](https://zhang677.github.io/blog_md/aspl.html)] [[详注](docs/catalog.md#aspl-agent)]<br>
   `内置 Agent` `经验记忆` — 面向架构专用机器学习算子库，用功能正确性筛选可复用实现，再去重、分层组织为示例。后续未解决或新增任务读取这些示例，逐轮积累成功经验。
 
-**相关应用：** [Anydev-Auto](docs/catalog.md#anydev-auto) · [Armil](docs/catalog.md#armil) · [GPU Speedrun](docs/catalog.md#gpu-speedrun) · [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [GEAK v4](docs/catalog.md#geak) · [kern](docs/catalog.md#kern)
+**相关应用：** [Anydev-Auto](docs/catalog.md#anydev-auto) · [Armil](docs/catalog.md#armil) · [GEAK v5](docs/catalog.md#geak) · [GPU Speedrun](docs/catalog.md#gpu-speedrun) · [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [kern](docs/catalog.md#kern)
 
 <a id="compilers"></a>
 
@@ -354,6 +354,9 @@
 
 - **Auto-KForge — Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation**. Gimlet Labs · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.15895v1)] [[详注](docs/catalog.md#auto-kforge-analysis)]<br>
   `评测反馈` — 从硬件上限达成率、数值合约和形状覆盖分析 Auto-KForge 的生产内核搜索。共享谱系与剖析反馈指导后续修改，全案例正确性和几何平均计时约束单形状投机。实际失败案例揭示高提速分数掩盖的输入范围与部署问题。
+
+- **Guidance Agent for GPU Kernel Optimisation**. redbluetulip · 项目 · 2026-12. [[代码](https://github.com/redbluetulip/kernel-agent)] [[技术说明](https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/README.md)] [[详注](docs/catalog.md#guidance-agent-gpu-kernels)]<br>
+  `评测反馈` — 以同一个 GDN 内核搜索状态为起点，对比两种一次性人工提示如何改变后续搜索。在 RTX 4060 Laptop GPU 上独立复测两组入选实现，三轮交错比较的配对速度比为 1.304×。公开仓库提供轨迹和 CPU 原型。
 
 - **inferdiff**. SubaruNatsuki01 · 项目 · 2026-12. [[代码](https://github.com/SubaruNatsuki01/inferdiff)] [[技术说明](https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/docs/design.md)] [[详注](docs/catalog.md#inferdiff)]<br>
   `评测反馈` — 为推理优化提供数值回归反馈。它逐位置比较候选与冻结参考，用完整 logits 哈希和跨批形状标定的噪声阈值区分精确匹配、近似匹配与超阈值差异，并可将结果用于 CI 准入或定位首个变化模块。
@@ -418,8 +421,8 @@
 - **Atrex-Bench — Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent**. Alibaba · arXiv · 2026-07. [[论文](https://arxiv.org/abs/2607.14541v1)] [[详注](docs/catalog.md#atrex-aka)]<br>
   `外部 Agent` `评测反馈` — 以生产轨迹构建覆盖 30 个算子、440 个形状的基准，按服务耗时加权，并用 Roofline 上限衡量性能差距。配套 AKA 代理结合剖析与迭代记忆，在搜索停滞时选择性遮蔽历史。
 
-- **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**. AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="assets/venues/neurips-2026.svg" alt="NeurIPS ’26" height="20" align="absmiddle"></a> · 2026-05. [[论文](https://arxiv.org/abs/2605.16819v1)] [[代码](https://github.com/AMD-AGI/AgentKernelArena)] [[详注](docs/catalog.md#agentkernelarena)]<br>
-  `评测反馈` — 在隔离工作区评价完整的工具交互式内核优化代理，允许编译、测试、剖析与连续改写。独立门控评分和未见输入配置检验优化结果能否在可见配置之外保持正确性与性能。
+- **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**. AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="assets/venues/neurips-2026.svg" alt="NeurIPS ’26" height="20" align="absmiddle"></a> · 2026-05. [[论文](https://arxiv.org/abs/2605.16819v1)] [[代码](https://github.com/AMD-AGI/AgentKernelArena)] [[技术说明](https://github.com/AMD-AGI/AgentKernelArena/blob/43d3ef5b378f16a1fe61ca28dc2cd20c7b606656/docs/reference/release-notes.md#agentkernelarena-200)] [[详注](docs/catalog.md#agentkernelarena)]<br>
+  `评测反馈` — 在隔离环境里评测可编译、剖析和多轮改写的内核优化代理，以独立检查和留出形状考察改动能否泛化。v2.0.0 发布 418 个内核任务和 52 个端到端服务任务，内核分数衡量从基线向隐藏 roofline 推进的程度。
 
 - **CUDAnalyst — Towards Feedback-to-Plan Decisions for Self-Evolving LLM Agents in CUDA Kernel Generation**. Tsinghua · <a href="https://proceedings.mlr.press/v306/chong26b.html"><img src="assets/venues/icml-2026.svg" alt="ICML ’26" height="20" align="absmiddle"></a> · 2026-05. [[论文](https://arxiv.org/abs/2605.26720v1)] [[代码](https://github.com/yuxuan-z19/cudanalyst)] [[详注](docs/catalog.md#cudanalyst)]<br>
   `评测反馈` — 冻结 CUDA 内核状态，选择性改变调试、分析与剖析反馈，定位下一步规划依据。通过代际受控干预分离信号作用与轨迹漂移，研究自演化代理如何把执行证据转为修改计划。

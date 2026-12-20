@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -1141,12 +1141,12 @@
         "en": "A judge allocates further budget from measurement evidence and an integrator retests compatible changes. Later sessions can reuse validated recipes within the same software stack and scope."
       },
       "finding": {
-        "zh": "v1.3.0 将多分支会话设为统一入口，单独提供基线修复与交接，增加 xDiT 和自定义框架工作区。GEAK 可作为独立搜索分支运行。",
-        "en": "v1.3.0 makes the multi-branch session the standard workflow, separates baseline repair and handover, and adds xDiT and custom framework workspaces. GEAK can run as an autonomous search branch."
+        "zh": "v1.3.0 将多分支会话设为统一入口，单独提供基线修复与交接，增加 xDiT 和自定义框架工作区。GEAK 可作为独立搜索分支运行。 主分支新增单卡共享选项，允许开发沙箱或 KernelForge 在测量间隙借用空闲设备，评测优先。",
+        "en": "v1.3.0 makes the multi-branch session the standard workflow, separates baseline repair and handover, and adds xDiT and custom framework workspaces. GEAK can run as an autonomous search branch. Main adds opt-in single-GPU sharing so a development sandbox or KernelForge can borrow idle time between higher-priority measurements."
       },
       "limitation": {
-        "zh": "v1.3.0 移除了全局经验库同步、多节点调优和 Slurm 支持，旧版会话须在原版本恢复。历史生产案例和 Arbor 论文结果各有独立的软件版本与实验范围。",
-        "en": "v1.3.0 removes global experience synchronization, multi-node optimization and Slurm support. Earlier sessions must resume under their originating release. Historical production examples and Arbor study results have their own software versions and experimental scope."
+        "zh": "v1.3.0 移除了全局经验库同步、多节点调优和 Slurm 支持，旧版会话须在原版本恢复。历史生产案例和 Arbor 论文结果各有独立的软件版本与实验范围。 GPU 共享限本地单卡 TP=1，会话默认关闭该选项。",
+        "en": "v1.3.0 removes global experience synchronization, multi-node optimization and Slurm support. Earlier sessions must resume under their originating release. Historical production examples and Arbor study results have their own software versions and experimental scope. GPU sharing is limited to a local single-GPU session with TP=1 and is off by default."
       },
       "links": {
         "code": "https://github.com/AMD-AGI/Hyperloom",
@@ -1207,9 +1207,14 @@
           "url": "https://github.com/AMD-AGI/Hyperloom/blob/v1.3.0/docs/reference/upgrade.md#upgrading-from-121",
           "locator": "Upgrade from 1.2.1. Session compatibility, workspace experience service and removal of global synchronization.",
           "version": "v1.3.0"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/d33cf14696b19ae70d4056735657204deca7cd43/docs/reference/environment-variables/env-vars-measurement-guard.md",
+          "locator": "Merged #3181. Optional measurement-card sharing, scope and priority.",
+          "version": "commit d33cf14696b19ae70d4056735657204deca7cd43"
         }
       ],
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-20",
       "reproduced": false,
       "publication": "ROCm technical blog",
       "code_status": "public",
@@ -1236,9 +1241,9 @@
     },
     {
       "id": "geak",
-      "name": "GEAK v4",
-      "title": "GEAK v4",
-      "date": null,
+      "name": "GEAK v5",
+      "title": "GEAK v5",
+      "date": "2026-12",
       "category": "inference",
       "contribution": "method",
       "agent_driver": "external",
@@ -1246,43 +1251,46 @@
         "kernels"
       ],
       "category_note": {
-        "zh": "本条同时覆盖 GPU 内核与完整推理服务。按包含端到端验收的推理系统主归类，并保留内核交叉引用。",
-        "en": "This entry covers GPU kernels and complete serving systems. End-to-end serving acceptance determines the primary category, with a kernel cross-reference."
+        "zh": "v5 优化多并发下的端到端服务性能，主归推理系统。相同流程也支持单内核搜索。",
+        "en": "V5 targets end-to-end serving performance across concurrencies. The same workflow also supports individual kernel search."
       },
       "hardware": [
-        "AMD GPU"
+        "AMD Instinct GPUs"
       ],
       "mechanisms": [
         "memory",
-        "search"
+        "search",
+        "harness",
+        "evaluation"
       ],
       "reuse": [
         "task",
         "cross-run"
       ],
       "target": {
-        "zh": "GPU 算子和完整模型推理服务",
-        "en": "GPU kernels and whole-model inference serving"
+        "zh": "AMD Instinct 上的推理吞吐与交互速度，以及影响服务性能的 GPU 内核。",
+        "en": "Serving throughput and interactivity on AMD Instinct GPUs, including kernels on the critical path."
       },
       "state": {
-        "zh": "实机验收后的工作流记忆、洞察与经验卡片",
-        "en": "Workflow memory, insights and experience cards after hardware acceptance checks"
+        "zh": "计划、候选分支、模块测量报告、预算和可复用的优化技能。",
+        "en": "Plans, candidate branches, measured module reports, budgets and reusable optimization skills."
       },
       "update": {
-        "zh": "独立验收后更新工作流记忆、洞察和经验卡片，后续轮次或运行再检索，并以实机结果裁定。",
-        "en": "Updates workflow memory, insights and learned cards after independent acceptance, then reuses them in later rounds or runs with on-device validation."
+        "zh": "常驻规划代理 Brain 随报告更新搜索路线，把 GPU 时间分给当前瓶颈，并在候选退化时从较优版本继续。模块以可修订技能实现方法，以各自的验收契约判定结果。",
+        "en": "The persistent Brain planner revises the route as reports arrive, reallocates GPU time to current bottlenecks and branches from stronger parents after regressions. Module skills can change while acceptance follows each module’s contract."
       },
       "finding": {
-        "zh": "主分支增加可选 KernelFusion。现有剖析提出融合区域，和单内核候选一同排序。通过准确率与端到端吞吐 A/B 检验后，还须核对磁盘上的覆盖文件才保留候选。功能默认关闭，适用工作流在源码中单列。",
-        "en": "Main adds optional KernelFusion. Existing profiles nominate fusion regions alongside single-kernel candidates. Accuracy and end-to-end throughput A/B checks precede an on-disk overlay check and candidate retention. The feature is off by default and documented for the supported workflow modes."
+        "zh": "v5.0.0 支持用多并发的 InferenceX AgentX 轨迹寻找 P90 交互速度与单 GPU 吞吐的更优组合。服务和单内核沿用同一决策流程。维护者说明曾利用历史试验修订技能，以同预算留出任务的表现决定采纳。",
+        "en": "V5.0.0 targets the P90 interactivity and per-GPU throughput frontier on multi-concurrency InferenceX AgentX traces. Serving and single-kernel tasks share the decision loop. The maintainers describe revising skills from historical campaigns and retaining revisions that win on held-out tasks at equal budget."
       },
       "limitation": {
-        "zh": "跨运行学习来自官方描述，只读 perf_knowledge 不能被当作自动更新的经验库。未核实 v4 首发日期。使用原生 claude -p 后台工作流时需处理 600 秒等待上限，成功退出不代表优化完成。",
-        "en": "Cross-run learning is documented by the authors, while read-only perf_knowledge is not an automatically updated memory. The first v4 release date is unverified. Native claude -p background workflows require handling the 600-second wait ceiling, so successful exit need not mean completed optimization."
+        "zh": "公开发布说明提供工作流与技能。外层改进的逐任务同预算对照和完整轨迹仍待核实。v4 的端到端提速和 KernelFusion 记录适用于对应实现版本。",
+        "en": "The release documents the workflow and publishes its skills. Task-level matched-budget results and full traces for improver evolution remain unverified. V4 serving gains and KernelFusion records apply to their respective implementation versions."
       },
       "links": {
         "code": "https://github.com/AMD-AGI/GEAK",
-        "blog": "https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html"
+        "blog": "https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html",
+        "docs": "https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/README.md"
       },
       "sources": [
         {
@@ -1314,27 +1322,60 @@
           "url": "https://github.com/AMD-AGI/GEAK/blob/e49d1c8c4319108ff11592006737bbaa0e680e57/e2e_workflow/README.md",
           "locator": "Profile-to-fusion candidate routing and overlay check before banking.",
           "version": "commit e49d1c8c4319108ff11592006737bbaa0e680e57"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/GEAK/releases/tag/v5.0.0",
+          "locator": "December 19 stable release. Dynamic planning, AgentX measurements and V4 compatibility.",
+          "version": "v5.0.0"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/README.md",
+          "locator": "Why V5, How it works and Quick start. Optimization scope, outcome measures and the author-described equal-budget review rule.",
+          "version": "commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/geakx/SKILL.md",
+          "locator": "Coding-agent entry point and external Brain driver.",
+          "version": "commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/geakx/PRINCIPLES.md",
+          "locator": "Immutable verdict boundaries and fold-back rules for reusable methods.",
+          "version": "commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/geakx/stages/optimize/kernel-dynamic-loop/SKILL.md",
+          "locator": "Individual kernel optimization under the declared task scope and native measurements.",
+          "version": "commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42"
         }
       ],
-      "reviewed_on": "2026-12-18",
+      "reviewed_on": "2026-12-20",
       "reproduced": false,
-      "publication": "AMD technical report",
+      "publication": "Project technical write-up",
       "code_status": "public",
       "project_evidence": {
-        "blog": "https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html",
+        "writeup": "https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/README.md",
+        "source": "https://github.com/AMD-AGI/GEAK/releases/tag/v5.0.0",
         "visibility": {
-          "zh": "AMD 官方技术发布，并提供公开的 v4 实现标签。",
-          "en": "Published by AMD with a public v4 implementation tag."
-        },
-        "source": "https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html"
+          "zh": "AMD 于 12 月 19 日（UTC）公开发布 v5.0.0 技能、模块契约和工作流说明。",
+          "en": "AMD published the v5.0.0 skills, module contracts and workflow documentation on December 19 UTC."
+        }
       },
       "summary": {
-        "en": "Profiles whole-model serving to prioritize bottlenecks, then invokes kernel optimization according to their impact on end-to-end throughput. Accepted runs update workflow memory, insights and experience cards that guide later rounds and subsequent runs.",
-        "zh": "先剖析整模型服务并按端到端吞吐影响排序瓶颈，再调用内核优化。验收后的运行结果更新工作流记忆、洞察和经验卡片，供后续轮次与后续运行检索并继续改进。"
+        "zh": "用常驻规划代理优化 AMD 推理在多种并发下的吞吐与交互速度。代理根据剖析和模块实测重新分配 GPU 预算，协调服务配置与关键内核的搜索。v5 将规划技能与独立验收契约分开，支持在历史试验基础上修订优化方法。",
+        "en": "Uses a persistent planner to optimize AMD serving throughput and interactivity across concurrency levels. Profiles and measured module reports steer GPU budgets, serving configuration search and kernel changes. V5 separates editable optimization skills from acceptance contracts so campaign evidence can inform later workflow revisions."
       },
       "institutions": [
         "AMD"
-      ]
+      ],
+      "date_kind": "release",
+      "aliases": [
+        "GEAK v4"
+      ],
+      "date_note": {
+        "zh": "日期对应 v5.0.0 的公开发布。v4 案例按原技术报告和维护分支记录。",
+        "en": "Date follows the public v5.0.0 release. V4 cases retain their original technical report and maintenance branch."
+      }
     },
     {
       "id": "infrarsi",
@@ -3053,12 +3094,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.15 预发布为 Qwen4-35B-A3B 的 Ascend 冷启动 TTFT 与 1P1D 解码吞吐提供原生多轮协议。两类任务冻结基线与策略，保留淘汰记录并独立终测。该版本也固化了技能目录构建及 Ascend 设备标识来源。 主分支另加入 Continuous Lane 离线流程，错开候选申领与测量，在接纳过期候选前重新测量当前基线。",
-        "en": "The v0.4.15 prerelease adds native multi-round protocols for Qwen4-35B-A3B Ascend cold-prefill TTFT and 1P1D decode throughput. Both freeze baselines and policies, retain rejected rounds and independently retest finalists. The release also pins skill-catalog construction and Ascend device provenance. Main also adds a Continuous Lane offline workflow that interleaves claims and measurements and remeasures stale candidates on the current baseline before promotion."
+        "zh": "v0.4.15 预发布版加入口径冻结的 Qwen4-35B-A3B 昇腾冷预填充与 1P1D 解码任务。主分支加入 Continuous Lane 离线合并验证，以及执行真实 vLLM V1 调度器和 KV 管理器的 CPU 回放，用合成模型反馈核验候选准入。",
+        "en": "The v0.4.15 prerelease adds Qwen4-35B-A3B Ascend cold-prefill and 1P1D decode tasks with frozen protocols. Main adds offline Continuous Lane merges and CPU candidate-admission replay with the real vLLM V1 scheduler and KV manager and synthetic model feedback."
       },
       "limitation": {
-        "zh": "新题包发布的是评测协议。服务收益需由冻结验收记录支持。v0.4.14 引入的 Analyzer 规则演化限于离线 CPU 配对回放，方向策略需显式开启，分配设备秒数依赖完整分配方记录。 Continuous Lane 已公开 CPU 冒烟流程，真机推理收益有待独立验收。",
-        "en": "The new task packages establish evaluation protocols. Serving gains require frozen acceptance evidence. Analyzer evolution introduced in v0.4.14 is scoped to offline CPU paired replay, direction selection is opt-in, and device-seconds require complete allocation records. Continuous Lane publishes a CPU smoke path. Live-serving gains still require independent acceptance."
+        "zh": "调度回放验证请求顺序、KV 状态及交付行为，属于源码候选初筛。Continuous Lane 与 Analyzer 的公开结果限于离线验证，真机提速待独立验收。设备秒统计需要完整资源分配记录。",
+        "en": "Scheduler replay screens changes to request order, KV state and delivery behavior at the source-candidate stage. Public offline evidence covers Continuous Lane and Analyzer. Live-serving gains require device acceptance, and device-second counts require complete allocation records."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3249,9 +3290,19 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/fbe963fc2d59657b71d5af56c9bd1fd36e0265b3/tools/experiments/continuous_lane.py",
           "locator": "Runnable offline Continuous Lane command surface.",
           "version": "commit fbe963fc2d59657b71d5af56c9bd1fd36e0265b3"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/pull/1697",
+          "locator": "Merged CPU scheduler admission. Verification table for frozen cases, a ranking candidate and independent fault controls.",
+          "version": "commit 4febcf870d6a73240c3cf2bb615ea5e49810e852"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/4febcf870d6a73240c3cf2bb615ea5e49810e852/examples/stream_pool_cpu/README.md",
+          "locator": "Executed scheduler and KV manager with fixed synthetic feedback. Scope of CPU candidate admission.",
+          "version": "commit 4febcf870d6a73240c3cf2bb615ea5e49810e852"
         }
       ],
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-20",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -4510,7 +4561,7 @@
       "reuse": [
         "task"
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-20",
       "reproduced": false,
       "publication": "ARSI",
       "code_status": "public",
@@ -4519,20 +4570,20 @@
         "en": "vLLM serving parameters and Triton-Ascend operators"
       },
       "state": {
-        "zh": "候选实现、评测记录、不可变记忆版本与插件资源修订",
-        "en": "Candidates, evaluation records, immutable memory versions and plugin-resource revisions"
+        "zh": "候选实现、逐项实验日志、证据快照、不可变记忆版本与插件资源修订。",
+        "en": "Candidate implementations, per-experiment journals, evidence snapshots, immutable memory versions and plugin-resource revisions."
       },
       "update": {
         "zh": "策略组织提案、评测和选择。运行时事件触发 Memory 整理执行经验，Reflection 修订被授权的提示词或插件资源，通过验证后让后续调用加载新版本。",
         "en": "Policies organize proposal, evaluation and selection. Runtime events trigger Memory consolidation and Reflection revisions to scoped prompts or plugin resources, activating validated versions for subsequent calls."
       },
       "finding": {
-        "zh": "公开报告五类算子的 Reflection 对比与固定负载的 vLLM 用例。12 月 14 日新增 Ascend C 搜索及 bias-GELU 回放，独立交付计时恢复原输出，并检查存储地址、视图、只读输入和逐元素结果。",
-        "en": "Reports five-operator Reflection comparisons and a fixed-workload vLLM case. December 14 adds Ascend C search and bias-GELU replay. Independent delivery timing restores original outputs and checks storage addresses, views, read-only inputs and elementwise results."
+        "zh": "公开报告五类算子的 Reflection 对比与固定负载的 vLLM 用例。12 月 14 日新增 Ascend C 搜索及 bias-GELU 回放，独立交付计时恢复原输出，并检查存储地址、视图、只读输入和逐元素结果。 主分支新增独立实验日志，把试验预算、复用会话与原始评测证据关联到同一记录，便于恢复和审计。",
+        "en": "Reports five-operator Reflection comparisons and a fixed-workload vLLM case. December 14 adds Ascend C search and bias-GELU replay. Independent delivery timing restores original outputs and checks storage addresses, views, read-only inputs and elementwise results. Main adds per-experiment journals linking budgets, reused sessions and original evaluation evidence for recovery and audit."
       },
       "limitation": {
-        "zh": "单个服务用例不证明跨负载迁移或 Reflection 的独立因果收益。Ascend C 演示依赖外部算子包、记录张量和可用 NPU 环境，CPU 回归不等于设备性能复现。通用 Harness 与 Watchdog 结果仍须和 Infra 性能证据分开。",
-        "en": "One serving case does not establish cross-workload transfer or Reflection's causal gain. The Ascend C example needs an external operator package, recorded tensors and a working NPU environment. CPU regressions are not device-performance reproduction. General harness and Watchdog outcomes remain separate from Infra performance evidence."
+        "zh": "推理结果来自一个固定负载，Reflection 的跨负载收益待验证。Ascend C 复现依赖外部算子包、录制张量和 NPU 环境。新版实验存储限定单机的共享进程命名空间，旧实验需用原版本读取。",
+        "en": "Serving results cover one fixed workload, and cross-workload gains from Reflection remain unverified. Ascend C reproduction needs an external operator package, captured tensors and an NPU environment. The new journal assumes one host and a shared PID namespace. Older experiments need their original reader."
       },
       "summary": {
         "zh": "以版本化 Memory 和 Reflection 支撑 vLLM 参数搜索，以及 Triton-Ascend、Ascend C 算子优化。运行证据可修订提案提示词与插件资源，由后续调用启用。Ascend C 路径支持记录调用的完整回放和独立交付评测。",
@@ -4609,6 +4660,16 @@
           "url": "https://github.com/ARSI-LAB/ARSI/blob/6ec1de75c0a110860889d9a13282ea98871df08e/examples/artifacts/kernel/bias-gelu-ascendc/README.md",
           "locator": "Recorded full-call replay, external package/tensor prerequisites, preserved storage/view contracts, frozen Ascend C baseline and CPU-only regression scope.",
           "version": "commit 6ec1de75c0a110860889d9a13282ea98871df08e"
+        },
+        {
+          "url": "https://github.com/ARSI-LAB/ARSI/pull/136",
+          "locator": "Merged experiment-history change. Transactional journals, attempt accounting, replay evidence and migration boundaries.",
+          "version": "commit 23f57c5bf2f148f92f3769ef9b91846ed771268b"
+        },
+        {
+          "url": "https://github.com/ARSI-LAB/ARSI/blob/23f57c5bf2f148f92f3769ef9b91846ed771268b/docs/users/guides/running-experiments.md",
+          "locator": "Resume rules and storage layout for experiment history and evidence.",
+          "version": "commit 23f57c5bf2f148f92f3769ef9b91846ed771268b"
         }
       ],
       "institutions": [
@@ -4629,7 +4690,7 @@
       "reuse": [
         "evaluation"
       ],
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-20",
       "reproduced": false,
       "publication": "NeurIPS 2026",
       "code_status": "public",
@@ -4642,20 +4703,20 @@
         "en": "Task workspaces, candidate sources, independent evaluation reports and held-out configurations"
       },
       "update": {
-        "zh": "让代理在受控任务中编译、剖析并改写内核，由独立评测器给出正确性和性能信号，再在代理未见的输入配置上复验。当前版本还提供外部 RL 可消费的奖励。",
-        "en": "Agents compile, profile and revise kernels in controlled tasks. An independent evaluator supplies correctness/performance signals and rechecks unseen input configurations. Current releases also expose rewards for external RL systems."
+        "zh": "代理在隔离环境中编译、剖析并逐轮修改内核。独立评测器复验正确性、性能和留出形状。v2.0.0 用逐用例的隐藏 roofline 衡量内核改进，设置统一的代理时间与输出 token 上限，并可在单卡上轮转多个代理。",
+        "en": "Agents compile, profile and iteratively edit kernels in isolation. An independent evaluator checks correctness, performance and held-out shapes. V2.0.0 scores kernel progress toward hidden per-case rooflines, matches agent time and output-token ceilings, and can time-share a GPU across agents."
       },
       "finding": {
-        "zh": "论文评测 196 项任务，后续代码另加入 14 项 gfx950 内核任务。12 月 17 日（UTC）将 380 项任务的硬件下界更新为 2026-12-17.1，主要修正带宽项，并在结果中记录 roofline 版本。比较工具将跨版本的 roofline 分数标为不可直接比较。 随后 MI355X 默认正确性检查加入 Volta，将 rocJITsu 捕获与复验范围扩展到 HIP、FlyDSL 和汇编。",
-        "en": "The paper evaluates 196 tasks, and later main adds 14 gfx950 tasks. December 17 UTC rebuilds hard bounds for 380 tasks under roofline version 2026-12-17.1, primarily revising the bandwidth term. Reports record the version, and the comparison tool suppresses rankings across incompatible roofline versions. The MI355X default correctness gates then add Volta and extend rocJITsu capture and replay to HIP, FlyDSL and assembly."
+        "zh": "论文评测 196 个任务。v2.0.0 发布 418 个内核任务和 52 个端到端服务任务。作者报告内核任务包在 MI355X 上通过确定性 QA 和对照实现检查。默认验证增加 Volta，并把 rocJITsu 的复验扩展到 HIP、FlyDSL 和汇编。候选的检查结果与原基线配对。",
+        "en": "The paper evaluates 196 tasks. V2.0.0 ships 418 kernel tasks and 52 end-to-end serving tasks. The maintainers report deterministic QA and control checks for kernel packages on MI355X. Default verification adds Volta and extends rocJITsu replay to HIP, FlyDSL and assembly. Candidate findings are matched against baseline findings."
       },
       "limitation": {
-        "zh": "评价优化活动与泛化，不检验改进器能力的递归增长。论文产物、旧 speedup 分数和当前 roofline 分数不可混用，混合公式及不同参考版本也不可直接比较。端到端服务、未见形状及其他 GPU 架构仍可走 speedup 公式。",
-        "en": "Evaluates optimization campaigns and generalization, not recursive growth in the improver. Frozen paper results, historical speedup scores and current roofline scores are distinct. Mixed formulas and different roofline versions are not directly comparable. End-to-end serving, held-out shapes and other GPU architectures can still use speedup scoring."
+        "zh": "v2.0.0 修改评分、预算和候选可见的材料，须在同一版本与同一任务合同下比较。服务任务、留出形状及不同设备目标仍可按加速比计分。发布 QA 与历史论文的代理完整搜索评测各有范围。",
+        "en": "V2.0.0 changes scoring, budgets and materials visible to the agent. Comparable results require the same version and task contract. Serving tasks, held-out shapes and other device targets can still use speedup scoring. Release QA and the paper’s full agent campaigns cover different scopes."
       },
       "summary": {
-        "en": "Evaluates complete tool-using kernel-optimization agents in isolated workspaces, allowing compilation, testing, profiling and successive edits. Independent gated scoring and unseen input configurations assess whether campaign outputs remain correct and fast beyond the configurations available during optimization.",
-        "zh": "在隔离工作区评价完整的工具交互式内核优化代理，允许编译、测试、剖析与连续改写。独立门控评分和未见输入配置检验优化结果能否在可见配置之外保持正确性与性能。"
+        "zh": "在隔离环境里评测可编译、剖析和多轮改写的内核优化代理，以独立检查和留出形状考察改动能否泛化。v2.0.0 发布 418 个内核任务和 52 个端到端服务任务，内核分数衡量从基线向隐藏 roofline 推进的程度。",
+        "en": "Benchmarks kernel-optimization agents that compile, profile and revise candidates, using independent checks and held-out shapes to measure generalization. Version 2.0.0 ships 418 kernel tasks and 52 end-to-end serving tasks. Kernel scores measure progress from a baseline toward a hidden roofline."
       },
       "category_note": {
         "zh": "主要评价内核代理，归内核优化。当前套件另提供固定模型权重与服务配置的端到端任务，作为推理系统交叉引用，不能从任务目录推断所有任务已获硬件验证。",
@@ -4688,7 +4749,8 @@
       "links": {
         "paper": "https://arxiv.org/abs/2605.16819v1",
         "code": "https://github.com/AMD-AGI/AgentKernelArena",
-        "publication": "https://neurips.cc/virtual/2026/poster/139376"
+        "publication": "https://neurips.cc/virtual/2026/poster/139376",
+        "docs": "https://github.com/AMD-AGI/AgentKernelArena/blob/43d3ef5b378f16a1fe61ca28dc2cd20c7b606656/docs/reference/release-notes.md#agentkernelarena-200"
       },
       "sources": [
         {
@@ -4755,6 +4817,16 @@
           "url": "https://github.com/AMD-AGI/AgentKernelArena/blob/993301fa88fa802f23a5b9779365da639a1a5ee2/docs/reference/release-notes.md",
           "locator": "Merged #183. MI355X default Volta and rocJITsu checks across five candidate languages.",
           "version": "commit 993301fa88fa802f23a5b9779365da639a1a5ee2"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v2.0.0",
+          "locator": "Stable release, package QA statement and comparison limits. Published December 19 UTC.",
+          "version": "v2.0.0"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/AgentKernelArena/blob/43d3ef5b378f16a1fe61ca28dc2cd20c7b606656/docs/reference/release-notes.md#agentkernelarena-200",
+          "locator": "AgentKernelArena 2.0.0. Scoring, budgets, kernel task coverage, correctness gates and release QA.",
+          "version": "commit 43d3ef5b378f16a1fe61ca28dc2cd20c7b606656"
         }
       ],
       "institutions": [
@@ -9688,8 +9760,8 @@
         "en": "TileProver iteratively constructs proofs using Lean errors and remaining goals, a lemma library and specialized tactics, followed by independent checking. Floating-point rewrites are proved or statistically tested and retained as explicit assumptions."
       },
       "finding": {
-        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点目标中证明 364 对等价并反驳 27 对错误实现。随后公开库为 HyperConnectionsDepth 示例加入 Triton 3.7.1 整数语义验证代码。",
-        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real-arithmetic goals, proves 364 floating-point equivalences and refutes 27. The public repository subsequently adds Triton 3.7.1 integer-semantics verification for the HyperConnectionsDepth example."
+        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点目标中证明 364 对等价并反驳 27 对错误实现。随后公开库为 HyperConnectionsDepth 示例加入 Triton 3.7.1 整数语义验证代码。主分支将内核实现等价证明统一到 VeriTile.Spec 的显式浮点规则表，并保留独立的实数正确性证明。",
+        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real-arithmetic goals, proves 364 floating-point equivalences and refutes 27. The public repository subsequently adds Triton 3.7.1 integer-semantics verification for the HyperConnectionsDepth example. Main consolidates implementation equivalence under VeriTile.Spec with explicit floating-point rule tables and retains separate real-arithmetic correctness proofs."
       },
       "limitation": {
         "zh": "保证限定于支持的语言、输入契约和显式规则，不涵盖并发执行或编译后机器代码。经测试的浮点规则仍是假设，不能等同于无条件位级等价。消融不跨尝试共享新生成引理。",
@@ -9733,9 +9805,14 @@
           "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/7a17f870c43d306c03211e6f7ed6dd35a20b6c1e/bench/examples/HyperConnectionsDepth/Proofs/TritonInt.lean",
           "locator": "New HyperConnectionsDepth verification source for Triton 3.7.1 integer semantics. Paper v1 counts are a separate snapshot.",
           "version": "commit 7a17f870c43d306c03211e6f7ed6dd35a20b6c1e"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/207e9ba59ba80625fc6b66942bf4caa1e6769305/site/src/content/docs/proofs/correctness-surfaces.md",
+          "locator": "Merged #240. Public judgments for real-arithmetic correctness and source-precision program equivalence.",
+          "version": "commit 207e9ba59ba80625fc6b66942bf4caa1e6769305"
         }
       ],
-      "reviewed_on": "2026-12-18",
+      "reviewed_on": "2026-12-20",
       "reproduced": false
     },
     {
@@ -10835,8 +10912,8 @@
         "en": "The Rust control plane schedules trials, retests candidates and switches state transactionally. M3 adds a live-engine entry point and outer auditing with Pareto-gated retention or rollback, plus hardware-specific context for later runs."
       },
       "finding": {
-        "zh": "主分支已公开真实引擎启动、外层演化和知识库实现，并记录模拟流程、契约测试及 GB10 探测。M4 继续补齐兼容性。",
-        "en": "Main publishes live-engine start, outer evolution and experience-store code, with mock workflows, contract tests and a GB10 probe. M4 continues parity work."
+        "zh": "M4 加入启动失败恢复、日志重放和三组对照的消融入口。项目在 M4 收尾快照上报告通过 1,442 项工作区测试。公开硬件记录包括此前的 GB10 探测。",
+        "en": "M4 adds startup recovery, journal replay and a three-arm ablation entry point. The project reports 1,442 passing workspace tests at the M4 closeout snapshot. Published device evidence includes the earlier GB10 probe."
       },
       "limitation": {
         "zh": "真实引擎入口已实现，公开 GPU 证据仍以探测为主。设备端适配继续依赖上游 Python hooks，完整 GPU 服务端到端验收待补。",
@@ -10848,7 +10925,7 @@
       },
       "links": {
         "code": "https://github.com/awdemos/rsi-serve-rs",
-        "docs": "https://github.com/awdemos/rsi-serve-rs/blob/72df72fb04e6769d41a4f2ca4a3306d341e9935d/docs/PORT_MAP.md"
+        "docs": "https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md"
       },
       "sources": [
         {
@@ -10875,14 +10952,24 @@
           "url": "https://github.com/awdemos/rsi-serve-rs/blob/72df72fb04e6769d41a4f2ca4a3306d341e9935d/README.md",
           "locator": "M3 and M4 status, in-process model API, live start and mock workflow documentation.",
           "version": "commit 72df72fb04e6769d41a4f2ca4a3306d341e9935d"
+        },
+        {
+          "url": "https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md",
+          "locator": "M4 closeout. Upstream parity for bootstrap, ablation and replay, with separately listed hardware and remaining wiring limits.",
+          "version": "commit 4587a08eb46361661f51c6880da874c4ecca6cfb"
+        },
+        {
+          "url": "https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/README.md",
+          "locator": "Status and New in M4. Workspace test count at 74e55915, bootstrap wiring, journal replay and the ablation harness.",
+          "version": "commit 4587a08eb46361661f51c6880da874c4ecca6cfb"
         }
       ],
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-20",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
       "project_evidence": {
-        "writeup": "https://github.com/awdemos/rsi-serve-rs/blob/72df72fb04e6769d41a4f2ca4a3306d341e9935d/docs/PORT_MAP.md",
+        "writeup": "https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md",
         "visibility": {
           "zh": "12 月 17 日至 18 日（UTC）公开 Rust 源码、离线流程和兼容测试。",
           "en": "Public December 17–18 UTC source includes Rust implementation, offline lifecycle and compatibility tests."
@@ -11214,6 +11301,94 @@
         "visibility": {
           "zh": "12 月 18 日（UTC）公开调度源码、实验说明和报告样例数据。",
           "en": "Public December 18 UTC source includes scheduler code, experiment documentation and report fixtures."
+        }
+      }
+    },
+    {
+      "id": "guidance-agent-gpu-kernels",
+      "name": "Guidance Agent",
+      "title": "Guidance Agent for GPU Kernel Optimisation",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "kernels",
+      "contribution": "evaluation",
+      "institutions": [
+        "redbluetulip"
+      ],
+      "hardware": [
+        "NVIDIA RTX 4060 Laptop GPU"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "Gated Delta Network（GDN）预填充内核搜索中的指导反馈。",
+        "en": "Guidance feedback during search for a Gated Delta Network (GDN) prefill kernel."
+      },
+      "state": {
+        "zh": "重建的共同起点、可见搜索历史、两条提示、入选实现与交错复测记录。",
+        "en": "Reconstructed shared starting state, visible search history, two prompts, selected implementations and interleaved retests."
+      },
+      "update": {
+        "zh": "让两个独立会话从同一工作区和部分可见历史出发，各接受一次人工提示并继续搜索。固定各自选中的源码，在三个时段交错复测。",
+        "en": "Two independent sessions start from the same workspace and reconstructed visible history, receive one different human prompt each, then continue searching. The selected implementations are frozen and retested in three interleaved blocks."
+      },
+      "finding": {
+        "zh": "每支搜索约四个有效小时，公开实验覆盖 77 个形状、100 个工作负载。两条路线入选实现相对 FLA 的终验结果分别为 1.104× 与 0.847×，直接配对比为 1.304×。",
+        "en": "Each arm searches for about four active hours. Public records cover 77 shapes and 100 workloads. The selected kernels score 1.104× and 0.847× versus FLA in final tests, with a directly paired A-to-B ratio of 1.304×."
+      },
+      "limitation": {
+        "zh": "真实硬件证据来自单一算子、每种提示一条搜索轨迹。三个时间区组只复测选定实现。自动指导与跨任务更新目前主要在 CPU 原型中验证。",
+        "en": "Device evidence comes from one operator and one trajectory per prompt. Three time blocks retest the selected implementations. Automatic guidance and cross-task updates are mainly tested in a CPU prototype."
+      },
+      "summary": {
+        "zh": "以同一个 GDN 内核搜索状态为起点，对比两种一次性人工提示如何改变后续搜索。在 RTX 4060 Laptop GPU 上独立复测两组入选实现，三轮交错比较的配对速度比为 1.304×。公开仓库提供轨迹和 CPU 原型。",
+        "en": "Forks a GDN kernel search from the same starting state to compare two one-time human prompts. Independent retests on an RTX 4060 Laptop GPU give a paired speed ratio of 1.304× across three interleaved blocks. The public repository includes search records and a CPU prototype."
+      },
+      "links": {
+        "code": "https://github.com/redbluetulip/kernel-agent",
+        "docs": "https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/README.md",
+          "locator": "GDN guidance comparison and research boundaries. Original trajectory, shared start, single prompt per arm and held-fixed candidate retests.",
+          "version": "commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2"
+        },
+        {
+          "url": "https://github.com/redbluetulip/kernel-agent/commit/75c1133e479ef75b9763fc5d66ed41126db87212",
+          "locator": "First public commit with the experiment, CPU prototype and analysis artifacts.",
+          "version": "commit 75c1133e479ef75b9763fc5d66ed41126db87212"
+        },
+        {
+          "url": "https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/experiments/gdn-0019-guidance/protocol.json",
+          "locator": "Experimental protocol, starting state and prompt variants.",
+          "version": "commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2"
+        },
+        {
+          "url": "https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/experiments/gdn-0019-guidance/prompt_validation.csv",
+          "locator": "Three interleaved retest blocks and source digests.",
+          "version": "commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2"
+        },
+        {
+          "url": "https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/prototype_v1/README.md",
+          "locator": "Round-start guidance workflow and mock CPU tests of cross-task learning and held-out isolation.",
+          "version": "commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2"
+        }
+      ],
+      "reviewed_on": "2026-12-20",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/README.md",
+        "source": "https://github.com/redbluetulip/kernel-agent/commit/75c1133e479ef75b9763fc5d66ed41126db87212",
+        "visibility": {
+          "zh": "12 月 19 日（UTC）公开发布实验报告、原型代码、搜索轨迹和实测复验表。",
+          "en": "The experiment report, prototype code, search records and measured retests were published on December 19 UTC."
         }
       }
     }

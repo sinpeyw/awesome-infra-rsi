@@ -4,7 +4,7 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib) · [机制索引](mechanisms.md)
 
-更新于 2026-12-19
+更新于 2026-12-20
 
 性能结果来自原作者，本仓库尚未独立复现。
 
@@ -118,6 +118,8 @@ PKU / Kuaishou · arXiv v1 · 2026-12 · 经验记忆 / 搜索进化 / 评测反
 - [arXiv v1](https://arxiv.org/abs/2612.27311v1 "arXiv v1") — Author metadata and first-submission history. Public announcement in the December 18 listings.
 - [arXiv v1](https://arxiv.org/html/2612.27311v1 "arXiv v1") — Author block, §§3.1–3.3 for stage approval and experiment skill, §§4.1–4.4 and Figure 1 for serving measures, Appendix F for scope.
 
+来源核对: 2026-12-19.
+
 <a id="fleetrsi"></a>
 
 ### FleetRSI
@@ -142,6 +144,40 @@ Xiaohongshu / SJTU · arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 任�
 - [arXiv v1](https://arxiv.org/abs/2612.16214v1 "arXiv v1") — Official title, authors and December 10 first submission
 
 来源核对: 2026-12-12.
+
+<a id="geak"></a>
+
+### GEAK v5
+
+**GEAK v5**
+
+AMD · 项目 · 2026-12 · `外部 Agent` · 经验记忆 / 搜索进化 / Harness 进化 / 评测反馈 · 任务内 / 跨运行
+
+- **主要贡献**: 方法与系统
+- **对象**: AMD Instinct 上的推理吞吐与交互速度，以及影响服务性能的 GPU 内核。
+- **继承状态**: 计划、候选分支、模块测量报告、预算和可复用的优化技能。
+- **机制**: 常驻规划代理 Brain 随报告更新搜索路线，把 GPU 时间分给当前瓶颈，并在候选退化时从较优版本继续。模块以可修订技能实现方法，以各自的验收契约判定结果。
+- **证据**: v5.0.0 支持用多并发的 InferenceX AgentX 轨迹寻找 P90 交互速度与单 GPU 吞吐的更优组合。服务和单内核沿用同一决策流程。维护者说明曾利用历史试验修订技能，以同预算留出任务的表现决定采纳。
+- **限制**: 公开发布说明提供工作流与技能。外层改进的逐任务同预算对照和完整轨迹仍待核实。v4 的端到端提速和 KernelFusion 记录适用于对应实现版本。
+- **平台**: AMD Instinct GPUs
+- **别名**: GEAK v4
+- **日期**: 日期对应 v5.0.0 的公开发布。v4 案例按原技术报告和维护分支记录。
+
+[代码](https://github.com/AMD-AGI/GEAK) · [博客](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html) · [技术说明](https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/README.md)
+
+**来源**
+
+- [GEAK v4 report](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html "GEAK v4 report") — Publishing team · Evolution · kernel workflow · evidence-gated learning loop
+- [仓库快照 0623315732](https://github.com/AMD-AGI/GEAK/blob/v4.0.0/README.md "blob 062331573232d58a08c51241bbb40b47553ba834 · checked 2026-12-05") — Cross-round memory · repository layout · Overview and Launch Claude Code: Claude Code drives deterministic JS Workflows
+- [commit f7b34a2d98934e9c16ec12f058bcbd283870b298](https://github.com/AMD-AGI/GEAK/blob/f7b34a2d98934e9c16ec12f058bcbd283870b298/skills/geak-workload-optimizer/SKILL.md "commit f7b34a2d98934e9c16ec12f058bcbd283870b298") — Standalone Workflow launcher, external agent CLI setup and end-to-end validation workflow.
+- [commit f7b34a2d98934e9c16ec12f058bcbd283870b298](https://github.com/AMD-AGI/GEAK/blob/f7b34a2d98934e9c16ec12f058bcbd283870b298/README.md "commit f7b34a2d98934e9c16ec12f058bcbd283870b298") — Native claude -p background-workflow 600-second wait-ceiling caveat, distinct from the standalone host.
+- [commit e49d1c8c4319108ff11592006737bbaa0e680e57](https://github.com/AMD-AGI/GEAK/blob/e49d1c8c4319108ff11592006737bbaa0e680e57/docs/reference/run-e2e-contract.md "commit e49d1c8c4319108ff11592006737bbaa0e680e57") — KernelFusion admission, GSM8K correctness gate, throughput comparison and default-off modes.
+- [commit e49d1c8c4319108ff11592006737bbaa0e680e57](https://github.com/AMD-AGI/GEAK/blob/e49d1c8c4319108ff11592006737bbaa0e680e57/e2e_workflow/README.md "commit e49d1c8c4319108ff11592006737bbaa0e680e57") — Profile-to-fusion candidate routing and overlay check before banking.
+- [v5.0.0](https://github.com/AMD-AGI/GEAK/releases/tag/v5.0.0 "v5.0.0") — December 19 stable release. Dynamic planning, AgentX measurements and V4 compatibility.
+- [commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42](https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/README.md "commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42") — Why V5, How it works and Quick start. Optimization scope, outcome measures and the author-described equal-budget review rule.
+- [commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42](https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/geakx/SKILL.md "commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42") — Coding-agent entry point and external Brain driver.
+- [commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42](https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/geakx/PRINCIPLES.md "commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42") — Immutable verdict boundaries and fold-back rules for reusable methods.
+- [commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42](https://github.com/AMD-AGI/GEAK/blob/db10da9d9e1539bc0114da4ce0419a4d03dbfe42/geakx/stages/optimize/kernel-dynamic-loop/SKILL.md "commit db10da9d9e1539bc0114da4ce0419a4d03dbfe42") — Individual kernel optimization under the declared task scope and native measurements.
 
 <a id="kern-edge-skills"></a>
 
@@ -200,6 +236,8 @@ GML-Ascend · 项目 · 2026-12 · 经验记忆 / 搜索进化 / 评测反馈 ·
 - [commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2](https://github.com/GML-Ascend/RecuRSInfer/blob/3cd3eb0690609e6bc4962c39e25697b0a2f741d2/README.md "commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2") — Published five-policy results, hardware, correctness thresholds and 192-request scope.
 - [commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2](https://github.com/GML-Ascend/RecuRSInfer/commit/3cd3eb0690609e6bc4962c39e25697b0a2f741d2 "commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2") — Source, benchmark and experience fixtures first published on December 18 UTC.
 
+来源核对: 2026-12-19.
+
 <a id="redrsi-serve"></a>
 
 ### RedRSI-Serve
@@ -247,12 +285,12 @@ awdemos · 项目 · 2026-12 · `内置 Agent` · 经验记忆 / 搜索进化 / 
 - **对象**: LLM 服务优化的控制面、试验管理与候选部署路径
 - **继承状态**: 共享看板、候选工作树、试验和回滚状态，以及按硬件划分的经验记录。
 - **机制**: Rust 控制面运行候选调度、复验和事务切换。M3 加入真实引擎启动路径与外层审查，按 Pareto 门槛保留改动或回退，并为后续运行构建硬件相关上下文。
-- **证据**: 主分支已公开真实引擎启动、外层演化和知识库实现，并记录模拟流程、契约测试及 GB10 探测。M4 继续补齐兼容性。
+- **证据**: M4 加入启动失败恢复、日志重放和三组对照的消融入口。项目在 M4 收尾快照上报告通过 1,442 项工作区测试。公开硬件记录包括此前的 GB10 探测。
 - **限制**: 真实引擎入口已实现，公开 GPU 证据仍以探测为主。设备端适配继续依赖上游 Python hooks，完整 GPU 服务端到端验收待补。
 - **平台**: CPU (mock workflow), NVIDIA GB10 (probe)
 - **相关工作**: [RedRSI-Serve](#redrsi-serve)
 
-[代码](https://github.com/awdemos/rsi-serve-rs) · [技术说明](https://github.com/awdemos/rsi-serve-rs/blob/72df72fb04e6769d41a4f2ca4a3306d341e9935d/docs/PORT_MAP.md)
+[代码](https://github.com/awdemos/rsi-serve-rs) · [技术说明](https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md)
 
 **来源**
 
@@ -261,6 +299,8 @@ awdemos · 项目 · 2026-12 · `内置 Agent` · 经验记忆 / 搜索进化 / 
 - [commit efdb8a6c10c192edf7f95509feec4993ed42707c](https://github.com/awdemos/rsi-serve-rs/commit/efdb8a6c10c192edf7f95509feec4993ed42707c "commit efdb8a6c10c192edf7f95509feec4993ed42707c") — Public implementation and milestone snapshot.
 - [commit 72df72fb04e6769d41a4f2ca4a3306d341e9935d](https://github.com/awdemos/rsi-serve-rs/blob/72df72fb04e6769d41a4f2ca4a3306d341e9935d/docs/PORT_MAP.md "commit 72df72fb04e6769d41a4f2ca4a3306d341e9935d") — M3 and M4 port map. Live start, outer evolution, hardware-scoped knowledge and hardware verification boundaries.
 - [commit 72df72fb04e6769d41a4f2ca4a3306d341e9935d](https://github.com/awdemos/rsi-serve-rs/blob/72df72fb04e6769d41a4f2ca4a3306d341e9935d/README.md "commit 72df72fb04e6769d41a4f2ca4a3306d341e9935d") — M3 and M4 status, in-process model API, live start and mock workflow documentation.
+- [commit 4587a08eb46361661f51c6880da874c4ecca6cfb](https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md "commit 4587a08eb46361661f51c6880da874c4ecca6cfb") — M4 closeout. Upstream parity for bootstrap, ablation and replay, with separately listed hardware and remaining wiring limits.
+- [commit 4587a08eb46361661f51c6880da874c4ecca6cfb](https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/README.md "commit 4587a08eb46361661f51c6880da874c4ecca6cfb") — Status and New in M4. Workspace test count at 74e55915, bootstrap wiring, journal replay and the ablation harness.
 
 <a id="rsinfer"></a>
 
@@ -354,10 +394,10 @@ ARSI-LAB · 项目 · 2026-11 · `外部 Agent` · 经验记忆 / 搜索进化 /
 
 - **主要贡献**: 平台与工具
 - **对象**: vLLM 服务参数与 Triton-Ascend 算子
-- **继承状态**: 候选实现、评测记录、不可变记忆版本与插件资源修订
+- **继承状态**: 候选实现、逐项实验日志、证据快照、不可变记忆版本与插件资源修订。
 - **机制**: 策略组织提案、评测和选择。运行时事件触发 Memory 整理执行经验，Reflection 修订被授权的提示词或插件资源，通过验证后让后续调用加载新版本。
-- **证据**: 公开报告五类算子的 Reflection 对比与固定负载的 vLLM 用例。12 月 14 日新增 Ascend C 搜索及 bias-GELU 回放，独立交付计时恢复原输出，并检查存储地址、视图、只读输入和逐元素结果。
-- **限制**: 单个服务用例不证明跨负载迁移或 Reflection 的独立因果收益。Ascend C 演示依赖外部算子包、记录张量和可用 NPU 环境，CPU 回归不等于设备性能复现。通用 Harness 与 Watchdog 结果仍须和 Infra 性能证据分开。
+- **证据**: 公开报告五类算子的 Reflection 对比与固定负载的 vLLM 用例。12 月 14 日新增 Ascend C 搜索及 bias-GELU 回放，独立交付计时恢复原输出，并检查存储地址、视图、只读输入和逐元素结果。 主分支新增独立实验日志，把试验预算、复用会话与原始评测证据关联到同一记录，便于恢复和审计。
+- **限制**: 推理结果来自一个固定负载，Reflection 的跨负载收益待验证。Ascend C 复现依赖外部算子包、录制张量和 NPU 环境。新版实验存储限定单机的共享进程命名空间，旧实验需用原版本读取。
 - **平台**: Triton-Ascend and vLLM environments
 - **日期**: 日期对应首个公开 release 0.0.1（2026-11-10），机制与结果按本次审阅的 12 月仓库快照记录。
 
@@ -374,8 +414,8 @@ ARSI-LAB · 项目 · 2026-11 · `外部 Agent` · 经验记忆 / 搜索进化 /
 - [commit e3f22081c9113ab67fef682b52c8c8e4e30ef525](https://github.com/ARSI-LAB/ARSI/blob/e3f22081c9113ab67fef682b52c8c8e4e30ef525/src/runtime/watchdog/recovery.ts "commit e3f22081c9113ab67fef682b52c8c8e4e30ef525") — Incident diagnosis, experiment-local recipe/environment handling and structured recovery decisions
 - [commit 6ec1de75c0a110860889d9a13282ea98871df08e](https://github.com/ARSI-LAB/ARSI/blob/6ec1de75c0a110860889d9a13282ea98871df08e/README.md "commit 6ec1de75c0a110860889d9a13282ea98871df08e") — Applications now cover Triton-Ascend and Ascend C. Operator-search recipes select independent delivery assessment.
 - [commit 6ec1de75c0a110860889d9a13282ea98871df08e](https://github.com/ARSI-LAB/ARSI/blob/6ec1de75c0a110860889d9a13282ea98871df08e/examples/artifacts/kernel/bias-gelu-ascendc/README.md "commit 6ec1de75c0a110860889d9a13282ea98871df08e") — Recorded full-call replay, external package/tensor prerequisites, preserved storage/view contracts, frozen Ascend C baseline and CPU-only regression scope.
-
-来源核对: 2026-12-15.
+- [commit 23f57c5bf2f148f92f3769ef9b91846ed771268b](https://github.com/ARSI-LAB/ARSI/pull/136 "commit 23f57c5bf2f148f92f3769ef9b91846ed771268b") — Merged experiment-history change. Transactional journals, attempt accounting, replay evidence and migration boundaries.
+- [commit 23f57c5bf2f148f92f3769ef9b91846ed771268b](https://github.com/ARSI-LAB/ARSI/blob/23f57c5bf2f148f92f3769ef9b91846ed771268b/docs/users/guides/running-experiments.md "commit 23f57c5bf2f148f92f3769ef9b91846ed771268b") — Resume rules and storage layout for experiment history and evidence.
 
 <a id="seis"></a>
 
@@ -415,10 +455,10 @@ AMD · 项目 · 博客 2026-09 · `外部 Agent` · 经验记忆 / 搜索进化
 - **对象**: AMD GPU 上 LLM 服务启动配置、框架实现和运行时性能。
 - **继承状态**: 隔离分支的候选与冻结测量证据，工作区内的经验库和可重放配方。
 - **机制**: 裁判用测量结果分配后续预算，集成器重新验证可以合并的改动。经核验的配方可供同一软件栈和适用范围内的后续会话复用。
-- **证据**: v1.3.0 将多分支会话设为统一入口，单独提供基线修复与交接，增加 xDiT 和自定义框架工作区。GEAK 可作为独立搜索分支运行。
-- **限制**: v1.3.0 移除了全局经验库同步、多节点调优和 Slurm 支持，旧版会话须在原版本恢复。历史生产案例和 Arbor 论文结果各有独立的软件版本与实验范围。
+- **证据**: v1.3.0 将多分支会话设为统一入口，单独提供基线修复与交接，增加 xDiT 和自定义框架工作区。GEAK 可作为独立搜索分支运行。 主分支新增单卡共享选项，允许开发沙箱或 KernelForge 在测量间隙借用空闲设备，评测优先。
+- **限制**: v1.3.0 移除了全局经验库同步、多节点调优和 Slurm 支持，旧版会话须在原版本恢复。历史生产案例和 Arbor 论文结果各有独立的软件版本与实验范围。 GPU 共享限本地单卡 TP=1，会话默认关闭该选项。
 - **平台**: AMD GPU
-- **相关工作**: [Arbor](#arbor) · [GEAK v4](#geak)
+- **相关工作**: [Arbor](#arbor) · [GEAK v5](#geak)
 
 [代码](https://github.com/AMD-AGI/Hyperloom) · [博客](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html)
 
@@ -435,6 +475,7 @@ AMD · 项目 · 博客 2026-09 · `外部 Agent` · 经验记忆 / 搜索进化
 - [commit a8ebf13cb2719cf6ce0cf72d2f076082ffb5885d](https://github.com/AMD-AGI/Hyperloom/blob/a8ebf13cb2719cf6ce0cf72d2f076082ffb5885d/src/hyperloom/blackboard/patch_settings.py "commit a8ebf13cb2719cf6ce0cf72d2f076082ffb5885d") — Extract numeric environment settings from retained patch stacks for branch briefs, excluding unrelated constants.
 - [v1.3.0](https://github.com/AMD-AGI/Hyperloom/releases/tag/v1.3.0 "v1.3.0") — December 18 stable release. Highlights cover the session entry point, enablement, supported targets and local recipe fallback.
 - [v1.3.0](https://github.com/AMD-AGI/Hyperloom/blob/v1.3.0/docs/reference/upgrade.md#upgrading-from-121 "v1.3.0") — Upgrade from 1.2.1. Session compatibility, workspace experience service and removal of global synchronization.
+- [commit d33cf14696b19ae70d4056735657204deca7cd43](https://github.com/AMD-AGI/Hyperloom/blob/d33cf14696b19ae70d4056735657204deca7cd43/docs/reference/environment-variables/env-vars-measurement-guard.md "commit d33cf14696b19ae70d4056735657204deca7cd43") — Merged #3181. Optional measurement-card sharing, scope and priority.
 
 <a id="llm4llm"></a>
 
@@ -511,35 +552,6 @@ HKUST / SJTU · arXiv v1 · 2026-04 · `内置 Agent` · 搜索进化 · 任务�
 
 来源核对: 2026-12-05.
 
-<a id="geak"></a>
-
-### GEAK v4
-
-**GEAK v4**
-
-AMD · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 任务内 / 跨运行
-
-- **主要贡献**: 方法与系统
-- **对象**: GPU 算子和完整模型推理服务
-- **继承状态**: 实机验收后的工作流记忆、洞察与经验卡片
-- **机制**: 独立验收后更新工作流记忆、洞察和经验卡片，后续轮次或运行再检索，并以实机结果裁定。
-- **证据**: 主分支增加可选 KernelFusion。现有剖析提出融合区域，和单内核候选一同排序。通过准确率与端到端吞吐 A/B 检验后，还须核对磁盘上的覆盖文件才保留候选。功能默认关闭，适用工作流在源码中单列。
-- **限制**: 跨运行学习来自官方描述，只读 perf_knowledge 不能被当作自动更新的经验库。未核实 v4 首发日期。使用原生 claude -p 后台工作流时需处理 600 秒等待上限，成功退出不代表优化完成。
-- **平台**: AMD GPU
-
-[代码](https://github.com/AMD-AGI/GEAK) · [博客](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html)
-
-**来源**
-
-- [GEAK v4 report](https://www.amd.com/en/developer/resources/technical-articles/2026/geak-v4.html "GEAK v4 report") — Publishing team · Evolution · kernel workflow · evidence-gated learning loop
-- [仓库快照 0623315732](https://github.com/AMD-AGI/GEAK/blob/v4.0.0/README.md "blob 062331573232d58a08c51241bbb40b47553ba834 · checked 2026-12-05") — Cross-round memory · repository layout · Overview and Launch Claude Code: Claude Code drives deterministic JS Workflows
-- [commit f7b34a2d98934e9c16ec12f058bcbd283870b298](https://github.com/AMD-AGI/GEAK/blob/f7b34a2d98934e9c16ec12f058bcbd283870b298/skills/geak-workload-optimizer/SKILL.md "commit f7b34a2d98934e9c16ec12f058bcbd283870b298") — Standalone Workflow launcher, external agent CLI setup and end-to-end validation workflow.
-- [commit f7b34a2d98934e9c16ec12f058bcbd283870b298](https://github.com/AMD-AGI/GEAK/blob/f7b34a2d98934e9c16ec12f058bcbd283870b298/README.md "commit f7b34a2d98934e9c16ec12f058bcbd283870b298") — Native claude -p background-workflow 600-second wait-ceiling caveat, distinct from the standalone host.
-- [commit e49d1c8c4319108ff11592006737bbaa0e680e57](https://github.com/AMD-AGI/GEAK/blob/e49d1c8c4319108ff11592006737bbaa0e680e57/docs/reference/run-e2e-contract.md "commit e49d1c8c4319108ff11592006737bbaa0e680e57") — KernelFusion admission, GSM8K correctness gate, throughput comparison and default-off modes.
-- [commit e49d1c8c4319108ff11592006737bbaa0e680e57](https://github.com/AMD-AGI/GEAK/blob/e49d1c8c4319108ff11592006737bbaa0e680e57/e2e_workflow/README.md "commit e49d1c8c4319108ff11592006737bbaa0e680e57") — Profile-to-fusion candidate routing and overlay check before banking.
-
-来源核对: 2026-12-18.
-
 <a id="inferrsi"></a>
 
 ### InferRSI
@@ -552,8 +564,8 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - **对象**: 推理引擎、模型接入与多模态执行路径
 - **继承状态**: 已验收引擎改动、逐轮证据与经审阅的知识库发现
 - **机制**: 冻结质量与性能协议，以逐轮证据指导引擎改动。经审阅的发现写入知识库，供后续优化运行检索。
-- **证据**: v0.4.15 预发布为 Qwen4-35B-A3B 的 Ascend 冷启动 TTFT 与 1P1D 解码吞吐提供原生多轮协议。两类任务冻结基线与策略，保留淘汰记录并独立终测。该版本也固化了技能目录构建及 Ascend 设备标识来源。 主分支另加入 Continuous Lane 离线流程，错开候选申领与测量，在接纳过期候选前重新测量当前基线。
-- **限制**: 新题包发布的是评测协议。服务收益需由冻结验收记录支持。v0.4.14 引入的 Analyzer 规则演化限于离线 CPU 配对回放，方向策略需显式开启，分配设备秒数依赖完整分配方记录。 Continuous Lane 已公开 CPU 冒烟流程，真机推理收益有待独立验收。
+- **证据**: v0.4.15 预发布版加入口径冻结的 Qwen4-35B-A3B 昇腾冷预填充与 1P1D 解码任务。主分支加入 Continuous Lane 离线合并验证，以及执行真实 vLLM V1 调度器和 KV 管理器的 CPU 回放，用合成模型反馈核验候选准入。
+- **限制**: 调度回放验证请求顺序、KV 状态及交付行为，属于源码候选初筛。Continuous Lane 与 Analyzer 的公开结果限于离线验证，真机提速待独立验收。设备秒统计需要完整资源分配记录。
 - **平台**: Ascend NPU, NVIDIA GPU
 - **相关工作**: [OpenRSI-AI-Infra-Bench](#openrsi-ai-infra-bench)
 
@@ -598,6 +610,8 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - [commit 913a62649f46c98d3df0917f4d7213f7c3b1aacf](https://github.com/InferMatrixLab/InferRSI/blob/913a62649f46c98d3df0917f4d7213f7c3b1aacf/docs/benchmarks/qwen4-35b-pd-decode-benchmark.md "commit 913a62649f46c98d3df0917f4d7213f7c3b1aacf") — 1P1D decode throughput task, bounded patches, candidate retention and independent final retest.
 - [commit fbe963fc2d59657b71d5af56c9bd1fd36e0265b3](https://github.com/InferMatrixLab/InferRSI/blob/fbe963fc2d59657b71d5af56c9bd1fd36e0265b3/docs/reviews/issue1197-continuous-lane-offline-contract.md "commit fbe963fc2d59657b71d5af56c9bd1fd36e0265b3") — Merged offline lane contract, digest-bound candidates, stale remeasurement, merge receipts and CPU smoke scope.
 - [commit fbe963fc2d59657b71d5af56c9bd1fd36e0265b3](https://github.com/InferMatrixLab/InferRSI/blob/fbe963fc2d59657b71d5af56c9bd1fd36e0265b3/tools/experiments/continuous_lane.py "commit fbe963fc2d59657b71d5af56c9bd1fd36e0265b3") — Runnable offline Continuous Lane command surface.
+- [commit 4febcf870d6a73240c3cf2bb615ea5e49810e852](https://github.com/InferMatrixLab/InferRSI/pull/1697 "commit 4febcf870d6a73240c3cf2bb615ea5e49810e852") — Merged CPU scheduler admission. Verification table for frozen cases, a ranking candidate and independent fault controls.
+- [commit 4febcf870d6a73240c3cf2bb615ea5e49810e852](https://github.com/InferMatrixLab/InferRSI/blob/4febcf870d6a73240c3cf2bb615ea5e49810e852/examples/stream_pool_cpu/README.md "commit 4febcf870d6a73240c3cf2bb615ea5e49810e852") — Executed scheduler and KV manager with fixed synthetic feedback. Scope of CPU candidate admission.
 
 <a id="kern"></a>
 
@@ -712,6 +726,8 @@ U. Dhaka / BUET · arXiv v1 · 2026-12 · `外部 Agent` · 搜索进化 / 评�
 - [arXiv v1](https://arxiv.org/html/2612.29125v1 "arXiv v1") — Author block, §III for the trusted proof base, grading and agent loop, §IV and Table III for the fixed-budget study, §VII for public artifacts.
 - [commit cc1ba4a72aea32cbb63bf99233cdc76f6ce4e1d5](https://github.com/meunaught/CuVerFlo/blob/cc1ba4a72aea32cbb63bf99233cdc76f6ce4e1d5/README.md "commit cc1ba4a72aea32cbb63bf99233cdc76f6ce4e1d5") — Public proof base, benchmark, grader and sandbox for Claude Code and Codex.
 
+来源核对: 2026-12-19.
+
 <a id="kernelfuser"></a>
 
 ### KernelFuser
@@ -787,6 +803,8 @@ ISCAS / ICT CAS · arXiv v2 · 2026-12 · 搜索进化 / 评测反馈 · 任务�
 - [arXiv v2](https://arxiv.org/html/2612.18369v2 "arXiv v2") — PlanDSL and FPA design, NVIDIA comparisons, and the portability study using Cambricon MLU and BANG C.
 - [arXiv v2](https://arxiv.org/pdf/2612.18369v2 "arXiv v2") — Page 1 author affiliations: Institute of Software CAS and Institute of Computing Technology CAS. Appendix: benchmark protocol, prompts and MLU-590 portability case.
 
+来源核对: 2026-12-19.
+
 <a id="veritile"></a>
 
 ### VeriTile
@@ -799,7 +817,7 @@ Princeton / ETH Zurich · arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 
 - **对象**: Triton 内核改写的正确性与等价性验证
 - **继承状态**: Lean 中的内核模型、明确的输入与浮点假设、证明目标和可复用引理
 - **机制**: TileProver 利用 Lean 错误与剩余目标迭代构造证明，复用引理库与专用策略，最终独立检查。浮点改写规则须有证明，或经统计测试并作为显式假设。
-- **证据**: 论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点目标中证明 364 对等价并反驳 27 对错误实现。随后公开库为 HyperConnectionsDepth 示例加入 Triton 3.7.1 整数语义验证代码。
+- **证据**: 论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点目标中证明 364 对等价并反驳 27 对错误实现。随后公开库为 HyperConnectionsDepth 示例加入 Triton 3.7.1 整数语义验证代码。主分支将内核实现等价证明统一到 VeriTile.Spec 的显式浮点规则表，并保留独立的实数正确性证明。
 - **限制**: 保证限定于支持的语言、输入契约和显式规则，不涵盖并发执行或编译后机器代码。经测试的浮点规则仍是假设，不能等同于无条件位级等价。消融不跨尝试共享新生成引理。
 - **平台**: CPU (Lean proof checking), NVIDIA GPU (rewrite-rule tests)
 
@@ -813,8 +831,7 @@ Princeton / ETH Zurich · arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 
 - [commit 340ea34f86735ae3aa5ffb6d408ffb39f82c531c](https://github.com/VeriInfra-Lab/VeriTile/blob/340ea34f86735ae3aa5ffb6d408ffb39f82c531c/documents/TritonSubset.md "commit 340ea34f86735ae3aa5ffb6d408ffb39f82c531c") — Supported Triton 3.7.1 integer-store conversion rules, low-bit truncation and current DSL boundaries.
 - [commit 2ffdd7922c2c38877f4664404775503a96de6f84](https://github.com/VeriInfra-Lab/VeriTile/commit/2ffdd7922c2c38877f4664404775503a96de6f84 "commit 2ffdd7922c2c38877f4664404775503a96de6f84") — Mixed-sign narrow-integer promotion changes with dedicated Lean cases. The source change is distinct from a new paper evaluation.
 - [commit 7a17f870c43d306c03211e6f7ed6dd35a20b6c1e](https://github.com/VeriInfra-Lab/VeriTile/blob/7a17f870c43d306c03211e6f7ed6dd35a20b6c1e/bench/examples/HyperConnectionsDepth/Proofs/TritonInt.lean "commit 7a17f870c43d306c03211e6f7ed6dd35a20b6c1e") — New HyperConnectionsDepth verification source for Triton 3.7.1 integer semantics. Paper v1 counts are a separate snapshot.
-
-来源核对: 2026-12-18.
+- [commit 207e9ba59ba80625fc6b66942bf4caa1e6769305](https://github.com/VeriInfra-Lab/VeriTile/blob/207e9ba59ba80625fc6b66942bf4caa1e6769305/site/src/content/docs/proofs/correctness-surfaces.md "commit 207e9ba59ba80625fc6b66942bf4caa1e6769305") — Merged #240. Public judgments for real-arithmetic correctness and source-precision program equivalence.
 
 <a id="compoundingkernel"></a>
 
@@ -1677,6 +1694,8 @@ Intel · <a href="https://proceedings.mlr.press/v306/wiedemann26a.html"><img src
 - [commit 93ee9227068a9fed379c0e3bff9a7570a87b77db](https://github.com/intel/kernelfoundry/blob/93ee9227068a9fed379c0e3bff9a7570a87b77db/README.md "commit 93ee9227068a9fed379c0e3bff9a7570a87b77db") — Canonical repository after the organization move, with the same arXiv:2603.12440 paper and GPU toolkit.
 - [技术文章](https://proceedings.mlr.press/v306/wiedemann26a.html "checked 2026-12-05") — Official proceedings · publication title, authors and conference year
 
+来源核对: 2026-12-19.
+
 <a id="cuda-agent"></a>
 
 ### CUDA Agent
@@ -2444,6 +2463,8 @@ ZJU · arXiv v1 · 2026-12 · 经验记忆 / 评测反馈 · 跨任务
 - [arXiv v1](https://arxiv.org/abs/2612.28692v1 "arXiv v1") — Author metadata and first-submission history. Public announcement in the December 18 listings.
 - [arXiv v1](https://arxiv.org/html/2612.28692v1 "arXiv v1") — Author block, §§4.2–4.4 for bounded decisions and paired calibration, §6 for physical tests, shifts, cost and trace simulations.
 
+来源核对: 2026-12-19.
+
 <a id="agentic-cpu-gpu-scheduling"></a>
 
 ### Agentic CPU-GPU Scheduling
@@ -2496,6 +2517,31 @@ Gimlet Labs · arXiv v1 · 2026-12 · 评测反馈
 - [arXiv 2612.25255v1](https://arxiv.org/html/2612.25255v1 "arXiv 2612.25255v1") — Supplementary Auto-KForge system paper announced December 17. Sections 3–5 cover shared search state, production checks and separate Blackwell and MI350X measurements.
 
 来源核对: 2026-12-18.
+
+<a id="guidance-agent-gpu-kernels"></a>
+
+### Guidance Agent
+
+**Guidance Agent for GPU Kernel Optimisation**
+
+redbluetulip · 项目 · 2026-12 · 评测反馈
+
+- **主要贡献**: 评测与分析
+- **对象**: Gated Delta Network（GDN）预填充内核搜索中的指导反馈。
+- **机制**: 让两个独立会话从同一工作区和部分可见历史出发，各接受一次人工提示并继续搜索。固定各自选中的源码，在三个时段交错复测。
+- **证据**: 每支搜索约四个有效小时，公开实验覆盖 77 个形状、100 个工作负载。两条路线入选实现相对 FLA 的终验结果分别为 1.104× 与 0.847×，直接配对比为 1.304×。
+- **限制**: 真实硬件证据来自单一算子、每种提示一条搜索轨迹。三个时间区组只复测选定实现。自动指导与跨任务更新目前主要在 CPU 原型中验证。
+- **平台**: NVIDIA RTX 4060 Laptop GPU
+
+[代码](https://github.com/redbluetulip/kernel-agent) · [技术说明](https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/README.md)
+
+**来源**
+
+- [commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2](https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/README.md "commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2") — GDN guidance comparison and research boundaries. Original trajectory, shared start, single prompt per arm and held-fixed candidate retests.
+- [commit 75c1133e479ef75b9763fc5d66ed41126db87212](https://github.com/redbluetulip/kernel-agent/commit/75c1133e479ef75b9763fc5d66ed41126db87212 "commit 75c1133e479ef75b9763fc5d66ed41126db87212") — First public commit with the experiment, CPU prototype and analysis artifacts.
+- [commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2](https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/experiments/gdn-0019-guidance/protocol.json "commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2") — Experimental protocol, starting state and prompt variants.
+- [commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2](https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/experiments/gdn-0019-guidance/prompt_validation.csv "commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2") — Three interleaved retest blocks and source digests.
+- [commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2](https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/prototype_v1/README.md "commit f2f811190a0e78cbc9bb0dd4729da46cea342ab2") — Round-start guidance workflow and mock CPU tests of cross-task learning and held-out isolation.
 
 <a id="inferdiff"></a>
 
@@ -2621,6 +2667,8 @@ ZJU / Li Auto · arXiv v2 · 2026-12 · 评测反馈
 - [arXiv v2](https://arxiv.org/abs/2612.24105v2 "arXiv v2") — Submission history, unchanged authors and official project-site link in v2.
 - [arXiv v2](https://arxiv.org/html/2612.24105v2 "arXiv v2") — §§1–3 frame the autonomous kernel benchmark for RSI infrastructure and define 80 counted candidates, independent retests and per-device baselines.
 - [project site, 2026-12-19 snapshot](https://kernelrank.github.io/ "project site, 2026-12-19 snapshot") — Official project site with comparison results, documented scoring and the paper link.
+
+来源核对: 2026-12-19.
 
 <a id="mars-kernel-analysis"></a>
 
@@ -3054,13 +3102,13 @@ AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="../asse
 
 - **主要贡献**: 评测与分析
 - **对象**: 完整内核代理流程的性能与未见输入泛化
-- **机制**: 让代理在受控任务中编译、剖析并改写内核，由独立评测器给出正确性和性能信号，再在代理未见的输入配置上复验。当前版本还提供外部 RL 可消费的奖励。
-- **证据**: 论文评测 196 项任务，后续代码另加入 14 项 gfx950 内核任务。12 月 17 日（UTC）将 380 项任务的硬件下界更新为 2026-12-17.1，主要修正带宽项，并在结果中记录 roofline 版本。比较工具将跨版本的 roofline 分数标为不可直接比较。 随后 MI355X 默认正确性检查加入 Volta，将 rocJITsu 捕获与复验范围扩展到 HIP、FlyDSL 和汇编。
-- **限制**: 评价优化活动与泛化，不检验改进器能力的递归增长。论文产物、旧 speedup 分数和当前 roofline 分数不可混用，混合公式及不同参考版本也不可直接比较。端到端服务、未见形状及其他 GPU 架构仍可走 speedup 公式。
+- **机制**: 代理在隔离环境中编译、剖析并逐轮修改内核。独立评测器复验正确性、性能和留出形状。v2.0.0 用逐用例的隐藏 roofline 衡量内核改进，设置统一的代理时间与输出 token 上限，并可在单卡上轮转多个代理。
+- **证据**: 论文评测 196 个任务。v2.0.0 发布 418 个内核任务和 52 个端到端服务任务。作者报告内核任务包在 MI355X 上通过确定性 QA 和对照实现检查。默认验证增加 Volta，并把 rocJITsu 的复验扩展到 HIP、FlyDSL 和汇编。候选的检查结果与原基线配对。
+- **限制**: v2.0.0 修改评分、预算和候选可见的材料，须在同一版本与同一任务合同下比较。服务任务、留出形状及不同设备目标仍可按加速比计分。发布 QA 与历史论文的代理完整搜索评测各有范围。
 - **平台**: AMD Instinct GPUs
 - **别名**: AgentKernelArena: Benchmarking Performance and Generalization of AI Coding Agents on GPU Kernels Optimization
 
-[论文](https://arxiv.org/abs/2605.16819v1) · [代码](https://github.com/AMD-AGI/AgentKernelArena) · [出版页](https://neurips.cc/virtual/2026/poster/139376)
+[论文](https://arxiv.org/abs/2605.16819v1) · [代码](https://github.com/AMD-AGI/AgentKernelArena) · [出版页](https://neurips.cc/virtual/2026/poster/139376) · [技术说明](https://github.com/AMD-AGI/AgentKernelArena/blob/43d3ef5b378f16a1fe61ca28dc2cd20c7b606656/docs/reference/release-notes.md#agentkernelarena-200)
 
 **来源**
 
@@ -3077,6 +3125,8 @@ AMD · <a href="https://neurips.cc/virtual/2026/poster/139376"><img src="../asse
 - [commit 2023d7a0a8a7478631a4803c88af5bc4045df1e9](https://github.com/AMD-AGI/AgentKernelArena/commit/2023d7a0a8a7478631a4803c88af5bc4045df1e9 "commit 2023d7a0a8a7478631a4803c88af5bc4045df1e9") — PR #174 adds five gfx950 schema-v3 samples with PyTorch baselines, including attention forward/backward, paged prefill, fused FFN backward and MoE.
 - [commit 315c1481642d891aed5acadbdbee9bebcf129156](https://github.com/AMD-AGI/AgentKernelArena/blob/315c1481642d891aed5acadbdbee9bebcf129156/docs/reference/release-notes.md "commit 315c1481642d891aed5acadbdbee9bebcf129156") — Revised bounds for 380 tasks, per-result roofline version, unchanged estimates and version-sensitive score comparison.
 - [commit 993301fa88fa802f23a5b9779365da639a1a5ee2](https://github.com/AMD-AGI/AgentKernelArena/blob/993301fa88fa802f23a5b9779365da639a1a5ee2/docs/reference/release-notes.md "commit 993301fa88fa802f23a5b9779365da639a1a5ee2") — Merged #183. MI355X default Volta and rocJITsu checks across five candidate languages.
+- [v2.0.0](https://github.com/AMD-AGI/AgentKernelArena/releases/tag/v2.0.0 "v2.0.0") — Stable release, package QA statement and comparison limits. Published December 19 UTC.
+- [commit 43d3ef5b378f16a1fe61ca28dc2cd20c7b606656](https://github.com/AMD-AGI/AgentKernelArena/blob/43d3ef5b378f16a1fe61ca28dc2cd20c7b606656/docs/reference/release-notes.md#agentkernelarena-200 "commit 43d3ef5b378f16a1fe61ca28dc2cd20c7b606656") — AgentKernelArena 2.0.0. Scoring, budgets, kernel task coverage, correctness gates and release QA.
 
 <a id="cudanalyst"></a>
 
