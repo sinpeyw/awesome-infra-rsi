@@ -2484,7 +2484,7 @@ DAGroup-PKU · Project · 2026-10 · `External Agent` · Search & Evolution / Ev
 
 ### Apple GPU Mutex for RSI
 
-**apple_gpu_mutex_for_rsi**
+**Apple GPU Mutex for RSI**
 
 WindChimeRan · Project · 2026-12 · Harness Evolution / Evaluation Feedback · Across sessions
 
@@ -2495,6 +2495,7 @@ WindChimeRan · Project · 2026-12 · Harness Evolution / Evaluation Feedback ·
 - **Evidence**: Public scripts provide multi-agent queuing, occupancy status and run records. Author documentation shows a two-session vLLM-Metal scenario and an M5 Max kernel smoke record. Tests cover contention, waiting and logging.
 - **Limitations**: Mutual exclusion applies to sessions using the wrapper and hooks. Public device evidence is a kernel smoke check. Quantitative evidence for lower interference and serving performance remains open.
 - **Platforms**: Apple Silicon (M5 Max smoke test)
+- **Aliases**: apple_gpu_mutex_for_rsi
 
 [Code](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi) · [Write-up](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md)
 

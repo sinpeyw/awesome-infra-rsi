@@ -11540,7 +11540,10 @@
     {
       "id": "apple-gpu-mutex-for-rsi",
       "name": "Apple GPU Mutex for RSI",
-      "title": "apple_gpu_mutex_for_rsi",
+      "title": "Apple GPU Mutex for RSI",
+      "aliases": [
+        "apple_gpu_mutex_for_rsi"
+      ],
       "date": "2026-12",
       "date_kind": "release",
       "category": "scheduling",

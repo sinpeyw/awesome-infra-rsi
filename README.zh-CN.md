@@ -343,7 +343,7 @@
 
 ## 资源调度
 
-- **Apple GPU Mutex for RSI — apple_gpu_mutex_for_rsi**. WindChimeRan · 项目 · 2026-12. [[代码](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi)] [[技术说明](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md)] [[详注](docs/catalog.md#apple-gpu-mutex-for-rsi)]<br>
+- **Apple GPU Mutex for RSI**. WindChimeRan · 项目 · 2026-12. [[代码](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi)] [[技术说明](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md)] [[详注](docs/catalog.md#apple-gpu-mutex-for-rsi)]<br>
   `Harness 进化` `评测反馈` — 让同一台 Apple Silicon 主机上的多个编码代理轮流测量 Metal 内核和服务，减少并行试验争用同一 GPU。共享状态与历史记录显示谁在测、为何测试及何时可用，服务进程和端口按试验隔离。项目提供 vLLM-Metal 冒烟记录。
 
 - **DeciTrain: Scheduling Decentralized LLM Training with Specialized Decision Models**. ZJU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.28692v1)] [[详注](docs/catalog.md#decitrain)]<br>

@@ -2484,7 +2484,7 @@ DAGroup-PKU · 项目 · 2026-10 · `外部 Agent` · 搜索进化 / 评测反�
 
 ### Apple GPU Mutex for RSI
 
-**apple_gpu_mutex_for_rsi**
+**Apple GPU Mutex for RSI**
 
 WindChimeRan · 项目 · 2026-12 · Harness 进化 / 评测反馈 · 跨会话
 
@@ -2495,6 +2495,7 @@ WindChimeRan · 项目 · 2026-12 · Harness 进化 / 评测反馈 · 跨会话
 - **证据**: 公开脚本提供多代理排队、占用状态及试验记录。作者文档给出 vLLM-Metal 的双会话使用场景和 M5 Max 内核冒烟记录，测试涵盖竞争、等待及日志记录。
 - **限制**: 互斥由接入包装器和钩子的会话遵守。公开真机证据限于内核冒烟，多会话干扰改善和服务性能变化仍待量化。
 - **平台**: Apple Silicon (M5 Max smoke test)
+- **别名**: apple_gpu_mutex_for_rsi
 
 [代码](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi) · [技术说明](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md)
 

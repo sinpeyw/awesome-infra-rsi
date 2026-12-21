@@ -343,7 +343,7 @@ Updated 2026-12-21
 
 ## Resource Scheduling
 
-- **Apple GPU Mutex for RSI — apple_gpu_mutex_for_rsi**. WindChimeRan · Project · 2026-12. [[Code](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi)] [[Write-up](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md)] [[Notes](docs/catalog.en.md#apple-gpu-mutex-for-rsi)]<br>
+- **Apple GPU Mutex for RSI**. WindChimeRan · Project · 2026-12. [[Code](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi)] [[Write-up](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md)] [[Notes](docs/catalog.en.md#apple-gpu-mutex-for-rsi)]<br>
   `Harness Evolution` `Evaluation Feedback` — Serializes Metal kernel and serving measurements across coding agents sharing one Apple Silicon GPU. Shared status and logs show what is being tested, why and when the device is expected to free up. Serving ports and process groups are isolated per run. The project documents a vLLM-Metal smoke check.
 
 - **DeciTrain: Scheduling Decentralized LLM Training with Specialized Decision Models**. ZJU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.28692v1)] [[Notes](docs/catalog.en.md#decitrain)]<br>
