@@ -22,6 +22,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [EvoServe](catalog.en.md#evoserve-pku) | Inference Systems | Methods & Systems |
 | [GEAK v5](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [kern-edge-skills](catalog.en.md#kern-edge-skills) | Inference Systems | Platforms & Tools |
+| [LocalAIOptimizer](catalog.en.md#local-ai-optimizer) | Inference Systems | Platforms & Tools |
 | [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
@@ -85,6 +86,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [FleetRSI](catalog.en.md#fleetrsi) | Inference Systems | Platforms & Tools |
 | [GEAK v5](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [kern-edge-skills](catalog.en.md#kern-edge-skills) | Inference Systems | Platforms & Tools |
+| [LocalAIOptimizer](catalog.en.md#local-ai-optimizer) | Inference Systems | Platforms & Tools |
 | [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
@@ -171,6 +173,7 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Bi-Level RSI for LLM Serving](catalog.en.md#bi-level-rsi-llm-serving) | Inference Systems | Methods & Systems |
 | [GEAK v5](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
+| [LocalAIOptimizer](catalog.en.md#local-ai-optimizer) | Inference Systems | Platforms & Tools |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
@@ -191,6 +194,7 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | [QiMeng-NeuComBack](catalog.en.md#qimeng-neucomback) | Compiler Optimization | Methods & Systems |
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [RedRSI-RL](catalog.en.md#redrsi-rl) | Training Systems (also: Inference Systems) | Methods & Systems |
+| [Apple GPU Mutex for RSI](catalog.en.md#apple-gpu-mutex-for-rsi) | Resource Scheduling (also: Inference Systems) | Platforms & Tools |
 
 <a id="parameter-learning"></a>
 
@@ -226,6 +230,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Inference Arena](catalog.en.md#inference-arena) | Inference Systems (also: Kernel Optimization) | Evaluation / Analysis |
 | [InfraMaint](catalog.en.md#inframaint) | Inference Systems (also: Compiler Optimization) | Evaluation / Analysis |
 | [kern-edge-skills](catalog.en.md#kern-edge-skills) | Inference Systems | Platforms & Tools |
+| [LocalAIOptimizer](catalog.en.md#local-ai-optimizer) | Inference Systems | Platforms & Tools |
 | [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
@@ -276,4 +281,5 @@ Select improvements through correctness checks, reliable timing and independent 
 | [IterSim](catalog.en.md#itersim) | Training Systems | Platforms & Tools |
 | [AlignDiag](catalog.en.md#aligndiag) | Training Systems | Evaluation / Analysis |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
+| [Apple GPU Mutex for RSI](catalog.en.md#apple-gpu-mutex-for-rsi) | Resource Scheduling (also: Inference Systems) | Platforms & Tools |
 | [DeciTrain](catalog.en.md#decitrain) | Resource Scheduling (also: Training Systems) | Methods & Systems |

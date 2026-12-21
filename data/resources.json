@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -3094,12 +3094,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.15 预发布版加入口径冻结的 Qwen4-35B-A3B 昇腾冷预填充与 1P1D 解码任务。主分支加入 Continuous Lane 离线合并验证，以及执行真实 vLLM V1 调度器和 KV 管理器的 CPU 回放，用合成模型反馈核验候选准入。",
-        "en": "The v0.4.15 prerelease adds Qwen4-35B-A3B Ascend cold-prefill and 1P1D decode tasks with frozen protocols. Main adds offline Continuous Lane merges and CPU candidate-admission replay with the real vLLM V1 scheduler and KV manager and synthetic model feedback."
+        "zh": "v0.4.15 预发布版加入口径冻结的 Qwen4-35B-A3B 昇腾冷预填充与 1P1D 解码任务。主分支上线 Continuous Lane 离线合并验证、vLLM V1 调度器候选的 CPU 回放，以及 RSIBench-Infra Lite 的五项任务发现、隔离配置预览和历史结果解析。",
+        "en": "The v0.4.15 prerelease adds Qwen4-35B-A3B Ascend cold-prefill and 1P1D decode tasks with frozen protocols. Main adds offline Continuous Lane merges, CPU replay for vLLM V1 scheduler candidates, and RSIBench-Infra Lite discovery, isolated previews and saved-result parsing across five tasks."
       },
       "limitation": {
-        "zh": "调度回放验证请求顺序、KV 状态及交付行为，属于源码候选初筛。Continuous Lane 与 Analyzer 的公开结果限于离线验证，真机提速待独立验收。设备秒统计需要完整资源分配记录。",
-        "en": "Scheduler replay screens changes to request order, KV state and delivery behavior at the source-candidate stage. Public offline evidence covers Continuous Lane and Analyzer. Live-serving gains require device acceptance, and device-second counts require complete allocation records."
+        "zh": "CPU 调度回放用于源码候选初筛。Continuous Lane 与 Analyzer 的公开结果限于离线验证，真机提速待独立验收。RSIBench-Infra Lite 适配当前覆盖配置和结果文件，正式运行采用上游执行环境。设备秒统计需要完整资源分配记录。",
+        "en": "CPU scheduler replay screens source candidates. Public Continuous Lane and Analyzer evidence covers offline validation, with device gains awaiting independent acceptance. RSIBench-Infra Lite integration covers configuration and result files. Formal execution uses the upstream environment. Device-second counts require complete allocation records."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3300,9 +3300,19 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/4febcf870d6a73240c3cf2bb615ea5e49810e852/examples/stream_pool_cpu/README.md",
           "locator": "Executed scheduler and KV manager with fixed synthetic feedback. Scope of CPU candidate admission.",
           "version": "commit 4febcf870d6a73240c3cf2bb615ea5e49810e852"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/d059991c8f5c2c9cd8f8688602e4406defc72ae0/docs/benchmarks/public-benchmarks.md#rsibench-infra-lite",
+          "locator": "Pinned five-task revision, network-isolated configuration preview, saved receipt parsing and upstream formal-run boundary.",
+          "version": "commit d059991c8f5c2c9cd8f8688602e4406defc72ae0"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/pull/1739",
+          "locator": "Merged stage-one adapter and ten local preview checks across two modes.",
+          "version": "commit d059991c8f5c2c9cd8f8688602e4406defc72ae0"
         }
       ],
-      "reviewed_on": "2026-12-20",
+      "reviewed_on": "2026-12-21",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -3322,7 +3332,8 @@
         "InferMatrixLab"
       ],
       "related": [
-        "openrsi-ai-infra-bench"
+        "openrsi-ai-infra-bench",
+        "rsibench-infra"
       ]
     },
     {
@@ -5965,8 +5976,8 @@
         "en": "Profiles and edits hotspots from the current best implementation, retains candidates under a frozen judge, and carries outcomes, measurements and logs into subsequent optimization."
       },
       "finding": {
-        "zh": "12 月 15 日结果页扩至 32 个项目，并区分 RSI-Infra Bench 的最佳受评运行与已发布代码的独立提速。真实训练案例保留短程数值核验和终验入口，另有 Ascend 910C 工具链分支。",
-        "en": "The December 15 results expand to 32 projects and distinguish best judged RSI-Infra Bench runs from speedups of independently released code. Real training cases retain short-run numerical checks and final-verification links, alongside an Ascend 910C toolchain branch."
+        "zh": "公开目录扩至 35 个项目。新增 TransMorph、M3D-CLIP 和 fastMRI 的训练路径评测，分别报告相对可用 FP32-NCC、M3D-CLIP 原版和 fastMRI 原版的单迭代加速 4.39×、4.26× 和 3.63×。三个案例提供最终校验记录及优化轨迹。新版导出工具保留失败和未采纳轮次，便于复盘。",
+        "en": "The public catalog expands to 35 projects. New TransMorph, M3D-CLIP and fastMRI cases report training-iteration speedups of 4.39×, 4.26× and 3.63× against their working FP32-NCC and upstream baselines, respectively. All three link final verification and optimization traces. The exporter preserves failed and rejected rounds for audit."
       },
       "limitation": {
         "zh": "技能卡与外层流程固定，任务内继承和会话恢复不代表跨任务学习。最佳受评运行不能替代发布代码的复测。位级与统计验收保证不同，短程检查不能替代长程训练验证。",
@@ -6002,9 +6013,19 @@
           "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/2870637555aad52eea1b228c61ef2e96f2996eb2/README.md",
           "locator": "December 15 results: 32 projects, separate bench-run traces and released-code/owner-reported speedups.",
           "version": "commit 2870637555aad52eea1b228c61ef2e96f2996eb2"
+        },
+        {
+          "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/cf00c944076289e32e602263198877815bad8dc1/docs/results/computer-vision.md",
+          "locator": "New Faster-TransMorph, Faster-M3D-CLIP and Faster-fastMRI cases. Fixed baselines, timing scope, N2 validation and trace links.",
+          "version": "commit cf00c944076289e32e602263198877815bad8dc1"
+        },
+        {
+          "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/cf00c944076289e32e602263198877815bad8dc1/CONTRIBUTING.md",
+          "locator": "Case trace export and required work log, sanitized session transcript and machine-readable summary.",
+          "version": "commit cf00c944076289e32e602263198877815bad8dc1"
         }
       ],
-      "reviewed_on": "2026-12-16",
+      "reviewed_on": "2026-12-21",
       "reproduced": false,
       "publication": "Project technical release",
       "code_status": "public",
@@ -9760,8 +9781,8 @@
         "en": "TileProver iteratively constructs proofs using Lean errors and remaining goals, a lemma library and specialized tactics, followed by independent checking. Floating-point rewrites are proved or statistically tested and retained as explicit assumptions."
       },
       "finding": {
-        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点目标中证明 364 对等价并反驳 27 对错误实现。随后公开库为 HyperConnectionsDepth 示例加入 Triton 3.7.1 整数语义验证代码。主分支将内核实现等价证明统一到 VeriTile.Spec 的显式浮点规则表，并保留独立的实数正确性证明。",
-        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real-arithmetic goals, proves 364 floating-point equivalences and refutes 27. The public repository subsequently adds Triton 3.7.1 integer-semantics verification for the HyperConnectionsDepth example. Main consolidates implementation equivalence under VeriTile.Spec with explicit floating-point rule tables and retains separate real-arithmetic correctness proofs."
+        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点目标中证明 364 对等价并反驳 27 对错误实现。随后公开库为 HyperConnectionsDepth 示例加入 Triton 3.7.1 整数语义验证代码。主分支将内核实现等价证明统一到 VeriTile.Spec 的显式浮点规则表，并保留独立的实数正确性证明。 源码进一步覆盖整数累加扫描、累乘扫描、排序及带掩码的原子交换返回值。Lean 检查覆盖新增语义，原子交换还参考 Triton 3.7.1 的离线编译结果。",
+        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real-arithmetic goals, proves 364 floating-point equivalences and refutes 27. The public repository subsequently adds Triton 3.7.1 integer-semantics verification for the HyperConnectionsDepth example. Main consolidates implementation equivalence under VeriTile.Spec with explicit floating-point rule tables and retains separate real-arithmetic correctness proofs. The source further covers integer cumulative sums, cumulative products, sorting and returned values from masked atomic exchange. Lean checks the new semantics, with an additional compile-only Triton 3.7.1 reference for atomic exchange."
       },
       "limitation": {
         "zh": "保证限定于支持的语言、输入契约和显式规则，不涵盖并发执行或编译后机器代码。经测试的浮点规则仍是假设，不能等同于无条件位级等价。消融不跨尝试共享新生成引理。",
@@ -9810,9 +9831,19 @@
           "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/207e9ba59ba80625fc6b66942bf4caa1e6769305/site/src/content/docs/proofs/correctness-surfaces.md",
           "locator": "Merged #240. Public judgments for real-arithmetic correctness and source-precision program equivalence.",
           "version": "commit 207e9ba59ba80625fc6b66942bf4caa1e6769305"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/pull/290",
+          "locator": "Merged integer scan and sort semantics and local Lean build.",
+          "version": "commit 53e5a07a8d6cfd315810af7cbc27540e384e10bb"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/pull/292",
+          "locator": "Merged masked atomic-exchange result semantics and compile-only reference check.",
+          "version": "commit b7e5c488a8617d499670baf99c9aa9477e0211f6"
         }
       ],
-      "reviewed_on": "2026-12-20",
+      "reviewed_on": "2026-12-21",
       "reproduced": false
     },
     {
@@ -10912,12 +10943,12 @@
         "en": "The Rust control plane schedules trials, retests candidates and switches state transactionally. M3 adds a live-engine entry point and outer auditing with Pareto-gated retention or rollback, plus hardware-specific context for later runs."
       },
       "finding": {
-        "zh": "M4 加入启动失败恢复、日志重放和三组对照的消融入口。项目在 M4 收尾快照上报告通过 1,442 项工作区测试。公开硬件记录包括此前的 GB10 探测。",
-        "en": "M4 adds startup recovery, journal replay and a three-arm ablation entry point. The project reports 1,442 passing workspace tests at the M4 closeout snapshot. Published device evidence includes the earlier GB10 probe."
+        "zh": "M4 提供启动恢复、试验日志和三组对照的消融入口。M5 接入嵌套工作流的调查代理，使提案和分析能使用定额调查结果，并接通终端看板。项目在 M5 接线快照上报告通过 1,448 项工作区检查。",
+        "en": "M4 provides startup recovery, trial journals and a three-arm ablation entry point. M5 wires a budgeted investigator into nested workflow rounds and connects the terminal dashboard. The project reports 1,448 workspace checks passing at the M5 wiring snapshot."
       },
       "limitation": {
-        "zh": "真实引擎入口已实现，公开 GPU 证据仍以探测为主。设备端适配继续依赖上游 Python hooks，完整 GPU 服务端到端验收待补。",
-        "en": "The live-engine entry point is implemented. Public GPU evidence remains probe-level, engine-side adapters still use upstream Python hooks, and complete live serving acceptance is pending."
+        "zh": "真实引擎启动入口已开放，设备证据仍以探测为主，完整 GPU 服务验收待补。设备端适配依赖上游 Python hooks。日志已写入，离线 replay 命令仍待实现。12 月 20 日主分支采用自定义 MITNCOAI-1.0 许可，包含对指定主体和服务的使用限制。",
+        "en": "The live-engine entry point is available. Published GPU evidence remains probe-level, and full live serving acceptance is pending. Engine-side adapters use upstream Python hooks. Journals are written and the offline replay command remains a stub. Main adopted the custom MITNCOAI-1.0 license on December 20 with restrictions covering specified entities and services."
       },
       "summary": {
         "zh": "RedRSI-Serve 的第三方 Rust 控制面移植，支持候选调度、事务切换、持久化状态和复验。新版加入真实引擎启动路径、外层审查与按硬件复用经验。公开材料包含离线流程及 GB10 探测。",
@@ -10925,7 +10956,7 @@
       },
       "links": {
         "code": "https://github.com/awdemos/rsi-serve-rs",
-        "docs": "https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md"
+        "docs": "https://github.com/awdemos/rsi-serve-rs/blob/467b202ed4b2c2f5ec5e181181aee60db650d493/docs/PORT_MAP.md#10-m5-rulings--wiring-2026-12-20"
       },
       "sources": [
         {
@@ -10962,14 +10993,29 @@
           "url": "https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/README.md",
           "locator": "Status and New in M4. Workspace test count at 74e55915, bootstrap wiring, journal replay and the ablation harness.",
           "version": "commit 4587a08eb46361661f51c6880da874c4ecca6cfb"
+        },
+        {
+          "url": "https://github.com/awdemos/rsi-serve-rs/blob/467b202ed4b2c2f5ec5e181181aee60db650d493/docs/PORT_MAP.md#10-m5-rulings--wiring-2026-12-20",
+          "locator": "M5 wiring and exact replay boundary. Journal creation precedes the planned offline replay command.",
+          "version": "commit 467b202ed4b2c2f5ec5e181181aee60db650d493"
+        },
+        {
+          "url": "https://github.com/awdemos/rsi-serve-rs/blob/467b202ed4b2c2f5ec5e181181aee60db650d493/README.md",
+          "locator": "M5 wiring status, earlier GB10 probe and CLI replay status.",
+          "version": "commit 467b202ed4b2c2f5ec5e181181aee60db650d493"
+        },
+        {
+          "url": "https://github.com/awdemos/rsi-serve-rs/blob/467b202ed4b2c2f5ec5e181181aee60db650d493/LICENSE",
+          "locator": "December 20 main-branch MITNCOAI-1.0 text and excluded-use clause.",
+          "version": "commit 467b202ed4b2c2f5ec5e181181aee60db650d493"
         }
       ],
-      "reviewed_on": "2026-12-20",
+      "reviewed_on": "2026-12-21",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
       "project_evidence": {
-        "writeup": "https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md",
+        "writeup": "https://github.com/awdemos/rsi-serve-rs/blob/467b202ed4b2c2f5ec5e181181aee60db650d493/docs/PORT_MAP.md#10-m5-rulings--wiring-2026-12-20",
         "visibility": {
           "zh": "12 月 17 日至 18 日（UTC）公开 Rust 源码、离线流程和兼容测试。",
           "en": "Public December 17–18 UTC source includes Rust implementation, offline lifecycle and compatibility tests."
@@ -11390,6 +11436,196 @@
           "zh": "12 月 19 日（UTC）公开发布实验报告、原型代码、搜索轨迹和实测复验表。",
           "en": "The experiment report, prototype code, search records and measured retests were published on December 19 UTC."
         }
+      }
+    },
+    {
+      "id": "local-ai-optimizer",
+      "name": "LocalAIOptimizer",
+      "title": "LocalAIOptimizer (inferopt)",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "inference",
+      "contribution": "platform",
+      "institutions": [
+        "rndaom"
+      ],
+      "hardware": [
+        "Local GPUs",
+        "AMD Radeon AI PRO R9700 (calibration fixture)"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "harness",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "cross-session"
+      ],
+      "target": {
+        "zh": "本地 LLM／VLM 引擎的解码、KV 缓存和服务参数。",
+        "en": "Local LLM and VLM decoding, KV cache and serving settings."
+      },
+      "state": {
+        "zh": "候选与对照测量、配置和知识条目、失败尝试及其失效条件、技能评估记录。",
+        "en": "Candidate and control measurements, configuration and knowledge records, failed trials and their invalidation conditions, and skill evaluation records."
+      },
+      "update": {
+        "zh": "编码代理先估算性能上限并检索试验记录，再用交错 A/B 测量与质量检查决定是否保留候选。工具记录失败并筛除条件未变的重复尝试。修改优化技能时，按固定场景、触发检查和工具回归决定保留或回退。",
+        "en": "A coding agent estimates performance ceilings and retrieves experiment records, then uses interleaved A/B measurements and quality gates to select candidates. The tool logs failures and screens repeats under unchanged conditions. Skill edits are kept or reverted using fixed scenarios, trigger checks and tooling regressions."
+      },
+      "finding": {
+        "zh": "首次公开版包含流式测速、失败账本、按硬件与引擎检索的经验库，以及带留出场景的技能检查与迭代记录。物理校准夹具包含 Radeon AI PRO R9700 的指定模型配置。",
+        "en": "The initial release includes streaming measurements, a negative-result ledger, a hardware- and engine-indexed knowledge store, and skill checks with held-out scenarios and iteration logs. Physical calibration fixtures include selected Radeon AI PRO R9700 configurations."
+      },
+      "limitation": {
+        "zh": "技能评估主要检查触发和指引覆盖，实际服务性能由独立 A/B 试验测量。公开资料尚缺完整的跨轮吞吐增益和技能泛化对照。",
+        "en": "Skill evaluation mainly checks triggering and guidance coverage. Serving performance is measured separately with A/B trials. Public evidence for cumulative serving gains and skill generalization remains limited."
+      },
+      "summary": {
+        "zh": "把本地推理配置试验组织成实测、筛选和复用循环。编码代理用交错测量与质量门槛选择改动，按硬件和引擎检索历史经验，失败账本帮助减少重复尝试。项目也提供固定场景检查，供后续修订优化技能。",
+        "en": "Runs local inference tuning as a loop of measurement, selection and reuse. A coding agent selects changes with interleaved timings and quality gates, retrieves hardware- and engine-specific knowledge, and consults a failure ledger before repeating experiments. Fixed scenario checks support later revisions to the tuning skill."
+      },
+      "links": {
+        "code": "https://github.com/rndaom/LocalAIOptimizer",
+        "docs": "https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/README.md",
+          "locator": "Overview and quick start. Local engine measurement, knowledge retrieval and skill evaluation tools.",
+          "version": "commit 0def1628f155f4d2556f2a3e20efd8d4adf818ff"
+        },
+        {
+          "url": "https://github.com/rndaom/LocalAIOptimizer/commit/0def1628f155f4d2556f2a3e20efd8d4adf818ff",
+          "locator": "Initial public source release and bundled documentation and tests.",
+          "version": "commit 0def1628f155f4d2556f2a3e20efd8d4adf818ff"
+        },
+        {
+          "url": "https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/skills/local-ai-optimizer/SKILL.md",
+          "locator": "External coding-agent workflow, A/B benchmarks, quality gates, ledger checks and harvest.",
+          "version": "commit 0def1628f155f4d2556f2a3e20efd8d4adf818ff"
+        },
+        {
+          "url": "https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/inferopt/ledger.py",
+          "locator": "Negative results, repeated-trial detection and retest conditions.",
+          "version": "commit 0def1628f155f4d2556f2a3e20efd8d4adf818ff"
+        },
+        {
+          "url": "https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/skills/local-ai-optimizer/references/skill-evolution.md",
+          "locator": "Fixed evaluation split, tool and scenario checks, keep/revert decision and field-to-skill reuse.",
+          "version": "commit 0def1628f155f4d2556f2a3e20efd8d4adf818ff"
+        },
+        {
+          "url": "https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/inferopt/evolve.py",
+          "locator": "Implemented audit, deterministic scenario coverage and recorded iteration verdicts.",
+          "version": "commit 0def1628f155f4d2556f2a3e20efd8d4adf818ff"
+        }
+      ],
+      "reviewed_on": "2026-12-21",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/README.md",
+        "source": "https://github.com/rndaom/LocalAIOptimizer/commit/0def1628f155f4d2556f2a3e20efd8d4adf818ff",
+        "visibility": {
+          "zh": "12 月 21 日（UTC）公开 CLI、技能、经验库、评测场景和测试。",
+          "en": "The CLI, skill, knowledge records, evaluation scenarios and tests were published December 21 UTC."
+        }
+      },
+      "agent_driver": "external"
+    },
+    {
+      "id": "apple-gpu-mutex-for-rsi",
+      "name": "Apple GPU Mutex for RSI",
+      "title": "apple_gpu_mutex_for_rsi",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "scheduling",
+      "contribution": "platform",
+      "institutions": [
+        "WindChimeRan"
+      ],
+      "hardware": [
+        "Apple Silicon (M5 Max smoke test)"
+      ],
+      "mechanisms": [
+        "harness",
+        "evaluation"
+      ],
+      "reuse": [
+        "cross-session"
+      ],
+      "target": {
+        "zh": "多个编码代理在同一台 Apple Silicon 主机上的 Metal 内核与服务评测排队。",
+        "en": "Queue Metal kernel tests and serving benchmarks shared by coding agents on one Apple Silicon host."
+      },
+      "state": {
+        "zh": "当前 GPU 占用和排队信息、任务假设与预估时长，以及最近执行记录。",
+        "en": "Current GPU occupancy and queue, task hypotheses and time estimates, and recent execution records."
+      },
+      "update": {
+        "zh": "以主机级锁协调接入的 GPU 命令，使用独立端口和进程组运行服务。代理可查看其他会话的计划和已完成试验，并按剩余时间排队。运行记录汇总耗时和退出状态，支持后续安排。",
+        "en": "A host-level lock coordinates participating GPU commands. Serving runs use separate ports and process groups. Agents inspect others’ planned and completed runs and queue against expected availability. The execution log records elapsed time and exit state for later scheduling."
+      },
+      "finding": {
+        "zh": "公开脚本提供多代理排队、占用状态及试验记录。作者文档给出 vLLM-Metal 的双会话使用场景和 M5 Max 内核冒烟记录，测试涵盖竞争、等待及日志记录。",
+        "en": "Public scripts provide multi-agent queuing, occupancy status and run records. Author documentation shows a two-session vLLM-Metal scenario and an M5 Max kernel smoke record. Tests cover contention, waiting and logging."
+      },
+      "limitation": {
+        "zh": "互斥由接入包装器和钩子的会话遵守。公开真机证据限于内核冒烟，多会话干扰改善和服务性能变化仍待量化。",
+        "en": "Mutual exclusion applies to sessions using the wrapper and hooks. Public device evidence is a kernel smoke check. Quantitative evidence for lower interference and serving performance remains open."
+      },
+      "summary": {
+        "zh": "让同一台 Apple Silicon 主机上的多个编码代理轮流测量 Metal 内核和服务，减少并行试验争用同一 GPU。共享状态与历史记录显示谁在测、为何测试及何时可用，服务进程和端口按试验隔离。项目提供 vLLM-Metal 冒烟记录。",
+        "en": "Serializes Metal kernel and serving measurements across coding agents sharing one Apple Silicon GPU. Shared status and logs show what is being tested, why and when the device is expected to free up. Serving ports and process groups are isolated per run. The project documents a vLLM-Metal smoke check."
+      },
+      "links": {
+        "code": "https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi",
+        "docs": "https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md",
+          "locator": "Mutual exclusion, two-session benchmark scenario, shared running history and M5 Max smoke record.",
+          "version": "commit f54a3514a88a293d2bf2f66814ed6bf3b2b3462a"
+        },
+        {
+          "url": "https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/commit/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a",
+          "locator": "Initial public source release and bundled documentation and tests.",
+          "version": "commit f54a3514a88a293d2bf2f66814ed6bf3b2b3462a"
+        },
+        {
+          "url": "https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/rules/GPU_MUTEX.md",
+          "locator": "Shared GPU measurement rules and external-agent coordination.",
+          "version": "commit f54a3514a88a293d2bf2f66814ed6bf3b2b3462a"
+        },
+        {
+          "url": "https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/tests/test_gpu_mutex.py",
+          "locator": "Subprocess tests for ownership, overlapping experiments, queueing and persistent run history.",
+          "version": "commit f54a3514a88a293d2bf2f66814ed6bf3b2b3462a"
+        }
+      ],
+      "reviewed_on": "2026-12-21",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md",
+        "source": "https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/commit/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a",
+        "visibility": {
+          "zh": "12 月 20 日（UTC）公开互斥、跨代理钩子、共享记录及测试。",
+          "en": "The mutex, cross-agent hooks, shared run records and tests were published December 20 UTC."
+        }
+      },
+      "secondary_categories": [
+        "inference"
+      ],
+      "category_note": {
+        "zh": "主贡献是协调共享设备上的评测，技术说明以 vLLM-Metal 服务和内核试验为例。",
+        "en": "The primary contribution is shared-device scheduling, with vLLM-Metal serving and kernel trial examples."
       }
     }
   ]

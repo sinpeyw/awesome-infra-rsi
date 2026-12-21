@@ -25,7 +25,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-20
+更新于 2026-12-21
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -69,13 +69,16 @@
 - **kern-edge-skills: Resumable heterogeneous inference optimization**. PegaInfer · 项目 · 2026-12. [[代码](https://github.com/pegainfer-project/kern-edge-skills)] [[技术说明](https://github.com/pegainfer-project/kern-edge-skills/blob/4c8bd89db29ed5b6702c568d7c8326d621cd464f/kern-edge-optimize/SKILL.md)] [[详注](docs/catalog.md#kern-edge-skills)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 为异构边缘推理提供可恢复的两层优化控制器，先依据 GPU、PCIe、CPU、NVMe 实测瓶颈选择卸载拓扑或内核改动，再由外部代理执行搜索。持久队列、问题记录与数值/性能门禁支持后续轮次继续，但尚未确认公开优化收益。
 
+- **LocalAIOptimizer (inferopt)**. rndaom · 项目 · 2026-12. [[代码](https://github.com/rndaom/LocalAIOptimizer)] [[技术说明](https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/README.md)] [[详注](docs/catalog.md#local-ai-optimizer)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` `评测反馈` — 把本地推理配置试验组织成实测、筛选和复用循环。编码代理用交错测量与质量门槛选择改动，按硬件和引擎检索历史经验，失败账本帮助减少重复尝试。项目也提供固定场景检查，供后续修订优化技能。
+
 - **RecuRSInfer: Experience-Guided vLLM Scheduling on Ascend**. GML-Ascend · 项目 · 2026-12. [[代码](https://github.com/GML-Ascend/RecuRSInfer)] [[技术说明](https://github.com/GML-Ascend/RecuRSInfer/blob/3cd3eb0690609e6bc4962c39e25697b0a2f741d2/docs/EXPERIENCE.md)] [[详注](docs/catalog.md#recursinfer)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 用真机回放的吞吐、首 token 时延和正确性反馈调优 vLLM 合批和排队。高斯过程读取历史实测，独立测试决定是否替换既有策略。在公开的 Ascend 实验中，经验复用优于从头搜索，最终保留吞吐更高的上一轮策略。
 
 - **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18163v1)] [[代码](https://github.com/redai-studio/RedRSI-Serve)] [[技术说明](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[详注](docs/catalog.md#redrsi-serve)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `Harness 进化` — 将多代理推理优化与常驻引擎热更新结合。共享尝试谱系和验收反馈驱动阶段、护栏与角色调整，硬件限定经验可从运行轨迹提炼并复用。公开基础引擎热更新补丁与八组场景优化补丁。
 
-- **rsi-serve-rs**. awdemos · 项目 · 2026-12. [[代码](https://github.com/awdemos/rsi-serve-rs)] [[技术说明](https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md)] [[详注](docs/catalog.md#rsi-serve-rs)]<br>
+- **rsi-serve-rs**. awdemos · 项目 · 2026-12. [[代码](https://github.com/awdemos/rsi-serve-rs)] [[技术说明](https://github.com/awdemos/rsi-serve-rs/blob/467b202ed4b2c2f5ec5e181181aee60db650d493/docs/PORT_MAP.md#10-m5-rulings--wiring-2026-12-20)] [[详注](docs/catalog.md#rsi-serve-rs)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `Harness 进化` `评测反馈` — RedRSI-Serve 的第三方 Rust 控制面移植，支持候选调度、事务切换、持久化状态和复验。新版加入真实引擎启动路径、外层审查与按硬件复用经验。公开材料包含离线流程及 GB10 探测。
 
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.05815v3)] [[代码](https://github.com/open-agent-infra/RSInfer)] [[详注](docs/catalog.md#rsinfer)]<br>
@@ -111,7 +114,7 @@
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · 项目. [[代码](https://github.com/pegainfer-project/kern)] [[技术说明](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[产物](https://github.com/xiaguan/kern-bench)] [[详注](docs/catalog.md#kern)]<br>
   `搜索进化` `Harness 进化` — 以可验证 Manifest 暴露推理执行与内核分派，支撑多轮代理优化。真实调用采样与 HTTP 精度门禁支持数值检查，已接受改动随修订简报和回归门槛进入后续轮次。公开限时试验区分搜索过程中的最佳成绩与独立终测结果。
 
-**相关应用：** [RedRSI-RL](docs/catalog.md#redrsi-rl) · [ModelBlaster](docs/catalog.md#modelblaster)
+**相关应用：** [Apple GPU Mutex for RSI](docs/catalog.md#apple-gpu-mutex-for-rsi) · [RedRSI-RL](docs/catalog.md#redrsi-rl) · [ModelBlaster](docs/catalog.md#modelblaster)
 
 <a id="kernels"></a>
 
@@ -339,6 +342,9 @@
 <a id="scheduling"></a>
 
 ## 资源调度
+
+- **Apple GPU Mutex for RSI — apple_gpu_mutex_for_rsi**. WindChimeRan · 项目 · 2026-12. [[代码](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi)] [[技术说明](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md)] [[详注](docs/catalog.md#apple-gpu-mutex-for-rsi)]<br>
+  `Harness 进化` `评测反馈` — 让同一台 Apple Silicon 主机上的多个编码代理轮流测量 Metal 内核和服务，减少并行试验争用同一 GPU。共享状态与历史记录显示谁在测、为何测试及何时可用，服务进程和端口按试验隔离。项目提供 vLLM-Metal 冒烟记录。
 
 - **DeciTrain: Scheduling Decentralized LLM Training with Specialized Decision Models**. ZJU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.28692v1)] [[详注](docs/catalog.md#decitrain)]<br>
   `经验记忆` `评测反馈` — 为异构 GPU 集群选择训练作业放置和并行配置。用同工作量、相近背景负载的实测回放持续校准模型调用及采纳规则。八节点实测中，通信密集和动态负载的平均作业完成时间相对各自强基线分别缩短 15.5% 和 13.0%。

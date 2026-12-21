@@ -22,6 +22,7 @@
 | [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
+| [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
@@ -85,6 +86,7 @@
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
+| [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
@@ -171,6 +173,7 @@
 | [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
@@ -191,6 +194,7 @@
 | [QiMeng-NeuComBack](catalog.md#qimeng-neucomback) | 编译优化 | 方法与系统 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [RedRSI-RL](catalog.md#redrsi-rl) | 训练系统（兼及：推理系统） | 方法与系统 |
+| [Apple GPU Mutex for RSI](catalog.md#apple-gpu-mutex-for-rsi) | 资源调度（兼及：推理系统） | 平台与工具 |
 
 <a id="parameter-learning"></a>
 
@@ -226,6 +230,7 @@
 | [Inference Arena](catalog.md#inference-arena) | 推理系统（兼及：内核优化） | 评测与分析 |
 | [InfraMaint](catalog.md#inframaint) | 推理系统（兼及：编译优化） | 评测与分析 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
+| [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
@@ -276,4 +281,5 @@
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
 | [AlignDiag](catalog.md#aligndiag) | 训练系统 | 评测与分析 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
+| [Apple GPU Mutex for RSI](catalog.md#apple-gpu-mutex-for-rsi) | 资源调度（兼及：推理系统） | 平台与工具 |
 | [DeciTrain](catalog.md#decitrain) | 资源调度（兼及：训练系统） | 方法与系统 |

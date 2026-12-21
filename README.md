@@ -25,7 +25,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-20
+Updated 2026-12-21
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -69,13 +69,16 @@ Updated 2026-12-20
 - **kern-edge-skills: Resumable heterogeneous inference optimization**. PegaInfer · Project · 2026-12. [[Code](https://github.com/pegainfer-project/kern-edge-skills)] [[Write-up](https://github.com/pegainfer-project/kern-edge-skills/blob/4c8bd89db29ed5b6702c568d7c8326d621cd464f/kern-edge-optimize/SKILL.md)] [[Notes](docs/catalog.en.md#kern-edge-skills)]<br>
   `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Provides a resumable two-tier controller for heterogeneous edge inference, choosing offload-topology or kernel changes from measured GPU, PCIe, CPU and NVMe bottlenecks before external-agent search. Persistent queues, pitfalls and numerical/performance gates support later rounds, without confirmed public optimization-gain measurements.
 
+- **LocalAIOptimizer (inferopt)**. rndaom · Project · 2026-12. [[Code](https://github.com/rndaom/LocalAIOptimizer)] [[Write-up](https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/README.md)] [[Notes](docs/catalog.en.md#local-ai-optimizer)]<br>
+  `External Agent` `Memory` `Search & Evolution` `Harness Evolution` `Evaluation Feedback` — Runs local inference tuning as a loop of measurement, selection and reuse. A coding agent selects changes with interleaved timings and quality gates, retrieves hardware- and engine-specific knowledge, and consults a failure ledger before repeating experiments. Fixed scenario checks support later revisions to the tuning skill.
+
 - **RecuRSInfer: Experience-Guided vLLM Scheduling on Ascend**. GML-Ascend · Project · 2026-12. [[Code](https://github.com/GML-Ascend/RecuRSInfer)] [[Write-up](https://github.com/GML-Ascend/RecuRSInfer/blob/3cd3eb0690609e6bc4962c39e25697b0a2f741d2/docs/EXPERIENCE.md)] [[Notes](docs/catalog.en.md#recursinfer)]<br>
   `Memory` `Search & Evolution` `Evaluation Feedback` — Tunes vLLM batching and queueing from device-replayed throughput, time to first token and correctness. A Gaussian process reads past measurements, and an independent replay decides whether to replace the incumbent. In the public Ascend experiment, experience reuse beats cold start and the faster prior policy is retained.
 
 - **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18163v1)] [[Code](https://github.com/redai-studio/RedRSI-Serve)] [[Write-up](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[Notes](docs/catalog.en.md#redrsi-serve)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Harness Evolution` — Combines multi-agent serving optimization with resident-engine hot updates. Shared attempt lineage and acceptance feedback guide stage, guardrail and role adaptation, while hardware-scoped experience can be distilled from trajectories and reused. The release includes base hot-update engine patches and eight scenario-specific optimized engine patch sets.
 
-- **rsi-serve-rs**. awdemos · Project · 2026-12. [[Code](https://github.com/awdemos/rsi-serve-rs)] [[Write-up](https://github.com/awdemos/rsi-serve-rs/blob/4587a08eb46361661f51c6880da874c4ecca6cfb/docs/PORT_MAP.md)] [[Notes](docs/catalog.en.md#rsi-serve-rs)]<br>
+- **rsi-serve-rs**. awdemos · Project · 2026-12. [[Code](https://github.com/awdemos/rsi-serve-rs)] [[Write-up](https://github.com/awdemos/rsi-serve-rs/blob/467b202ed4b2c2f5ec5e181181aee60db650d493/docs/PORT_MAP.md#10-m5-rulings--wiring-2026-12-20)] [[Notes](docs/catalog.en.md#rsi-serve-rs)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Harness Evolution` `Evaluation Feedback` — A third-party Rust control-plane port of RedRSI-Serve with candidate scheduling, transactional switching, durable state and retests. Main now includes a live-engine entry point, outer auditing and hardware-scoped experience reuse. Published evidence includes offline workflows and a GB10 probe.
 
 - **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**. HKUST / Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.05815v3)] [[Code](https://github.com/open-agent-infra/RSInfer)] [[Notes](docs/catalog.en.md#rsinfer)]<br>
@@ -111,7 +114,7 @@ Updated 2026-12-20
 - **kern: Manifest-Based Inference Execution and Agent-Driven Optimization**. PegaInfer · Project. [[Code](https://github.com/pegainfer-project/kern)] [[Write-up](https://github.com/pegainfer-project/kern/blob/master/docs/vllm-rsi-example.md)] [[Artifacts](https://github.com/xiaguan/kern-bench)] [[Notes](docs/catalog.en.md#kern)]<br>
   `Search & Evolution` `Harness Evolution` — Exposes inference execution and kernel dispatch through verifiable manifests for repeated agent optimization. Real-call capture and an HTTP accuracy gate support numerical checks, while accepted changes enter later rounds through revised briefs and regression gates. Published timed trials separate development-best scores from independent final results.
 
-**Related applications:** [RedRSI-RL](docs/catalog.en.md#redrsi-rl) · [ModelBlaster](docs/catalog.en.md#modelblaster)
+**Related applications:** [Apple GPU Mutex for RSI](docs/catalog.en.md#apple-gpu-mutex-for-rsi) · [RedRSI-RL](docs/catalog.en.md#redrsi-rl) · [ModelBlaster](docs/catalog.en.md#modelblaster)
 
 <a id="kernels"></a>
 
@@ -339,6 +342,9 @@ Updated 2026-12-20
 <a id="scheduling"></a>
 
 ## Resource Scheduling
+
+- **Apple GPU Mutex for RSI — apple_gpu_mutex_for_rsi**. WindChimeRan · Project · 2026-12. [[Code](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi)] [[Write-up](https://github.com/WindChimeRan/apple_gpu_mutex_for_rsi/blob/f54a3514a88a293d2bf2f66814ed6bf3b2b3462a/README.md)] [[Notes](docs/catalog.en.md#apple-gpu-mutex-for-rsi)]<br>
+  `Harness Evolution` `Evaluation Feedback` — Serializes Metal kernel and serving measurements across coding agents sharing one Apple Silicon GPU. Shared status and logs show what is being tested, why and when the device is expected to free up. Serving ports and process groups are isolated per run. The project documents a vLLM-Metal smoke check.
 
 - **DeciTrain: Scheduling Decentralized LLM Training with Specialized Decision Models**. ZJU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.28692v1)] [[Notes](docs/catalog.en.md#decitrain)]<br>
   `Memory` `Evaluation Feedback` — Selects training placements and parallel settings on heterogeneous GPU clusters. Matched replays of equal work under comparable load update the rules for invoking and following the decision model. On an eight-node cluster, mean completion time falls by 15.5% and 13.0% against the strongest baselines on communication-heavy and dynamic workloads, respectively.
