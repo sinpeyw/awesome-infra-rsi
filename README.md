@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://awesome-infra-rsi.cuddly-trout-8959.chatgpt.site/">Browse the website</a></strong> ·
   <a href="README.md">English</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
