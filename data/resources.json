@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -1133,20 +1133,20 @@
         "en": "LLM serving launch configuration, framework implementation and runtime performance on AMD GPUs."
       },
       "state": {
-        "zh": "隔离分支的候选与冻结测量证据，工作区内的经验库和可重放配方。",
-        "en": "Isolated branch candidates and frozen measurement evidence, a workspace experience store and replayable recipes."
+        "zh": "隔离分支的候选、冻结测量证据及可复用配方。",
+        "en": "Isolated branch candidates, frozen measurement evidence and reusable recipes."
       },
       "update": {
         "zh": "裁判用测量结果分配后续预算，集成器重新验证可以合并的改动。经核验的配方可供同一软件栈和适用范围内的后续会话复用。",
         "en": "A judge allocates further budget from measurement evidence and an integrator retests compatible changes. Later sessions can reuse validated recipes within the same software stack and scope."
       },
       "finding": {
-        "zh": "v1.3.0 将多分支会话设为统一入口，单独提供基线修复与交接，增加 xDiT 和自定义框架工作区。GEAK 可作为独立搜索分支运行。 主分支新增单卡共享选项，允许开发沙箱或 KernelForge 在测量间隙借用空闲设备，评测优先。",
-        "en": "v1.3.0 makes the multi-branch session the standard workflow, separates baseline repair and handover, and adds xDiT and custom framework workspaces. GEAK can run as an autonomous search branch. Main adds opt-in single-GPU sharing so a development sandbox or KernelForge can borrow idle time between higher-priority measurements."
+        "zh": "v1.3.0 启用统一多分支会话，提供独立的基线就绪流程并增加 xDiT。随后主分支继续支持 GEAK、KernelForge 与配方库，移除了本地 Experience KB、托管运行与离线 RSI 研究模块。",
+        "en": "V1.3.0 standardizes multi-branch sessions, separates baseline enablement and adds xDiT. Later main keeps GEAK, KernelForge and the recipe store while removing the workspace Experience KB, hosted runs and offline RSI studies."
       },
       "limitation": {
-        "zh": "v1.3.0 移除了全局经验库同步、多节点调优和 Slurm 支持，旧版会话须在原版本恢复。历史生产案例和 Arbor 论文结果各有独立的软件版本与实验范围。 GPU 共享限本地单卡 TP=1，会话默认关闭该选项。",
-        "en": "v1.3.0 removes global experience synchronization, multi-node optimization and Slurm support. Earlier sessions must resume under their originating release. Historical production examples and Arbor study results have their own software versions and experimental scope. GPU sharing is limited to a local single-GPU session with TP=1 and is off by default."
+        "zh": "v1.3.0 和后续主分支的经验设施不同。GPU 共享限本地单卡 TP=1，默认关闭。历史生产案例和 Arbor 的结果对应各自的软件版本及设置。",
+        "en": "V1.3.0 and later main have different experience components. GPU sharing is opt-in and limited to local single-GPU sessions with TP=1. Historical production and Arbor results apply to their respective versions and setups."
       },
       "links": {
         "code": "https://github.com/AMD-AGI/Hyperloom",
@@ -1212,16 +1212,22 @@
           "url": "https://github.com/AMD-AGI/Hyperloom/blob/d33cf14696b19ae70d4056735657204deca7cd43/docs/reference/environment-variables/env-vars-measurement-guard.md",
           "locator": "Merged #3181. Optional measurement-card sharing, scope and priority.",
           "version": "commit d33cf14696b19ae70d4056735657204deca7cd43"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/pull/3192",
+          "locator": "Merged main-branch refactor. Removed local Experience KB and hosted backends, and retained the distinct recipe store and kernel backends.",
+          "version": "commit e98ad3c675bd42e9618a471faa9be2be5f8c1c8d"
         }
       ],
-      "reviewed_on": "2026-12-20",
+      "reviewed_on": "2026-12-22",
       "reproduced": false,
       "publication": "ROCm technical blog",
       "code_status": "public",
       "date_kind": "blog",
       "related": [
         "arbor",
-        "geak"
+        "geak",
+        "amd-kernelforge"
       ],
       "project_evidence": {
         "blog": "https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html",
@@ -1232,8 +1238,8 @@
         "source": "https://github.com/AMD-AGI/Hyperloom"
       },
       "summary": {
-        "zh": "在隔离分支并行搜索 AMD 推理服务配置与框架改动，以独立实测选择和组合候选。v1.3.0 把基线修复拆为独立流程，保留本地经验与可重放配方，并支持 xDiT 和自定义框架。",
-        "en": "Searches AMD serving configurations and framework changes in isolated branches, using independent measurements to select and combine candidates. Version 1.3.0 separates baseline repair, retains workspace experience and replayable recipes, and supports xDiT and custom framework targets."
+        "zh": "在隔离分支并行搜索 AMD 推理服务配置与框架改动，用独立实测筛选并复验合并候选。经核验的配方可供后续会话复用。v1.3.0 支持独立基线修复、xDiT 和自定义框架。",
+        "en": "Searches AMD serving configurations and framework changes in isolated branches, using independent measurements to select and retest combined candidates. Later sessions can reuse validated recipes. V1.3.0 supports separate baseline repair, xDiT and custom frameworks."
       },
       "institutions": [
         "AMD"
@@ -3000,7 +3006,8 @@
       },
       "links": {
         "paper": "https://arxiv.org/abs/2612.05815v3",
-        "code": "https://github.com/open-agent-infra/RSInfer"
+        "code": "https://github.com/open-agent-infra/RSInfer",
+        "project": "https://rsinfer.ai/"
       },
       "sources": [
         {
@@ -3032,9 +3039,19 @@
           "url": "https://github.com/open-agent-infra/rsinfer-packages/blob/1abf82b1577acef24f4c74dcda6f4d9b8e81a42e/README.md",
           "locator": "Official model/kernel/state/policy packages · immutable static registry · package CI and CODEOWNERS review",
           "version": "commit 1abf82b1577acef24f4c74dcda6f4d9b8e81a42e"
+        },
+        {
+          "url": "https://rsinfer.ai/",
+          "locator": "Official project homepage with engine architecture, paper and package-registry entry point.",
+          "version": "2026-12-21 public site"
+        },
+        {
+          "url": "https://github.com/open-agent-infra/rsinfer-pages/commit/b7de3e45d8b090ab688623b9ac07ddf49f3882f6",
+          "locator": "First public project homepage for the engine and package catalog.",
+          "version": "commit b7de3e45d8b090ab688623b9ac07ddf49f3882f6"
         }
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-22",
       "reproduced": false,
       "arxiv": "2612.05815",
       "version": "v3",
@@ -3094,12 +3111,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.15 预发布版加入口径冻结的 Qwen4-35B-A3B 昇腾冷预填充与 1P1D 解码任务。主分支上线 Continuous Lane 离线合并验证、vLLM V1 调度器候选的 CPU 回放，以及 RSIBench-Infra Lite 的五项任务发现、隔离配置预览和历史结果解析。",
-        "en": "The v0.4.15 prerelease adds Qwen4-35B-A3B Ascend cold-prefill and 1P1D decode tasks with frozen protocols. Main adds offline Continuous Lane merges, CPU replay for vLLM V1 scheduler candidates, and RSIBench-Infra Lite discovery, isolated previews and saved-result parsing across five tasks."
+        "zh": "v0.4.15 预发布版加入口径冻结的 Qwen4-35B-A3B 昇腾冷预填充和 1P1D 解码任务。主分支将常驻 Box 优化扩到多预填充与多解码实例，支持异步会话、设备租约和逐实例恢复。RSIBench-Infra Lite 另提供离线预览与结果解析。",
+        "en": "The v0.4.15 prerelease adds protocol-pinned Qwen4-35B-A3B Ascend cold-prefill and 1P1D decode tasks. Main extends resident Box optimization to multiple prefill and decode instances with asynchronous rounds, device leases and per-instance recovery. RSIBench-Infra Lite provides offline previews and result parsing."
       },
       "limitation": {
-        "zh": "CPU 调度回放用于源码候选初筛。Continuous Lane 与 Analyzer 的公开结果限于离线验证，真机提速待独立验收。RSIBench-Infra Lite 适配当前覆盖配置和结果文件，正式运行采用上游执行环境。设备秒统计需要完整资源分配记录。",
-        "en": "CPU scheduler replay screens source candidates. Public Continuous Lane and Analyzer evidence covers offline validation, with device gains awaiting independent acceptance. RSIBench-Infra Lite integration covers configuration and result files. Formal execution uses the upstream environment. Device-second counts require complete allocation records."
+        "zh": "多实例常驻流程的新增证据来自实现与测试。解码 ACLGraph 重捕获需显式启用，真机服务收益仍须独立验收。Continuous Lane 和 CPU 回放覆盖离线组件，RSIBench-Infra Lite 的正式运行沿用上游环境。",
+        "en": "New multi-instance evidence covers implementation and tests. Decode ACLGraph recapture is opt-in and live serving gains require independent acceptance. Continuous Lane and CPU replay cover offline components. Formal RSIBench-Infra Lite runs use the upstream environment."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3310,9 +3327,19 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/pull/1739",
           "locator": "Merged stage-one adapter and ten local preview checks across two modes.",
           "version": "commit d059991c8f5c2c9cd8f8688602e4406defc72ae0"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/commit/cad3604aa60a3efd8f15d228958d4c692060cf6a",
+          "locator": "Resident multi-instance prefill/decode Box rounds, asynchronous session, guarded resources and recovery.",
+          "version": "commit cad3604aa60a3efd8f15d228958d4c692060cf6a"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/cad3604aa60a3efd8f15d228958d4c692060cf6a/tests/harness/test_pd_search.py",
+          "locator": "Tests for multi-instance PD admission, profile round trips and optional decode graph recapture.",
+          "version": "commit cad3604aa60a3efd8f15d228958d4c692060cf6a"
         }
       ],
-      "reviewed_on": "2026-12-21",
+      "reviewed_on": "2026-12-22",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -5976,8 +6003,8 @@
         "en": "Profiles and edits hotspots from the current best implementation, retains candidates under a frozen judge, and carries outcomes, measurements and logs into subsequent optimization."
       },
       "finding": {
-        "zh": "公开目录扩至 35 个项目。新增 TransMorph、M3D-CLIP 和 fastMRI 的训练路径评测，分别报告相对可用 FP32-NCC、M3D-CLIP 原版和 fastMRI 原版的单迭代加速 4.39×、4.26× 和 3.63×。三个案例提供最终校验记录及优化轨迹。新版导出工具保留失败和未采纳轮次，便于复盘。",
-        "en": "The public catalog expands to 35 projects. New TransMorph, M3D-CLIP and fastMRI cases report training-iteration speedups of 4.39×, 4.26× and 3.63× against their working FP32-NCC and upstream baselines, respectively. All three link final verification and optimization traces. The exporter preserves failed and rejected rounds for audit."
+        "zh": "公开目录增至 40 个项目。新收录的 Faster-RLinf 在单 B200 设置上报告三种 VLA 训练流程的稳态迭代加速为 1.57–2.18×。冻结裁判内的四个 rollout 阶段指标单列，并附逐轮优化及最终核验记录。",
+        "en": "The public results catalog reaches 40 projects. The new Faster-RLinf case reports 1.57–2.18× faster steady-state iterations for three VLA training workflows in a single-B200 setting. Four rollout metrics from the frozen judge are listed separately, with optimization logs and final verification."
       },
       "limitation": {
         "zh": "技能卡与外层流程固定，任务内继承和会话恢复不代表跨任务学习。最佳受评运行不能替代发布代码的复测。位级与统计验收保证不同，短程检查不能替代长程训练验证。",
@@ -6023,9 +6050,19 @@
           "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/cf00c944076289e32e602263198877815bad8dc1/CONTRIBUTING.md",
           "locator": "Case trace export and required work log, sanitized session transcript and machine-readable summary.",
           "version": "commit cf00c944076289e32e602263198877815bad8dc1"
+        },
+        {
+          "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/321009ad68428c9a333f186f7dc4f99d50497561/docs/results/README.md",
+          "locator": "December 21 public catalog. Forty projects across eight research domains.",
+          "version": "commit 321009ad68428c9a333f186f7dc4f99d50497561"
+        },
+        {
+          "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/pull/68",
+          "locator": "Faster-RLinf. Single-B200 timing, separate frozen judge metrics and full trace references.",
+          "version": "commit 376fbf1ae433c2900e588f4dd53bb0bf9995c9fd"
         }
       ],
-      "reviewed_on": "2026-12-21",
+      "reviewed_on": "2026-12-22",
       "reproduced": false,
       "publication": "Project technical release",
       "code_status": "public",
@@ -7574,8 +7611,8 @@
         "en": "Agents edit real inference engines within budgets of 1–8 GPUs and up to eight hours. A separate verifier runs candidates and baselines, scoring bring-up pass rates or correctness-gated speedups."
       },
       "finding": {
-        "zh": "37 项任务含模型首日支持 10 项、推理优化 20 项和回归修复 7 项。12 月 17 日（UTC）发布的榜单快照将模型从 18 增至 20，新增 Gemini-4-Carbon 与 DeepSeek-V4.1-Flash-1214 的结果。模型请求次数与任务得分分别统计。",
-        "en": "The 37 tasks include ten day-0 support, 20 inference optimization and seven regression fixes. The leaderboard snapshot published December 17 UTC expands from 18 to 20 models with Gemini-4-Carbon and DeepSeek-V4.1-Flash-1214. Model requests and task scores are reported separately."
+        "zh": "37 项任务包括 10 项模型首日支持、20 项推理优化和 7 项回归修复。新版官网展示 12 月 18 日 05:28 UTC 的快照，总榜为 22 个模型与代理配置，任务成绩和模型请求量仍单列。",
+        "en": "The 37 tasks comprise ten day-0 model support, 20 inference optimization and seven regression fixes. The new official page presents the December 18 05:28 UTC snapshot with 22 joint model and agent configurations and separate task scores and model request counts."
       },
       "limitation": {
         "zh": "评价长时程引擎改进，不证明优化后的引擎已经反哺代理自身模型或带来跨任务学习。源码补丁与纯配置修改按任务规则区分。论文尚未发布，当前证据来自公开任务、验证器和排行榜。",
@@ -7583,7 +7620,8 @@
       },
       "links": {
         "code": "https://github.com/apple-aiml-research/ml-rsi-inference-bench",
-        "docs": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/main/README.md"
+        "docs": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/main/README.md",
+        "project": "https://apple-aiml-research.github.io/ml-rsi-inference-bench/"
       },
       "sources": [
         {
@@ -7620,9 +7658,19 @@
           "url": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/31e8a363aa9c25d7d02a24ee3c13690d80f17003/docs/leaderboard.html",
           "locator": "Embedded December 16 04:54 UTC snapshot released by the December 17 commit, with 20 joint leaderboard model rows and separate per-attempt model request telemetry.",
           "version": "commit 31e8a363aa9c25d7d02a24ee3c13690d80f17003"
+        },
+        {
+          "url": "https://apple-aiml-research.github.io/ml-rsi-inference-bench/",
+          "locator": "Current official benchmark page and embedded December 18 05:28 UTC snapshot with 22 joint leaderboard rows.",
+          "version": "2026-12-18T05:28Z snapshot"
+        },
+        {
+          "url": "https://github.com/apple-aiml-research/ml-rsi-inference-bench/blob/1f2cabe7932dbe54725518496e18d18d36005a70/docs/leaderboard.html",
+          "locator": "December 21 upstream redirect to the canonical leaderboard homepage.",
+          "version": "commit 1f2cabe7932dbe54725518496e18d18d36005a70"
         }
       ],
-      "reviewed_on": "2026-12-18",
+      "reviewed_on": "2026-12-22",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -9781,12 +9829,12 @@
         "en": "TileProver iteratively constructs proofs using Lean errors and remaining goals, a lemma library and specialized tactics, followed by independent checking. Floating-point rewrites are proved or statistically tested and retained as explicit assumptions."
       },
       "finding": {
-        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点目标中证明 364 对等价并反驳 27 对错误实现。随后公开库为 HyperConnectionsDepth 示例加入 Triton 3.7.1 整数语义验证代码。主分支将内核实现等价证明统一到 VeriTile.Spec 的显式浮点规则表，并保留独立的实数正确性证明。 源码进一步覆盖整数累加扫描、累乘扫描、排序及带掩码的原子交换返回值。Lean 检查覆盖新增语义，原子交换还参考 Triton 3.7.1 的离线编译结果。",
-        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real-arithmetic goals, proves 364 floating-point equivalences and refutes 27. The public repository subsequently adds Triton 3.7.1 integer-semantics verification for the HyperConnectionsDepth example. Main consolidates implementation equivalence under VeriTile.Spec with explicit floating-point rule tables and retains separate real-arithmetic correctness proofs. The source further covers integer cumulative sums, cumulative products, sorting and returned values from masked atomic exchange. Lean checks the new semantics, with an additional compile-only Triton 3.7.1 reference for atomic exchange."
+        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点部分证明 364 对等价并反驳 27 对。后续源码统一了显式规则表下的浮点等价判定，并新增整数扫描、排序、带掩码的原子交换与 Tensor Descriptor 等语义。",
+        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real-arithmetic goals and verifies 364 floating-point equivalents while refuting 27. Later source unifies equivalence under explicit floating-point rule tables and adds integer scans, sorting, masked atomic exchange and tensor descriptor semantics."
       },
       "limitation": {
-        "zh": "保证限定于支持的语言、输入契约和显式规则，不涵盖并发执行或编译后机器代码。经测试的浮点规则仍是假设，不能等同于无条件位级等价。消融不跨尝试共享新生成引理。",
-        "en": "Guarantees are bounded by supported language constructs, input contracts and explicit rules, excluding concurrent execution and compiled machine code. Tested floating-point rules remain assumptions rather than unconditional bitwise equivalence. Ablations do not share newly generated lemmas across attempts."
+        "zh": "证明受支持的 Triton 子集、输入契约和显式规则约束，聚焦源码语义。Tensor Descriptor 的新增核对采用 Triton 3.7.1 离线编译，部分硬件对齐与传输限制尚未建模。论文消融的各次尝试独立保留新引理。",
+        "en": "Proofs cover source semantics under the supported Triton subset, input contracts and explicit rules. New tensor descriptor checks use compile-only Triton 3.7.1 reference probes, with some hardware alignment and transfer limits outside the model. Paper ablations retain generated lemmas within each attempt."
       },
       "summary": {
         "zh": "为代理生成或改写 Triton 内核提供机器可检查的验证环节。TileProver 根据 Lean 反馈搜索证明并复用引理与策略，区分实数正确性、带显式浮点规则的等价性及反例，避免把有限测试通过直接视为正确性证明。",
@@ -9841,9 +9889,19 @@
           "url": "https://github.com/VeriInfra-Lab/VeriTile/pull/292",
           "locator": "Merged masked atomic-exchange result semantics and compile-only reference check.",
           "version": "commit b7e5c488a8617d499670baf99c9aa9477e0211f6"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/pull/296",
+          "locator": "Merged source-level tensor descriptor support, compile-only evidence and hardware-model limits.",
+          "version": "commit c24b7047c3a69ec0ab28771be476f829c280e1db"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/pull/295",
+          "locator": "New Triton gather and bitonic-merge syntax and validation.",
+          "version": "commit 0aa9ef4e0b936b0ff3e796521f0b1ae017f3b1bd"
         }
       ],
-      "reviewed_on": "2026-12-21",
+      "reviewed_on": "2026-12-22",
       "reproduced": false
     },
     {
@@ -11630,6 +11688,576 @@
         "zh": "主贡献是协调共享设备上的评测，技术说明以 vLLM-Metal 服务和内核试验为例。",
         "en": "The primary contribution is shared-device scheduling, with vLLM-Metal serving and kernel trial examples."
       }
+    },
+    {
+      "id": "agen-compiler",
+      "name": "AGEN-Compiler",
+      "title": "AGEN-Compiler: An Agent-Assisted Meta-Compiler for Neural Network Accelerators",
+      "arxiv": "2612.29913",
+      "version": "v1",
+      "authors": [
+        "Zhouhua Xie",
+        "Jeffrey Yu",
+        "Steve Dai",
+        "Ben Keller",
+        "Priyanka Raina"
+      ],
+      "date": "2026-12",
+      "category": "compilers",
+      "contribution": "method",
+      "institutions": [
+        "Stanford",
+        "NVIDIA Research"
+      ],
+      "hardware": [
+        "Gemmini",
+        "AWS Trainium2"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "cross-task",
+        "cross-hardware"
+      ],
+      "target": {
+        "zh": "不同神经网络加速器的编译器实现、映射和内存分配。",
+        "en": "Compiler implementations, mapping and memory allocation for neural-network accelerators."
+      },
+      "state": {
+        "zh": "硬件扩展组件、性能模型、设备注册、共享映射核心和独立验证结果。",
+        "en": "Hardware extensions, performance models, device registration, a shared mapping core and independent validation outcomes."
+      },
+      "update": {
+        "zh": "编码代理在任务指南和扩展接口约束下迭代注册及验证硬件组件。可复用的映射与内存分配核心搜索后续形状，既有组件也可在后续会话中扩展到新模型。",
+        "en": "A coding agent iterates on hardware registration and validation under task guides and extension contracts. The shared mapping and allocation core searches later shapes, and later sessions can extend the registered components to new models."
+      },
+      "finding": {
+        "zh": "Gemmini 上，四次自动构建的编译器运行 ResNet-18，平均比直接生成代码快 1.40×。Trainium2 上，经专家指导构建的编译器覆盖 28 个新形状，两种模型的速度为厂商库的 0.90–1.13×。",
+        "en": "On Gemmini, ResNet-18 runs average 1.40× the speed of direct agent-written code across four autonomous compiler builds. On Trainium2, an expert-guided compiler handles 28 new shapes and runs two models at 0.90–1.13× vendor-library speed."
+      },
+      "limitation": {
+        "zh": "Gemmini 和 Trainium2 的自动化程度不同。形状覆盖与正确执行分别计数，优势依赖目标接口和算子支持。公开项目实现仍待确认。",
+        "en": "Gemmini and Trainium2 use different degrees of agent autonomy. Shape coverage and correct execution are measured separately, and gains depend on target interfaces and supported operators. A public implementation remains unverified."
+      },
+      "summary": {
+        "zh": "让编码代理构建可复用的加速器编译器组件，再由共享分析核心为新工作负载搜索映射。Gemmini 上 ResNet-18 平均比逐项生成代码快 1.40×。Trainium2 实验展示经专家指导后对新形状和模型的复用。",
+        "en": "Uses coding agents to build reusable accelerator compiler components, then searches mappings for new workloads with a shared analytical core. On Gemmini, ResNet-18 averages 1.40× the speed of direct agent-written code. Expert-guided Trainium2 experiments demonstrate transfer to new shapes and models."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.29913v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.29913v1",
+          "locator": "Submission history and first public announcement in the December 21 listings.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29913v1",
+          "locator": "Author block, §III extension points and validation feedback, §V end-to-end and retargeting results, Appendix C run protocols and per-run scores.",
+          "version": "arXiv v1"
+        }
+      ],
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "reviewed_on": "2026-12-22",
+      "reproduced": false,
+      "agent_driver": "external"
+    },
+    {
+      "id": "socr",
+      "name": "SOCR",
+      "title": "SOCR: Applying CPU and Cluster Scheduling Strategies to Recursive Self-Improvement Workflow",
+      "arxiv": "2612.30126",
+      "version": "v1",
+      "authors": [
+        "Yanyu Ren",
+        "Xizheng Wang",
+        "Li Chen",
+        "Dan Li",
+        "Zihan Yan",
+        "Rui Yan"
+      ],
+      "date": "2026-12",
+      "category": "scheduling",
+      "contribution": "evaluation",
+      "institutions": [
+        "Tsinghua",
+        "Zhongguancun Lab"
+      ],
+      "hardware": [
+        "NVIDIA H100 (phase profiling)"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "在共享 GPU 集群上执行反复采样、评分、训练和评测的 RSI 工作流。",
+        "en": "Shared-GPU scheduling for RSI workflows that repeat serving, sampling, grading, training and evaluation."
+      },
+      "state": {
+        "zh": "带依赖和保留状态的阶段图、运行实例、可复用服务引擎和阶段租约。",
+        "en": "A phase graph with dependencies and retained state, step instances, reusable serving engines and phase leases."
+      },
+      "update": {
+        "zh": "把各轮任务拆成细粒度阶段，模拟比较按关键路径和带条件的后续准备调度与先就绪先运行。两组使用同样的分阶段租约和引擎缓存。",
+        "en": "Decomposes each round into fine-grained steps and simulates critical-path prioritization and conditional preparation against first-ready scheduling. Both arms use the same phase leases and warm-engine cache."
+      },
+      "finding": {
+        "zh": "用 H100 阶段计时模拟四个并发租户和一台八卡节点。在五组配对仿真中，完工时间和最慢租户相对减速的中位数均下降 9.7%。",
+        "en": "H100 phase timings drive simulations of four tenants on one eight-GPU node. Across five paired simulations, median makespan and worst-tenant slowdown both fall by 9.7%."
+      },
+      "limitation": {
+        "zh": "阶段图和关系在演示中人工配置。证据限于离散事件仿真，真实集群竞争、调度开销和单项策略贡献仍待测量。",
+        "en": "The demo specifies phase graphs and relations by hand. Evidence is limited to discrete-event simulation. Live cluster contention, scheduler overhead and the individual policy effects remain to be measured."
+      },
+      "summary": {
+        "zh": "用细粒度阶段图评估 RSI 多轮工作流的 GPU 分配，让采样、评分和训练共享设备并保留热引擎。四租户配对仿真显示，关键路径优先与提前准备相对同样使用分阶段租约和缓存的基线，将完工时间和最慢租户减速均降低 9.7%。",
+        "en": "Studies GPU allocation for multi-round RSI workflows using fine-grained phase graphs, shared devices and warm engines. In a paired four-tenant simulation, critical-path prioritization and early preparation reduce both makespan and worst-tenant slowdown by 9.7% against a baseline with the same leases and caching."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.30126v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.30126v1",
+          "locator": "Submission history and first public announcement in the December 21 listings.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30126v1",
+          "locator": "Author block, §§3–4 for revisable step graphs and scheduling, §5 and Table 2 for H100 phase profiles, paired simulation and limits.",
+          "version": "arXiv v1"
+        }
+      ],
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "reviewed_on": "2026-12-22",
+      "reproduced": false
+    },
+    {
+      "id": "stacking-llm-inference",
+      "name": "Stacking LLM Inference Optimizations",
+      "title": "Stacking LLM Inference Optimizations: When Individual Speedups Fail to Combine",
+      "arxiv": "2612.29477",
+      "version": "v1",
+      "authors": [
+        "Arif Billah",
+        "Jarin Anan Jasia"
+      ],
+      "date": "2026-10",
+      "category": "inference",
+      "contribution": "evaluation",
+      "institutions": [
+        "U. Dhaka",
+        "BUP"
+      ],
+      "hardware": [
+        "NVIDIA RTX 6000 Ada",
+        "NVIDIA H100"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "推理加速手段的组合选择、真实计时及质量约束。",
+        "en": "Selection, timing and quality checks for combinations of inference optimizations."
+      },
+      "state": {
+        "zh": "五项可开关因素的完整组合网格、复测记录和留出质量结果。",
+        "en": "Full configuration grids for five binary factors, repeat timings and held-out quality results."
+      },
+      "update": {
+        "zh": "采集投机解码、缓存淘汰、窗口注意力、权重量化和批量大小的 32 种组合，对比逐项选择、同预算随机搜索及逐步消去，并用留出样本审查质量门槛。",
+        "en": "Measures all 32 settings of speculation, cache eviction, windowed attention, weight quantization and batch size. Replays individual selection, budget-matched random search and backward elimination, with held-out quality checks."
+      },
+      "finding": {
+        "zh": "逐步消去以 10–15 次测量在十种场景中均命中最快的实测组合。在 0.02 质量容差下，18 个通过样本内筛查的选择只有 12 个在留出数据上达标。",
+        "en": "Backward elimination finds the measured fastest setting in all ten contexts with 10–15 measurements. At a quality tolerance of 0.02, 12 of 18 selections passing the in-sample filter also meet it on held-out items."
+      },
+      "limitation": {
+        "zh": "选择规则在已测网格上回放。模型、运行时、验证宽度和批量变化会改变交互，结果适用于论文测量的组合。",
+        "en": "Selection rules are replayed on measured grids. Interactions change with models, runtimes, verification width and batch size, so findings apply to the measured combinations."
+      },
+      "summary": {
+        "zh": "实测 32 种推理配置，检查单项加速能否叠加，并对比逐步消去与同预算随机搜索。逐步消去用 10–15 次测量在十种场景中均命中最快组合。独立质量复核显示，样本内通过的选择仍可能在留出数据上退化。",
+        "en": "Measures 32 inference configurations and tests whether individual gains carry over to combinations, comparing backward elimination with budget-matched random search. Elimination finds the fastest measured setting in ten contexts using 10–15 trials. Held-out checks expose quality regressions that pass in-sample screening."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.29477v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.29477v1",
+          "locator": "Submission history and first public announcement in the December 21 listings.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29477v1",
+          "locator": "Author affiliations, §3 measurement grids, §§4.2–4.5 selection replay and quality, §§5–6 and appendices on interactions and vLLM validation.",
+          "version": "arXiv v1"
+        }
+      ],
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "reviewed_on": "2026-12-22",
+      "reproduced": false,
+      "date_note": {
+        "zh": "arXiv 首次提交记录为 10 月 31 日，公开公告见 12 月 21 日列表。",
+        "en": "arXiv lists the first submission on October 31 and the public announcement on December 21."
+      }
+    },
+    {
+      "id": "amd-kernelforge",
+      "name": "AMD KernelForge",
+      "title": "AMD KernelForge: Long-Horizon GPU Kernel Optimization",
+      "date": "2026-12",
+      "date_kind": "blog",
+      "category": "kernels",
+      "contribution": "method",
+      "institutions": [
+        "AMD"
+      ],
+      "hardware": [
+        "AMD Instinct GPUs"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "单个 AMD GPU 内核的长时间连续优化。",
+        "en": "Long-horizon optimization of individual AMD GPU kernels."
+      },
+      "state": {
+        "zh": "已验收版本、候选归档、逐轮诊断与经验、冻结基线及计时证据。",
+        "en": "Accepted versions, candidate archives, round diagnoses and lessons, frozen baselines and timing evidence."
+      },
+      "update": {
+        "zh": "多个代理负责提出和实现改动。框架独立复测每个候选，接纳速度更快且正确的版本，归档失败供后续轮次检索。搜索停滞时可改变搜索方式并将证据交给另一模型。",
+        "en": "Agents propose and implement changes. The framework retests each candidate, promotes faster correct versions and archives failures for later retrieval. Stalls can trigger a search-mode change and an evidence-backed handoff to another model."
+      },
+      "finding": {
+        "zh": "AMD 报告对 GLM 5.2 的 21 个 GEMM 与 MoE 算子各运行一轮 48 小时搜索。相对 AITER 生产实现，13 种测试形状等权汇总后的总体平均加速为 1.50×。",
+        "en": "AMD reports one 48-hour campaign for each of 21 GLM 5.2 GEMM and MoE operators. The overall mean speedup against production AITER is 1.50×, with 13 equally weighted test shapes."
+      },
+      "limitation": {
+        "zh": "报告的是给定形状的算子性能，搜索从可通过数值测试的 FlyDSL 移植起步。端到端收益和更多输入上的泛化需另行验证。",
+        "en": "Results measure operators on the specified shapes, starting from a numerically valid FlyDSL port. End-to-end gains and transfer to further inputs need separate evidence."
+      },
+      "summary": {
+        "zh": "Hyperloom 的长程内核优化组件，用独立评测保留正确且更快的实现，把候选、失败经验与剖析证据留给后续代理。AMD 在 GLM 5.2 的 21 个算子上各运行 48 小时，相对 AITER 的报告平均加速为 1.50×。",
+        "en": "Hyperloom’s long-horizon kernel optimizer retains correct, faster variants under independent measurement and carries candidates, failed trials and profiles across agent rounds. AMD reports a mean 1.50× speedup over AITER after 48-hour campaigns for 21 GLM 5.2 operators."
+      },
+      "links": {
+        "code": "https://github.com/AMD-AGI/Hyperloom/tree/e98ad3c675bd42e9618a471faa9be2be5f8c1c8d/src/kernelforge",
+        "blog": "https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html"
+      },
+      "sources": [
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html",
+          "locator": "December 21 technical article. Acceptance, layered memory, stall recovery and the 21-operator case study with Endnote 2.",
+          "version": "2026-12-21"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/tree/e98ad3c675bd42e9618a471faa9be2be5f8c1c8d/src/kernelforge",
+          "locator": "Public KernelForge implementation, worker backends, evaluation and runnable examples.",
+          "version": "commit e98ad3c675bd42e9618a471faa9be2be5f8c1c8d"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/e98ad3c675bd42e9618a471faa9be2be5f8c1c8d/docs/components/kernelforge/conceptual/optimization-loop.md",
+          "locator": "Controlled kernel compilation, correctness, measurement and operator acceptance.",
+          "version": "commit e98ad3c675bd42e9618a471faa9be2be5f8c1c8d"
+        }
+      ],
+      "project_evidence": {
+        "blog": "https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html",
+        "source": "https://github.com/AMD-AGI/Hyperloom/tree/e98ad3c675bd42e9618a471faa9be2be5f8c1c8d/src/kernelforge",
+        "visibility": {
+          "zh": "AMD 技术文章配套公开 Hyperloom 内的内核优化实现和运行示例。",
+          "en": "AMD’s technical article accompanies the public kernel optimizer and examples shipped inside Hyperloom."
+        }
+      },
+      "publication": "ROCm technical blog",
+      "code_status": "public",
+      "reviewed_on": "2026-12-22",
+      "reproduced": false,
+      "related": [
+        "hyperloom"
+      ],
+      "agent_driver": "external"
+    },
+    {
+      "id": "kernel-agent-rsi",
+      "name": "kernel-agent-rsi",
+      "title": "kernel-agent-rsi",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "kernels",
+      "contribution": "platform",
+      "institutions": [
+        "err0r4eve3"
+      ],
+      "hardware": [
+        "MetaX C500/C600 (documented campaigns and target setup)"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "cross-run"
+      ],
+      "target": {
+        "zh": "编码代理生成 GPU 算子候选时的独立评测与经验复用。",
+        "en": "Independent evaluation and evidence reuse for agent-generated GPU kernel candidates."
+      },
+      "state": {
+        "zh": "候选及产物指纹、配对测量、分层经验和可追溯的验收状态。",
+        "en": "Candidate and artifact fingerprints, paired timings, tiered experience and traceable verdicts."
+      },
+      "update": {
+        "zh": "在独立进程中对候选及原版做冷态配对测量，正确性通过后再判断性能。按来源与验证状态记录经验，供后续候选筛查和调度。",
+        "en": "Isolates cold paired benchmarks in separate processes and gates performance on correctness. Records lessons with provenance and validation status to inform later candidate screening and scheduling."
+      },
+      "finding": {
+        "zh": "首个公开发布附 Go/Rust 评测、入队和检查工具，支持模拟及外部 GPU 适配。作者文档汇总了过往 C500 优化记录，并列出面向 C600 的复测条件。",
+        "en": "The first public release includes Go and Rust evaluation, queue and lint tools with synthetic and external-device adapters. The authors summarize earlier C500 campaign records and document revalidation conditions for C600."
+      },
+      "limitation": {
+        "zh": "旧平台经验用于提出待复验的方向。C600 外推效果与完整硬件证据仍待独立核实。配对验收要求设备、驱动和工作负载相符。",
+        "en": "Earlier-platform lessons suggest directions for revalidation. Transfer to C600 and complete device evidence remain unverified. Paired acceptance depends on matched hardware, drivers and workload."
+      },
+      "summary": {
+        "zh": "面向编码代理的 GPU 算子评测底座，以独立进程进行冷态配对测试。候选通过正确性检查后才比较性能，保留的测量与失败经验用于筛选后续试验。公开版本提供 Go/Rust 工具及从 C500 经验迁移到 C600 的复验说明。",
+        "en": "Provides independent cold paired benchmarks for GPU kernel agents. Correctness gates performance comparisons, and retained measurements and failed trials inform later screening. The public release includes Go and Rust tools and guidance for revalidating C500 lessons on C600."
+      },
+      "links": {
+        "code": "https://github.com/err0r4eve3/kernel-agent-rsi",
+        "docs": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.md",
+          "locator": "Evaluator-first design, two adapters, paired receipts, provenance memory and release assets.",
+          "version": "commit 360d1c5ebb798d9594c9dd61423f9114d15e865c"
+        },
+        {
+          "url": "https://github.com/err0r4eve3/kernel-agent-rsi/releases/tag/v0.10.0",
+          "locator": "First public release with executable evaluation tools and documentation.",
+          "version": "v0.10.0"
+        },
+        {
+          "url": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.zh-CN.md",
+          "locator": "Documented GPU adapters and evidence tiers, with author-reported historical experiment scope.",
+          "version": "commit 360d1c5ebb798d9594c9dd61423f9114d15e865c"
+        },
+        {
+          "url": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/docs/campaign-lessons-flash-c600.md",
+          "locator": "C500 campaign lessons and conditions for C600 hardware revalidation.",
+          "version": "commit 360d1c5ebb798d9594c9dd61423f9114d15e865c"
+        }
+      ],
+      "project_evidence": {
+        "writeup": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.md",
+        "source": "https://github.com/err0r4eve3/kernel-agent-rsi/releases/tag/v0.10.0",
+        "visibility": {
+          "zh": "12 月 21 日（UTC）公开评测源码、工作流说明和 v0.10.0 发布包。",
+          "en": "Evaluation sources, guides and a v0.10.0 release were published on December 21 UTC."
+        }
+      },
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "reviewed_on": "2026-12-22",
+      "reproduced": false
+    },
+    {
+      "id": "rsi-infra-cui",
+      "name": "RSI-Infra",
+      "title": "RSI-Infra: Multi-Agent Inference Optimization",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "inference",
+      "contribution": "platform",
+      "institutions": [
+        "cuihangbin"
+      ],
+      "hardware": [
+        "CPU",
+        "NVIDIA H20 (separate case study)"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "cross-run"
+      ],
+      "target": {
+        "zh": "推理服务候选组合的发现、对照评测与变更启用。",
+        "en": "Discovery, controlled evaluation and activation of inference-serving candidates."
+      },
+      "state": {
+        "zh": "候选参数和补丁、性能与正确性报告、搜索谱系、经验指纹及留出验收结果。",
+        "en": "Candidate settings and patches, performance and correctness reports, search lineage, experience fingerprints and held-out acceptance records."
+      },
+      "update": {
+        "zh": "先测个别参数，再协调候选组合。匹配的历史结果可重排下一轮试验。内核或源码模式独立重建并复查胜者，部署健康检查失败时回退。",
+        "en": "Measures individual settings before coordinating combinations. Matching history reprioritizes a later search. Kernel or source mode independently rebuilds and rechecks its winner, and activation rolls back if the health check fails."
+      },
+      "finding": {
+        "zh": "两次合成搜索均评估 14 个候选，复用历史将首次找到最佳组合的轮次由第 8 提前到第 6。项目另提供可运行的 CPU RMSNorm 优化演示，以及单卡 H20 上独立记录的 DMTP 对照。",
+        "en": "Both synthetic searches evaluate 14 candidates. Reusing history finds the best combination at trial 6 instead of trial 8. The project also presents a runnable CPU RMSNorm optimization demo and a separate single-H20 DMTP comparison."
+      },
+      "limitation": {
+        "zh": "合成搜索只验证候选顺序变化，未测出试验数量下降。H20 对照比较解码方案，完整代理调优流程的服务收益仍待复测。",
+        "en": "The synthetic comparison measures an ordering difference at equal trial count. The H20 case compares decoding methods. Serving gains from the complete agent workflow remain to be retested."
+      },
+      "summary": {
+        "zh": "为 vLLM 与 SGLang 提供候选生成、组合试验和留出验收流程。历史记录可为同类任务重排搜索，入选实现可以复建、验证和回退。公开证据包括合成试验回放、CPU 内核演示和独立的 H20 解码对照。",
+        "en": "Provides candidate search, combination trials and held-out acceptance for vLLM and SGLang workflows. History can reprioritize similar searches, and selected code can be rebuilt, checked and rolled back. Public evidence includes synthetic replay, a CPU kernel demo and a separate H20 decoding comparison."
+      },
+      "links": {
+        "code": "https://github.com/cuihangbin/RSI-Infra",
+        "docs": "https://github.com/cuihangbin/RSI-Infra/blob/1fdad4b6bae88a9d998971d78a5f2a7915531e22/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/cuihangbin/RSI-Infra/blob/1fdad4b6bae88a9d998971d78a5f2a7915531e22/README.md",
+          "locator": "Inference notes, distinct synthetic and H20 evidence, cooperative search and retained history.",
+          "version": "commit 1fdad4b6bae88a9d998971d78a5f2a7915531e22"
+        },
+        {
+          "url": "https://github.com/cuihangbin/RSI-Infra/commit/1fdad4b6bae88a9d998971d78a5f2a7915531e22",
+          "locator": "Public December 21 publication of the reproducible two-search comparison.",
+          "version": "commit 1fdad4b6bae88a9d998971d78a5f2a7915531e22"
+        },
+        {
+          "url": "https://github.com/cuihangbin/RSI-Infra/blob/1fdad4b6bae88a9d998971d78a5f2a7915531e22/docs/evolution.md",
+          "locator": "CPU and source optimization loops, held-out checks, fingerprinted transfer and conditional rollback.",
+          "version": "commit 1fdad4b6bae88a9d998971d78a5f2a7915531e22"
+        }
+      ],
+      "project_evidence": {
+        "writeup": "https://github.com/cuihangbin/RSI-Infra/blob/1fdad4b6bae88a9d998971d78a5f2a7915531e22/README.md",
+        "source": "https://github.com/cuihangbin/RSI-Infra/commit/1fdad4b6bae88a9d998971d78a5f2a7915531e22",
+        "visibility": {
+          "zh": "12 月 21 日（UTC）公开代码、双语实验证据与可运行演示。",
+          "en": "Code, a bilingual comparison and runnable demos were published December 21 UTC."
+        }
+      },
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "reviewed_on": "2026-12-22",
+      "reproduced": false,
+      "secondary_categories": [
+        "kernels"
+      ],
+      "category_note": {
+        "zh": "主要给推理候选配置提供协调与验收。RMSNorm 试验演示可复用的内核流程。",
+        "en": "Primarily coordinates and gates serving configuration search, with RMSNorm as a demonstrated kernel workflow."
+      }
+    },
+    {
+      "id": "autonomous-gpu-kernel-engineer",
+      "name": "Autonomous GPU Kernel Engineer",
+      "title": "Autonomous GPU Kernel Engineer",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "kernels",
+      "contribution": "method",
+      "institutions": [
+        "Swanthana08"
+      ],
+      "hardware": [
+        "NVIDIA Tesla T4"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "Triton RMSNorm 与 Softmax 内核及 TinyLlama 的 RMSNorm 替换。",
+        "en": "Triton RMSNorm and Softmax kernels and integration into TinyLlama’s RMSNorm path."
+      },
+      "state": {
+        "zh": "剖析瓶颈、候选实现、编译及数值诊断、逐轮分数与当前最佳内核。",
+        "en": "Profiled bottlenecks, candidate sources, compiler and numerical diagnostics, per-round scores and the best verified kernel."
+      },
+      "update": {
+        "zh": "LangGraph 调用模型生成候选，隔离运行并对照 PyTorch 校验。编译失败、误差和计时反馈引导后续修改，每轮保留更快且正确的实现。",
+        "en": "A LangGraph loop calls a model, checks candidates in isolation against PyTorch, and uses compiler failures, numerical checks and timings to guide revisions. Correct and faster candidates replace the incumbent."
+      },
+      "finding": {
+        "zh": "两次 Tesla T4 搜索中，入选 RMSNorm 比最快受测 PyTorch 基线快 1.14–1.21×。替换 TinyLlama 45 处 RMSNorm 后，64 token 解码快 1.12–1.14×。Softmax 没有超过基线。",
+        "en": "In two Tesla T4 searches, selected RMSNorm kernels reach 1.14–1.21× the fastest tested PyTorch baseline. Replacing 45 TinyLlama RMSNorm modules speeds up 64-token decoding by 1.12–1.14×. Softmax trails the baseline."
+      },
+      "limitation": {
+        "zh": "两次运行使用共享 T4。预填充基线波动令结果不确定，解码与正确性数据覆盖所测形状和单一 TinyLlama 配置。",
+        "en": "Two runs share Tesla T4 hardware. Prefill baseline drift makes that result inconclusive. Decode and correctness evidence covers the tested shapes and one TinyLlama configuration."
+      },
+      "summary": {
+        "zh": "用编译、正确性和 GPU 计时反馈逐轮修改 Triton 内核。两次 T4 搜索的 RMSNorm 实现比最快受测 PyTorch 基线快 1.14–1.21×，在 TinyLlama 中替换后解码快 1.12–1.14×。项目同时公开 Softmax 未达标和预填充波动结果。",
+        "en": "Uses compiler, correctness and GPU timing feedback to refine Triton kernels. Across two T4 searches, RMSNorm reaches 1.14–1.21× the strongest tested PyTorch baseline and 1.12–1.14× TinyLlama decode speed after integration. Published results also cover Softmax misses and prefill drift."
+      },
+      "links": {
+        "code": "https://github.com/Swanthana08/Autonomous-GPU-Kernel-Engineer",
+        "docs": "https://github.com/Swanthana08/Autonomous-GPU-Kernel-Engineer/blob/4091194f497095f0d7f7cdca3e8b17cd4c10cca6/gpu-kernel-agent/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/Swanthana08/Autonomous-GPU-Kernel-Engineer/blob/4091194f497095f0d7f7cdca3e8b17cd4c10cca6/gpu-kernel-agent/README.md",
+          "locator": "LangGraph and Groq driver, tested kernel families, two runs and separate full-model validation.",
+          "version": "commit 4091194f497095f0d7f7cdca3e8b17cd4c10cca6"
+        },
+        {
+          "url": "https://github.com/Swanthana08/Autonomous-GPU-Kernel-Engineer/commit/4091194f497095f0d7f7cdca3e8b17cd4c10cca6",
+          "locator": "First public source and experiment report upload.",
+          "version": "commit 4091194f497095f0d7f7cdca3e8b17cd4c10cca6"
+        },
+        {
+          "url": "https://github.com/Swanthana08/Autonomous-GPU-Kernel-Engineer/blob/4091194f497095f0d7f7cdca3e8b17cd4c10cca6/gpu-kernel-agent/results/report_rmsnorm_4504c558.md",
+          "locator": "Measured RMSNorm iteration history, compilation failures and best qualified candidate.",
+          "version": "commit 4091194f497095f0d7f7cdca3e8b17cd4c10cca6"
+        },
+        {
+          "url": "https://github.com/Swanthana08/Autonomous-GPU-Kernel-Engineer/blob/4091194f497095f0d7f7cdca3e8b17cd4c10cca6/gpu-kernel-agent/results/e2e_TinyLlama-1.1B-Chat-v1.0.md",
+          "locator": "TinyLlama integration, baseline retest and device-specific noise checks.",
+          "version": "commit 4091194f497095f0d7f7cdca3e8b17cd4c10cca6"
+        }
+      ],
+      "project_evidence": {
+        "writeup": "https://github.com/Swanthana08/Autonomous-GPU-Kernel-Engineer/blob/4091194f497095f0d7f7cdca3e8b17cd4c10cca6/gpu-kernel-agent/README.md",
+        "source": "https://github.com/Swanthana08/Autonomous-GPU-Kernel-Engineer/commit/4091194f497095f0d7f7cdca3e8b17cd4c10cca6",
+        "visibility": {
+          "zh": "12 月 21 日（UTC）公开优化器、测试和两次 T4 搜索报告。",
+          "en": "Optimizer sources, tests and two Tesla T4 run reports were published December 21 UTC."
+        }
+      },
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "reviewed_on": "2026-12-22",
+      "reproduced": false,
+      "agent_driver": "builtin"
     }
   ]
 }

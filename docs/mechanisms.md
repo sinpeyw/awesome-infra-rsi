@@ -25,6 +25,7 @@
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
+| [RSI-Infra](catalog.md#rsi-infra-cui) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInferSkill](catalog.md#rsinfer-skill) | 推理系统 | 平台与工具 |
 | [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
@@ -34,6 +35,8 @@
 | [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
+| [AMD KernelForge](catalog.md#amd-kernelforge) | 内核优化 | 方法与系统 |
+| [kernel-agent-rsi](catalog.md#kernel-agent-rsi) | 内核优化 | 平台与工具 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
 | [MEAKO](catalog.md#meako) | 内核优化 | 方法与系统 |
 | [CompoundingKernel](catalog.md#compoundingkernel) | 内核优化 | 方法与系统 |
@@ -89,6 +92,7 @@
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
+| [RSI-Infra](catalog.md#rsi-infra-cui) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
 | [ShadowSched](catalog.md#shadowsched) | 推理系统 | 方法与系统 |
@@ -101,8 +105,11 @@
 | [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
+| [AMD KernelForge](catalog.md#amd-kernelforge) | 内核优化 | 方法与系统 |
 | [Ascend Mega Kernel Orchestrator](catalog.md#ascend-mega-kernel-orchestrator) | 内核优化 | 平台与工具 |
+| [Autonomous GPU Kernel Engineer](catalog.md#autonomous-gpu-kernel-engineer) | 内核优化 | 方法与系统 |
 | [CuVerFlo](catalog.md#cuverflo) | 内核优化 | 平台与工具 |
+| [kernel-agent-rsi](catalog.md#kernel-agent-rsi) | 内核优化 | 平台与工具 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
 | [MEAKO](catalog.md#meako) | 内核优化 | 方法与系统 |
 | [QiMeng-KernelAgent](catalog.md#qimeng-kernelagent) | 内核优化 | 方法与系统 |
@@ -138,6 +145,7 @@
 | [Kevin](catalog.md#kevin) | 内核优化 | 方法与系统 |
 | [AlphaEvolve · Infra](catalog.md#alphaevolve) | 内核优化（兼及：资源调度） | 方法与系统 |
 | [OpenEvolve · Metal case](catalog.md#openevolve-metal) | 内核优化 | 方法与系统 |
+| [AGEN-Compiler](catalog.md#agen-compiler) | 编译优化 | 方法与系统 |
 | [KCert](catalog.md#kcert) | 编译优化 | 方法与系统 |
 | [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 方法与系统 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 方法与系统 |
@@ -232,6 +240,7 @@
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
+| [RSI-Infra](catalog.md#rsi-infra-cui) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
 | [RSInferSkill](catalog.md#rsinfer-skill) | 推理系统 | 平台与工具 |
@@ -239,14 +248,18 @@
 | [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |
 | [RSIBench-Infra](catalog.md#rsibench-infra) | 推理系统（兼及：训练系统 / 内核优化） | 评测与分析 |
 | [RSI-Inference Bench](catalog.md#rsi-inference-bench) | 推理系统 | 评测与分析 |
+| [Stacking LLM Inference Optimizations](catalog.md#stacking-llm-inference) | 推理系统 | 评测与分析 |
 | [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
 | [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
+| [AMD KernelForge](catalog.md#amd-kernelforge) | 内核优化 | 方法与系统 |
 | [Ascend Mega Kernel Orchestrator](catalog.md#ascend-mega-kernel-orchestrator) | 内核优化 | 平台与工具 |
 | [Auto-KForge](catalog.md#auto-kforge-analysis) | 内核优化 | 评测与分析 |
+| [Autonomous GPU Kernel Engineer](catalog.md#autonomous-gpu-kernel-engineer) | 内核优化 | 方法与系统 |
 | [CuVerFlo](catalog.md#cuverflo) | 内核优化 | 平台与工具 |
 | [Guidance Agent](catalog.md#guidance-agent-gpu-kernels) | 内核优化 | 评测与分析 |
 | [KACoBench](catalog.md#kacobench) | 内核优化 | 评测与分析 |
+| [kernel-agent-rsi](catalog.md#kernel-agent-rsi) | 内核优化 | 平台与工具 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
 | [KernelRank](catalog.md#kernelrank) | 内核优化 | 评测与分析 |
 | [MARS · Kernel analysis](catalog.md#mars-kernel-analysis) | 内核优化 | 评测与分析 |
@@ -273,6 +286,7 @@
 | [CudaForge](catalog.md#cudaforge) | 内核优化 | 方法与系统 |
 | [robust-kbench · AI CUDA Engineer](catalog.md#ai-cuda-engineer) | 内核优化 | 评测与分析 |
 | [KernelBench](catalog.md#kernelbench) | 内核优化 | 评测与分析 |
+| [AGEN-Compiler](catalog.md#agen-compiler) | 编译优化 | 方法与系统 |
 | [KCert](catalog.md#kcert) | 编译优化 | 方法与系统 |
 | [Silent Miscompilation](catalog.md#silent-miscompilation) | 编译优化 | 评测与分析 |
 | [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 方法与系统 |
@@ -283,3 +297,4 @@
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
 | [Apple GPU Mutex for RSI](catalog.md#apple-gpu-mutex-for-rsi) | 资源调度（兼及：推理系统） | 平台与工具 |
 | [DeciTrain](catalog.md#decitrain) | 资源调度（兼及：训练系统） | 方法与系统 |
+| [SOCR](catalog.md#socr) | 资源调度 | 评测与分析 |

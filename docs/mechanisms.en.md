@@ -25,6 +25,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [LocalAIOptimizer](catalog.en.md#local-ai-optimizer) | Inference Systems | Platforms & Tools |
 | [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
+| [RSI-Infra](catalog.en.md#rsi-infra-cui) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInferSkill](catalog.en.md#rsinfer-skill) | Inference Systems | Platforms & Tools |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
@@ -34,6 +35,8 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [Arbor](catalog.en.md#arbor) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platforms & Tools |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
+| [AMD KernelForge](catalog.en.md#amd-kernelforge) | Kernel Optimization | Methods & Systems |
+| [kernel-agent-rsi](catalog.en.md#kernel-agent-rsi) | Kernel Optimization | Platforms & Tools |
 | [KernelFuser](catalog.en.md#kernelfuser) | Kernel Optimization | Methods & Systems |
 | [MEAKO](catalog.en.md#meako) | Kernel Optimization | Methods & Systems |
 | [CompoundingKernel](catalog.en.md#compoundingkernel) | Kernel Optimization | Methods & Systems |
@@ -89,6 +92,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [LocalAIOptimizer](catalog.en.md#local-ai-optimizer) | Inference Systems | Platforms & Tools |
 | [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
+| [RSI-Infra](catalog.en.md#rsi-infra-cui) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [ShadowSched](catalog.en.md#shadowsched) | Inference Systems | Methods & Systems |
@@ -101,8 +105,11 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platforms & Tools |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
+| [AMD KernelForge](catalog.en.md#amd-kernelforge) | Kernel Optimization | Methods & Systems |
 | [Ascend Mega Kernel Orchestrator](catalog.en.md#ascend-mega-kernel-orchestrator) | Kernel Optimization | Platforms & Tools |
+| [Autonomous GPU Kernel Engineer](catalog.en.md#autonomous-gpu-kernel-engineer) | Kernel Optimization | Methods & Systems |
 | [CuVerFlo](catalog.en.md#cuverflo) | Kernel Optimization | Platforms & Tools |
+| [kernel-agent-rsi](catalog.en.md#kernel-agent-rsi) | Kernel Optimization | Platforms & Tools |
 | [KernelFuser](catalog.en.md#kernelfuser) | Kernel Optimization | Methods & Systems |
 | [MEAKO](catalog.en.md#meako) | Kernel Optimization | Methods & Systems |
 | [QiMeng-KernelAgent](catalog.en.md#qimeng-kernelagent) | Kernel Optimization | Methods & Systems |
@@ -138,6 +145,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [Kevin](catalog.en.md#kevin) | Kernel Optimization | Methods & Systems |
 | [AlphaEvolve · Infra](catalog.en.md#alphaevolve) | Kernel Optimization (also: Resource Scheduling) | Methods & Systems |
 | [OpenEvolve · Metal case](catalog.en.md#openevolve-metal) | Kernel Optimization | Methods & Systems |
+| [AGEN-Compiler](catalog.en.md#agen-compiler) | Compiler Optimization | Methods & Systems |
 | [KCert](catalog.en.md#kcert) | Compiler Optimization | Methods & Systems |
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Methods & Systems |
@@ -232,6 +240,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [kern-edge-skills](catalog.en.md#kern-edge-skills) | Inference Systems | Platforms & Tools |
 | [LocalAIOptimizer](catalog.en.md#local-ai-optimizer) | Inference Systems | Platforms & Tools |
 | [RecuRSInfer](catalog.en.md#recursinfer) | Inference Systems | Methods & Systems |
+| [RSI-Infra](catalog.en.md#rsi-infra-cui) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [RSInferSkill](catalog.en.md#rsinfer-skill) | Inference Systems | Platforms & Tools |
@@ -239,14 +248,18 @@ Select improvements through correctness checks, reliable timing and independent 
 | [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
 | [RSIBench-Infra](catalog.en.md#rsibench-infra) | Inference Systems (also: Training Systems / Kernel Optimization) | Evaluation / Analysis |
 | [RSI-Inference Bench](catalog.en.md#rsi-inference-bench) | Inference Systems | Evaluation / Analysis |
+| [Stacking LLM Inference Optimizations](catalog.en.md#stacking-llm-inference) | Inference Systems | Evaluation / Analysis |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Methods & Systems |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
+| [AMD KernelForge](catalog.en.md#amd-kernelforge) | Kernel Optimization | Methods & Systems |
 | [Ascend Mega Kernel Orchestrator](catalog.en.md#ascend-mega-kernel-orchestrator) | Kernel Optimization | Platforms & Tools |
 | [Auto-KForge](catalog.en.md#auto-kforge-analysis) | Kernel Optimization | Evaluation / Analysis |
+| [Autonomous GPU Kernel Engineer](catalog.en.md#autonomous-gpu-kernel-engineer) | Kernel Optimization | Methods & Systems |
 | [CuVerFlo](catalog.en.md#cuverflo) | Kernel Optimization | Platforms & Tools |
 | [Guidance Agent](catalog.en.md#guidance-agent-gpu-kernels) | Kernel Optimization | Evaluation / Analysis |
 | [KACoBench](catalog.en.md#kacobench) | Kernel Optimization | Evaluation / Analysis |
+| [kernel-agent-rsi](catalog.en.md#kernel-agent-rsi) | Kernel Optimization | Platforms & Tools |
 | [KernelFuser](catalog.en.md#kernelfuser) | Kernel Optimization | Methods & Systems |
 | [KernelRank](catalog.en.md#kernelrank) | Kernel Optimization | Evaluation / Analysis |
 | [MARS · Kernel analysis](catalog.en.md#mars-kernel-analysis) | Kernel Optimization | Evaluation / Analysis |
@@ -273,6 +286,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [CudaForge](catalog.en.md#cudaforge) | Kernel Optimization | Methods & Systems |
 | [robust-kbench · AI CUDA Engineer](catalog.en.md#ai-cuda-engineer) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBench](catalog.en.md#kernelbench) | Kernel Optimization | Evaluation / Analysis |
+| [AGEN-Compiler](catalog.en.md#agen-compiler) | Compiler Optimization | Methods & Systems |
 | [KCert](catalog.en.md#kcert) | Compiler Optimization | Methods & Systems |
 | [Silent Miscompilation](catalog.en.md#silent-miscompilation) | Compiler Optimization | Evaluation / Analysis |
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
@@ -283,3 +297,4 @@ Select improvements through correctness checks, reliable timing and independent 
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 | [Apple GPU Mutex for RSI](catalog.en.md#apple-gpu-mutex-for-rsi) | Resource Scheduling (also: Inference Systems) | Platforms & Tools |
 | [DeciTrain](catalog.en.md#decitrain) | Resource Scheduling (also: Training Systems) | Methods & Systems |
+| [SOCR](catalog.en.md#socr) | Resource Scheduling | Evaluation / Analysis |
