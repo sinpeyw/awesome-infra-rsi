@@ -26,7 +26,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-23
+Updated 2026-12-25
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -49,14 +49,17 @@ Updated 2026-12-23
 
 ## Inference Systems
 
+- **Agentic Compression Optimizer (ACO) — Agentic Optimization for Hardware-Aware Large Language Model Compression**. UIUC / AMD · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.36110v1)] [[Notes](docs/catalog.en.md#aco-compression)]<br>
+  `Built-in Agent` `Search & Evolution` `Evaluation Feedback` — Uses measured policies and a Pareto archive to guide LLM search directions, while a deterministic resolver selects compatible quantization, low-rank KV and sparse-attention settings. Primary MI350X oracle replay recovers all four Pareto policies at 19% of exhaustive GPU cost, with matched-resolver controls isolating planner contributions. Search uses a 10% relative accuracy-loss cap.
+
 - **Anydev-Auto: A Self-Improving System for AI Inference, from Human-in-the-Loop to Fully Automatic**. Anydevice AI · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.10445v2)] [[Blog](https://anydevice.ai/blogs/anydev-auto/)] [[Artifacts](https://github.com/flashrt-project/FlashRT)] [[Notes](docs/catalog.en.md#anydev-auto)]<br>
   `External Agent` `Memory` `Harness Evolution` `Evaluation Feedback` — Optimizes Physical AI deployment on FlashRT. A stateful Verifier retains measurements and rejection records, while a cognitive agent turns guidance gaps into harness revisions across runs. Paired replay and human approval gate the revisions reused in later optimization.
 
 - **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**. INTOSYN / Microsoft · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.11567v1)] [[Artifacts](https://github.com/INTOSYN/aritheia)] [[Notes](docs/catalog.en.md#armil)]<br>
   `Memory` `Search & Evolution` `Evaluation Feedback` — Runs the improver on the serving stack it modifies, reusing trial history to propose runtime and kernel changes. Independent operator checks gate promotion and rollback, with accepted stacks executing later optimization rounds and self-task replay measuring the resulting execution gains.
 
-- **Assay: Agents Propose, Code Disposes Large Gate-Guarded Autonomous Optimization of LLM Inference Throughput**. Trinity College Dublin · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.31832v1)] [[Notes](docs/catalog.en.md#assay)]<br>
-  `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Screens agent-proposed vLLM kernel and engine edits with deterministic quality gates and paired A/B tests, retaining recoverable patch stacks and work ledgers. In the interim Qwen3.5-4B campaign on RTX 5090, the autonomous loop adds a confirmed 13.3% throughput in 7.9 hours. Total gains also include user-entered changes.
+- **Assay: Agents Propose, Code Disposes Large Gate-Guarded Autonomous Optimization of LLM Inference Throughput**. Trinity College Dublin · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.31832v2)] [[Notes](docs/catalog.en.md#assay)]<br>
+  `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Screens agent-proposed vLLM edits with deterministic quality gates and paired A/B tests, retaining recoverable patch stacks and work ledgers. The first 7.9 autonomous hours add a confirmed 13.3% throughput. V2 separately reports 2.71× over defaults, including manual settings, concurrency changes and lower-precision weights.
 
 - **Bi-Level RSI for LLM Serving — Bi-Level Recursive Self-Improvement for Low-Budget LLM Serving Configuration Auto-Tuning**. CatCattle · Project · 2026-12. [[Code](https://github.com/CatCattle/bi-level-rsi-llm-serving)] [[Write-up](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/report_latex/neurips_2024.tex)] [[Notes](docs/catalog.en.md#bi-level-rsi-llm-serving)]<br>
   `Memory` `Search & Evolution` `Harness Evolution` `Evaluation Feedback` — Separates low-budget serving trials from optimizer updates. The inner loop measures configurations, while the outer loop uses failure and ranking feedback to revise knowledge and executable rankers before replay-gated freezing. Public 910C and A100 records distinguish development runs from sealed checks.
@@ -79,7 +82,7 @@ Updated 2026-12-23
 - **RecuRSInfer: Experience-Guided vLLM Scheduling on Ascend**. GML-Ascend · Project · 2026-12. [[Code](https://github.com/GML-Ascend/RecuRSInfer)] [[Write-up](https://github.com/GML-Ascend/RecuRSInfer/blob/3cd3eb0690609e6bc4962c39e25697b0a2f741d2/docs/EXPERIENCE.md)] [[Notes](docs/catalog.en.md#recursinfer)]<br>
   `Memory` `Search & Evolution` `Evaluation Feedback` — Tunes vLLM batching and queueing from device-replayed throughput, time to first token and correctness. A Gaussian process reads past measurements, and an independent replay decides whether to replace the incumbent. In the public Ascend experiment, experience reuse beats cold start and the faster prior policy is retained.
 
-- **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18163v1)] [[Code](https://github.com/redai-studio/RedRSI-Serve)] [[Write-up](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[Notes](docs/catalog.en.md#redrsi-serve)]<br>
+- **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18163v2)] [[Code](https://github.com/redai-studio/RedRSI-Serve)] [[Write-up](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[Notes](docs/catalog.en.md#redrsi-serve)]<br>
   `Built-in Agent` `Memory` `Search & Evolution` `Harness Evolution` — Combines multi-agent serving optimization with resident-engine hot updates. Shared attempt lineage and acceptance feedback guide stage, guardrail and role adaptation, while hardware-scoped experience can be distilled from trajectories and reused. The release includes base hot-update engine patches and eight scenario-specific optimized engine patch sets.
 
 - **RSI-Infra: Multi-Agent Inference Optimization**. cuihangbin · Project · 2026-12. [[Code](https://github.com/cuihangbin/RSI-Infra)] [[Write-up](https://github.com/cuihangbin/RSI-Infra/blob/1fdad4b6bae88a9d998971d78a5f2a7915531e22/README.md)] [[Notes](docs/catalog.en.md#rsi-infra-cui)]<br>
@@ -100,7 +103,7 @@ Updated 2026-12-23
 - **ARSI: Infra Optimization**. ARSI-LAB · Project · 2026-11. [[Code](https://github.com/ARSI-LAB/ARSI)] [[Write-up](https://github.com/ARSI-LAB/ARSI/blob/25905ecc6af69b17549a7cf0f6956fc380d621fd/README.md#experiment-results)] [[Notes](docs/catalog.en.md#arsi-infra)]<br>
   `External Agent` `Memory` `Search & Evolution` `Harness Evolution` — Supports vLLM setting search and Ascend kernel optimization with project-level Memory and Reflection. Iterations consolidate execution evidence into conditional findings recommended before later agent calls or searched on demand. Experiments can share a library, while Reflection revises proposer prompts and plugin resources.
 
-- **LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems**. Google / Dartmouth · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2612.31405v1)] [[Project](https://lmsysdojo.github.io/)] [[Notes](docs/catalog.en.md#lmsysdojo)]<br>
+- **LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems**. Google / Dartmouth · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2612.31405v2)] [[Project](https://lmsysdojo.github.io/)] [[Notes](docs/catalog.en.md#lmsysdojo)]<br>
   `Model Guidance` `Search & Evolution` `Parameter Learning` `Evaluation Feedback` — Evaluates deployment patches in frozen vLLM and SGLang playgrounds. Iterative gap analysis refines executable bottleneck predictions before selecting implementations, and measured gains train the analyzer. Fifty analysis tracks recover 103.8% of expert improvement on a post-cutoff held-out split.
 
 - **SEIS: Self-Evolving Inference Systems**. UChicago · arXiv · 2026-10. [[Paper](https://arxiv.org/abs/2610.04646v1)] [[Project](https://github.com/nehzux/SEIS)] [[Artifacts](https://github.com/smth-fun/self-evolving-inference-system)] [[Notes](docs/catalog.en.md#seis)]<br>
@@ -136,6 +139,12 @@ Updated 2026-12-23
 - **AMD KernelForge: Long-Horizon GPU Kernel Optimization**. AMD · Project · Blog 2026-12. [[Code](https://github.com/AMD-AGI/Hyperloom/tree/e98ad3c675bd42e9618a471faa9be2be5f8c1c8d/src/kernelforge)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html)] [[Notes](docs/catalog.en.md#amd-kernelforge)]<br>
   `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Hyperloom’s long-horizon kernel optimizer retains correct, faster variants under independent measurement and carries candidates, failed trials and profiles across agent rounds. AMD reports a mean 1.50× speedup over AITER after 48-hour campaigns for 21 GLM 5.2 operators.
 
+- **ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master**. UCLA / UW–Madison · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.36066v1)] [[Notes](docs/catalog.en.md#artisan)]<br>
+  `Memory` `Harness Evolution` `Evaluation Feedback` — Learns diagnostic tools and optimization guides from agent–expert kernel gaps, then tests and revises them through independent writers and retrieval updates. A library built from ten Trainium 2 practice kernels verifies all 40 unseen kernels and achieves 1.58× over NKIPy.
+
+- **Ascend KernelForge**. zabr1314 · Project · 2026-12. [[Code](https://github.com/zabr1314/ascend-kernel-forge)] [[Write-up](https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/README.md)] [[Notes](docs/catalog.en.md#ascend-kernel-forge)]<br>
+  `Search & Evolution` `Evaluation Feedback` — Provides compile diagnostics, candidate repair and independent evaluation for multi-backend kernel agents. An optional built-in loop refines the best accepted code from failure feedback and retains JSONL trajectories. The release separates isolated-judge demos, per-shape C550 device measurements and unverified full-loop gains.
+
 - **Ascend Mega Kernel Orchestrator**. CANNBot Community · Project · 2026-12. [[Code](https://github.com/hicann/cannbot/tree/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator)] [[Write-up](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/README.md)] [[Notes](docs/catalog.en.md#ascend-mega-kernel-orchestrator)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Organizes iterative Ascend fusion development from specifications through independent retests. Designs use cost estimates, pipeline plans and targeted device experiments. Measurements feed revisions, and pinned implementations receive numerical and device-timing checks.
 
@@ -144,6 +153,9 @@ Updated 2026-12-23
 
 - **CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels**. U. Dhaka / BUET · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.29125v1)] [[Code](https://github.com/meunaught/CuVerFlo)] [[Notes](docs/catalog.en.md#cuverflo)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Guides coding agents through successive Rust CUDA kernel and proof revisions with a callable Verus verifier. Frozen specifications, compiled PTX checks and GPU reference tests gate acceptance. The best agent passes all 30 selected KernelBench Level 1 tasks within the fixed verifier budget.
+
+- **KDA: Kernel Design Agents**. NVIDIA / CMU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.38337v1)] [[Code](https://github.com/NVlabs/kda)] [[Notes](docs/catalog.en.md#kda)]<br>
+  `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Turns production bottlenecks into kernel tasks with workload and numerical contracts. External coding agents iterate through a shared GPU scheduler and isolated judge, while Humanize workflows connect extraction, optimization and reintegration. Controlled studies separate infrastructure, Ralph Loop and expert-skill contributions. B300 serving reports 1.13–1.42× mean-TPOT speedups.
 
 - **kernel-agent-rsi**. err0r4eve3 · Project · 2026-12. [[Code](https://github.com/err0r4eve3/kernel-agent-rsi)] [[Write-up](https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.md)] [[Notes](docs/catalog.en.md#kernel-agent-rsi)]<br>
   `Memory` `Search & Evolution` `Evaluation Feedback` — Provides independent cold paired evaluations and provenance memory for GPU kernel agents. Correctness gates candidates, and the final winner must pass an independent new-seed retest. Only confirmed gains enter long-term experience, while failed candidates are removed from future parent selection.
@@ -154,8 +166,11 @@ Updated 2026-12-23
 - **KernelProof**. ahmadmustafaanis · Project · 2026-12. [[Code](https://github.com/ahmadmustafaanis/KernelProof)] [[Write-up](https://github.com/ahmadmustafaanis/KernelProof/blob/ff79fe7b18c0f78dec61ed258b26b6b9c01f2735/README.md)] [[Notes](docs/catalog.en.md#kernelproof)]<br>
   `Search & Evolution` `Evaluation Feedback` — Connects a Lean checker to bounded model-driven generation and repair, returning proof, refusal or counterexample feedback to the next candidate. Exact source-model verification and floating-point samples are reported separately, with published negative controls showing an RMSNorm error a tolerance test can miss.
 
-- **MAGOS**. AgibotTech · Project · 2026-12. [[Code](https://github.com/AgibotTech/MAGOS)] [[Write-up](https://github.com/AgibotTech/MAGOS/blob/c70fd0c233b01717e02690358f4885ceb590e986/README.md)] [[Notes](docs/catalog.en.md#magos)]<br>
-  `Memory` `Search & Evolution` `Evaluation Feedback` — Uses device traces to jointly revise decode megakernel task graphs, operators and schedules, retaining experiment logs and checking logits across context lengths. The release includes 30-round traces for seven GOS ablations and multiple GPU targets, measured by single-step GPU latency and logical bandwidth utilization.
+- **Lightspeed: Trustworthy Feedback for Agentic Improvement Loops, Tested on CUDA Kernel Optimization**. Trinity College Dublin · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.37458v1)] [[Notes](docs/catalog.en.md#lightspeed)]<br>
+  `External Agent` `Search & Evolution` `Evaluation Feedback` — Organizes CUDA kernel search around trustworthy acceptance, retaining lineage and combining independently judged edits. The main protocol uses pinned clocks, float64 checks and 3-sigma paired tests. A separate 14-task batch exposes unpaired selection, precision changes and device-state leakage, distinguishing real gains from measurement artifacts.
+
+- **MAGOS: An Autonomous Megakernel Agent for Jointly Optimizing Task Graphs, Operators, and Schedules**. AgiBot / ZJU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.36795v1)] [[Code](https://github.com/AgibotTech/MAGOS)] [[Write-up](https://github.com/AgibotTech/MAGOS/blob/c70fd0c233b01717e02690358f4885ceb590e986/README.md)] [[Notes](docs/catalog.en.md#magos)]<br>
+  `Memory` `Search & Evolution` `Evaluation Feedback` — Traces device stalls to jointly revise decode megakernel task graphs, operators and worker queues, retaining candidates through numerical checks and paired retests. The new paper covers 60 configurations on three GPU architectures and reports 1.02–1.45× faster decode steps over the faster tuned vLLM/SGLang baseline.
 
 - **MEAKO — Bundle Within, Hand Off Across: Decision Ownership for LLM Kernel Optimization**. CMU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.23217v1)] [[Notes](docs/catalog.en.md#meako)]<br>
   `Memory` `Search & Evolution` — Organizes kernel search around direction experts and cross-direction routing. Experts combine private mistake experience, implementation lineage and hardware profiles for local optimization. A router redirects stalled searches, testing whether coherent decision ownership preserves useful optimization context.
@@ -350,6 +365,9 @@ Updated 2026-12-23
 
 ## Training Systems
 
+- **ENIGMA: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration -- LLM-Guided Optimization of Step Time, Peak Memory, and Numerical Error**. NYIT · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.38482v1)] [[Notes](docs/catalog.en.md#enigma-training)]<br>
+  `Search & Evolution` `Evaluation Feedback` — Guides LLM search for equivalent training-update graphs by changing dependencies, layouts and tensor lifetimes across forward, backward and optimizer computation. Full-state error, memory and whole-step timing gate candidates. Across six model families and 83 timed comparisons on one RTX A6000, median speedup over compiled baselines is 1.408×.
+
 - **GPU Speedrun: Automated GPU Experiment Loops for Coding Agents**. bangzhehuang · Project · 2026-12. [[Code](https://github.com/bangzhehuang/gpu-speedrun)] [[Write-up](https://github.com/bangzhehuang/gpu-speedrun/blob/b14186b8beb6b5ad12de6b9955d2fa311d59e443/README.md)] [[Artifacts](https://github.com/bangzhehuang/modded-nanogpt/tree/fc772cfb7ba811c417d8c83e88ffb8defc417359/records/track_1_short/2026-12-13_H100Kernels)] [[Notes](docs/catalog.en.md#gpu-speedrun)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Moves per-candidate reasoning out of the experiment loop: a coding agent designs implementation families while scripts generate, check, time and mutate variants. Selected kernels and schedules are jointly retested in full training. A public nanoGPT case reports 5.07% less mean training time on the same 8×H100 node.
 
@@ -392,8 +410,17 @@ Updated 2026-12-23
 - **Auto-KForge — Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation**. Gimlet Labs · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.15895v1)] [[Notes](docs/catalog.en.md#auto-kforge-analysis)]<br>
   `Evaluation Feedback` — Analyzes Auto-KForge's production kernel search through hardware-ceiling attainment, numerical contracts and shape coverage. Shared lineage and profiling guide revisions, while all-case correctness and geometric-mean timing constrain isolated-shape wins. Failure cases expose input-range and deployment problems hidden by large reported speedups.
 
+- **The Exploration Cost of Feedback — Feedback Is Not a Free Lunch: The Exploration Cost of Auxiliary Information in Agentic Algorithm Discovery**. Georgia Tech / MSR · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.36306v1)] [[Notes](docs/catalog.en.md#feedback-exploration-cost)]<br>
+  `Evaluation Feedback` — Studies how truthful diagnostics affect iterative search for simulated data-center workload, battery and cooling controllers. Across five models, the strongest 100-submission runs with sustained diagnostics explore fewer new dependencies and score lower. Fixed-history continuations show that detailed feedback can also restrict later exploration.
+
 - **Guidance Agent for GPU Kernel Optimisation**. redbluetulip · Project · 2026-12. [[Code](https://github.com/redbluetulip/kernel-agent)] [[Write-up](https://github.com/redbluetulip/kernel-agent/blob/f2f811190a0e78cbc9bb0dd4729da46cea342ab2/README.md)] [[Notes](docs/catalog.en.md#guidance-agent-gpu-kernels)]<br>
   `Evaluation Feedback` — Forks a GDN kernel search from the same starting state to compare two one-time human prompts. Independent retests on an RTX 4060 Laptop GPU give a paired speed ratio of 1.304× across three interleaved blocks. The public repository includes search records and a CPU prototype.
+
+- **Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems**. UIUC / ANL · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.39325v1)] [[Notes](docs/catalog.en.md#heterogeneity-agent-dse)]<br>
+  `Evaluation Feedback` — Studies iterative LLM search over training, serving and AI–HPC resource allocations using a calibrated analytical evaluator with power, device and fabric constraints. Better modeling reduces the estimated same-generation heterogeneous advantage from 34% to 1.3%. A 118-run agent study separates feedback fidelity from search effectiveness.
+
+- **HotSwap-Bench**. grandolantow · Project · 2026-12. [[Code](https://github.com/grandolantow/hotswap-bench)] [[Write-up](https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/README.md)] [[Notes](docs/catalog.en.md#hotswap-bench)]<br>
+  `Evaluation Feedback` — Tests whether serving hot updates activate the intended code, preserve outputs and restore correctly. An external judge records transactions and independent execution evidence, while replay recomputes verdicts from journals. Mock negative controls and RSInfer adapters separate replay success, mechanism evidence and performance certification.
 
 - **inferdiff**. SubaruNatsuki01 · Project · 2026-12. [[Code](https://github.com/SubaruNatsuki01/inferdiff)] [[Write-up](https://github.com/SubaruNatsuki01/inferdiff/blob/756ac2ea4019e00481afdbbadfede17bfd3430d1/docs/design.md)] [[Notes](docs/catalog.en.md#inferdiff)]<br>
   `Evaluation Feedback` — Provides numerical-regression feedback for inference optimization. Position-wise comparison uses full-logit hashes and noise thresholds calibrated across reference batch shapes to distinguish exact matches, approximate matches and threshold violations. The verdict can gate CI, and supported backends expose the first divergent module.

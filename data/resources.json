@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -1141,12 +1141,12 @@
         "en": "A judge allocates further budget from measurement evidence and an integrator retests compatible changes. Later sessions can reuse validated recipes within the same software stack and scope."
       },
       "finding": {
-        "zh": "v1.3.0 启用统一多分支会话，提供独立的基线就绪流程并增加 xDiT。随后主分支继续支持 GEAK、KernelForge 与配方库，移除了本地 Experience KB、托管运行与离线 RSI 研究模块。",
-        "en": "V1.3.0 standardizes multi-branch sessions, separates baseline enablement and adds xDiT. Later main keeps GEAK, KernelForge and the recipe store while removing the workspace Experience KB, hosted runs and offline RSI studies."
+        "zh": "v1.3.0 统一多分支会话与独立基线修复。12 月 24 日主分支将 Arbor 接入 --autonomous-agent engine，并允许会话把代理分支放到其他节点。Rüppell 跟踪工具尚未由会话启动。",
+        "en": "V1.3.0 standardizes multi-branch sessions and separate baseline repair. December 24 main integrates Arbor through --autonomous-agent engine and places agent branches on other session nodes. Sessions do not yet start the Rüppell tracer."
       },
       "limitation": {
-        "zh": "v1.3.0 和后续主分支的经验设施不同。GPU 共享限本地单卡 TP=1，默认关闭。历史生产案例和 Arbor 的结果对应各自的软件版本及设置。",
-        "en": "V1.3.0 and later main have different experience components. GPU sharing is opt-in and limited to local single-GPU sessions with TP=1. Historical production and Arbor results apply to their respective versions and setups."
+        "zh": "v1.3.0 与后续主分支的经验设施不同，原工作区 Experience KB 已移除。新集成的引擎和多节点分支尚无对应的同条件收益比较。GPU 共享仍是默认关闭的本地单卡 TP=1 功能，历史结果须匹配版本。",
+        "en": "V1.3.0 and later main differ in experience components, with the original workspace Experience KB removed. No matched gain comparison was verified for the newly integrated engine or multi-node branches. GPU sharing remains an opt-in local single-GPU TP=1 feature, and historical results require version matching."
       },
       "links": {
         "code": "https://github.com/AMD-AGI/Hyperloom",
@@ -1217,9 +1217,19 @@
           "url": "https://github.com/AMD-AGI/Hyperloom/pull/3192",
           "locator": "Merged main-branch refactor. Removed local Experience KB and hosted backends, and retained the distinct recipe store and kernel backends.",
           "version": "commit e98ad3c675bd42e9618a471faa9be2be5f8c1c8d"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/819515832d26ffe4e3637acf97dfce03feda19f4/hyperloom/README.md",
+          "locator": "Imported campaign engine and tracer are listed separately from the session program, with no current session invocation.",
+          "version": "commit 819515832d26ffe4e3637acf97dfce03feda19f4"
+        },
+        {
+          "url": "https://github.com/AMD-AGI/Hyperloom/blob/97d788707371838a23ba19cbb630aafa3fc73604/hyperloom/README.md",
+          "locator": "Current map connects campaign engine through --autonomous-agent engine and lists multi-node session support, while tracer invocation remains absent.",
+          "version": "commit 97d788707371838a23ba19cbb630aafa3fc73604"
         }
       ],
-      "reviewed_on": "2026-12-22",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "publication": "ROCm technical blog",
       "code_status": "public",
@@ -1685,8 +1695,8 @@
         "en": "Gives agents a fixed budget to optimize prefill, decode, concurrency or a combined objective, retaining trajectories and checking quality and integrity."
       },
       "finding": {
-        "zh": "对比同预算简单搜索与 agent，揭示方案探索、部署和系统化测量的差异。",
-        "en": "Compares agents with equal-budget simple search and exposes differences in exploration, deployment and systematic evaluation."
+        "zh": "同预算对照揭示代理在探索、部署和测量上的差异。12 月 23 日实现修正准确率恰好达到质量门槛时的浮点误拒，用匹配样本计数进行精确边界比较。",
+        "en": "Equal-budget controls expose differences in exploration, deployment and measurement. December 23 code fixes floating-point false rejection exactly at the quality threshold, using matched sample counts for an exact boundary comparison."
       },
       "limitation": {
         "zh": "衡量开放式优化任务的表现，不独立证明持续学习。质量门槛与完整性检查仍是具体协议。",
@@ -1707,9 +1717,14 @@
           "url": "https://jeybird248.github.io/",
           "locator": "News 2026-06-17 · Selected publications: InferenceBench, ICML 2026 AIWILD Workshop Spotlight",
           "version": "checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/aisa-group/InferenceBench/blob/0bc750142d8481dc1f2f6e5c04ccf3447f4b57ff/src/eval/inference/quality_gate.py",
+          "locator": "compute_quality_gate: inclusive threshold uses exact matched hit-count ratios when sample counts and reported accuracies agree.",
+          "version": "commit 0bc750142d8481dc1f2f6e5c04ccf3447f4b57ff"
         }
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "arxiv": "2607.20468",
       "version": "v1",
@@ -3111,12 +3126,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.16 预发布版汇总常驻多实例预填充、解码与异步轮次支持。知识入口统一为 find、read 和可选 directory，按冻结来源交付并记录实际读取。跨 rank 归档诊断另可校验预期 rank 集合。",
-        "en": "Prerelease v0.4.16 packages resident multi-instance prefill/decode and asynchronous rounds. Knowledge access is unified as find, read and optional directory, delivering pinned sources with actual-read receipts. Cross-rank archive diagnosis can additionally validate expected rank coverage."
+        "zh": "v0.4.17 发布知识短名单和可选多级筛选。12 月 24 日源码为 Ascend 服务增加可选 MindIE S1 仿真与 S3 短测，合计预算限可比 S4 运行的 10%，不替代强制 S2 与 S4 验收。",
+        "en": "V0.4.17 adds knowledge shortlists and optional multistage screening. December 24 source adds optional MindIE S1 simulation and S3 short runs for Ascend services, together capped at 10% of a comparable S4 run without replacing mandatory S2/S4 checks."
       },
       "limitation": {
-        "zh": "多实例常驻流程的新增证据来自实现与测试。解码 ACLGraph 重捕获需显式启用，真机服务收益仍须独立验收。Continuous Lane 和 CPU 回放覆盖离线组件，RSIBench-Infra Lite 的正式运行沿用上游环境。",
-        "en": "New multi-instance evidence covers implementation and tests. Decode ACLGraph recapture is opt-in and live serving gains require independent acceptance. Continuous Lane and CPU replay cover offline components. Formal RSIBench-Infra Lite runs use the upstream environment."
+        "zh": "多级筛选默认关闭，需要冻结相应设备证据。编译通过不关闭运行时覆盖缺口，筛选不承担最终性能评分。多实例常驻支持和发布检查不代表真机服务收益，终测仍须独立验收。",
+        "en": "Multistage screening is off by default and requires the corresponding frozen device evidence. Compilation does not close runtime coverage gaps, and screening does not provide final performance scores. Resident multi-instance support and release checks do not establish serving gains, which still require independent final acceptance."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3352,9 +3367,24 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/168970886a149b8f165ef54022085eb3388dbdea/src/inferrsi/apps/cli/atomic_knowledge.py",
           "locator": "find/read/directory command dispatch and source-pinned knowledge delivery",
           "version": "commit 168970886a149b8f165ef54022085eb3388dbdea"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.17",
+          "locator": "December 23 software release, source revision and explicit separation from campaign/performance acceptance.",
+          "version": "v0.4.17"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/0386d47b6c1faa4a3962453d09c1b1cdc6004891/docs/guides/candidate-static-check.md",
+          "locator": "Multistage opt-in screening, per-impact checks, coverage gaps and replay boundaries.",
+          "version": "commit 0386d47b6c1faa4a3962453d09c1b1cdc6004891"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/87a4694cef01b3f241ba2ed5c99a95041fc29c52/docs/guides/candidate-static-check.md",
+          "locator": "Optional MindIE S1/S3 stages share a 10% S4 budget, skip hot switches and preserve required S2 evidence, S4 checks and selection rules.",
+          "version": "commit 87a4694cef01b3f241ba2ed5c99a95041fc29c52"
         }
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -4616,7 +4646,7 @@
         "cross-task",
         "cross-run"
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "publication": "ARSI",
       "code_status": "public",
@@ -4637,8 +4667,8 @@
         "en": "Existing evidence covers five-operator Reflection comparisons, one vLLM workload and independent Ascend C delivery checks. December 22 adds a cross-experiment topic library grounded in call evidence and retrieved in later rounds, with experiment budgets and separate Memory operation charges recorded independently."
       },
       "limitation": {
-        "zh": "推理结果来自一个固定负载，新的跨实验经验库尚无对应的硬件收益消融。Ascend C 复现依赖外部算子包、录制张量和 NPU。新版实验存储限定单机共享进程命名空间，旧实验需原版本读取。",
-        "en": "Serving results cover one fixed workload, and the new cross-experiment library has no corresponding hardware-gain ablation. Ascend C reproduction needs external operator packages, captured tensors and an NPU. The new journal assumes one host/shared PID namespace, and older experiments need their original reader."
+        "zh": "推理结果来自一个固定负载，跨实验经验库尚无硬件收益消融。12 月 24 日说明明确 Memory 是过去经验，查阅和复验均可选，不能视为当前已验证结论。Ascend C 复现需外部算子包、张量与 NPU，实验存储限定单机共享进程命名空间。",
+        "en": "Serving results cover one fixed workload, and cross-experiment memory has no hardware-gain ablation. December 24 guidance treats Memory as past experience with optional lookup and verification, not a currently verified conclusion. Ascend C needs external kernels, tensors and an NPU. Journals assume one host/shared PID namespace."
       },
       "summary": {
         "zh": "以项目级 Memory 和 Reflection 支撑 vLLM 参数搜索及 Ascend 算子优化。迭代后把执行证据整理为带条件的经验，在后续代理调用前推荐，或供主动检索。多个实验可共享同一经验库，提案提示与插件资源另由 Reflection 修订。",
@@ -4735,6 +4765,11 @@
           "url": "https://github.com/ARSI-LAB/ARSI/blob/141c4f753d98bc7fe4e53b4f821e638e8dd056f3/src/plugins/memory-agent/service.ts",
           "locator": "Evidence-backed Memory policy execution and validated role results",
           "version": "commit 141c4f753d98bc7fe4e53b4f821e638e8dd056f3"
+        },
+        {
+          "url": "https://github.com/ARSI-LAB/ARSI/blob/48ed012273997d729770d80afbe23ae9893b14b3/docs/users/guides/memory.md",
+          "locator": "Memory delivery distinguishes past experience from current results and makes lookup and verification optional.",
+          "version": "commit 48ed012273997d729770d80afbe23ae9893b14b3"
         }
       ],
       "institutions": [
@@ -8104,12 +8139,12 @@
         "en": "A stateful Verifier checks evidence after measurements, compaction and attempted exit. Across runs, a cognitive agent diagnoses guidance gaps and revises permitted rules and tools, with isolated paired replay and human approval preceding reuse."
       },
       "finding": {
-        "zh": "固定初始运行时和同一优化代理的对照中，演化后的 Verifier 使最终引擎比早期 Verifier 快 1.97×。认知代理的一次已采纳修订在八个历史状态上补出两个漏检，并保留六个先前正确决策。",
-        "en": "With a fixed starting runtime and worker agent, the evolved Verifier yields an engine 1.97× faster than the early Verifier. One adopted cognitive-agent revision catches two missed checks and preserves six earlier correct decisions across eight saved states."
+        "zh": "论文的固定起点对照中，演化 Verifier 的最终引擎比早期版本快 1.97×。12 月 24 日 FlashRT 产物另报告 RTX 5090 融合流水线：π0.5 为 3.87 ms，GR00T N1.7 为 3.50 ms，分别采用十步与四步去噪。",
+        "en": "The paper’s fixed-start comparison yields an engine 1.97× faster with the evolved Verifier. Separate December 24 FlashRT artifacts report RTX 5090 fused pipelines at 3.87 ms for π0.5 and 3.50 ms for GR00T N1.7, with ten and four denoising steps respectively."
       },
       "limitation": {
-        "zh": "Harness 修订仍需人工批准，全自动采纳是后续目标。主要部署端点包含工程师编写的早期修订，认知代理案例检验的是一次修订。每个端点来自一次优化运行，动作余弦也不等于任务成功率。公开 FlashRT 是被优化引擎，完整 Anydev-Auto Harness 未确认开源。",
-        "en": "Harness revisions still need human approval, with fully automatic adoption left for future work. Headline endpoints include engineer-authored revisions, while the cognitive-agent case tests one revision. Each endpoint comes from one optimization run, and action cosine is distinct from task success. Public FlashRT is the target engine, and a complete Anydev-Auto harness release was not confirmed."
+        "zh": "Harness 修订仍需人工批准，全自动采纳是后续目标。主要部署端点包含工程师编写的早期修订，认知代理案例检验的是一次修订。每个端点来自一次优化运行，动作余弦也不等于任务成功率。公开 FlashRT 是被优化引擎，完整 Anydev-Auto Harness 未确认开源。 新增 FlashRT 流水线结果属于目标引擎产物，不是 Verifier 演化的受控对照。",
+        "en": "Harness revisions still need human approval, with fully automatic adoption left for future work. Headline endpoints include engineer-authored revisions, while the cognitive-agent case tests one revision. Each endpoint comes from one optimization run, and action cosine is distinct from task success. Public FlashRT is the target engine, and a complete Anydev-Auto harness release was not confirmed. New FlashRT pipeline results are target-engine artifacts, not controlled Verifier-evolution comparisons."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2612.10445v2",
@@ -8136,9 +8171,14 @@
           "url": "https://arxiv.org/abs/2612.10445v2",
           "locator": "Official v2 citation title, unchanged author list and December 8 revision date",
           "version": "arXiv v2"
+        },
+        {
+          "url": "https://github.com/flashrt-project/FlashRT/blob/c3b7db03e0e47969c3c54e98206e4843b415eaa2/README.md",
+          "locator": "December 24 fused RTX 5090 picture-to-action pipeline readings and model-specific denoising-step settings.",
+          "version": "commit c3b7db03e0e47969c3c54e98206e4843b415eaa2"
         }
       ],
-      "reviewed_on": "2026-12-10",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "arxiv": "2612.10445",
       "version": "v2",
@@ -8852,7 +8892,7 @@
       "links": {
         "code": "https://github.com/redai-studio/RedRSI-Serve",
         "docs": "https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md",
-        "paper": "https://arxiv.org/abs/2612.18163v1"
+        "paper": "https://arxiv.org/abs/2612.18163v2"
       },
       "sources": [
         {
@@ -8924,14 +8964,19 @@
           "url": "https://github.com/redai-studio/RedRSI-Serve/blob/3fe886c99e183d4bc37497876c088717d0f8f9e3/engines/hotswap-runtime/kunlun-sglang-hotswap/README.md",
           "locator": "Kunlunxin device support, three hot-swap tiers and minimal-base/minimal-baseline controls",
           "version": "commit 3fe886c99e183d4bc37497876c088717d0f8f9e3"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18163v2",
+          "locator": "December 22 revision · §6 expanded related-work and runtime comparison · §5 and Appendix D retain the controlled and long-horizon experimental scopes",
+          "version": "arXiv v2"
         }
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "publication": "arXiv",
       "code_status": "public",
       "arxiv": "2612.18163",
-      "version": "v1",
+      "version": "v2",
       "authors": [
         "Juntong Wu",
         "Junyi Chen",
@@ -9868,12 +9913,12 @@
         "en": "TileProver iteratively constructs proofs using Lean errors and remaining goals, a lemma library and specialized tactics, followed by independent checking. Floating-point rewrites are proved or statistically tested and retained as explicit assumptions."
       },
       "finding": {
-        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标，浮点部分证明 364 对等价并反驳 27 对。后续源码扩展 Tensor Descriptor 等语义。12 月 22 日新增显式无穷、NaN 与成功全内存等价关系。",
-        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real goals and verifies 364 floating-point equivalents while refuting 27. Later source expands tensor-descriptor semantics. December 22 adds explicit infinity/NaN values and successful whole-memory equivalence."
+        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标并验证 364 对浮点等价。后续源码增加显式 NaN、无穷与全内存等价，12 月 23 日补充带 Triton 整数语义和索引界限的正确性陈述。",
+        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real goals and verifies 364 floating-point equivalents. Later source adds explicit NaN/infinity and whole-memory equivalence. December 23 correctness statements incorporate Triton integer semantics and index bounds."
       },
       "limitation": {
-        "zh": "证明受支持的 Triton 子集、输入契约和显式规则约束，聚焦源码语义。Tensor Descriptor 的新增核对采用 Triton 3.7.1 离线编译，部分硬件对齐与传输限制尚未建模。论文消融的各次尝试独立保留新引理。",
-        "en": "Proofs cover source semantics under the supported Triton subset, input contracts and explicit rules. New tensor descriptor checks use compile-only Triton 3.7.1 reference probes, with some hardware alignment and transfer limits outside the model. Paper ablations retain generated lemmas within each attempt."
+        "zh": "证明受源码子集、输入契约和显式规则约束。正确性陈述的浮点值按实数解释，浮点等价依赖给定规则，不能视为完整 IEEE-754 模型。Tensor Descriptor 的既有参考核对限离线编译，部分硬件约束未建模。",
+        "en": "Proofs depend on the supported source subset, input contracts and explicit rules. Correctness treats floating values as reals, and floating equivalence depends on admitted rules rather than a complete IEEE-754 model. Existing tensor-descriptor reference checks are compile-only, with some hardware constraints outside the model."
       },
       "summary": {
         "zh": "为代理生成或改写 Triton 内核提供机器可检查的验证环节。TileProver 根据 Lean 反馈搜索证明并复用引理与策略，区分实数正确性、带显式浮点规则的等价性及反例，避免把有限测试通过直接视为正确性证明。",
@@ -9948,9 +9993,14 @@
           "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/3913725274d6b664c98dbd4302a1d11960dd62f0/VeriTile/Triton/Float/BackendMemory.lean",
           "locator": "Equivalent requires successful executions and equality of every typed memory cell, with access safety separate",
           "version": "commit 3913725274d6b664c98dbd4302a1d11960dd62f0"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/7effd5029afef5277853b1b1cd6293a8bf6721e5/documents/CorrectnessSurfaces.md",
+          "locator": "Real-valued correctness with Triton integer semantics, Int32Indexable premises, admitted-rule equivalence and explicit separation from an IEEE arithmetic model.",
+          "version": "commit 7effd5029afef5277853b1b1cd6293a8bf6721e5"
         }
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-25",
       "reproduced": false
     },
     {
@@ -11407,12 +11457,12 @@
         "en": "A Gaussian process proposes parameter sets from past measurements and estimated risk. Ascend replays add evidence before a separate request set compares the candidate with the incumbent and selects the stronger policy."
       },
       "finding": {
-        "zh": "在双卡 910B3 的 192 条合成请求上，复用经验组报告 139.80 tok/s，冷启动为 134.00 tok/s。上一轮策略为 142.01 tok/s，平均响应时间也更短，因而被保留。",
-        "en": "Across 192 synthetic requests on two 910B3 devices, the experience-reuse run reports 139.80 tok/s versus 134.00 tok/s from cold start. The previous policy is retained at 142.01 tok/s with lower mean response time."
+        "zh": "双卡 910B3 的原实验保留更快的上轮策略。12 月 24 日增加外部算子验证流：按新负载或持续退化触发隔离采样，核对批次、候选回执和服务验收。另有默认关闭的调度与前缀复用扩展。",
+        "en": "The original two-910B3 experiment retains the faster previous policy. December 24 adds operator verification streams: new loads or sustained regressions can trigger isolated capture with batch, receipt and serving checks. Scheduling and prefix-reuse extensions remain opt-in."
       },
       "limitation": {
-        "zh": "公开记录覆盖双卡上的 Qwen3.6-35B-A3B 与合成请求。自带示例可离线复算并生成报告，真机重测需要匹配的 vLLM-Ascend 和设备。",
-        "en": "Public records cover Qwen3.6-35B-A3B and synthetic requests on two devices. Bundled examples regenerate the report offline. New device measurements require matching vLLM-Ascend and hardware."
+        "zh": "已有设备结果覆盖 Qwen3.6-35B-A3B 与双卡合成请求。新控制器默认仅逻辑时钟推演，不自动启动监控线程，模拟用例不是部署证据。显式执行需匹配设备、完整原批次与独立空闲服务。",
+        "en": "Existing device results cover Qwen3.6-35B-A3B and synthetic two-device requests. New control defaults to logical-clock simulation and starts no monitoring thread. Mock cases are not deployment evidence. Explicit execution requires matching devices, complete original batches and an isolated idle service."
       },
       "summary": {
         "zh": "用真机回放的吞吐、首 token 时延和正确性反馈调优 vLLM 合批和排队。高斯过程读取历史实测，独立测试决定是否替换既有策略。在公开的 Ascend 实验中，经验复用优于从头搜索，最终保留吞吐更高的上一轮策略。",
@@ -11442,9 +11492,14 @@
           "url": "https://github.com/GML-Ascend/RecuRSInfer/commit/3cd3eb0690609e6bc4962c39e25697b0a2f741d2",
           "locator": "Source, benchmark and experience fixtures first published on December 18 UTC.",
           "version": "commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2"
+        },
+        {
+          "url": "https://github.com/GML-Ascend/RecuRSInfer/blob/b6fdaf8b70db7911d06ab315a98e5c1640dc894a/docs/OPERATOR.md",
+          "locator": "Load/regression triggers, isolated real-batch replay, receipt checks, default logical-clock control and explicit execution boundaries.",
+          "version": "commit b6fdaf8b70db7911d06ab315a98e5c1640dc894a"
         }
       ],
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -12088,8 +12143,8 @@
         "en": "Version 0.11.0 publishes five offline tools and the knowledge bundle. Current source confirms champions with a new seed and independent full measurements, demotes failed candidates as future parents and stores long-term gains only from confirmed measurements. C500 cases and C600 revalidation remain separate."
       },
       "limitation": {
-        "zh": "旧平台经验用于提出待复验的方向。C600 外推效果与完整硬件证据仍待独立核实。配对验收要求设备、驱动和工作负载相符。",
-        "en": "Earlier-platform lessons suggest directions for revalidation. Transfer to C600 and complete device evidence remain unverified. Paired acceptance depends on matched hardware, drivers and workload."
+        "zh": "截至 12 月 25 日，官方仓库返回 HTTP 404，既有记录保留此前核实的公开版本。旧平台经验只能提出待复验方向，C600 外推和完整设备证据仍待核实。配对验收要求硬件、驱动与工作负载匹配。",
+        "en": "As of December 25 the official repository returns HTTP 404. This entry retains previously verified public-version evidence. Earlier-platform lessons suggest directions for revalidation, while C600 transfer and complete device evidence remain unverified. Paired acceptance requires matched hardware, drivers and workloads."
       },
       "summary": {
         "zh": "为 GPU 内核代理提供独立冷态配对评测与带来源的经验库。候选先通过正确性门控，最终优胜者还需用新种子独立复测。仅确认后的收益进入长期经验，失败候选从后续父节点集合中撤销。",
@@ -12146,7 +12201,7 @@
       },
       "publication": "Project technical write-up",
       "code_status": "public",
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-25",
       "reproduced": false
     },
     {
@@ -12361,8 +12416,8 @@
         "en": "Refines bottleneck predictions before selecting patches for expensive implementation. Measured deployment gains reward analyzer training with the implementer fixed."
       },
       "finding": {
-        "zh": "冻结环境来自已合并的性能 PR。50 路分析在时间留出集恢复专家改进的 103.8%，另给出异步分析器训练的吞吐比较。",
-        "en": "Frozen playgrounds come from merged performance PRs. Fifty analysis tracks recover 103.8% of expert improvement on a post-cutoff held-out split. Asynchronous analyzer training has a separate throughput comparison."
+        "zh": "50 路分析在原时间留出集恢复专家改进幅度的 103.8%。12 月 23 日 v2 增加 Ext100 留出集，使留出评测共 170 项，并补充跨模型复验和多重比较校正。",
+        "en": "Fifty analysis tracks recover 103.8% of expert improvement on the original post-cutoff split. December 23 V2 adds Ext100 for 170 total held-out items, with cross-model replication and multiple-comparison corrections."
       },
       "limitation": {
         "zh": "103.8% 是相对专家改进幅度的比值。官网标注代码、模型和基准待发布，训练吞吐收益与服务提速属于不同实验。",
@@ -12373,7 +12428,7 @@
         "en": "Evaluates deployment patches in frozen vLLM and SGLang playgrounds. Iterative gap analysis refines executable bottleneck predictions before selecting implementations, and measured gains train the analyzer. Fifty analysis tracks recover 103.8% of expert improvement on a post-cutoff held-out split."
       },
       "links": {
-        "paper": "https://arxiv.org/abs/2612.31405v1",
+        "paper": "https://arxiv.org/abs/2612.31405v2",
         "project": "https://lmsysdojo.github.io/"
       },
       "sources": [
@@ -12386,12 +12441,17 @@
           "url": "https://lmsysdojo.github.io/",
           "locator": "Author affiliations · Code soon, Model soon, Benchmark soon · Gap analysis and analysis RL",
           "version": "checked 2026-12-23"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31405v2",
+          "locator": "§2 and Appendix A.4 Ext100 expands total held-out evaluation to 170 items · §5 and Appendix D.3–D.6 replication, bootstrap intervals and Holm-corrected comparisons",
+          "version": "arXiv v2"
         }
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "arxiv": "2612.31405",
-      "version": "v1",
+      "version": "v2",
       "publication": "arXiv",
       "code_status": "not-linked",
       "authors": [
@@ -12535,37 +12595,45 @@
         "en": "Agents propose kernel and engine edits while deterministic code gates correctness, numerical quality and paired A/B gains. Accepted stacks become later baselines, and work is ranked by expected gain per hour."
       },
       "finding": {
-        "zh": "持续中的 Qwen3.5-4B 用例达到总基线的 1.92× 吞吐，主要收益来自两项人工输入方案。自主循环前 7.9 小时另增加已确认的 13.3%。",
-        "en": "The ongoing Qwen3.5-4B campaign reaches 1.92× original throughput, mainly from two user-entered changes. The autonomous loop adds a confirmed 13.3% over its first 7.9 hours."
+        "zh": "前 7.9 小时的自主循环确认增加 13.3% 吞吐。v2 新增 12 月 22 日对照，当前栈为 vLLM 默认配置的 2.71×、原始人工配置的 1.96×。总收益包含人工方案、并发调整和低精度权重。",
+        "en": "The first 7.9 autonomous hours add a confirmed 13.3% throughput. V2 adds December 22 comparisons: the current stack reaches 2.71× vLLM defaults and 1.96× the original manually configured stack. Total gains include user-entered changes, concurrency tuning and lower-precision weights."
       },
       "limitation": {
-        "zh": "这是单模型、单 GPU 的离线吞吐中期报告。多周无人值守尚非已完成实验，在线到达负载和多 GPU 不在测试范围。有限质量检查与补丁护栏的覆盖有边界，独立代码发布未确认。",
-        "en": "This interim report covers one model and GPU with offline throughput. Weeks of unattended operation have not been demonstrated, and online arrival workloads and multi-GPU execution are outside the tests. Quality gates and patch guards have bounded coverage. An independent code release was not verified."
+        "zh": "单模型、单 GPU 离线吞吐的中期报告。v2 默认配置对照每项仅运行一个引擎会话，不等同于改动验收时的配对证据。在线到达、多 GPU 和多周无人值守尚未验证。质量检查有限，独立代码发布未确认。",
+        "en": "An interim report on one model/GPU with offline throughput. Each V2 default-configuration comparison uses one engine session and differs from paired acceptance evidence. Online arrivals, multi-GPU execution and weeks of unattended operation remain untested. Quality checks are finite, and an independent code release was not verified."
       },
       "summary": {
-        "zh": "用确定性的质量与配对 A/B 门控筛选代理提出的 vLLM 内核和引擎改动，保留可恢复的补丁栈与工作账本。Qwen3.5-4B、RTX 5090 的中期实验中，自主循环前 7.9 小时增加已确认的 13.3% 吞吐，总收益另包含人工输入方案。",
-        "en": "Screens agent-proposed vLLM kernel and engine edits with deterministic quality gates and paired A/B tests, retaining recoverable patch stacks and work ledgers. In the interim Qwen3.5-4B campaign on RTX 5090, the autonomous loop adds a confirmed 13.3% throughput in 7.9 hours. Total gains also include user-entered changes."
+        "zh": "用确定性质量门控和配对 A/B 检验筛选代理提出的 vLLM 改动，保留可恢复的补丁栈和工作账本。自主循环前 7.9 小时确认增加 13.3% 吞吐。v2 将当前栈与默认配置的 2.71× 对照单列，明确其中还包含人工配置、并发调整和低精度权重。",
+        "en": "Screens agent-proposed vLLM edits with deterministic quality gates and paired A/B tests, retaining recoverable patch stacks and work ledgers. The first 7.9 autonomous hours add a confirmed 13.3% throughput. V2 separately reports 2.71× over defaults, including manual settings, concurrency changes and lower-precision weights."
       },
       "links": {
-        "paper": "https://arxiv.org/abs/2612.31832v1"
+        "paper": "https://arxiv.org/abs/2612.31832v2"
       },
       "sources": [
         {
           "url": "https://arxiv.org/html/2612.31832v1",
           "locator": "Author affiliation · §3 architecture · §§6–8 gates and persistent loop · §9 Claude Agent SDK runtime · §10 campaign attribution · §12 limits",
           "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31832v2",
+          "locator": "§5.3 Lightspeed kernel search · §10 interim campaign attribution · §10.8 Table 7 default/original/current comparisons and single-session protocol · §12 limits",
+          "version": "arXiv v2"
         }
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
       "arxiv": "2612.31832",
-      "version": "v1",
+      "version": "v2",
       "publication": "arXiv",
       "code_status": "not-linked",
       "authors": [
         "Sicheng Zhao"
       ],
-      "agent_driver": "external"
+      "agent_driver": "external",
+      "related": [
+        "lightspeed"
+      ]
     },
     {
       "id": "pallasbench",
@@ -12718,13 +12786,14 @@
     {
       "id": "magos",
       "name": "MAGOS",
-      "title": "MAGOS",
+      "title": "MAGOS: An Autonomous Megakernel Agent for Jointly Optimizing Task Graphs, Operators, and Schedules",
       "date": "2026-12",
-      "date_kind": "release",
+      "date_kind": "paper",
       "category": "kernels",
       "contribution": "method",
       "institutions": [
-        "AgibotTech"
+        "AgiBot",
+        "ZJU"
       ],
       "hardware": [
         "NVIDIA RTX 4090D",
@@ -12752,20 +12821,21 @@
         "en": "Attributes waits from device traces, changes the graph, operators or schedule, then retests four context lengths and checks logits. Logged outcomes guide subsequent rounds."
       },
       "finding": {
-        "zh": "公开 9 个模型的 17 个固定目标及逐目标结果。GOS 七种消融各跑 30 轮，8,192 token 配置的逻辑 MBU 从轮转调度的 58.01% 提升至联合优化的 85.77%。",
-        "en": "Publishes 17 fixed targets across nine models and per-target results. Seven GOS ablations each run 30 rounds. At 8,192 tokens, logical MBU rises from round-robin scheduling at 58.01% to joint optimization at 85.77%."
+        "zh": "新论文在三代 GPU 的 60 个配置上，相对调优后的 vLLM 与 SGLang 中更快者，报告解码步加速 1.02–1.45×。代码另公开七种 GOS 消融各 30 轮的轨迹。",
+        "en": "The new paper reports 1.02–1.45× faster decode steps across 60 configurations on three GPU architectures against the faster tuned vLLM/SGLang baseline. The code separately publishes 30-round traces for seven GOS ablations."
       },
       "limitation": {
         "zh": "计时只覆盖固定输入与缓存状态下的 GPU 解码步，排除预填充、CPU 调度及采样。逻辑 MBU 采用项目规定字节模型。单任务内迭代和已发布算子不能证明优化器跨任务能力增长。",
         "en": "Timing covers a GPU decode step from fixed inputs/cache state, excluding prefill, CPU scheduling and sampling. Logical MBU uses the project byte model. Within-task iteration and published kernels do not establish growth of cross-task optimizer capability."
       },
       "summary": {
-        "zh": "根据设备轨迹联合修改解码 Megakernel 的任务图、算子与调度，保留试验日志并检查多上下文 logits。公开七种 GOS 消融的 30 轮轨迹及多 GPU 目标结果，主要指标是单个 GPU 解码步的延迟和逻辑带宽利用率。",
-        "en": "Uses device traces to jointly revise decode megakernel task graphs, operators and schedules, retaining experiment logs and checking logits across context lengths. The release includes 30-round traces for seven GOS ablations and multiple GPU targets, measured by single-step GPU latency and logical bandwidth utilization."
+        "zh": "沿设备轨迹追溯等待链，联合修改解码 Megakernel 的任务图、算子和队列调度，并以数值检查和配对重测保留候选。新论文覆盖三代 GPU 的 60 个配置，相对更快的调优 vLLM/SGLang 基线报告解码步加速 1.02–1.45×。",
+        "en": "Traces device stalls to jointly revise decode megakernel task graphs, operators and worker queues, retaining candidates through numerical checks and paired retests. The new paper covers 60 configurations on three GPU architectures and reports 1.02–1.45× faster decode steps over the faster tuned vLLM/SGLang baseline."
       },
       "links": {
         "code": "https://github.com/AgibotTech/MAGOS",
-        "docs": "https://github.com/AgibotTech/MAGOS/blob/c70fd0c233b01717e02690358f4885ceb590e986/README.md"
+        "docs": "https://github.com/AgibotTech/MAGOS/blob/c70fd0c233b01717e02690358f4885ceb590e986/README.md",
+        "paper": "https://arxiv.org/abs/2612.36795v1"
       },
       "sources": [
         {
@@ -12787,20 +12857,38 @@
           "url": "https://github.com/AgibotTech/MAGOS/blob/c70fd0c233b01717e02690358f4885ceb590e986/skills/README.md",
           "locator": "Build, diagnose and optimize skill entry points",
           "version": "commit c70fd0c233b01717e02690358f4885ceb590e986"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.36795v1",
+          "locator": "Official title, author list, first submission and author-linked code.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36795v1",
+          "locator": "Author affiliations · §§3.1–3.2 G/O/S edits and accepted-candidate loop · §4 diagnostics · §5 60 configurations and timing scope",
+          "version": "arXiv v1"
         }
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-25",
       "reproduced": false,
-      "publication": "Project technical write-up",
+      "publication": "arXiv",
       "code_status": "public",
-      "project_evidence": {
-        "writeup": "https://github.com/AgibotTech/MAGOS/blob/c70fd0c233b01717e02690358f4885ceb590e986/README.md",
-        "visibility": {
-          "zh": "12 月 22 日公开源码、技能说明、逐目标 GPU 结果及七组多轮消融轨迹。",
-          "en": "December 22 release includes source, skill documentation, per-target GPU results and seven multi-round ablation traces."
-        },
-        "source": "https://github.com/AgibotTech/MAGOS/blob/c70fd0c233b01717e02690358f4885ceb590e986/megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/report/README.md"
-      }
+      "arxiv": "2612.36795",
+      "version": "v1",
+      "authors": [
+        "Xingbo Gao",
+        "Lingxiao Ma",
+        "Yunchao Jiang",
+        "Ruxia Zhang",
+        "Xiao Ma",
+        "Tong Meng",
+        "Yang Yang",
+        "Yuling Zhou",
+        "Ruiyang Zhou",
+        "Honglin Wang",
+        "Jiawei Li",
+        "Maoqing Yao"
+      ]
     },
     {
       "id": "kernelproof",
@@ -12963,6 +13051,730 @@
           "en": "December 22 publication includes a technical report, scoring implementation, baseline results and device records for example Triton candidates."
         },
         "source": "https://github.com/rowmajor-labs/rowbench/blob/858da0c2fec1fc0df5edac5883647f438aedac3b/results/example_triton.json"
+      }
+    },
+    {
+      "id": "artisan",
+      "name": "ARTISAN",
+      "title": "ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master",
+      "date": "2026-12",
+      "date_kind": "paper",
+      "category": "kernels",
+      "contribution": "method",
+      "institutions": [
+        "UCLA",
+        "UW–Madison"
+      ],
+      "hardware": [
+        "AWS Trainium 2",
+        "AWS Trainium 3",
+        "Tenstorrent Wormhole n150",
+        "Tenstorrent Blackhole p150"
+      ],
+      "mechanisms": [
+        "memory",
+        "harness",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "cross-task"
+      ],
+      "target": {
+        "zh": "新加速器上内核优化代理的诊断工具、优化知识与检索规则",
+        "en": "Diagnostic tools, optimization knowledge and retrieval rules for kernel agents on unfamiliar accelerators"
+      },
+      "state": {
+        "zh": "经独立使用验证的诊断工具、优化指南和选择器",
+        "en": "Diagnostic tools, optimization guides and a selector validated through independent use"
+      },
+      "update": {
+        "zh": "比较代理与专家实现，将有实测收益的差异提炼为工具和指南。新代理不接触专家代码，依据其优化结果反复修订知识和选择规则。通过验证后冻结知识库，用于未见任务。",
+        "en": "Contrasts agent and expert kernels, distilling measured improvements into tools and guides. Fresh writers never see expert code. Their outcomes revise the artifacts and selection rules before the accepted library is frozen for unseen tasks."
+      },
+      "finding": {
+        "zh": "Trainium 2 上从 10 个练习内核提炼 51 个工具和 37 份指南。40 个未见内核全部通过验证，相对 NKIPy 的几何平均加速为 1.58×。",
+        "en": "Ten Trainium 2 practice kernels produce 51 tools and 37 guides. All 40 unseen kernels verify, with a geometric-mean 1.58× speedup over NKIPy."
+      },
+      "limitation": {
+        "zh": "未见任务上的知识库和选择器保持冻结。Trainium 3、Wormhole 和 Blackhole 分别重新练习，不能据此声称同一知识库直接跨硬件迁移。独立优化器代码发布未确认。",
+        "en": "The library and selector stay frozen on held-out tasks. Trainium 3, Wormhole and Blackhole use separate practice, not direct transfer of the same hardware library. An independent optimizer code release was not verified."
+      },
+      "summary": {
+        "zh": "从代理与专家内核的差距中学习诊断工具和优化指南，用新代理的独立优化结果检验并修订知识及检索规则。Trainium 2 上以 10 个练习内核构建知识库，在 40 个未见内核上全部通过验证，相对 NKIPy 加速 1.58×。",
+        "en": "Learns diagnostic tools and optimization guides from agent–expert kernel gaps, then tests and revises them through independent writers and retrieval updates. A library built from ten Trainium 2 practice kernels verifies all 40 unseen kernels and achieves 1.58× over NKIPy."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.36066v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.36066v1",
+          "locator": "Official title, author list and first submission timestamp.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36066v1",
+          "locator": "Author affiliations · §§2–3 practice and independent-use loop · §4.1 split and budgets · §4.2 results · Appendices C/D artifact and selector revision · Appendix G separate practice on each accelerator",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "arxiv": "2612.36066",
+      "version": "v1",
+      "authors": [
+        "Yufan Du",
+        "Xuanfei Ren",
+        "Shaojie Xiang",
+        "Jason Cong"
+      ]
+    },
+    {
+      "id": "lightspeed",
+      "name": "Lightspeed",
+      "title": "Lightspeed: Trustworthy Feedback for Agentic Improvement Loops, Tested on CUDA Kernel Optimization",
+      "date": "2026-12",
+      "date_kind": "paper",
+      "category": "kernels",
+      "contribution": "method",
+      "institutions": [
+        "Trinity College Dublin"
+      ],
+      "hardware": [
+        "NVIDIA RTX 5090"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "代理迭代优化 CUDA 内核时的候选搜索与可信验收",
+        "en": "Candidate search and trustworthy acceptance in agentic CUDA kernel optimization"
+      },
+      "state": {
+        "zh": "父子候选谱系、配对测量记录与独立编辑结果",
+        "en": "Parent–child candidate lineage, paired measurements and independently judged edits"
+      },
+      "update": {
+        "zh": "LLM 选择父节点和薄弱工作负载，生成可单独评判的编辑并按代码归属合并。主协议固定时钟、复原设备状态，以 float64 参考和 3σ 配对检验决定是否接纳。",
+        "en": "An LLM selects parents and weak workloads, proposes separately judged edits and recombines them by code ownership. The main protocol pins clocks, restores device state and uses a float64 reference and a 3-sigma paired acceptance test."
+      },
+      "finding": {
+        "zh": "VAE 块的 15 次自比较均未被误接纳，搜索与人工编辑合计相对最佳构造 PyTorch 基线加速 2.14×。另一个 14 任务批次报告 4.24×，但采用不同择优与精度规则。",
+        "en": "No gain is accepted in 15 VAE-block self-comparisons. Search plus manual edits reaches 2.14× over the best constructed PyTorch baseline. A separate 14-task batch reports 4.24× under different selection and precision rules."
+      },
+      "limitation": {
+        "zh": "单卡实验未证明优化器自身能力增长。14 任务批次主要从已发布内核起步，使用未配对择优，存在计时噪声、降精度和设备状态泄漏，不能与主协议混报。技能自改进尚无结果，独立代码发布未确认。",
+        "en": "Single-GPU results do not establish optimizer capability growth. The 14-task batch mostly starts from published kernels and uses unpaired selection, with timing noise, precision changes and device-state leakage. It is not evidence under the main paired protocol. Skill self-improvement has no reported results, and an independent code release was not verified."
+      },
+      "summary": {
+        "zh": "围绕可信验收组织 CUDA 内核搜索，保留父子谱系并组合独立评判的编辑。主协议使用固定时钟、float64 检查和 3σ 配对检验。另一个 14 任务批次暴露未配对择优、精度变化与设备状态泄漏，强调必须区分实际收益和测量假象。",
+        "en": "Organizes CUDA kernel search around trustworthy acceptance, retaining lineage and combining independently judged edits. The main protocol uses pinned clocks, float64 checks and 3-sigma paired tests. A separate 14-task batch exposes unpaired selection, precision changes and device-state leakage, distinguishing real gains from measurement artifacts."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.37458v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.37458v1",
+          "locator": "Official title, author list and first submission timestamp.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37458v1",
+          "locator": "Author affiliation · §2 Claude Agent SDK · §§3–7 paired evaluator and lineage search · §8.1 self-comparisons · §§8.6–8.7 separate result protocols and caveats · §9.2 unvalidated skill evolution · §12 limits · Appendix B runtime",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "arxiv": "2612.37458",
+      "version": "v1",
+      "authors": [
+        "Sicheng Zhao"
+      ],
+      "agent_driver": "external",
+      "related": [
+        "assay"
+      ]
+    },
+    {
+      "id": "aco-compression",
+      "name": "Agentic Compression Optimizer (ACO)",
+      "title": "Agentic Optimization for Hardware-Aware Large Language Model Compression",
+      "date": "2026-12",
+      "date_kind": "paper",
+      "category": "inference",
+      "contribution": "method",
+      "institutions": [
+        "UIUC",
+        "AMD"
+      ],
+      "hardware": [
+        "AMD Instinct MI350X"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "量化、低秩 KV 和稀疏注意力组合的推理延迟与显存策略",
+        "en": "Inference latency and memory policies combining quantization, low-rank KV and sparse attention"
+      },
+      "state": {
+        "zh": "已测策略档案、可行 Pareto 前沿、覆盖缺口和剩余预算",
+        "en": "Measured-policy archives, feasible Pareto fronts, coverage gaps and remaining budgets"
+      },
+      "update": {
+        "zh": "LLM 根据实测档案选择探索方向，确定性解析器生成兼容且未测的策略。评价结果更新前沿和下一轮反馈，最终按预先固定的规则选择满足质量约束的策略。",
+        "en": "An LLM plans search directions from the measured archive. A deterministic resolver chooses compatible unseen policies. Evaluations update the frontier and subsequent feedback, and a fixed rule selects a final policy under a quality constraint."
+      },
+      "finding": {
+        "zh": "主实验使用实测 oracle 重放，完整找回四个 Pareto 最优策略，计入的 GPU 成本为穷举的 19%。相同解析器与反馈频率下，固定规则平均找回 2.4 个。",
+        "en": "Primary measured-oracle replay recovers all four Pareto policies at 19% of exhaustive GPU cost. Fixed rules with the same resolver and feedback interval recover 2.4 on average."
+      },
+      "limitation": {
+        "zh": "主要比较重放固定测量，不反映在线计时漂移。质量约束为允许 10% 相对准确率损失，不能称为无损。TTFT 不含主机和服务开销，Decode 仅测准确率。实验限一个规划模型和一种加速器，独立优化器源码未确认公开。",
+        "en": "Main comparisons replay fixed measurements and omit online measurement drift. The constraint permits 10% relative accuracy loss and is not lossless. TTFT excludes host and serving overhead, and decode is evaluated for accuracy only. One planner model and accelerator are tested. An independent optimizer release was not verified."
+      },
+      "summary": {
+        "zh": "让 LLM 依据已测策略和 Pareto 前沿规划搜索方向，再由确定性解析器选择兼容的量化、低秩 KV 与稀疏注意力组合。MI350X 的主实验重放以穷举 GPU 成本的 19% 找回全部四个 Pareto 策略，并用同解析器对照分离规划器的贡献。 搜索采用 10% 相对准确率损失上限。",
+        "en": "Uses measured policies and a Pareto archive to guide LLM search directions, while a deterministic resolver selects compatible quantization, low-rank KV and sparse-attention settings. Primary MI350X oracle replay recovers all four Pareto policies at 19% of exhaustive GPU cost, with matched-resolver controls isolating planner contributions. Search uses a 10% relative accuracy-loss cap."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.36110v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.36110v1",
+          "locator": "Official title, author list and first submission timestamp.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36110v1",
+          "locator": "Author affiliations · §§3–5 typed planning, deterministic resolution and measured archive · §§6.4/7.3 matched controls · §8 fixed-oracle replay limits · Appendices A/F runtime and accuracy contract · Appendix L audit records",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "arxiv": "2612.36110",
+      "version": "v1",
+      "authors": [
+        "Yingbing Huang",
+        "Tharun Adithya Srikrishnan",
+        "Steven K. Reinhardt",
+        "Deming Chen"
+      ],
+      "agent_driver": "builtin"
+    },
+    {
+      "id": "feedback-exploration-cost",
+      "name": "The Exploration Cost of Feedback",
+      "title": "Feedback Is Not a Free Lunch: The Exploration Cost of Auxiliary Information in Agentic Algorithm Discovery",
+      "date": "2026-12",
+      "date_kind": "paper",
+      "category": "scheduling",
+      "contribution": "evaluation",
+      "institutions": [
+        "Georgia Tech",
+        "MSR"
+      ],
+      "hardware": [
+        "Simulated data center (Frontier-Eng)"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "数据中心负载延后执行、储能与冷却控制程序的迭代发现",
+        "en": "Iterative discovery of data-center workload-deferral, battery and cooling controllers"
+      },
+      "state": {
+        "zh": "候选程序、执行诊断及控制依赖的搜索轨迹",
+        "en": "Candidate programs, execution diagnostics and control-dependency search traces"
+      },
+      "update": {
+        "zh": "在相同编码代理与预算下比较仅返回分数和增加真实诊断的搜索，并从相同历史继续运行，检验撤去诊断后的探索变化。",
+        "en": "Compares score-only and truthful-diagnostic search under the same coding-agent harness and budget, then continues from identical histories to test exploration after diagnostics are removed."
+      },
+      "finding": {
+        "zh": "数据中心案例中，五个模型各自最强的百次提交轨迹均在持续诊断下探索更少新控制依赖、获得更低分数。从固定历史撤去诊断也改善后续结果。",
+        "en": "For all five models, the strongest 100-submission data-center trajectories explore fewer new control dependencies and score lower with sustained diagnostics. Removing diagnostics from fixed histories also improves subsequent outcomes."
+      },
+      "limitation": {
+        "zh": "Infra 证据来自模拟数据中心控制，不能推断真实 AI 集群部署收益。最高分轨迹与总体平均不能混用，诊断效果依任务和模型而变。论文未证明所有反馈都有害，独立代码发布未确认。",
+        "en": "Infra evidence comes from simulated data-center control, not deployed AI clusters. Best-run trajectories and aggregate effects differ, and feedback effects vary by task and model. The paper does not show that all feedback is harmful. An independent code release was not verified."
+      },
+      "summary": {
+        "zh": "研究真实诊断如何影响模拟数据中心控制程序的迭代搜索，控制对象包括负载延后执行、储能和冷却。五个模型的最强百次提交轨迹在持续诊断下均探索更少新依赖、得到更低分数。从相同历史撤去诊断的对照说明，精细反馈也可能压缩后续探索。",
+        "en": "Studies how truthful diagnostics affect iterative search for simulated data-center workload, battery and cooling controllers. Across five models, the strongest 100-submission runs with sustained diagnostics explore fewer new dependencies and score lower. Fixed-history continuations show that detailed feedback can also restrict later exploration."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.36306v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.36306v1",
+          "locator": "Official title, author list and first submission timestamp.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36306v1",
+          "locator": "Author affiliations · §4.2 data-center controller and five-model trace analysis · §6 fixed-history continuation · Appendices A.1/A.3 matched OpenCode workflow · Appendix C search measures · Appendix G simulated workload and energy outcomes",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "arxiv": "2612.36306",
+      "version": "v1",
+      "authors": [
+        "Shuhan Zhang",
+        "Yiyang Lu",
+        "Lu Wang",
+        "Shuang Li",
+        "Chaoyun Zhang",
+        "Qingwei Lin",
+        "Hongyuan Zha"
+      ]
+    },
+    {
+      "id": "kda",
+      "name": "KDA",
+      "title": "KDA: Kernel Design Agents",
+      "date": "2026-12",
+      "date_kind": "paper",
+      "category": "kernels",
+      "contribution": "method",
+      "institutions": [
+        "NVIDIA",
+        "CMU"
+      ],
+      "hardware": [
+        "NVIDIA B300 / GB300",
+        "NVIDIA RTX 5090"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "cross-task",
+        "system-bootstrap"
+      ],
+      "target": {
+        "zh": "生产推理瓶颈的内核提取、优化与引擎集成",
+        "en": "Extraction, optimization and reintegration of kernels from production serving bottlenecks"
+      },
+      "state": {
+        "zh": "可执行任务契约、已验收内核、开发日志和硬件限定技能",
+        "en": "Executable task contracts, accepted kernels, development logs and hardware-scoped skills"
+      },
+      "update": {
+        "zh": "外部编码代理在无 GPU 容器中优化，通过共享调度器提交开发和独立评测任务。Humanize 工作流驱动持续迭代、任务提取与引擎回接，技能从开发日志和定向探针中整理。",
+        "en": "External coding agents optimize in CPU-only containers and submit development and independent evaluation jobs to a shared GPU scheduler. Humanize workflows drive sustained iteration, task extraction and engine reintegration. Skills are curated from development logs and targeted probes."
+      },
+      "finding": {
+        "zh": "16 个内核的四卡 GB300 对照中，验收效果相近而总 token 减少 25.9%。五个注意力任务上，Ralph Loop 相对原生 /goal 提高几何平均加速 13.9%。B300 服务的平均 TPOT 加速为 1.13–1.42×。",
+        "en": "A four-GB300 comparison across 16 kernels uses 25.9% fewer total tokens with comparable accepted gains. Ralph Loop improves geometric-mean speedup by 13.9% over native /goal on five attention tasks. B300 serving reports 1.13–1.42× mean-TPOT speedups."
+      },
+      "limitation": {
+        "zh": "技能包含人工专家整理，工作流与验收规则固定，不能由引擎提速推断优化器能力递归增长。各技能消融并非对所有模型都提升，竞赛吞吐、任务得分和生产回放指标不能混用。",
+        "en": "Skills include expert curation, and workflows and acceptance rules are fixed. Faster serving does not establish recursive optimizer capability growth. Skills do not improve every model in the ablation, and contest throughput, task scores and production replay metrics have different scopes."
+      },
+      "summary": {
+        "zh": "将生产瓶颈转为带输入与数值契约的内核任务，由外部编码代理持续优化，共享 GPU 调度器和隔离裁判负责验收。Humanize 工作流连接任务提取、内核迭代与引擎回接。对照实验分别检验调度设施、Ralph Loop 与专家技能的贡献，B300 服务报告平均 TPOT 加速 1.13–1.42×。",
+        "en": "Turns production bottlenecks into kernel tasks with workload and numerical contracts. External coding agents iterate through a shared GPU scheduler and isolated judge, while Humanize workflows connect extraction, optimization and reintegration. Controlled studies separate infrastructure, Ralph Loop and expert-skill contributions. B300 serving reports 1.13–1.42× mean-TPOT speedups."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.38337v1",
+        "code": "https://github.com/NVlabs/kda"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.38337v1",
+          "locator": "Official title, author list and first submission timestamp.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38337v1",
+          "locator": "Author affiliations · §§3.1–3.3 task contracts, isolated judging, Humanize CLI workflows and curated skills · §4.1 serving scope · §4.3 matched infrastructure/workflow/skill ablations · Appendix A merged upstream PRs",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://github.com/NVlabs/kda/blob/0fdb470214e5ffe2e299f7b915c5a637dbbbd1ce/README.md",
+          "locator": "Author-linked public implementation, Humanize workflows, scheduler, judge and hardware skills.",
+          "version": "commit 0fdb470214e5ffe2e299f7b915c5a637dbbbd1ce"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "arXiv",
+      "code_status": "public",
+      "arxiv": "2612.38337",
+      "version": "v1",
+      "authors": [
+        "Dongyun Zou",
+        "Yixin Dong",
+        "Junxian Guo",
+        "Song Bian",
+        "Hongyi Jin",
+        "Yahui Cui",
+        "Avery Huang",
+        "Mengmeng Sun",
+        "Alan Wang",
+        "Junlin Liu",
+        "Haozheng Fan",
+        "Zihao Ye",
+        "Junru Shao",
+        "Ruyi Xu",
+        "Xingyang Li",
+        "Sihao Liu",
+        "Xiaoyu Zhang",
+        "Lesheng Jin",
+        "Jiacheng Yang",
+        "Tianqi Chen",
+        "Luis Ceze",
+        "Song Han",
+        "Ligeng Zhu"
+      ],
+      "agent_driver": "external"
+    },
+    {
+      "id": "enigma-training",
+      "name": "ENIGMA",
+      "title": "ENIGMA: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration -- LLM-Guided Optimization of Step Time, Peak Memory, and Numerical Error",
+      "date": "2026-12",
+      "date_kind": "paper",
+      "category": "training",
+      "contribution": "method",
+      "institutions": [
+        "NYIT"
+      ],
+      "hardware": [
+        "NVIDIA RTX A6000"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "保持训练状态转移的完整更新图、执行顺序与存储布局",
+        "en": "Whole training-update graphs, execution order and storage layouts under preserved state transitions"
+      },
+      "state": {
+        "zh": "候选更新图、逐张量状态对照及完整训练步测量",
+        "en": "Candidate update graphs, per-tensor state comparisons and whole-step measurements"
+      },
+      "update": {
+        "zh": "十条固定原则引导 LLM 改写前向、反向和优化器更新的依赖图。代理测试不同调度，比较多输入和连续步骤的完整状态，再按误差与显存约束选择更快实现。组合改动另行复验。",
+        "en": "Ten fixed principles guide LLM rewrites across forward, backward and optimizer dependencies. Agents test schedules, compare full state across inputs and consecutive steps, and select faster implementations under error and memory constraints. Combined rewrites require separate revalidation."
+      },
+      "finding": {
+        "zh": "六类模型在同一 RTX A6000 上的 83 次计时对照，相对编译基线的中位数加速为 1.408×。另外两个负载仅在改写后能够装入显存。",
+        "en": "Across 83 timed comparisons from six model families on one RTX A6000, median speedup over compiled baselines is 1.408×. Two additional workloads fit memory only after rewriting."
+      },
+      "limitation": {
+        "zh": "单卡、短程实验不能证明长期收敛或下游准确率。编译覆盖依负载而异，计时不含搜索和编译。等价性逐例核查，十条原则没有自演化证据，独立代码发布未确认。",
+        "en": "Single-GPU short runs do not establish long-run convergence or downstream accuracy. Compilation coverage varies by workload, and timings exclude search and compilation. Equivalence is checked case by case, the ten principles are not shown to evolve, and an independent code release was not verified."
+      },
+      "summary": {
+        "zh": "以完整训练状态转移为约束，指导 LLM 搜索等价但结构不同的更新图，跨前向、反向和优化器重排依赖、布局与张量生命周期。候选按完整状态误差、显存和训练步耗时筛选。单张 RTX A6000 上六类模型的 83 次计时对照中，相对编译基线中位数加速 1.408×。",
+        "en": "Guides LLM search for equivalent training-update graphs by changing dependencies, layouts and tensor lifetimes across forward, backward and optimizer computation. Full-state error, memory and whole-step timing gate candidates. Across six model families and 83 timed comparisons on one RTX A6000, median speedup over compiled baselines is 1.408×."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.38482v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.38482v1",
+          "locator": "Official title, author list and first submission timestamp.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38482v1",
+          "locator": "Author affiliation · §2.3 candidate graph search and independent state checks · §3.1 timing/compilation scopes · §§3.2–3.4 results and ablations · §5.2 short-run and cost limitations",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "arxiv": "2612.38482",
+      "version": "v1",
+      "authors": [
+        "Zheng Li",
+        "Jerry Cheng",
+        "Huanying Helen Gu"
+      ]
+    },
+    {
+      "id": "heterogeneity-agent-dse",
+      "name": "Making Heterogeneity Count",
+      "title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
+      "date": "2026-12",
+      "date_kind": "paper",
+      "category": "scheduling",
+      "contribution": "evaluation",
+      "institutions": [
+        "UIUC",
+        "ANL"
+      ],
+      "hardware": [
+        "Analytical GPU / dataflow / wafer-scale accelerator models"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "等功率预算下训练、推理与 AI–HPC 的设备分区、角色和资源配比搜索",
+        "en": "Equal-power search over device partitions, roles and resource shares for training, serving and AI–HPC"
+      },
+      "state": {
+        "zh": "候选资源配置、约束检查和分析模型返回的瓶颈反馈",
+        "en": "Candidate resource configurations, feasibility checks and analytical bottleneck feedback"
+      },
+      "update": {
+        "zh": "规划 LLM 调用校准的资源评价器，根据得分、放置结果和限制资源修订配置。每三次有效评价由设备与互联专家复核，并与同预算随机、爬山和贝叶斯搜索比较。",
+        "en": "A planner LLM revises allocations from a calibrated evaluator’s scores, realized placements and limiting resources. Device and interconnect specialists review every third valid evaluation, with budgeted random, hill-climbing and Bayesian controls."
+      },
+      "finding": {
+        "zh": "完善模型后，同代最优异构配置的估计优势从 34% 缩至 1.3%。118 次代理运行中有 47 次达到距同构最优 1% 以内，均未发现细窄的最佳异构配比。",
+        "en": "The full model shrinks the estimated same-generation heterogeneous advantage from 34% to 1.3%. Of 118 agent runs, 47 finish within 1% of the homogeneous optimum, while none finds the narrow best heterogeneous allocation."
+      },
+      "limitation": {
+        "zh": "资源收益来自分析模型，不是实际集群部署。部分互联和晶圆级参数依估计或单个公开校准点，工作负载独立评价。代理反馈比随机基线更丰富，预算按轮检查可能略超，结论不能直接用于采购。独立代码发布未确认。",
+        "en": "Resource gains come from analytical models rather than cluster deployment. Some fabric and wafer-scale parameters use estimates or a single calibration point, and workloads are evaluated independently. Agents receive richer feedback than stochastic controls and may slightly exceed turn-checked budgets. Results do not establish procurement guidance. An independent code release was not verified."
+      },
+      "summary": {
+        "zh": "用校准的分析评价器研究 LLM 对训练、推理和 AI–HPC 资源配置的迭代搜索，检查功率、设备兼容性和互联约束。更完整的模型将同代异构优势估计从 34% 降至 1.3%。118 次代理运行与随机搜索对照揭示，可信反馈和搜索能力必须分别评价。",
+        "en": "Studies iterative LLM search over training, serving and AI–HPC resource allocations using a calibrated analytical evaluator with power, device and fabric constraints. Better modeling reduces the estimated same-generation heterogeneous advantage from 34% to 1.3%. A 118-run agent study separates feedback fidelity from search effectiveness."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.39325v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.39325v1",
+          "locator": "Official title, author list and first submission timestamp.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39325v1",
+          "locator": "Author affiliations · §§III–IV constraint-aware resource evaluator and calibration · §V iterative planner and three specialist agents · §VIII 118-run search comparison · §X analytical-model and comparison limits",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "arxiv": "2612.39325",
+      "version": "v1",
+      "authors": [
+        "Kashyap Manjusha",
+        "Murali Emani"
+      ]
+    },
+    {
+      "id": "hotswap-bench",
+      "name": "HotSwap-Bench",
+      "title": "HotSwap-Bench",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "inference",
+      "contribution": "evaluation",
+      "institutions": [
+        "grandolantow"
+      ],
+      "hardware": [
+        "CPU mock conformance fixtures"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "target": {
+        "zh": "推理系统热更新的提交、可见效果、恢复与独立验收",
+        "en": "Commit, observed effect, restoration and independent acceptance of serving hot updates"
+      },
+      "state": {
+        "zh": "冻结任务、独立观测、事务日志和外部保存的证据锚点",
+        "en": "Frozen tasks, independent observations, transaction journals and separately retained evidence anchors"
+      },
+      "update": {
+        "zh": "外部裁判驱动提交与回滚，记录版本、执行和资源证据，再从日志独立重算判定。提供 CLI 或代理交换协议，并为 RSInfer 和 RedRSI 风格服务提供适配器。",
+        "en": "An external judge drives apply/rollback transactions and records version, execution and resource evidence. Independent replay recomputes verdicts from the journal. CLI or agent exchange protocols and RSInfer/RedRSI-style adapters are provided."
+      },
+      "finding": {
+        "zh": "公开模拟一致性与负面对照、任务锁定、回放检查和服务适配器。性能认证要求独立配对块，单次运行或 mock 通过不能证明真实热更新可靠性或加速。",
+        "en": "Publishes mock conformance and negative controls, task locks, replay checks and serving adapters. Performance certification requires independent paired blocks. One run or a passing mock does not establish live hot-update reliability or speedup."
+      },
+      "limitation": {
+        "zh": "未确认公开的真实 GPU/NPU 对照结果。机制认证依赖实验室提供的独立观测和正确的权限隔离，同一用户可改写日志与锚点时仅属可信实验室记录。部分故障测试需要可丢弃服务。",
+        "en": "Live GPU/NPU comparative results were not verified. Mechanism certification depends on lab-supplied independent observations and permission isolation. A shared user able to rewrite journals and anchors provides only trusted-lab evidence. Some fault cases require disposable services."
+      },
+      "summary": {
+        "zh": "评测推理热更新是否真正启用目标代码、保持输出并正确恢复。外部裁判记录事务和独立执行证据，回放程序从日志重算判定。提供模拟负面对照及 RSInfer 等适配器，明确区分可回放、机制已证实和性能已认证，不能用 mock 通过替代真机证据。",
+        "en": "Tests whether serving hot updates activate the intended code, preserve outputs and restore correctly. An external judge records transactions and independent execution evidence, while replay recomputes verdicts from journals. Mock negative controls and RSInfer adapters separate replay success, mechanism evidence and performance certification."
+      },
+      "links": {
+        "code": "https://github.com/grandolantow/hotswap-bench",
+        "docs": "https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/README.md",
+          "locator": "Frozen protocol, independent observer requirements, mock versus live execution, paired performance acceptance and RSInfer/RedRSI adapter boundaries",
+          "version": "commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb"
+        },
+        {
+          "url": "https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/hsb/runner.py",
+          "locator": "External transaction driver delegates scores to independent replay.",
+          "version": "commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb"
+        },
+        {
+          "url": "https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/catalog.json",
+          "locator": "Locked task and workload fingerprints for distributed protocol files.",
+          "version": "commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb"
+        },
+        {
+          "url": "https://github.com/grandolantow/hotswap-bench/commit/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb",
+          "locator": "December 24 commit and the complete published source tree.",
+          "version": "commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/README.md",
+        "visibility": {
+          "zh": "仓库于 12 月 24 日创建，检索时已公开协议、可执行裁判、模拟一致性用例、日志回放和服务适配器。",
+          "en": "Created December 24 and public at review, with a protocol, executable judge, mock conformance fixtures, journal replay and serving adapters."
+        },
+        "source": "https://github.com/grandolantow/hotswap-bench/commit/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb"
+      }
+    },
+    {
+      "id": "ascend-kernel-forge",
+      "name": "Ascend KernelForge",
+      "title": "Ascend KernelForge",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "kernels",
+      "contribution": "platform",
+      "institutions": [
+        "zabr1314"
+      ],
+      "hardware": [
+        "MetaX C550",
+        "Huawei Ascend and NVIDIA harness support"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "多后端内核生成代理的执行反馈、自修复和独立评测",
+        "en": "Execution feedback, repair and independent evaluation for multi-backend kernel agents"
+      },
+      "state": {
+        "zh": "候选代码谱系、编译与执行诊断、门控结果和 JSONL 轨迹",
+        "en": "Candidate lineage, compile/runtime diagnostics, gate results and JSONL trajectories"
+      },
+      "update": {
+        "zh": "可选内置循环向 LLM 提供硬件约束、最佳已验收代码与失败诊断，生成下一候选。框架自持评测程序，使用独立子进程检查并记录结果，另提供外部代理工作流。",
+        "en": "An optional built-in loop supplies hardware constraints, the best accepted code and failure diagnostics to an LLM for the next candidate. Framework-owned harnesses evaluate in separate processes and record outcomes. External-agent workflows are also supplied."
+      },
+      "finding": {
+        "zh": "公开迭代器、隔离评测、显式标记的离线演示、CPU 门控用例，以及两类 C550 注意力算子的逐形状测量账本。",
+        "en": "Publishes an evolution engine, isolated evaluators, explicitly labelled offline demos, CPU gate cases and per-shape measurement ledgers for two C550 attention kernels."
+      },
+      "limitation": {
+        "zh": "离线演示指标为模拟值。设备算子账本不独立证明整个自主循环的增益，未完成端到端轨迹归因。精度策略和基线须逐后端核对，开放 PR 不等于已合并成果。",
+        "en": "Offline-demo metrics are simulated. Device kernel ledgers do not independently establish full-loop gains, and complete trajectory attribution was not verified. Precision policies and baselines are backend-specific. Open PRs are not merged results."
+      },
+      "summary": {
+        "zh": "为多后端内核代理提供编译诊断、候选自修复与独立评测。可选内置循环继承最佳已验收代码，用失败反馈提出下一候选，保留 JSONL 轨迹。发布隔离裁判、离线演示和 C550 逐形状算子账本，明确区分模拟演示、设备测量与完整循环增益。",
+        "en": "Provides compile diagnostics, candidate repair and independent evaluation for multi-backend kernel agents. An optional built-in loop refines the best accepted code from failure feedback and retains JSONL trajectories. The release separates isolated-judge demos, per-shape C550 device measurements and unverified full-loop gains."
+      },
+      "links": {
+        "code": "https://github.com/zabr1314/ascend-kernel-forge",
+        "docs": "https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/README.md",
+          "locator": "Framework-owned harnesses, optional LLM evolution engine, multi-backend workflow, public device ledger and explicit separation of upstream PR status",
+          "version": "commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366"
+        },
+        {
+          "url": "https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/src/ascend_kernel_forge/evolver.py",
+          "locator": "EvolutionEngine interfaces and best-code/diagnostic repair loop with configurable LLM and executor.",
+          "version": "commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366"
+        },
+        {
+          "url": "https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/scripts/demo_closed_loop.py",
+          "locator": "Offline mode explicitly labels metrics as simulated rather than Ascend measurements.",
+          "version": "commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366"
+        },
+        {
+          "url": "https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/evidence/metax_c550_ledger.jsonl",
+          "locator": "Per-shape candidate hashes, precision errors, baseline timings and device conditions for two attention operators.",
+          "version": "commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366"
+        },
+        {
+          "url": "https://github.com/zabr1314/ascend-kernel-forge/commit/d3935efd0f3f520576b3f5e7d1a24224fcdbe366",
+          "locator": "December 24 commit and the complete published source tree.",
+          "version": "commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366"
+        }
+      ],
+      "reviewed_on": "2026-12-25",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/README.md",
+        "visibility": {
+          "zh": "仓库于 12 月 24 日创建，检索时已公开多后端循环、技术说明、隔离评测与 C550 设备账本。",
+          "en": "Created December 24 and public at review, with the multi-backend loop, technical documentation, isolated evaluators and C550 device ledgers."
+        },
+        "source": "https://github.com/zabr1314/ascend-kernel-forge/commit/d3935efd0f3f520576b3f5e7d1a24224fcdbe366"
       }
     }
   ]
