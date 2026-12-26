@@ -4,7 +4,7 @@
 
 [首页](../README.zh-CN.md) · [English](catalog.en.md) · [BibTeX](../references.bib) · [机制索引](mechanisms.md)
 
-更新于 2026-12-25
+更新于 2026-12-26
 
 性能结果来自原作者，本仓库尚未独立复现。
 
@@ -37,6 +37,8 @@ UIUC / AMD · arXiv v1 · 2026-12 · `内置 Agent` · 搜索进化 / 评测反�
 - [arXiv v1](https://arxiv.org/abs/2612.36110v1 "arXiv v1") — Official title, author list and first submission timestamp.
 - [arXiv v1](https://arxiv.org/html/2612.36110v1 "arXiv v1") — Author affiliations · §§3–5 typed planning, deterministic resolution and measured archive · §§6.4/7.3 matched controls · §8 fixed-oracle replay limits · Appendices A/F runtime and accuracy contract · Appendix L audit records
 
+来源核对: 2026-12-25.
+
 <a id="anydev-auto"></a>
 
 ### Anydev-Auto
@@ -63,6 +65,8 @@ Anydevice AI · arXiv v2 · 2026-12 · `外部 Agent` · 经验记忆 / Harness 
 - [commit f0fdc36338d29bfd0ffe47f7c7f753ed912292b8](https://github.com/flashrt-project/FlashRT/blob/f0fdc36338d29bfd0ffe47f7c7f753ed912292b8/README.md "commit f0fdc36338d29bfd0ffe47f7c7f753ed912292b8") — FlashRT runtime, model-specific execution and public deployment code · target engine rather than evidence of a complete Anydev-Auto harness release
 - [arXiv v2](https://arxiv.org/abs/2612.10445v2 "arXiv v2") — Official v2 citation title, unchanged author list and December 8 revision date
 - [commit c3b7db03e0e47969c3c54e98206e4843b415eaa2](https://github.com/flashrt-project/FlashRT/blob/c3b7db03e0e47969c3c54e98206e4843b415eaa2/README.md "commit c3b7db03e0e47969c3c54e98206e4843b415eaa2") — December 24 fused RTX 5090 picture-to-action pipeline readings and model-specific denoising-step settings.
+
+来源核对: 2026-12-25.
 
 <a id="armil"></a>
 
@@ -112,6 +116,8 @@ Trinity College Dublin · arXiv v2 · 2026-12 · `外部 Agent` · 经验记忆 
 
 - [arXiv v1](https://arxiv.org/html/2612.31832v1 "arXiv v1") — Author affiliation · §3 architecture · §§6–8 gates and persistent loop · §9 Claude Agent SDK runtime · §10 campaign attribution · §12 limits
 - [arXiv v2](https://arxiv.org/html/2612.31832v2 "arXiv v2") — §5.3 Lightspeed kernel search · §10 interim campaign attribution · §10.8 Table 7 default/original/current comparisons and single-session protocol · §12 limits
+
+来源核对: 2026-12-25.
 
 <a id="bi-level-rsi-llm-serving"></a>
 
@@ -227,6 +233,33 @@ AMD · 项目 · 2026-12 · `外部 Agent` · 经验记忆 / 搜索进化 / Harn
 
 来源核对: 2026-12-20.
 
+<a id="inference-optimization-agent"></a>
+
+### Inference Optimization Agent
+
+**Inference Optimization Agent**
+
+yi-gua-ji · 项目 · 2026-12 · `内置 Agent` · 经验记忆 / 搜索进化 / 评测反馈 · 任务内 / 跨运行
+
+- **主要贡献**: 平台与工具
+- **对象**: vLLM 调度与 KV 管理代码的迭代修改和验收
+- **继承状态**: 隔离候选源码、SQLite 经验、模型与工具轨迹及不可变验收记录
+- **机制**: 自有控制器向模型请求结构化下一步，执行工具并回传失败信息。统一裁判核对源码身份、冻结条件与配对数据，局部胜利仍须满足完整服务门限。
+- **证据**: D1 在一个调度微基准上提高 5.925%，但一项端到端吞吐降低 1.133%，判为性能权衡并保留基线。C1 因微基准污染无结论。正式 180 次 Memory/Skills 对照尚未启动，已完成的是 mock 演练。
+- **限制**: 仅确认一个 RTX 4090、Qwen3-8B 与固定 vLLM 版本上的补丁验收记录。未证明 Memory、Skills 或代理能力改进，早期检索对照已降为开发实验。服务器原始目录与部分外部依赖不在完整发布内。
+- **平台**: NVIDIA RTX 4090
+
+[代码](https://github.com/yi-gua-ji/inference-optimization-agent) · [技术说明](https://github.com/yi-gua-ji/inference-optimization-agent/blob/b92103b95f666f5d8941ab260840fd19a11bc4f1/README.md)
+
+**来源**
+
+- [commit b92103b95f666f5d8941ab260840fd19a11bc4f1](https://github.com/yi-gua-ji/inference-optimization-agent/blob/b92103b95f666f5d8941ab260840fd19a11bc4f1/README.md "commit b92103b95f666f5d8941ab260840fd19a11bc4f1") — Implemented agent/evaluator architecture, source identity, real-patch decisions and explicitly unstarted formal campaign.
+- [commit b92103b95f666f5d8941ab260840fd19a11bc4f1](https://github.com/yi-gua-ji/inference-optimization-agent/blob/b92103b95f666f5d8941ab260840fd19a11bc4f1/agent/controller.py "commit b92103b95f666f5d8941ab260840fd19a11bc4f1") — AgentController owns the model/decision/tool loop, feeds invalid proposals back and injects available memory context.
+- [commit b92103b95f666f5d8941ab260840fd19a11bc4f1](https://github.com/yi-gua-ji/inference-optimization-agent/blob/b92103b95f666f5d8941ab260840fd19a11bc4f1/evaluation/acceptance_engine.py "commit b92103b95f666f5d8941ab260840fd19a11bc4f1") — Unified judge consumes layered evidence and distinguishes no gain, tradeoff, invalid evidence and acceptance.
+- [commit b92103b95f666f5d8941ab260840fd19a11bc4f1](https://github.com/yi-gua-ji/inference-optimization-agent/blob/b92103b95f666f5d8941ab260840fd19a11bc4f1/experiments/phase-f/RESULTS.md "commit b92103b95f666f5d8941ab260840fd19a11bc4f1") — Frozen Phase F real patch evidence, separate local and end-to-end metrics, source binding and keep-baseline decisions.
+- [commit b92103b95f666f5d8941ab260840fd19a11bc4f1](https://github.com/yi-gua-ji/inference-optimization-agent/blob/b92103b95f666f5d8941ab260840fd19a11bc4f1/experiments/agent/PHASE_G016_REPORT.md "commit b92103b95f666f5d8941ab260840fd19a11bc4f1") — December 25 runner-hardening report distinguishes 180 mock cells from an unstarted real model/GPU campaign.
+- [commit b92103b95f666f5d8941ab260840fd19a11bc4f1](https://github.com/yi-gua-ji/inference-optimization-agent/commit/b92103b95f666f5d8941ab260840fd19a11bc4f1 "commit b92103b95f666f5d8941ab260840fd19a11bc4f1") — December 25 commit and published implementation/technical reports.
+
 <a id="kern-edge-skills"></a>
 
 ### kern-edge-skills
@@ -300,9 +333,9 @@ GML-Ascend · 项目 · 2026-12 · 经验记忆 / 搜索进化 / 评测反馈 ·
 - **对象**: vLLM 推理请求的合批、等待和排队策略。
 - **继承状态**: 候选与冻结参考的配对实测、保存的经验库、封存流量和当前最佳策略。
 - **机制**: 高斯过程用历史实测和风险估计推荐候选参数。候选在 Ascend 上回放并将结果写回，随后用独立请求与上轮策略比较，为下一轮保留表现较好的版本。
-- **证据**: 双卡 910B3 的原实验保留更快的上轮策略。12 月 24 日增加外部算子验证流：按新负载或持续退化触发隔离采样，核对批次、候选回执和服务验收。另有默认关闭的调度与前缀复用扩展。
-- **限制**: 已有设备结果覆盖 Qwen3.6-35B-A3B 与双卡合成请求。新控制器默认仅逻辑时钟推演，不自动启动监控线程，模拟用例不是部署证据。显式执行需匹配设备、完整原批次与独立空闲服务。
-- **平台**: Ascend 910B3 NPU
+- **证据**: 12 月 25 日合入启动期并行计划、dp>1 回放和 Qwen4 实验。DRAIN@56 的十二轮合并报告平均吞吐提高 6.73%，95% CI 为 4.67–8.79%，仅 8/12 轮通过全部门限。收益主要来自被选中的预设锚点。
+- **限制**: 新结果使用固定 KV 配置与合成混合请求，原生基线存在抢占，不能外推为普遍提速。相同动作的 train/cold 状态结果有波动，未隔离经验收益。HF logits 参考仍不可得，公开说明中的审计不等于本仓库独立复现。
+- **平台**: Ascend 910B3 NPU, Ascend 910C NPU
 
 [代码](https://github.com/GML-Ascend/RecuRSInfer) · [技术说明](https://github.com/GML-Ascend/RecuRSInfer/blob/3cd3eb0690609e6bc4962c39e25697b0a2f741d2/docs/EXPERIENCE.md)
 
@@ -313,6 +346,7 @@ GML-Ascend · 项目 · 2026-12 · 经验记忆 / 搜索进化 / 评测反馈 ·
 - [commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2](https://github.com/GML-Ascend/RecuRSInfer/blob/3cd3eb0690609e6bc4962c39e25697b0a2f741d2/README.md "commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2") — Published five-policy results, hardware, correctness thresholds and 192-request scope.
 - [commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2](https://github.com/GML-Ascend/RecuRSInfer/commit/3cd3eb0690609e6bc4962c39e25697b0a2f741d2 "commit 3cd3eb0690609e6bc4962c39e25697b0a2f741d2") — Source, benchmark and experience fixtures first published on December 18 UTC.
 - [commit b6fdaf8b70db7911d06ab315a98e5c1640dc894a](https://github.com/GML-Ascend/RecuRSInfer/blob/b6fdaf8b70db7911d06ab315a98e5c1640dc894a/docs/OPERATOR.md "commit b6fdaf8b70db7911d06ab315a98e5c1640dc894a") — Load/regression triggers, isolated real-batch replay, receipt checks, default logical-clock control and explicit execution boundaries.
+- [commit 45a4d8594dc44855eaedbeb641bf637bb3065c34](https://github.com/GML-Ascend/RecuRSInfer/blob/45a4d8594dc44855eaedbeb641bf637bb3065c34/recursinfer/level1/distributed/README.md "commit 45a4d8594dc44855eaedbeb641bf637bb3065c34") — §§3–4 startup plans, gates and dp>1 replay. §§8.10, 8.17, 8.22 and 8.35–8.36 distinguish missing logits reference, anchor selection, run/batch aggregation and twelve-run limits.
 
 <a id="redrsi-serve"></a>
 
@@ -349,6 +383,8 @@ Xiaohongshu / PKU · arXiv v2 · 2026-12 · `内置 Agent` · 经验记忆 / 搜
 - [commit 3fe886c99e183d4bc37497876c088717d0f8f9e3](https://github.com/redai-studio/RedRSI-Serve/blob/3fe886c99e183d4bc37497876c088717d0f8f9e3/README.md "commit 3fe886c99e183d4bc37497876c088717d0f8f9e3") — December 22 v1.1/v1.2 release notes, P800/PPU support and pre-integrated base optimizations
 - [commit 3fe886c99e183d4bc37497876c088717d0f8f9e3](https://github.com/redai-studio/RedRSI-Serve/blob/3fe886c99e183d4bc37497876c088717d0f8f9e3/engines/hotswap-runtime/kunlun-sglang-hotswap/README.md "commit 3fe886c99e183d4bc37497876c088717d0f8f9e3") — Kunlunxin device support, three hot-swap tiers and minimal-base/minimal-baseline controls
 - [arXiv v2](https://arxiv.org/html/2612.18163v2 "arXiv v2") — December 22 revision · §6 expanded related-work and runtime comparison · §5 and Appendix D retain the controlled and long-horizon experimental scopes
+
+来源核对: 2026-12-25.
 
 <a id="rsi-infra-cui"></a>
 
@@ -504,9 +540,9 @@ ARSI-LAB · 项目 · 2026-11 · `外部 Agent` · 经验记忆 / 搜索进化 /
 
 - **主要贡献**: 平台与工具
 - **对象**: vLLM 服务参数与 Triton-Ascend 算子
-- **继承状态**: 候选实现、逐项实验日志、证据快照、不可变记忆版本与插件资源修订。
-- **机制**: 策略组织提案、评测和选择。运行时事件触发 Memory 整理执行经验，Reflection 修订被授权的提示词或插件资源，通过验证后让后续调用加载新版本。
-- **证据**: 已有五类算子的 Reflection 对比、固定负载 vLLM 用例及 Ascend C 独立交付评测。12 月 22 日新增跨实验主题经验库，按调用证据整理发现并在后续轮次检索，实验预算与独立 Memory 操作费用分别记录。
+- **继承状态**: 候选实现、证据快照、不可变记忆版本、Policy 与检查点 State 及插件修订
+- **机制**: Memory 整理过去执行经验。可选 Reflection 根据已授权证据修改配置、资源、插件实现或 Policy 步骤，运行时检查权限、结构和状态兼容后激活。恢复祖先修订不清除已完成工作、费用与记忆。
+- **证据**: 已有算子 Reflection 对照及固定负载 vLLM 用例。12 月 25 日实现扩展到 Policy、State、触发器与插件修订，并提供可检查点恢复的 TypeScript 参数搜索 Policy。新增范围尚无设备收益消融。
 - **限制**: 推理结果来自一个固定负载，跨实验经验库尚无硬件收益消融。12 月 24 日说明明确 Memory 是过去经验，查阅和复验均可选，不能视为当前已验证结论。Ascend C 复现需外部算子包、张量与 NPU，实验存储限定单机共享进程命名空间。
 - **平台**: Triton-Ascend and vLLM environments
 - **日期**: 日期对应首个公开 release 0.0.1（2026-11-10），机制与结果按本次审阅的 12 月仓库快照记录。
@@ -529,6 +565,8 @@ ARSI-LAB · 项目 · 2026-11 · `外部 Agent` · 经验记忆 / 搜索进化 /
 - [commit 141c4f753d98bc7fe4e53b4f821e638e8dd056f3](https://github.com/ARSI-LAB/ARSI/blob/141c4f753d98bc7fe4e53b4f821e638e8dd056f3/docs/users/guides/memory.md "commit 141c4f753d98bc7fe4e53b4f821e638e8dd056f3") — Project libraries, default-on Memory, per-iteration consolidation, recommendations and shared experiment findings
 - [commit 141c4f753d98bc7fe4e53b4f821e638e8dd056f3](https://github.com/ARSI-LAB/ARSI/blob/141c4f753d98bc7fe4e53b4f821e638e8dd056f3/src/plugins/memory-agent/service.ts "commit 141c4f753d98bc7fe4e53b4f821e638e8dd056f3") — Evidence-backed Memory policy execution and validated role results
 - [commit 48ed012273997d729770d80afbe23ae9893b14b3](https://github.com/ARSI-LAB/ARSI/blob/48ed012273997d729770d80afbe23ae9893b14b3/docs/users/guides/memory.md "commit 48ed012273997d729770d80afbe23ae9893b14b3") — Memory delivery distinguishes past experience from current results and makes lookup and verification optional.
+- [commit ac2c9efeae2822d9fa9def7b72a2a640a867da00](https://github.com/ARSI-LAB/ARSI/blob/ac2c9efeae2822d9fa9def7b72a2a640a867da00/docs/users/guides/reflection.md "commit ac2c9efeae2822d9fa9def7b72a2a640a867da00") — Reflection is opt-in. Explicit grants for policy/state/trigger/plugin changes, protected fields, runtime validation and ancestor restoration semantics.
+- [commit ac2c9efeae2822d9fa9def7b72a2a640a867da00](https://github.com/ARSI-LAB/ARSI/blob/ac2c9efeae2822d9fa9def7b72a2a640a867da00/examples/artifacts/inference/parameter-agent/policy.ts "commit ac2c9efeae2822d9fa9def7b72a2a640a867da00") — Concrete inference parameter-search policy invokes proposer/evaluator, carries incumbents and measurements and returns checkpoints across revisions.
 
 <a id="lmsysdojo"></a>
 
@@ -553,6 +591,8 @@ Google / Dartmouth · arXiv v2 · 2026-10 · 模型引导 / 搜索进化 / 参�
 - [arXiv v1](https://arxiv.org/html/2612.31405v1 "arXiv v1") — Author affiliations · §2 frozen playgrounds · §3 gap analysis · §4 analyzer RL · §5 held-out and training-throughput experiments
 - [技术文章](https://lmsysdojo.github.io/ "checked 2026-12-23") — Author affiliations · Code soon, Model soon, Benchmark soon · Gap analysis and analysis RL
 - [arXiv v2](https://arxiv.org/html/2612.31405v2 "arXiv v2") — §2 and Appendix A.4 Ext100 expands total held-out evaluation to 170 items · §5 and Appendix D.3–D.6 replication, bootstrap intervals and Holm-corrected comparisons
+
+来源核对: 2026-12-25.
 
 <a id="seis"></a>
 
@@ -592,8 +632,8 @@ AMD · 项目 · 博客 2026-09 · `外部 Agent` · 经验记忆 / 搜索进化
 - **对象**: AMD GPU 上 LLM 服务启动配置、框架实现和运行时性能。
 - **继承状态**: 隔离分支的候选、冻结测量证据及可复用配方。
 - **机制**: 裁判用测量结果分配后续预算，集成器重新验证可以合并的改动。经核验的配方可供同一软件栈和适用范围内的后续会话复用。
-- **证据**: v1.3.0 统一多分支会话与独立基线修复。12 月 24 日主分支将 Arbor 接入 --autonomous-agent engine，并允许会话把代理分支放到其他节点。Rüppell 跟踪工具尚未由会话启动。
-- **限制**: v1.3.0 与后续主分支的经验设施不同，原工作区 Experience KB 已移除。新集成的引擎和多节点分支尚无对应的同条件收益比较。GPU 共享仍是默认关闭的本地单卡 TP=1 功能，历史结果须匹配版本。
+- **证据**: v1.3.0 是既有稳定发布。12 月 25 日 main 增加多轮组件代理映射、跨作业暖恢复和异节点恢复时重测基线。逐轮继承整合代码，默认映射审核仍需人工。
+- **限制**: 这些是 main 分支的编排能力，不是新的配对性能结论。映射轮数默认仍为一，人工审核与外部代理环境要求继续适用。Arbor 接入和多节点分支不能直接视为同篇论文的实验结果。
 - **平台**: AMD GPU
 - **相关工作**: [Arbor](#arbor) · [GEAK v5](#geak) · [AMD KernelForge](#amd-kernelforge)
 
@@ -616,6 +656,7 @@ AMD · 项目 · 博客 2026-09 · `外部 Agent` · 经验记忆 / 搜索进化
 - [commit e98ad3c675bd42e9618a471faa9be2be5f8c1c8d](https://github.com/AMD-AGI/Hyperloom/pull/3192 "commit e98ad3c675bd42e9618a471faa9be2be5f8c1c8d") — Merged main-branch refactor. Removed local Experience KB and hosted backends, and retained the distinct recipe store and kernel backends.
 - [commit 819515832d26ffe4e3637acf97dfce03feda19f4](https://github.com/AMD-AGI/Hyperloom/blob/819515832d26ffe4e3637acf97dfce03feda19f4/hyperloom/README.md "commit 819515832d26ffe4e3637acf97dfce03feda19f4") — Imported campaign engine and tracer are listed separately from the session program, with no current session invocation.
 - [commit 97d788707371838a23ba19cbb630aafa3fc73604](https://github.com/AMD-AGI/Hyperloom/blob/97d788707371838a23ba19cbb630aafa3fc73604/hyperloom/README.md "commit 97d788707371838a23ba19cbb630aafa3fc73604") — Current map connects campaign engine through --autonomous-agent engine and lists multi-node session support, while tracer invocation remains absent.
+- [commit 352dd7e57ea32420b6ebed0c9499bc743628acca](https://github.com/AMD-AGI/Hyperloom/blob/352dd7e57ea32420b6ebed0c9499bc743628acca/docs/release-notes.md "commit 352dd7e57ea32420b6ebed0c9499bc743628acca") — December 25 main: --max-rounds, persisted map/review, warm agent continuation and cross-node baseline remeasurement. Distinct from v1.3.0.
 
 <a id="llm4llm"></a>
 
@@ -704,8 +745,8 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - **对象**: 推理引擎、模型接入与多模态执行路径
 - **继承状态**: 已验收引擎改动、逐轮证据与经审阅的知识库发现
 - **机制**: 冻结质量与性能协议，以逐轮证据指导引擎改动。经审阅的发现写入知识库，供后续优化运行检索。
-- **证据**: v0.4.17 发布知识短名单和可选多级筛选。12 月 24 日源码为 Ascend 服务增加可选 MindIE S1 仿真与 S3 短测，合计预算限可比 S4 运行的 10%，不替代强制 S2 与 S4 验收。
-- **限制**: 多级筛选默认关闭，需要冻结相应设备证据。编译通过不关闭运行时覆盖缺口，筛选不承担最终性能评分。多实例常驻支持和发布检查不代表真机服务收益，终测仍须独立验收。
+- **证据**: v0.4.18 发布量化与 MindIE 的多级筛选、S4 自适应采样及稳定前缀复核，并加入 MiniMax-H3 T2VA 迭代任务。冻结配置将质量与性能判定绑定到实际发出的比较尝试。
+- **限制**: 多级筛选为可选功能，需要冻结设备证据，S1/S3 不替代强制验收。稳定前缀一致不保证后续 token 或语义正确，缺覆盖时按协议保留无结论。软件发布与模拟用例不等于真机服务收益。
 - **平台**: Ascend NPU, NVIDIA GPU
 - **相关工作**: [OpenRSI-AI-Infra-Bench](#openrsi-ai-infra-bench) · [RSIBench-Infra](#rsibench-infra)
 
@@ -762,6 +803,8 @@ InferMatrixLab · 项目 · `外部 Agent` · 经验记忆 / 搜索进化 · 跨
 - [v0.4.17](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.17 "v0.4.17") — December 23 software release, source revision and explicit separation from campaign/performance acceptance.
 - [commit 0386d47b6c1faa4a3962453d09c1b1cdc6004891](https://github.com/InferMatrixLab/InferRSI/blob/0386d47b6c1faa4a3962453d09c1b1cdc6004891/docs/guides/candidate-static-check.md "commit 0386d47b6c1faa4a3962453d09c1b1cdc6004891") — Multistage opt-in screening, per-impact checks, coverage gaps and replay boundaries.
 - [commit 87a4694cef01b3f241ba2ed5c99a95041fc29c52](https://github.com/InferMatrixLab/InferRSI/blob/87a4694cef01b3f241ba2ed5c99a95041fc29c52/docs/guides/candidate-static-check.md "commit 87a4694cef01b3f241ba2ed5c99a95041fc29c52") — Optional MindIE S1/S3 stages share a 10% S4 budget, skip hot switches and preserve required S2 evidence, S4 checks and selection rules.
+- [v0.4.18](https://github.com/InferMatrixLab/InferRSI/releases/tag/v0.4.18 "v0.4.18") — December 25 release, source commit, multistage screening, adaptive S4 and explicit software-versus-campaign evidence boundary.
+- [commit 9fd7758d5cdcb5161bb074c3a1c88584b4ac1f37](https://github.com/InferMatrixLab/InferRSI/blob/9fd7758d5cdcb5161bb074c3a1c88584b4ac1f37/docs/guides/service-reuse-campaigns.md "commit 9fd7758d5cdcb5161bb074c3a1c88584b4ac1f37") — Adaptive mixed baseline for S4 tasks: separate pilot/A-A/confirmation data, frozen latency caps, prefix coverage and formal S4 contract.
 
 <a id="kern"></a>
 
@@ -875,6 +918,8 @@ UCLA / UW–Madison · arXiv v1 · 2026-12 · 经验记忆 / Harness 进化 / �
 - [arXiv v1](https://arxiv.org/abs/2612.36066v1 "arXiv v1") — Official title, author list and first submission timestamp.
 - [arXiv v1](https://arxiv.org/html/2612.36066v1 "arXiv v1") — Author affiliations · §§2–3 practice and independent-use loop · §4.1 split and budgets · §4.2 results · Appendices C/D artifact and selector revision · Appendix G separate practice on each accelerator
 
+来源核对: 2026-12-25.
+
 <a id="ascend-kernel-forge"></a>
 
 ### Ascend KernelForge
@@ -887,7 +932,7 @@ zabr1314 · 项目 · 2026-12 · 搜索进化 / 评测反馈 · 任务内
 - **对象**: 多后端内核生成代理的执行反馈、自修复和独立评测
 - **继承状态**: 候选代码谱系、编译与执行诊断、门控结果和 JSONL 轨迹
 - **机制**: 可选内置循环向 LLM 提供硬件约束、最佳已验收代码与失败诊断，生成下一候选。框架自持评测程序，使用独立子进程检查并记录结果，另提供外部代理工作流。
-- **证据**: 公开迭代器、隔离评测、显式标记的离线演示、CPU 门控用例，以及两类 C550 注意力算子的逐形状测量账本。
+- **证据**: 12 月 25 日推进至 v0.9.4 源码，增加 Ascend Triton 规则与编译知识、AST 预检、批量 SARIF 扫描及 GitHub/GitCode CI 门控。既有 C550 账本与离线模拟演示仍须分开读取。
 - **限制**: 离线演示指标为模拟值。设备算子账本不独立证明整个自主循环的增益，未完成端到端轨迹归因。精度策略和基线须逐后端核对，开放 PR 不等于已合并成果。
 - **平台**: MetaX C550, Huawei Ascend and NVIDIA harness support
 
@@ -900,6 +945,7 @@ zabr1314 · 项目 · 2026-12 · 搜索进化 / 评测反馈 · 任务内
 - [commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366](https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/scripts/demo_closed_loop.py "commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366") — Offline mode explicitly labels metrics as simulated rather than Ascend measurements.
 - [commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366](https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/evidence/metax_c550_ledger.jsonl "commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366") — Per-shape candidate hashes, precision errors, baseline timings and device conditions for two attention operators.
 - [commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366](https://github.com/zabr1314/ascend-kernel-forge/commit/d3935efd0f3f520576b3f5e7d1a24224fcdbe366 "commit d3935efd0f3f520576b3f5e7d1a24224fcdbe366") — December 24 commit and the complete published source tree.
+- [commit 30ef10bfcbec2601c3c035ae13ce1a307cd2159c](https://github.com/zabr1314/ascend-kernel-forge/blob/30ef10bfcbec2601c3c035ae13ce1a307cd2159c/README.md "commit 30ef10bfcbec2601c3c035ae13ce1a307cd2159c") — v0.9.4 source: static preflight and compiler knowledge used before candidate execution, repository scanning and CI integration. Existing device ledgers do not establish full-loop gains.
 
 <a id="ascend-mega-kernel-orchestrator"></a>
 
@@ -1005,6 +1051,8 @@ NVIDIA / CMU · arXiv v1 · 2026-12 · `外部 Agent` · 经验记忆 / 搜索�
 - [arXiv v1](https://arxiv.org/html/2612.38337v1 "arXiv v1") — Author affiliations · §§3.1–3.3 task contracts, isolated judging, Humanize CLI workflows and curated skills · §4.1 serving scope · §4.3 matched infrastructure/workflow/skill ablations · Appendix A merged upstream PRs
 - [commit 0fdb470214e5ffe2e299f7b915c5a637dbbbd1ce](https://github.com/NVlabs/kda/blob/0fdb470214e5ffe2e299f7b915c5a637dbbbd1ce/README.md "commit 0fdb470214e5ffe2e299f7b915c5a637dbbbd1ce") — Author-linked public implementation, Humanize workflows, scheduler, judge and hardware skills.
 
+来源核对: 2026-12-25.
+
 <a id="kernel-agent-rsi"></a>
 
 ### kernel-agent-rsi
@@ -1032,6 +1080,8 @@ err0r4eve3 · 项目 · 2026-12 · 经验记忆 / 搜索进化 / 评测反馈 ·
 - [v0.11.0](https://github.com/err0r4eve3/kernel-agent-rsi/releases/tag/v0.11.0 "v0.11.0") — December 22 offline tool and knowledge-bundle release
 - [commit 32a97d7c6cc1709ad8a6dfb167c189fa88eb420d](https://github.com/err0r4eve3/kernel-agent-rsi/blob/32a97d7c6cc1709ad8a6dfb167c189fa88eb420d/internal/search/champion.go "commit 32a97d7c6cc1709ad8a6dfb167c189fa88eb420d") — confirmChampion, demote and storeConfirmedGain enforce fresh measurement, parent removal and confirmed-gain memory
 - [commit 32a97d7c6cc1709ad8a6dfb167c189fa88eb420d](https://github.com/err0r4eve3/kernel-agent-rsi/blob/32a97d7c6cc1709ad8a6dfb167c189fa88eb420d/specs/archive/2026-12-22-agent-framework-audit-fixes.md "commit 32a97d7c6cc1709ad8a6dfb167c189fa88eb420d") — Delivered audit fixes and associated process, evaluator and search regression coverage
+
+来源核对: 2026-12-25.
 
 <a id="kernelfuser"></a>
 
@@ -1110,6 +1160,8 @@ Trinity College Dublin · arXiv v1 · 2026-12 · `外部 Agent` · 搜索进化 
 - [arXiv v1](https://arxiv.org/abs/2612.37458v1 "arXiv v1") — Official title, author list and first submission timestamp.
 - [arXiv v1](https://arxiv.org/html/2612.37458v1 "arXiv v1") — Author affiliation · §2 Claude Agent SDK · §§3–7 paired evaluator and lineage search · §8.1 self-comparisons · §§8.6–8.7 separate result protocols and caveats · §9.2 unvalidated skill evolution · §12 limits · Appendix B runtime
 
+来源核对: 2026-12-25.
+
 <a id="magos"></a>
 
 ### MAGOS
@@ -1136,6 +1188,8 @@ AgiBot / ZJU · arXiv v1 · 2026-12 · 经验记忆 / 搜索进化 / 评测反�
 - [commit c70fd0c233b01717e02690358f4885ceb590e986](https://github.com/AgibotTech/MAGOS/blob/c70fd0c233b01717e02690358f4885ceb590e986/skills/README.md "commit c70fd0c233b01717e02690358f4885ceb590e986") — Build, diagnose and optimize skill entry points
 - [arXiv v1](https://arxiv.org/abs/2612.36795v1 "arXiv v1") — Official title, author list, first submission and author-linked code.
 - [arXiv v1](https://arxiv.org/html/2612.36795v1 "arXiv v1") — Author affiliations · §§3.1–3.2 G/O/S edits and accepted-candidate loop · §4 diagnostics · §5 60 configurations and timing scope
+
+来源核对: 2026-12-25.
 
 <a id="meako"></a>
 
@@ -1226,7 +1280,7 @@ Princeton / ETH Zurich · arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 
 - **对象**: Triton 内核改写的正确性与等价性验证
 - **继承状态**: Lean 中的内核模型、明确的输入与浮点假设、证明目标和可复用引理
 - **机制**: TileProver 利用 Lean 错误与剩余目标迭代构造证明，复用引理库与专用策略，最终独立检查。浮点改写规则须有证明，或经统计测试并作为显式假设。
-- **证据**: 论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标并验证 364 对浮点等价。后续源码增加显式 NaN、无穷与全内存等价，12 月 23 日补充带 Triton 整数语义和索引界限的正确性陈述。
+- **证据**: 论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标并验证 364 对浮点等价。12 月 25 日后续源码补充负偏移、原子参数、范围步长和条件形式的 Triton 语义，论文统计不变。
 - **限制**: 证明受源码子集、输入契约和显式规则约束。正确性陈述的浮点值按实数解释，浮点等价依赖给定规则，不能视为完整 IEEE-754 模型。Tensor Descriptor 的既有参考核对限离线编译，部分硬件约束未建模。
 - **平台**: CPU (Lean proof checking), NVIDIA GPU (rewrite-rule tests)
 
@@ -1248,6 +1302,7 @@ Princeton / ETH Zurich · arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 
 - [commit 3913725274d6b664c98dbd4302a1d11960dd62f0](https://github.com/VeriInfra-Lab/VeriTile/blob/3913725274d6b664c98dbd4302a1d11960dd62f0/VeriTile/Triton/Core/FloatValue.lean "commit 3913725274d6b664c98dbd4302a1d11960dd62f0") — Extended values including finite operands at singularities and stored infinity/NaN
 - [commit 3913725274d6b664c98dbd4302a1d11960dd62f0](https://github.com/VeriInfra-Lab/VeriTile/blob/3913725274d6b664c98dbd4302a1d11960dd62f0/VeriTile/Triton/Float/BackendMemory.lean "commit 3913725274d6b664c98dbd4302a1d11960dd62f0") — Equivalent requires successful executions and equality of every typed memory cell, with access safety separate
 - [commit 7effd5029afef5277853b1b1cd6293a8bf6721e5](https://github.com/VeriInfra-Lab/VeriTile/blob/7effd5029afef5277853b1b1cd6293a8bf6721e5/documents/CorrectnessSurfaces.md "commit 7effd5029afef5277853b1b1cd6293a8bf6721e5") — Real-valued correctness with Triton integer semantics, Int32Indexable premises, admitted-rule equivalence and explicit separation from an IEEE arithmetic model.
+- [commit 9d9f6380f0ffc5aa9c152a62e8831ec3575afc16](https://github.com/VeriInfra-Lab/VeriTile/blob/9d9f6380f0ffc5aa9c152a62e8831ec3575afc16/documents/TritonSubset.md "commit 9d9f6380f0ffc5aa9c152a62e8831ec3575afc16") — Updated supported Triton subset, signed pointer/index rules, stepped ranges, conditional forms and explicit real-versus-floating trust boundaries.
 
 <a id="compoundingkernel"></a>
 
@@ -2511,7 +2566,7 @@ OpenEvolve · 项目 · 博客 2025-06 · `内置 Agent` · 搜索进化 · 任�
 - **对象**: Apple Silicon 的 Metal 注意力算子
 - **继承状态**: 经数值与性能评价筛选的 Metal 候选档案与种群
 - **机制**: 以数值与性能评价维护候选档案和岛屿种群，抽取父代与参考实现继续变异 Metal 代码。
-- **证据**: 作者博客展示具体算子案例。当前示例修正子进程注入、精度和模型配置后，25 轮最佳实现仍比 MLX 基线慢 3.2%。
+- **证据**: 既有 Metal 示例在修正评测后，25 轮最佳实现仍比 MLX 慢 3.2%。12 月 25 日 v0.4.2 另发布可恢复 token 预算、质量/成本灵感选择及可选 epsilon-lexicase 父代选择，不是新的 Metal 测量。
 - **限制**: 旧博客与修正评测后的结果不同。当前案例仅验证特定模型、形状与 bf16 路径，不能推广为 OpenEvolve 的普遍 GPU 加速能力。
 - **平台**: Apple Silicon GPU
 - **相关工作**: [Kernel-Smith](#kernel-smith)
@@ -2523,8 +2578,7 @@ OpenEvolve · 项目 · 博客 2025-06 · `内置 Agent` · 搜索进化 · 任�
 - [2025-06-27](https://huggingface.co/blog/codelion/openevolve-gpu-kernel-discovery "2025-06-27") — Evolutionary kernel discovery, evaluation and mixed per-case results
 - [仓库快照 e7fae54c6e](https://github.com/algorithmicsuperintelligence/openevolve/blob/49b201e9196a5edbd8c09890f50c77aa2ed5c9d2/examples/mlx_metal_kernel_opt/README.md "blob e7fae54c6e6795772a3ed44f982f70a884b226ae · checked 2026-12-05") — Validity Fixes · Current Status · committed corrected run and Known Limitations · Quick Start: Gemini API credentials and the OpenEvolve CLI drive the Metal-kernel evolution loop
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — §3.2: Kernel-Smith explicitly instantiates OpenEvolve for GPU kernel search
-
-来源核对: 2026-12-05.
+- [v0.4.2](https://github.com/algorithmicsuperintelligence/openevolve/releases/tag/v0.4.2 "v0.4.2") — December 25 release: token budgeting, selection controls and parent-artifact fixes. No new Metal performance experiment is reported.
 
 <a id="aspl-agent"></a>
 
@@ -2741,6 +2795,8 @@ NYIT · arXiv v1 · 2026-12 · 搜索进化 / 评测反馈 · 任务内
 - [arXiv v1](https://arxiv.org/abs/2612.38482v1 "arXiv v1") — Official title, author list and first submission timestamp.
 - [arXiv v1](https://arxiv.org/html/2612.38482v1 "arXiv v1") — Author affiliation · §2.3 candidate graph search and independent state checks · §3.1 timing/compilation scopes · §§3.2–3.4 results and ablations · §5.2 short-run and cost limitations
 
+来源核对: 2026-12-25.
+
 <a id="gpu-speedrun"></a>
 
 ### GPU Speedrun
@@ -2818,6 +2874,30 @@ WILL / Tsinghua · arXiv v1 · 2026-12 · `外部 Agent` · 经验记忆 / 模�
 
 来源核对: 2026-12-16.
 
+<a id="numericbridge"></a>
+
+### NumericBridge
+
+**NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale**
+
+CUHK-Shenzhen / SLAI · arXiv v1 · 2026-12 · 经验记忆 / 搜索进化 / 评测反馈 · 任务内 / 跨任务 / 跨运行
+
+- **主要贡献**: 平台与工具
+- **对象**: 推理与训练执行栈的数值、掩码、梯度和优化器更新一致性
+- **继承状态**: 冻结验收规则、原始运行记录、定位假设及按版本维护的社区案例
+- **机制**: 从重复运行中排除环境噪声，再回放首个差异并以 FP64 定位。依次尝试设置、版本与源码修复，通过局部回归和原工作负载双重门控。历史案例只能作为候选，须在本地重新检验。
+- **证据**: 论文对 393 个原先未通过数值验收的配对工作负载报告 98.7% 恢复验收。14 日目录记录 1,109 个案例、677 项问题及 279 项已验证修复，问题定位而非补丁生成是主要瓶颈。
+- **限制**: 工作研究执行一致性，不是训练更强模型。默认规则与外层流程固定，共享案例对修复速度和 token 的因果收益尚未检验。不同验收总体不能混算，数值通过也不等于性能提升或普遍语义等价。
+- **平台**: NVIDIA GPUs, Ascend NPUs
+
+[论文](https://arxiv.org/abs/2612.41334v1) · [代码](https://github.com/FreedomIntelligence/NumericBridge) · [项目](https://numericbridge.com/)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/abs/2612.41334v1 "arXiv v1") — Registered title, authors and first-submission history. December 25 new-announcement listing checked December 26.
+- [arXiv v1](https://arxiv.org/pdf/2612.41334v1 "arXiv v1") — p.1 affiliations. §§3–4 locked comparison, repair and original-workload verification. Tables 2–3 distinguish workload and issue populations. §§6–7 community review and unevaluated reuse benefits.
+- [commit 4bc54122cf36e18fd9733631f9c0e2a31cc9cb03](https://github.com/FreedomIntelligence/NumericBridge/blob/4bc54122cf36e18fd9733631f9c0e2a31cc9cb03/README.md "commit 4bc54122cf36e18fd9733631f9c0e2a31cc9cb03") — Portable workflow and stage skills, public code versus separately served case evidence, optional community search and maintainer review. The repository predates the new paper.
+
 <a id="redrsi-rl"></a>
 
 ### RedRSI-RL
@@ -2884,7 +2964,7 @@ DAGroup-PKU · 项目 · 2026-10 · `外部 Agent` · 搜索进化 / 评测反�
 - **对象**: 保持训练语义的代码执行、热点算子与显存使用
 - **继承状态**: 保留的最佳训练实现、测量、成败与工作日志（裁判冻结）
 - **机制**: 从当前最佳实现继续剖析和修改热点，以冻结裁判筛选并保留候选，将成败、测量和日志用于后续优化。
-- **证据**: 公开目录增至 40 个项目。新收录的 Faster-RLinf 在单 B200 设置上报告三种 VLA 训练流程的稳态迭代加速为 1.57–2.18×。冻结裁判内的四个 rollout 阶段指标单列，并附逐轮优化及最终核验记录。
+- **证据**: 12 月 25 日结果目录加入 LLaVA-OneVision-2.5 与 SolarWM-H3 整合记录。前者报告八卡 B200 上 1,000 步训练加速 2.37–2.55×。对应上游 PR 分别已于 12 月 22 日和 11 月 20 日合并，本次是目录更新。
 - **限制**: 技能卡与外层流程固定，任务内继承和会话恢复不代表跨任务学习。最佳受评运行不能替代发布代码的复测。位级与统计验收保证不同，短程检查不能替代长程训练验证。
 - **平台**: NVIDIA GPU, Ascend 910C NPU
 
@@ -2901,8 +2981,10 @@ DAGroup-PKU · 项目 · 2026-10 · `外部 Agent` · 搜索进化 / 评测反�
 - [commit cf00c944076289e32e602263198877815bad8dc1](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/cf00c944076289e32e602263198877815bad8dc1/CONTRIBUTING.md "commit cf00c944076289e32e602263198877815bad8dc1") — Case trace export and required work log, sanitized session transcript and machine-readable summary.
 - [commit 321009ad68428c9a333f186f7dc4f99d50497561](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/321009ad68428c9a333f186f7dc4f99d50497561/docs/results/README.md "commit 321009ad68428c9a333f186f7dc4f99d50497561") — December 21 public catalog. Forty projects across eight research domains.
 - [commit 376fbf1ae433c2900e588f4dd53bb0bf9995c9fd](https://github.com/DAGroup-PKU/ResearchBoost-Agent/pull/68 "commit 376fbf1ae433c2900e588f4dd53bb0bf9995c9fd") — Faster-RLinf. Single-B200 timing, separate frozen judge metrics and full trace references.
-
-来源核对: 2026-12-22.
+- [commit 87db22afeec4f0a0de1672ffc071a89b4f414611](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/87db22afeec4f0a0de1672ffc071a89b4f414611/cases/llava-onevision-2-5.yaml "commit 87db22afeec4f0a0de1672ffc071a89b4f414611") — New December 25 catalog record separates benchmark and 1,000-iteration E2E results, measured eight-B200 runs and larger-scale estimates.
+- [commit 87db22afeec4f0a0de1672ffc071a89b4f414611](https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/87db22afeec4f0a0de1672ffc071a89b4f414611/cases/solarwm-h3.yaml "commit 87db22afeec4f0a0de1672ffc071a89b4f414611") — New catalog record covers training execution of a world model, with unchanged recipes and statistical trajectory gates.
+- [merged PR #217](https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/pull/217 "merged PR #217") — Merged December 22. Real training execution changes and long-run statistical parity, distinct from December 25 catalog publication.
+- [merged PR #25](https://github.com/Junchao-cs/SolarWM/pull/25 "merged PR #25") — Merged November 20. Existing three-stage training result, not a newly performed December 25 experiment.
 
 <a id="scheduling"></a>
 
@@ -2960,6 +3042,29 @@ ZJU · arXiv v1 · 2026-12 · 经验记忆 / 评测反馈 · 跨任务
 - [arXiv v1](https://arxiv.org/html/2612.28692v1 "arXiv v1") — Author block, §§4.2–4.4 for bounded decisions and paired calibration, §6 for physical tests, shifts, cost and trace simulations.
 
 来源核对: 2026-12-19.
+
+<a id="rsi-scale"></a>
+
+### RSI-Scale
+
+**RSI-Scale: Evolving Agentic Data Synthesis Systems at Scale in Minutes**
+
+ByteDance Seed / UVA · arXiv v1 · 2026-12 · 搜索进化 / 模型引导 / 评测反馈 · 任务内 / 跨任务
+
+- **主要贡献**: 方法与系统
+- **对象**: 多轮代理合成任务的集群准入、请求路由与预填充/解码角色分配
+- **继承状态**: 策略代码、历史种群、仿真诊断及独立保存的在线会话状态
+- **机制**: Sim-Scale 返回吞吐、队列与 KV 诊断，供模型改写策略。多顺序评分、持续负载检查及独立终测约束筛选，胜出策略经影子执行后原子切换。
+- **证据**: 六类负载的重载吞吐为最强基线的 1.11–4.64×。另在生产规模实验中，紧张 KV 条件下最高达到 ThunderAgent 的 1.91×，策略更新耗时 12–40 秒。
+- **限制**: 评测聚焦固定规模同构集群，每种服务配置单独校准。推理引擎协同演化、在线重校准和弹性异构集群仍待研究。未确认自有代码开放，零报错记录不构成形式安全保证。
+- **平台**: Multi-node GPU serving clusters
+
+[论文](https://arxiv.org/abs/2612.40527v1)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/abs/2612.40527v1 "arXiv v1") — Registered title, authors and first-submission history. December 25 new-announcement listing checked December 26.
+- [arXiv v1](https://arxiv.org/pdf/2612.40527v1 "arXiv v1") — Author affiliations on p.1. §§4–5 executable policies, live activation, simulator and held-out multi-island selection. §§6–7 experiments and homogeneous-cluster limits.
 
 <a id="agentic-cpu-gpu-scheduling"></a>
 
@@ -3036,6 +3141,8 @@ Georgia Tech / MSR · arXiv v1 · 2026-12 · 评测反馈
 - [arXiv v1](https://arxiv.org/abs/2612.36306v1 "arXiv v1") — Official title, author list and first submission timestamp.
 - [arXiv v1](https://arxiv.org/html/2612.36306v1 "arXiv v1") — Author affiliations · §4.2 data-center controller and five-model trace analysis · §6 fixed-history continuation · Appendices A.1/A.3 matched OpenCode workflow · Appendix C search measures · Appendix G simulated workload and energy outcomes
 
+来源核对: 2026-12-25.
+
 <a id="guidance-agent-gpu-kernels"></a>
 
 ### Guidance Agent
@@ -3085,6 +3192,8 @@ UIUC / ANL · arXiv v1 · 2026-12 · 评测反馈
 - [arXiv v1](https://arxiv.org/abs/2612.39325v1 "arXiv v1") — Official title, author list and first submission timestamp.
 - [arXiv v1](https://arxiv.org/html/2612.39325v1 "arXiv v1") — Author affiliations · §§III–IV constraint-aware resource evaluator and calibration · §V iterative planner and three specialist agents · §VIII 118-run search comparison · §X analytical-model and comparison limits
 
+来源核对: 2026-12-25.
+
 <a id="hotswap-bench"></a>
 
 ### HotSwap-Bench
@@ -3096,8 +3205,8 @@ grandolantow · 项目 · 2026-12 · 评测反馈
 - **主要贡献**: 评测与分析
 - **对象**: 推理系统热更新的提交、可见效果、恢复与独立验收
 - **机制**: 外部裁判驱动提交与回滚，记录版本、执行和资源证据，再从日志独立重算判定。提供 CLI 或代理交换协议，并为 RSInfer 和 RedRSI 风格服务提供适配器。
-- **证据**: 公开模拟一致性与负面对照、任务锁定、回放检查和服务适配器。性能认证要求独立配对块，单次运行或 mock 通过不能证明真实热更新可靠性或加速。
-- **限制**: 未确认公开的真实 GPU/NPU 对照结果。机制认证依赖实验室提供的独立观测和正确的权限隔离，同一用户可改写日志与锚点时仅属可信实验室记录。部分故障测试需要可丢弃服务。
+- **证据**: 12 月 25 日增加独立 Lab 配对诊断、冷 A/冷 B/热切换对照、故障分流及串行实时采样器回放。Lab 明确属于探索结果，不修改冻结裁判、认证或排名。
+- **限制**: 未确认公开真实 GPU/NPU 对照结果。Lab 适配器自报事件不能证明设备实际执行，严肃盲测仍需实验室独立权限域与观测。串行采样不覆盖图或分布式认证，部分故障用例需要可丢弃服务。
 - **平台**: CPU mock conformance fixtures
 
 [代码](https://github.com/grandolantow/hotswap-bench) · [技术说明](https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/README.md)
@@ -3108,6 +3217,7 @@ grandolantow · 项目 · 2026-12 · 评测反馈
 - [commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb](https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/hsb/runner.py "commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb") — External transaction driver delegates scores to independent replay.
 - [commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb](https://github.com/grandolantow/hotswap-bench/blob/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb/catalog.json "commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb") — Locked task and workload fingerprints for distributed protocol files.
 - [commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb](https://github.com/grandolantow/hotswap-bench/commit/1e767e1f5702919a6c16b3e558a6c2d4f8db1acb "commit 1e767e1f5702919a6c16b3e558a6c2d4f8db1acb") — December 24 commit and the complete published source tree.
+- [commit 4c37b4a0215bf2a6f707c0cbcb109806a5af141d](https://github.com/grandolantow/hotswap-bench/blob/4c37b4a0215bf2a6f707c0cbcb109806a5af141d/hsb_lab/README.md "commit 4c37b4a0215bf2a6f707c0cbcb109806a5af141d") — Separate exploratory Lab contract, paired cold/hot controls, live socket sampler and explicit isolation/physical-execution limitations.
 
 <a id="inferdiff"></a>
 
@@ -3210,6 +3320,30 @@ ByteDance Seed / CUHK-Shenzhen · arXiv v2 · 2026-12 · 评测反馈
 - [commit 2832883644738211fafb8cf8e2daa33386fe4cdb](https://github.com/bytedance/KACoBench/blob/2832883644738211fafb8cf8e2daa33386fe4cdb/README.md "commit 2832883644738211fafb8cf8e2daa33386fe4cdb") — Existing public release: 203 case cards, self-check, private final grading, optional review, scoring and runnable package. Commit dates to December 5, not a new December 16 release.
 
 来源核对: 2026-12-16.
+
+<a id="kernel-agent-repro"></a>
+
+### Kernel Agent Repro
+
+**An LLM Agent Optimizes Tensor Operators Using Hardware Feedback**
+
+CUHK-Shenzhen · 项目 · 2026-12 · 评测反馈
+
+- **主要贡献**: 评测与分析
+- **对象**: 内核迭代中的设备反馈、合法调度与独立候选晋升
+- **机制**: 离线重建张量图及原生内核，核对源码身份，再从记录重算筛选与确认判定，最后读取独立进程终测。明确区分反馈链证据与完整原始对话。
+- **证据**: 两个 BMM 任务的三轮对照中，修订策略生成 6/6 个跨迭代调度，原策略为 4/6，但两者均未替换起点。另有 1,504 个 CUDA 与 473 个 P800 匹配签名的描述性评测。
+- **限制**: 每种策略仅一条轨迹，且同时改变重定时与临界确认，不能隔离因果收益。发布的是重放和部分源码，原始对话、激活张量及完整设备运行环境不在发布内。两平台签名与协议不同，不作跨硬件横比。
+- **平台**: NVIDIA RTX 4090, Kunlunxin P800
+
+[代码](https://github.com/f-zhaoweiming/kernel-agent-repro) · [技术说明](https://github.com/f-zhaoweiming/kernel-agent-repro/blob/78559502d90ea7d5188e3e4917da4fa0ede2971f/PROTOCOL.md)
+
+**来源**
+
+- [commit 78559502d90ea7d5188e3e4917da4fa0ede2971f](https://github.com/f-zhaoweiming/kernel-agent-repro/blob/78559502d90ea7d5188e3e4917da4fa0ede2971f/README.md "commit 78559502d90ea7d5188e3e4917da4fa0ede2971f") — Feedback replay contract, frozen results, partial live-source scope and explicit CUHK-Shenzhen course attribution.
+- [commit 78559502d90ea7d5188e3e4917da4fa0ede2971f](https://github.com/f-zhaoweiming/kernel-agent-repro/blob/78559502d90ea7d5188e3e4917da4fa0ede2971f/PROTOCOL.md "commit 78559502d90ea7d5188e3e4917da4fa0ede2971f") — Recorded dates, catalog populations, paired policy budgets, frozen process split and unavailable hardware dependencies.
+- [commit 78559502d90ea7d5188e3e4917da4fa0ede2971f](https://github.com/f-zhaoweiming/kernel-agent-repro/blob/78559502d90ea7d5188e3e4917da4fa0ede2971f/data/README.md "commit 78559502d90ea7d5188e3e4917da4fa0ede2971f") — Published measurement files, 30 feedback links, candidate provenance and distinction between archive digests and hardware certification.
+- [commit 78559502d90ea7d5188e3e4917da4fa0ede2971f](https://github.com/f-zhaoweiming/kernel-agent-repro/commit/78559502d90ea7d5188e3e4917da4fa0ede2971f "commit 78559502d90ea7d5188e3e4917da4fa0ede2971f") — December 25 repository commit and public source/data tree.
 
 <a id="kernelrank"></a>
 
@@ -3485,6 +3619,31 @@ HKU / AbIntelli · arXiv v1 · 2026-12 · 评测反馈
 - [commit f9df37c1abd1605cdf9c2c62e9e0e848b77352e3](https://github.com/xinwuye/VitaKernels/blob/f9df37c1abd1605cdf9c2c62e9e0e848b77352e3/README.md "commit f9df37c1abd1605cdf9c2c62e9e0e848b77352e3") — Public 36-operator/72-module task package, evaluation harness and input contracts.
 
 来源核对: 2026-12-16.
+
+<a id="kernelscape"></a>
+
+### KernelScape · Representation and Profiling
+
+**The Price of Control: An Empirical Study of Programming Representations and Profiling for LLM-Driven GPU Kernel Optimization**
+
+U of T · arXiv v1 · 2026-11 · 评测反馈
+
+- **主要贡献**: 评测与分析
+- **对象**: GPU 内核多轮改写中的编程表示与剖析反馈时机
+- **机制**: 所有表示共用验证、预算及修复规则，仅改变表示和剖析开放时机。每条轨迹保留最快合法内核，分析后续改写如何响应反馈。
+- **证据**: 立即剖析使 PTX 的条件几何平均加速平均提高 26.6%，却使 Triton 降低 8.7%。两个最强模型总体更适合 CuTe，其他模型更适合 Triton，模型事前自选表示也不可靠。
+- **限制**: 仅覆盖一张 RTX 4090 和 25 个 Level 1 算子。几何平均只统计合法实现，须结合正确率和全样本指标读取。TF32 是明确允许的例外，未验证自适应表示选择器的泛化收益。
+- **平台**: NVIDIA RTX 4090
+- **相关工作**: [KernelBench](#kernelbench)
+- **日期**: 初次提交为 11 月 20 日，12 月 25 日列入 arXiv 新公告。本轮跟踪该公告，不将既有代码发布视为新事件。
+
+[论文](https://arxiv.org/abs/2612.39995v1) · [代码](https://github.com/taratt/kernelscape)
+
+**来源**
+
+- [arXiv v1](https://arxiv.org/abs/2612.39995v1 "arXiv v1") — Registered title, authors and first-submission history. December 25 new-announcement listing checked December 26.
+- [arXiv v1](https://arxiv.org/html/2612.39995v1 "arXiv v1") — Author affiliations. §§3–4 iterative generation/repair, matched controls, conditional metrics and profiling-time experiments. Appendix A robustness.
+- [commit d20185c2991f9367fa83ea51c38f186bce47256b](https://github.com/taratt/kernelscape/blob/d20185c2991f9367fa83ea51c38f186bce47256b/README.md "commit d20185c2991f9367fa83ea51c38f186bce47256b") — Supported representations, provider-backed optimization, profiling transition depths and persisted search-node replay. Existing repository predates this paper announcement.
 
 <a id="openrsi-ai-infra-bench"></a>
 
@@ -3867,6 +4026,8 @@ ELLIS Tübingen / MPI-IS · <a href="https://jeybird248.github.io/"><img src="..
 - [arXiv v1](https://arxiv.org/html/2607.20468v1 "arXiv v1") — Author affiliations (p. 1) · §3.1–3.4 task, scenarios, quality/integrity gates · §4–5 results
 - [技术文章](https://jeybird248.github.io/ "checked 2026-12-05") — News 2026-06-17 · Selected publications: InferenceBench, ICML 2026 AIWILD Workshop Spotlight
 - [commit 0bc750142d8481dc1f2f6e5c04ccf3447f4b57ff](https://github.com/aisa-group/InferenceBench/blob/0bc750142d8481dc1f2f6e5c04ccf3447f4b57ff/src/eval/inference/quality_gate.py "commit 0bc750142d8481dc1f2f6e5c04ccf3447f4b57ff") — compute_quality_gate: inclusive threshold uses exact matched hit-count ratios when sample counts and reported accuracies agree.
+
+来源核对: 2026-12-25.
 
 <a id="kernelbenchx"></a>
 

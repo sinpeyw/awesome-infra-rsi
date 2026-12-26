@@ -22,6 +22,7 @@
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
 | [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [Inference Optimization Agent](catalog.md#inference-optimization-agent) | 推理系统 | 平台与工具 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
@@ -76,6 +77,7 @@
 | [KCert](catalog.md#kcert) | 编译优化 | 方法与系统 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
+| [NumericBridge](catalog.md#numericbridge) | 训练系统（兼及：推理系统） | 平台与工具 |
 | [RedRSI-RL](catalog.md#redrsi-rl) | 训练系统（兼及：推理系统） | 方法与系统 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [DeciTrain](catalog.md#decitrain) | 资源调度（兼及：训练系统） | 方法与系统 |
@@ -95,6 +97,7 @@
 | [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
+| [Inference Optimization Agent](catalog.md#inference-optimization-agent) | 推理系统 | 平台与工具 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
@@ -166,9 +169,11 @@
 | [Reasoning Compiler](catalog.md#reasoning-compiler) | 编译优化 | 方法与系统 |
 | [ENIGMA](catalog.md#enigma-training) | 训练系统 | 方法与系统 |
 | [GPU Speedrun](catalog.md#gpu-speedrun) | 训练系统（兼及：内核优化） | 平台与工具 |
+| [NumericBridge](catalog.md#numericbridge) | 训练系统（兼及：推理系统） | 平台与工具 |
 | [RedRSI-RL](catalog.md#redrsi-rl) | 训练系统（兼及：推理系统） | 方法与系统 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
+| [RSI-Scale](catalog.md#rsi-scale) | 资源调度（兼及：推理系统） | 方法与系统 |
 
 <a id="model-guidance"></a>
 
@@ -184,6 +189,7 @@
 | [K-Search](catalog.md#k-search) | 内核优化 | 方法与系统 |
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
+| [RSI-Scale](catalog.md#rsi-scale) | 资源调度（兼及：推理系统） | 方法与系统 |
 | [Agentic CPU-GPU Scheduling](catalog.md#agentic-cpu-gpu-scheduling) | 资源调度 | 方法与系统 |
 
 <a id="harness"></a>
@@ -258,6 +264,7 @@
 | [HotSwap-Bench](catalog.md#hotswap-bench) | 推理系统 | 评测与分析 |
 | [inferdiff](catalog.md#inferdiff) | 推理系统 | 评测与分析 |
 | [Inference Arena](catalog.md#inference-arena) | 推理系统（兼及：内核优化） | 评测与分析 |
+| [Inference Optimization Agent](catalog.md#inference-optimization-agent) | 推理系统 | 平台与工具 |
 | [InfraMaint](catalog.md#inframaint) | 推理系统（兼及：编译优化） | 评测与分析 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
@@ -285,6 +292,7 @@
 | [Guidance Agent](catalog.md#guidance-agent-gpu-kernels) | 内核优化 | 评测与分析 |
 | [KACoBench](catalog.md#kacobench) | 内核优化 | 评测与分析 |
 | [KDA](catalog.md#kda) | 内核优化 | 方法与系统 |
+| [Kernel Agent Repro](catalog.md#kernel-agent-repro) | 内核优化 | 评测与分析 |
 | [kernel-agent-rsi](catalog.md#kernel-agent-rsi) | 内核优化 | 平台与工具 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
 | [KernelProof](catalog.md#kernelproof) | 内核优化 | 平台与工具 |
@@ -302,6 +310,7 @@
 | [SWE-KERNEL-BENCH](catalog.md#swe-kernel-bench) | 内核优化 | 评测与分析 |
 | [VeriTile](catalog.md#veritile) | 内核优化 | 平台与工具 |
 | [VitaKernels](catalog.md#vitakernels) | 内核优化 | 评测与分析 |
+| [KernelScape · Representation and Profiling](catalog.md#kernelscape) | 内核优化 | 评测与分析 |
 | [PallasBench](catalog.md#pallasbench) | 内核优化 | 评测与分析 |
 | [AscendArena](catalog.md#ascendarena) | 内核优化 | 评测与分析 |
 | [MetaKernelBench](catalog.md#metakernelbench) | 内核优化 | 评测与分析 |
@@ -327,10 +336,12 @@
 | [GPU Speedrun](catalog.md#gpu-speedrun) | 训练系统（兼及：内核优化） | 平台与工具 |
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
+| [NumericBridge](catalog.md#numericbridge) | 训练系统（兼及：推理系统） | 平台与工具 |
 | [AlignDiag](catalog.md#aligndiag) | 训练系统 | 评测与分析 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
 | [Apple GPU Mutex for RSI](catalog.md#apple-gpu-mutex-for-rsi) | 资源调度（兼及：推理系统） | 平台与工具 |
 | [DeciTrain](catalog.md#decitrain) | 资源调度（兼及：训练系统） | 方法与系统 |
 | [The Exploration Cost of Feedback](catalog.md#feedback-exploration-cost) | 资源调度 | 评测与分析 |
 | [Making Heterogeneity Count](catalog.md#heterogeneity-agent-dse) | 资源调度 | 评测与分析 |
+| [RSI-Scale](catalog.md#rsi-scale) | 资源调度（兼及：推理系统） | 方法与系统 |
 | [SOCR](catalog.md#socr) | 资源调度 | 评测与分析 |
