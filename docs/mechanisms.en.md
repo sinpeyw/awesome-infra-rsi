@@ -79,6 +79,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [IterSim](catalog.en.md#itersim) | Training Systems | Platforms & Tools |
 | [NumericBridge](catalog.en.md#numericbridge) | Training Systems (also: Inference Systems) | Platforms & Tools |
 | [RedRSI-RL](catalog.en.md#redrsi-rl) | Training Systems (also: Inference Systems) | Methods & Systems |
+| [RSI-CCL](catalog.en.md#rsi-ccl) | Training Systems | Methods & Systems |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [DeciTrain](catalog.en.md#decitrain) | Resource Scheduling (also: Training Systems) | Methods & Systems |
 
@@ -171,6 +172,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [GPU Speedrun](catalog.en.md#gpu-speedrun) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 | [NumericBridge](catalog.en.md#numericbridge) | Training Systems (also: Inference Systems) | Platforms & Tools |
 | [RedRSI-RL](catalog.en.md#redrsi-rl) | Training Systems (also: Inference Systems) | Methods & Systems |
+| [RSI-CCL](catalog.en.md#rsi-ccl) | Training Systems | Methods & Systems |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 | [RSI-Scale](catalog.en.md#rsi-scale) | Resource Scheduling (also: Inference Systems) | Methods & Systems |
@@ -303,6 +305,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [QiMeng-KernelAgent](catalog.en.md#qimeng-kernelagent) | Kernel Optimization | Methods & Systems |
 | [Racer2](catalog.en.md#racer2) | Kernel Optimization | Evaluation / Analysis |
 | [Revolta](catalog.en.md#revolta) | Kernel Optimization | Evaluation / Analysis |
+| [rocJITsu Kernel Check](catalog.en.md#rocjitsu-kernel-check) | Kernel Optimization | Evaluation / Analysis |
 | [RowBench](catalog.en.md#rowbench) | Kernel Optimization | Evaluation / Analysis |
 | [RSI-Exam 1.0 · Kernel scope](catalog.en.md#rsi-exam-infra) | Kernel Optimization | Evaluation / Analysis |
 | [RSI-Index · Infra scope](catalog.en.md#rsi-index-infra) | Kernel Optimization | Evaluation / Analysis |
@@ -337,6 +340,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [IterSim](catalog.en.md#itersim) | Training Systems | Platforms & Tools |
 | [NumericBridge](catalog.en.md#numericbridge) | Training Systems (also: Inference Systems) | Platforms & Tools |
+| [RSI-CCL](catalog.en.md#rsi-ccl) | Training Systems | Methods & Systems |
 | [AlignDiag](catalog.en.md#aligndiag) | Training Systems | Evaluation / Analysis |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
 | [Apple GPU Mutex for RSI](catalog.en.md#apple-gpu-mutex-for-rsi) | Resource Scheduling (also: Inference Systems) | Platforms & Tools |

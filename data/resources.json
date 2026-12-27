@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -3017,12 +3017,12 @@
         "en": "Agents modify isolated engine units transactionally, promoting identified system versions after cold verification as baselines for further optimization."
       },
       "finding": {
-        "zh": "论文报告多模型自主优化与更新验证。12 月 9 日主分支拆出模型、内核和可选 HiCache 包，提供官方注册表、工作区锁文件，以及修改状态查看、包导出和发布流程。",
-        "en": "The paper reports multi-model optimization and update verification. The December 9 main branch separates model, kernel and optional HiCache packages, with an official registry, workspace lockfiles, edit inspection, package export and publication workflows."
+        "zh": "12 月 26 日新增核心框架有限状态验证：35 个 TLA+ 模型与 Python 轨迹回放，覆盖事务、进程换代、资源与内核链接。作者报告 35 条定向用例在旧基线失败、修复后通过。论文性能结果未随之重测。",
+        "en": "December 26 adds core finite-state verification with 35 TLA+ models and Python trace replay for transactions, process generations, resources and kernel linking. Authors report 35 targeted cases failing on the old baseline and passing after fixes. Paper performance was not remeasured."
       },
       "limitation": {
-        "zh": "外部优化代理固定，主要实验集中于所列 Blackwell 平台与工作负载。模块化代码按 12 月 9 日提交记录，论文性能仍对应其实验版本。导出包后仍需相应工作负载的数值与性能复验。",
-        "en": "The external optimization agent is fixed, and main experiments center on the stated Blackwell workloads. Modular code is pinned to the December 9 snapshot, while paper performance remains tied to its experimental versions. Exported packages still need numerical and performance checks on their target workloads."
+        "zh": "外部优化代理固定，主要性能实验仍对应论文版本。TLC 仅穷举给定有限域，活性依赖公平性等假设。设备内存序、通信库、数值精度与延迟仍需硬件实验，模块或导出包更新也须按目标负载复验。",
+        "en": "The external optimizer is fixed, and headline performance remains tied to paper versions. TLC explores specified finite domains under fairness and other liveness assumptions. Device memory ordering, collectives, numerical precision and latency still require hardware tests. Updated modules/packages need workload rechecks."
       },
       "links": {
         "paper": "https://arxiv.org/abs/2612.05815v3",
@@ -3069,9 +3069,14 @@
           "url": "https://github.com/open-agent-infra/rsinfer-pages/commit/b7de3e45d8b090ab688623b9ac07ddf49f3882f6",
           "locator": "First public project homepage for the engine and package catalog.",
           "version": "commit b7de3e45d8b090ab688623b9ac07ddf49f3882f6"
+        },
+        {
+          "url": "https://github.com/open-agent-infra/RSInfer/blob/96e74decdb603de9a6fb595290f4c46247418f84/tests/framework/formal/README.md",
+          "locator": "December 26 finite-state verification: 35 models, trace-to-Python checks, counterexample-backed fixes and explicit finite-domain/fairness/device boundaries.",
+          "version": "commit 96e74decdb603de9a6fb595290f4c46247418f84"
         }
       ],
-      "reviewed_on": "2026-12-22",
+      "reviewed_on": "2026-12-27",
       "reproduced": false,
       "arxiv": "2612.05815",
       "version": "v3",
@@ -3131,12 +3136,12 @@
         "en": "Freezes quality and performance protocols, uses round evidence to guide engine edits, and admits reviewed findings to a library for later campaigns."
       },
       "finding": {
-        "zh": "v0.4.18 发布量化与 MindIE 的多级筛选、S4 自适应采样及稳定前缀复核，并加入 MiniMax-H3 T2VA 迭代任务。冻结配置将质量与性能判定绑定到实际发出的比较尝试。",
-        "en": "V0.4.18 ships multistage quantization/MindIE screening, adaptive S4 sampling and stable-prefix review, plus a MiniMax-H3 T2VA iterative task. Frozen configuration binds quality and performance decisions to the dispatched comparison attempt."
+        "zh": "v0.4.18 之后的 12 月 26 日 main 为 mixed-baseline/v3 改用 Top-5 先筛、告警后截断 KL 复核，并保留自适应采样的独立回放。旧 v1/v2 冻结计划按原规则重放，新运行需重新校准。",
+        "en": "December 26 main, after v0.4.18, introduces Top-5 screening with truncated-KL review after alerts for mixed-baseline/v3, retaining independent adaptive-sampling replay. Frozen v1/v2 plans retain their original checks. New runs require recalibration."
       },
       "limitation": {
-        "zh": "多级筛选为可选功能，需要冻结设备证据，S1/S3 不替代强制验收。稳定前缀一致不保证后续 token 或语义正确，缺覆盖时按协议保留无结论。软件发布与模拟用例不等于真机服务收益。",
-        "en": "Multistage screening is optional and requires frozen device evidence. S1/S3 do not replace mandatory acceptance. Stable-prefix agreement does not establish later-token or semantic correctness, and missing coverage remains inconclusive under the protocol. Releases and fixtures do not establish device gains."
+        "zh": "Top-5 与截断 KL 只检查规定的分布片段，不能替代业务准确率或完整语义。缺少所需原始概率或完整窗口时不作通过判定。多级筛选仍需冻结设备证据，软件和模拟检查不代表真实服务收益。",
+        "en": "Top-5 and truncated KL cover specified distribution slices rather than business accuracy or full semantics. Missing required raw probabilities or complete windows prevents acceptance. Multistage screening still needs frozen device evidence. Software/fixture checks do not establish live gains."
       },
       "links": {
         "code": "https://github.com/InferMatrixLab/InferRSI",
@@ -3397,9 +3402,14 @@
           "url": "https://github.com/InferMatrixLab/InferRSI/blob/9fd7758d5cdcb5161bb074c3a1c88584b4ac1f37/docs/guides/service-reuse-campaigns.md",
           "locator": "Adaptive mixed baseline for S4 tasks: separate pilot/A-A/confirmation data, frozen latency caps, prefix coverage and formal S4 contract.",
           "version": "commit 9fd7758d5cdcb5161bb074c3a1c88584b4ac1f37"
+        },
+        {
+          "url": "https://github.com/InferMatrixLab/InferRSI/blob/48d647185672434c32a268917e5a8df565d5a5fd/docs/guides/service-reuse-campaigns.md",
+          "locator": "Adaptive mixed baseline: v3 raw Top-5 evidence, conditional truncated-KL review, independent stopping replay and original v1/v2 frozen-plan compatibility.",
+          "version": "commit 48d647185672434c32a268917e5a8df565d5a5fd"
         }
       ],
-      "reviewed_on": "2026-12-26",
+      "reviewed_on": "2026-12-27",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -5997,12 +6007,12 @@
         "en": "Maintains candidate archives and island populations from numerical and performance evaluation, sampling parents and inspirations for further Metal-code mutation."
       },
       "finding": {
-        "zh": "既有 Metal 示例在修正评测后，25 轮最佳实现仍比 MLX 慢 3.2%。12 月 25 日 v0.4.2 另发布可恢复 token 预算、质量/成本灵感选择及可选 epsilon-lexicase 父代选择，不是新的 Metal 测量。",
-        "en": "The corrected Metal example’s best of 25 iterations remains 3.2% slower than MLX. December 25 v0.4.2 separately adds resumable token budgets, quality/cost inspiration selection and opt-in epsilon-lexicase parents, without a new Metal measurement."
+        "zh": "既有 Metal 示例修正评测后，25 轮最佳实现仍比 MLX 慢 3.2%。12 月 26 日 main 另增可选评测进程隔离，对崩溃、超时和内存超限记录失败后继续下一候选，未报告新的 Metal 测量。",
+        "en": "The corrected Metal example’s best of 25 iterations remains 3.2% slower than MLX. December 26 main separately adds optional evaluation-process isolation, recording crashes, timeouts and memory-limit failures before continuing to the next candidate. No new Metal measurement is reported."
       },
       "limitation": {
-        "zh": "旧博客与修正评测后的结果不同。当前案例仅验证特定模型、形状与 bf16 路径，不能推广为 OpenEvolve 的普遍 GPU 加速能力。",
-        "en": "Historical blog claims differ from the corrected evaluation. This case covers a particular model, shape and bf16 path rather than general GPU acceleration by OpenEvolve."
+        "zh": "旧博客与修正评测后的结果不同。当前案例仅验证特定模型、形状与 bf16 路径，不能推广为 OpenEvolve 的普遍 GPU 加速能力。 新进程模式默认关闭，资源限额轮询不构成不可信代码沙箱。",
+        "en": "Historical blog claims differ from the corrected evaluation. This case covers a particular model, shape and bf16 path rather than general GPU acceleration by OpenEvolve. Process isolation is off by default. Polled resource limits do not provide an untrusted-code sandbox."
       },
       "links": {
         "code": "https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt",
@@ -6029,9 +6039,14 @@
           "url": "https://github.com/algorithmicsuperintelligence/openevolve/releases/tag/v0.4.2",
           "locator": "December 25 release: token budgeting, selection controls and parent-artifact fixes. No new Metal performance experiment is reported.",
           "version": "v0.4.2"
+        },
+        {
+          "url": "https://github.com/algorithmicsuperintelligence/openevolve/blob/0bc65fddcaba35201a8af1c68a57e34ed9a003e5/docs/configuration.md",
+          "locator": "Stopping Programs That Crash, Hang, or Use Too Much Memory: opt-in isolation: process, timeout, memory polling, child-process handling and explicit sandbox boundary.",
+          "version": "commit 0bc65fddcaba35201a8af1c68a57e34ed9a003e5"
         }
       ],
-      "reviewed_on": "2026-12-26",
+      "reviewed_on": "2026-12-27",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -9963,8 +9978,8 @@
         "en": "TileProver iteratively constructs proofs using Lean errors and remaining goals, a lemma library and specialized tactics, followed by independent checking. Floating-point rewrites are proved or statistically tested and retained as explicit assumptions."
       },
       "finding": {
-        "zh": "论文 v1 形式化 417/518 项任务，证明 176/177 个实数目标并验证 364 对浮点等价。12 月 25 日后续源码补充负偏移、原子参数、范围步长和条件形式的 Triton 语义，论文统计不变。",
-        "en": "Paper v1 formalizes 417/518 tasks, proves 176/177 real goals and verifies 364 floating-point equivalents. December 25 source extends Triton handling for negative offsets, atomic operands, range steps and conditional forms. Paper counts are unchanged."
+        "zh": "论文 v1 的 417/518 项形式化、176/177 个实数目标及 364 对浮点等价统计保持原范围。12 月 26 日源码把源访问安全纳入对外正确性陈述，联结平坦内存检查、成功执行、输出和 frame 条件。",
+        "en": "Paper v1 counts remain scoped to 417/518 formalizations, 176/177 real goals and 364 floating-point equivalents. December 26 source adds source-access safety to headline correctness statements, connecting flat-memory checks with successful execution, outputs and frame conditions."
       },
       "limitation": {
         "zh": "证明受源码子集、输入契约和显式规则约束。正确性陈述的浮点值按实数解释，浮点等价依赖给定规则，不能视为完整 IEEE-754 模型。Tensor Descriptor 的既有参考核对限离线编译，部分硬件约束未建模。",
@@ -10053,9 +10068,14 @@
           "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/9d9f6380f0ffc5aa9c152a62e8831ec3575afc16/documents/TritonSubset.md",
           "locator": "Updated supported Triton subset, signed pointer/index rules, stepped ranges, conditional forms and explicit real-versus-floating trust boundaries.",
           "version": "commit 9d9f6380f0ffc5aa9c152a62e8831ec3575afc16"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/42a096f1c31f2e7f52d7c02cb37b5292ce6b0cfe/documents/CorrectnessSurfaces.md",
+          "locator": "Headline KernelIO correctness includes trace/source-access safety and flat-memory transport. Grid statements retain explicit sequential execution models and supported fragments.",
+          "version": "commit 42a096f1c31f2e7f52d7c02cb37b5292ce6b0cfe"
         }
       ],
-      "reviewed_on": "2026-12-26",
+      "reviewed_on": "2026-12-27",
       "reproduced": false
     },
     {
@@ -11703,8 +11723,8 @@
         "en": "The initial release includes streaming measurements, a negative-result ledger, a hardware- and engine-indexed knowledge store, and skill checks with held-out scenarios and iteration logs. Physical calibration fixtures include selected Radeon AI PRO R9700 configurations."
       },
       "limitation": {
-        "zh": "技能评估主要检查触发和指引覆盖，实际服务性能由独立 A/B 试验测量。公开资料尚缺完整的跨轮吞吐增益和技能泛化对照。",
-        "en": "Skill evaluation mainly checks triggering and guidance coverage. Serving performance is measured separately with A/B trials. Public evidence for cumulative serving gains and skill generalization remains limited."
+        "zh": "技能评估主要检查触发和指引覆盖，实际服务性能由独立 A/B 试验测量。公开资料尚缺完整的跨轮吞吐增益和技能泛化对照。 12 月 27 日官方 GitHub 仓库及文件接口返回 404，现保留此前核实的公开版本记录。",
+        "en": "Skill evaluation mainly checks triggering and guidance coverage. Serving performance is measured separately with A/B trials. Public evidence for cumulative serving gains and skill generalization remains limited. On December 27 the official GitHub repository/file endpoints return 404. Previously verified public-version records are retained."
       },
       "summary": {
         "zh": "把本地推理配置试验组织成实测、筛选和复用循环。编码代理用交错测量与质量门槛选择改动，按硬件和引擎检索历史经验，失败账本帮助减少重复尝试。项目也提供固定场景检查，供后续修订优化技能。",
@@ -11746,7 +11766,7 @@
           "version": "commit 0def1628f155f4d2556f2a3e20efd8d4adf818ff"
         }
       ],
-      "reviewed_on": "2026-12-21",
+      "reviewed_on": "2026-12-27",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -12200,12 +12220,12 @@
         "en": "Isolates cold paired benchmarks in separate processes and gates performance on correctness. Records lessons with provenance and validation status to inform later candidate screening and scheduling."
       },
       "finding": {
-        "zh": "v0.11.0 发布可离线使用的五个工具及知识库。当前源码以新种子和独立完整测量确认冠军候选，复测失败时撤销候选的父节点资格，长期收益经验只采用确认后的测量。C500 案例与 C600 复验范围仍分别记录。",
-        "en": "Version 0.11.0 publishes five offline tools and the knowledge bundle. Current source confirms champions with a new seed and independent full measurements, demotes failed candidates as future parents and stores long-term gains only from confirmed measurements. C500 cases and C600 revalidation remain separate."
+        "zh": "12 月 27 日复查时官方仓库已恢复可访问。main 提供封存 campaign 账本及统一的 start/next/submit/result/finish CLI/MCP 操作，支持外部编码代理会话、独立候选评测和新种子冠军复测。",
+        "en": "The official repository is accessible again at December 27 review. Main provides sealed campaign ledgers and shared start/next/submit/result/finish CLI/MCP operations, with external-agent sessions, independent candidate evaluation and fresh-seed champion rechecks."
       },
       "limitation": {
-        "zh": "截至 12 月 25 日，官方仓库返回 HTTP 404，既有记录保留此前核实的公开版本。旧平台经验只能提出待复验方向，C600 外推和完整设备证据仍待核实。配对验收要求硬件、驱动与工作负载匹配。",
-        "en": "As of December 25 the official repository returns HTTP 404. This entry retains previously verified public-version evidence. Earlier-platform lessons suggest directions for revalidation, while C600 transfer and complete device evidence remain unverified. Paired acceptance requires matched hardware, drivers and workloads."
+        "zh": "v0.11.0 记录与当前 main 接口需区分。此次确认的是仓库恢复与软件流程，未据此新增硬件性能结论。C500 经验仍需在 C600 等目标上复验，配对判定要求设备、驱动与负载一致。",
+        "en": "Historical v0.11.0 records and current main interfaces have different scopes. Restored access and software workflows do not establish new hardware gains. C500 lessons still need target-specific revalidation, with matched devices, drivers and workloads for paired decisions."
       },
       "summary": {
         "zh": "为 GPU 内核代理提供独立冷态配对评测与带来源的经验库。候选先通过正确性门控，最终优胜者还需用新种子独立复测。仅确认后的收益进入长期经验，失败候选从后续父节点集合中撤销。",
@@ -12250,6 +12270,11 @@
           "url": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/32a97d7c6cc1709ad8a6dfb167c189fa88eb420d/specs/archive/2026-12-22-agent-framework-audit-fixes.md",
           "locator": "Delivered audit fixes and associated process, evaluator and search regression coverage",
           "version": "commit 32a97d7c6cc1709ad8a6dfb167c189fa88eb420d"
+        },
+        {
+          "url": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/1703f0dcdc78b5c8a22fbe24caf0f6a7cd8ffdc9/README.md",
+          "locator": "Public access restored at review. Current campaign control plane, external-agent entry, sealed ledgers and independent champion rechecks. Distinct from historical v0.11.0 evidence.",
+          "version": "commit 1703f0dcdc78b5c8a22fbe24caf0f6a7cd8ffdc9"
         }
       ],
       "project_evidence": {
@@ -12262,7 +12287,7 @@
       },
       "publication": "Project technical write-up",
       "code_status": "public",
-      "reviewed_on": "2026-12-25",
+      "reviewed_on": "2026-12-27",
       "reproduced": false
     },
     {
@@ -13698,8 +13723,8 @@
         "en": "An external judge drives apply/rollback transactions and records version, execution and resource evidence. Independent replay recomputes verdicts from the journal. CLI or agent exchange protocols and RSInfer/RedRSI-style adapters are provided."
       },
       "finding": {
-        "zh": "12 月 25 日增加独立 Lab 配对诊断、冷 A/冷 B/热切换对照、故障分流及串行实时采样器回放。Lab 明确属于探索结果，不修改冻结裁判、认证或排名。",
-        "en": "December 25 adds separate Lab paired diagnostics, cold-A/cold-B/hot-switch controls, fault classification and serial live-sampler replay. Lab results are explicitly exploratory and do not change the frozen judge, certification or ranking."
+        "zh": "Lab 提供冷 A/冷 B/热切换配对诊断。12 月 26 日改为从密封实验计划读取任意预登记引擎 ID，采样与回放拒绝计划外身份。Lab 仍属探索扩展，不改变冻结裁判、认证或排名。",
+        "en": "Lab provides paired cold-A/cold-B/hot-switch diagnostics. December 26 derives arbitrary preregistered engine IDs from the sealed plan, rejecting undeclared identities during sampling and replay. Lab remains exploratory and does not change the frozen judge, certification or ranking."
       },
       "limitation": {
         "zh": "未确认公开真实 GPU/NPU 对照结果。Lab 适配器自报事件不能证明设备实际执行，严肃盲测仍需实验室独立权限域与观测。串行采样不覆盖图或分布式认证，部分故障用例需要可丢弃服务。",
@@ -13738,9 +13763,14 @@
           "url": "https://github.com/grandolantow/hotswap-bench/blob/4c37b4a0215bf2a6f707c0cbcb109806a5af141d/hsb_lab/README.md",
           "locator": "Separate exploratory Lab contract, paired cold/hot controls, live socket sampler and explicit isolation/physical-execution limitations.",
           "version": "commit 4c37b4a0215bf2a6f707c0cbcb109806a5af141d"
+        },
+        {
+          "url": "https://github.com/grandolantow/hotswap-bench/blob/b757ce2db8565c96fa038411761e74258f0d191d/hsb_lab/README.md",
+          "locator": "Updated live sampler protocol and sealed-plan engine registration. Cold controls, adapter constraints and independent-lab boundaries remain explicit.",
+          "version": "commit b757ce2db8565c96fa038411761e74258f0d191d"
         }
       ],
-      "reviewed_on": "2026-12-26",
+      "reviewed_on": "2026-12-27",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -14306,6 +14336,196 @@
           "zh": "仓库于 12 月 25 日创建，检索时已公开代理、统一裁判、补丁差异、版本化报告与实验编排实现。",
           "en": "Created December 25 and public at review, with agent and judge implementations, patch diffs, versioned reports and campaign orchestration."
         }
+      }
+    },
+    {
+      "id": "rsi-ccl",
+      "name": "RSI-CCL",
+      "title": "RSI-CCL: Cognitive Multi-Agent Synthesis with Gated Recursive Self-Improvement for Heterogeneous Collective Communication",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "training",
+      "contribution": "method",
+      "institutions": [
+        "Zhiyuan-Kang"
+      ],
+      "hardware": [
+        "SimAI/ns-3 network simulation"
+      ],
+      "mechanisms": [
+        "memory",
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task",
+        "cross-task",
+        "cross-run"
+      ],
+      "links": {
+        "code": "https://github.com/Zhiyuan-Kang/RSI-CCL",
+        "docs": "https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/README.md",
+          "locator": "Published design, implementation entry points and explicit experimental boundaries.",
+          "version": "commit 1a8ca902d5a55711e287ae97ecd511a6283c5fa7"
+        },
+        {
+          "url": "https://github.com/Zhiyuan-Kang/RSI-CCL/commit/1a8ca902d5a55711e287ae97ecd511a6283c5fa7",
+          "locator": "Repository created December 26. This commit contains the public source reviewed December 27. Exact first-public time is unconfirmed.",
+          "version": "commit 1a8ca902d5a55711e287ae97ecd511a6283c5fa7"
+        },
+        {
+          "url": "https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/scripts/run_rsi_loop.py",
+          "locator": "Owns chat-provider roles and distiller/skeptic setup, with offline/semantic defaults and explicit native evaluation.",
+          "version": "commit 1a8ca902d5a55711e287ae97ecd511a6283c5fa7"
+        },
+        {
+          "url": "https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/bench/rsi_gatekeeper.py",
+          "locator": "Disjoint splits, paired control/treatment comparisons, scoped promotion, held-out reporting and leave-one-out pruning.",
+          "version": "commit 1a8ca902d5a55711e287ae97ecd511a6283c5fa7"
+        },
+        {
+          "url": "https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/knowledge/rsi/store-v5-pruned/library.json",
+          "locator": "v77 snapshot. Five active cards, explicit predicates and historical evidence references. Counts are snapshot contents rather than independently verified promotion outcomes.",
+          "version": "commit 1a8ca902d5a55711e287ae97ecd511a6283c5fa7"
+        },
+        {
+          "url": "https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/scripts/run_paired_v77_pruned.py",
+          "locator": "build_pruned_kb requires runs/paired-static-active-v76-1224/frozen.json, absent from the reviewed public tree. --launch separates preparation from live requests.",
+          "version": "commit 1a8ca902d5a55711e287ae97ecd511a6283c5fa7"
+        }
+      ],
+      "reviewed_on": "2026-12-27",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/README.md",
+        "source": "https://github.com/Zhiyuan-Kang/RSI-CCL/commit/1a8ca902d5a55711e287ae97ecd511a6283c5fa7",
+        "visibility": {
+          "zh": "仓库于 12 月 26 日创建，检索时已公开技术说明、实现与检查用例。",
+          "en": "Created December 26 and public at review, with technical documentation, implementation and check cases."
+        }
+      },
+      "agent_driver": "builtin",
+      "category_note": {
+        "zh": "核心对象是分布式训练的 AllGather/AllReduce 通信执行及硬件合规调度，归训练系统。",
+        "en": "Classified as Training Systems because its target is distributed-training AllGather/AllReduce execution and hardware-compliant schedules."
+      },
+      "summary": {
+        "zh": "用内层多角色搜索构造 AllGather/AllReduce 调度，从符号约束和可选 SimAI/ns-3 回放取得反馈。外层把轨迹提炼为带适用条件的策略卡，经隔离反驳、配对门控与留一剔除后供后续任务使用。公开代码包含真实模型接口与离线模式。",
+        "en": "Uses an inner multi-role search to synthesize AllGather/AllReduce schedules from symbolic checks and optional SimAI/ns-3 replay. An outer loop distills trajectories into scoped strategy cards, with isolated criticism, paired gates and leave-one-out pruning before later reuse. Public code includes model-provider and offline modes."
+      },
+      "target": {
+        "zh": "异构、退化网络上的集体通信调度与优化经验复用",
+        "en": "Collective-communication schedules and reusable optimization experience on heterogeneous or degraded networks"
+      },
+      "state": {
+        "zh": "二维调度 IR、候选轨迹、适用条件及分状态的策略卡库",
+        "en": "Two-dimensional schedule IR, candidate trajectories, applicability predicates and a status-tracked strategy-card library"
+      },
+      "update": {
+        "zh": "内置角色调用模型生成和修复调度。Distiller 从轨迹提出知识，Skeptic 搜索反例，Gatekeeper 在同预算任务对照后决定启用，并可按留一结果撤销卡片。",
+        "en": "Owned model-calling roles generate and repair schedules. A Distiller proposes knowledge from traces, a Skeptic seeks counterexamples, and a Gatekeeper admits it through matched-budget comparisons, with leave-one-out demotion."
+      },
+      "finding": {
+        "zh": "发布内外循环、分离的发现/验证/测试任务及 v77 知识库，实际快照含五张 active 策略卡。源码区分逻辑有效性门控与原生仿真时延门控，不将语义检查通过视为通信加速。",
+        "en": "Releases inner/outer loops, disjoint discovery/validation/test tasks and a v77 snapshot with five active strategy cards. Source distinguishes logical-validity gates from native-simulation latency gates rather than equating semantic success with speedup."
+      },
+      "limitation": {
+        "zh": "默认离线角色与 semantic 评估仅检查逻辑。公开配对脚本依赖未随库发布的 frozen.json，完整评测和真机收益未确认。README 所指稿件正文与正式发表状态尚未核实。",
+        "en": "Default offline roles and semantic evaluation check logic only. The public paired runner requires an unreleased frozen.json. Complete evaluation and physical-network gains were not verified, nor were the referenced manuscript and formal publication status."
+      }
+    },
+    {
+      "id": "rocjitsu-kernel-check",
+      "name": "rocJITsu Kernel Check",
+      "title": "Catching broken AMD GPU kernels without an AMD GPU",
+      "date": "2026-12",
+      "date_kind": "release",
+      "category": "kernels",
+      "contribution": "evaluation",
+      "institutions": [
+        "DevManpreet5"
+      ],
+      "hardware": [
+        "CPU emulation of MI300X / MI350X",
+        "NVIDIA A4000"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "links": {
+        "code": "https://github.com/DevManpreet5/rocjitsu-kernel-check",
+        "docs": "https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/README.md",
+          "locator": "Published design, implementation entry points and explicit experimental boundaries.",
+          "version": "commit d83c1fdf72a544f6c5f6343f866a766e59ef03f2"
+        },
+        {
+          "url": "https://github.com/DevManpreet5/rocjitsu-kernel-check/commit/d83c1fdf72a544f6c5f6343f866a766e59ef03f2",
+          "locator": "Repository created December 26. This commit contains the public source reviewed December 27. Exact first-public time is unconfirmed.",
+          "version": "commit d83c1fdf72a544f6c5f6343f866a766e59ef03f2"
+        },
+        {
+          "url": "https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/geak-lane/README.md",
+          "locator": "Explicit off-by-default GEAK hook, rejection log feedback, UNCLEAR fallback, timing-only prepass and mandatory winner checks. No full-agent or real-AMD run.",
+          "version": "commit d83c1fdf72a544f6c5f6343f866a766e59ef03f2"
+        },
+        {
+          "url": "https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/docs/FAST_LANE_AND_PREBUILD.md",
+          "locator": "§1 separates A4000 per-task observations, historical-rate GPU occupancy estimates, whole-time limits and unproven deployment. §4 records planted-fault checker revisions.",
+          "version": "commit d83c1fdf72a544f6c5f6343f866a766e59ef03f2"
+        }
+      ],
+      "reviewed_on": "2026-12-27",
+      "reproduced": false,
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "project_evidence": {
+        "writeup": "https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/README.md",
+        "source": "https://github.com/DevManpreet5/rocjitsu-kernel-check/commit/d83c1fdf72a544f6c5f6343f866a766e59ef03f2",
+        "visibility": {
+          "zh": "仓库于 12 月 26 日创建，检索时已公开技术说明、实现与检查用例。",
+          "en": "Created December 26 and public at review, with technical documentation, implementation and check cases."
+        }
+      },
+      "related": [
+        "geak",
+        "agentkernelarena"
+      ],
+      "summary": {
+        "zh": "评估在 GEAK 的 GPU 验收前用 CPU 仿真筛掉错误内核。对比原实现与候选的输出、保护区和竞态，返回 PASS/FAIL/UNCLEAR，并把失败原因送回代理。测量显示可减少部分 GPU 检查占用，但未验证完整代理运行或真实 AMD 设备收益。",
+        "en": "Evaluates CPU-emulation screening before GEAK’s GPU acceptance. Output, buffer guards and races are compared with the original kernel to produce PASS/FAIL/UNCLEAR and return rejection reasons to the agent. Measurements support reduced GPU-check occupancy, with full agent campaigns and real AMD-device gains still unverified."
+      },
+      "target": {
+        "zh": "内核代理迭代中的低成本正确性筛选与错误反馈",
+        "en": "Low-cost correctness screening and rejection feedback in kernel-agent iteration"
+      },
+      "state": {
+        "zh": "原实现、候选、错误种子、任务尺寸与 GPU 评测记录",
+        "en": "Original/candidate kernels, injected faults, task sizes and GPU-test records"
+      },
+      "update": {
+        "zh": "默认关闭的 GEAK 补丁在 GPU 测试前比较 CPU 仿真结果。FAIL 记录原因并跳过 GPU，UNCLEAR 回到完整测试，可选 timing 模式也要求最终保留候选完成 GPU 正确性与冷态检查。",
+        "en": "An opt-in GEAK patch compares CPU-emulated results before GPU testing. FAIL records reasons and skips the GPU, while UNCLEAR falls back to full testing. Optional timing mode still requires winners to pass full GPU correctness and cold checks."
+      },
+      "finding": {
+        "zh": "GEAK 集成测试拦住 25/25 个注入错误，未拒绝 12 个正确内核。A4000 单任务测量按历史候选保留率推算可少占用 28–35% GPU 测试时间，端到端耗时几乎不变。",
+        "en": "The GEAK integration rejects 25/25 injected faults and none of 12 valid kernels. A4000 per-task measurements combined with historical retention rates estimate 28–35% less GPU-test occupancy, with little total-time benefit."
+      },
+      "limitation": {
+        "zh": "未在真实 AMD GPU 或完整 GEAK 代理运行中验证。28–35% 是组合推算，不是整轮实测加速。故障用例参与规则修正，仿真 PASS 也不是正确性证明，设备计时和优胜者复验仍不可省略。",
+        "en": "Not validated on a physical AMD GPU or a full GEAK agent run. The 28–35% figure is a composed estimate, not measured whole-run speedup. Fault cases informed checker revisions, and emulator PASS is not a proof. Device timing and winner rechecks remain necessary."
       }
     }
   ]

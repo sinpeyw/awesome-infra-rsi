@@ -26,7 +26,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-26
+更新于 2026-12-27
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -386,6 +386,9 @@
 - **RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design**. Xiaohongshu / SJTU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18215v1)] [[代码](https://github.com/redai-studio/RedRSI-RL)] [[技术说明](https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/README.md)] [[详注](docs/catalog.md#redrsi-rl)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` — 把后训练优化经验与可变工作流 DAG 结合，依据 GPU 等待、改动冲突和验证结果调整多 Agent 分工与搜索阶段。通过隔离工作区、分层验收和配套 Relax 热调优接口，联合改进训练、rollout 与同步路径，并将有效经验用于后续运行。
 
+- **RSI-CCL: Cognitive Multi-Agent Synthesis with Gated Recursive Self-Improvement for Heterogeneous Collective Communication**. Zhiyuan-Kang · 项目 · 2026-12. [[代码](https://github.com/Zhiyuan-Kang/RSI-CCL)] [[技术说明](https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/README.md)] [[详注](docs/catalog.md#rsi-ccl)]<br>
+  `内置 Agent` `经验记忆` `搜索进化` `评测反馈` — 用内层多角色搜索构造 AllGather/AllReduce 调度，从符号约束和可选 SimAI/ns-3 回放取得反馈。外层把轨迹提炼为带适用条件的策略卡，经隔离反驳、配对门控与留一剔除后供后续任务使用。公开代码包含真实模型接口与离线模式。
+
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. InfraRSI Team · arXiv · 2026-11. [[论文](https://arxiv.org/abs/2611.11558v1)] [[代码](https://github.com/TokenRhythm/InfraRSI)] [[详注](docs/catalog.md#infrarsi)]<br>
   `经验记忆` `搜索进化` `模型引导` — 联合搜索分布式训练的配置、算子和通信方案，用运行时间、OOM 与验证反馈修正在线先验及时间、内存模型。在冻结的工作负载协议下，结合跨硬件经验库指导后续试验。
 
@@ -457,6 +460,9 @@
 
 - **Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels**. Stanford / EPFL · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.14258v1)] [[详注](docs/catalog.md#revolta)]<br>
   `评测反馈` — 为生成的机器学习内核提供跨 NVIDIA PTX、AMD ISA 与 Trainium NKI 的核验组件。事件图检查同步和竞争，共享表达式转换结合快速规范化与 Lean 证明。可复用重写降低重复核验成本，为后续内核生成提供反馈。
+
+- **rocJITsu Kernel Check — Catching broken AMD GPU kernels without an AMD GPU**. DevManpreet5 · 项目 · 2026-12. [[代码](https://github.com/DevManpreet5/rocjitsu-kernel-check)] [[技术说明](https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/README.md)] [[详注](docs/catalog.md#rocjitsu-kernel-check)]<br>
+  `评测反馈` — 评估在 GEAK 的 GPU 验收前用 CPU 仿真筛掉错误内核。对比原实现与候选的输出、保护区和竞态，返回 PASS/FAIL/UNCLEAR，并把失败原因送回代理。测量显示可减少部分 GPU 检查占用，但未验证完整代理运行或真实 AMD 设备收益。
 
 - **RowBench**. Row Major · 项目 · 2026-12. [[代码](https://github.com/rowmajor-labs/rowbench)] [[技术说明](https://github.com/rowmajor-labs/rowbench/blob/858da0c2fec1fc0df5edac5883647f438aedac3b/docs/technical-report-001.md)] [[详注](docs/catalog.md#rowbench)]<br>
   `评测反馈` — 为自主内核开发提供可调用的机器评分环境，覆盖六类算子和 28 个形状。所有形状须先正确，再与融合或编译的 PyTorch 基线比较。公开设备计分与 Triton 接口示例，当前实证以基线余量和验证协议为主。

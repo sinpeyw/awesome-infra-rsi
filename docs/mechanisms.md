@@ -79,6 +79,7 @@
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
 | [NumericBridge](catalog.md#numericbridge) | 训练系统（兼及：推理系统） | 平台与工具 |
 | [RedRSI-RL](catalog.md#redrsi-rl) | 训练系统（兼及：推理系统） | 方法与系统 |
+| [RSI-CCL](catalog.md#rsi-ccl) | 训练系统 | 方法与系统 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [DeciTrain](catalog.md#decitrain) | 资源调度（兼及：训练系统） | 方法与系统 |
 
@@ -171,6 +172,7 @@
 | [GPU Speedrun](catalog.md#gpu-speedrun) | 训练系统（兼及：内核优化） | 平台与工具 |
 | [NumericBridge](catalog.md#numericbridge) | 训练系统（兼及：推理系统） | 平台与工具 |
 | [RedRSI-RL](catalog.md#redrsi-rl) | 训练系统（兼及：推理系统） | 方法与系统 |
+| [RSI-CCL](catalog.md#rsi-ccl) | 训练系统 | 方法与系统 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
 | [RSI-Scale](catalog.md#rsi-scale) | 资源调度（兼及：推理系统） | 方法与系统 |
@@ -303,6 +305,7 @@
 | [QiMeng-KernelAgent](catalog.md#qimeng-kernelagent) | 内核优化 | 方法与系统 |
 | [Racer2](catalog.md#racer2) | 内核优化 | 评测与分析 |
 | [Revolta](catalog.md#revolta) | 内核优化 | 评测与分析 |
+| [rocJITsu Kernel Check](catalog.md#rocjitsu-kernel-check) | 内核优化 | 评测与分析 |
 | [RowBench](catalog.md#rowbench) | 内核优化 | 评测与分析 |
 | [RSI-Exam 1.0 · Kernel scope](catalog.md#rsi-exam-infra) | 内核优化 | 评测与分析 |
 | [RSI-Index · Infra scope](catalog.md#rsi-index-infra) | 内核优化 | 评测与分析 |
@@ -337,6 +340,7 @@
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
 | [NumericBridge](catalog.md#numericbridge) | 训练系统（兼及：推理系统） | 平台与工具 |
+| [RSI-CCL](catalog.md#rsi-ccl) | 训练系统 | 方法与系统 |
 | [AlignDiag](catalog.md#aligndiag) | 训练系统 | 评测与分析 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |
 | [Apple GPU Mutex for RSI](catalog.md#apple-gpu-mutex-for-rsi) | 资源调度（兼及：推理系统） | 平台与工具 |

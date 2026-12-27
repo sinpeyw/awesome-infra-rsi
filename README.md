@@ -26,7 +26,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-26
+Updated 2026-12-27
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -386,6 +386,9 @@ Updated 2026-12-26
 - **RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design**. Xiaohongshu / SJTU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18215v1)] [[Code](https://github.com/redai-studio/RedRSI-RL)] [[Write-up](https://github.com/redai-studio/RedRSI-RL/blob/ad8ba7bac6747e849553eeb49ab87dcdd6450c6e/README.md)] [[Notes](docs/catalog.en.md#redrsi-rl)]<br>
   `External Agent` `Memory` `Search & Evolution` `Harness Evolution` — Combines post-training experience with a mutable workflow DAG, adapting agent scopes and search stages from GPU waiting, patch conflicts and verification feedback. Isolated worktrees, tiered checks and a companion Relax live-tuning interface jointly improve training, rollout and synchronization, retaining useful experience for later runs.
 
+- **RSI-CCL: Cognitive Multi-Agent Synthesis with Gated Recursive Self-Improvement for Heterogeneous Collective Communication**. Zhiyuan-Kang · Project · 2026-12. [[Code](https://github.com/Zhiyuan-Kang/RSI-CCL)] [[Write-up](https://github.com/Zhiyuan-Kang/RSI-CCL/blob/1a8ca902d5a55711e287ae97ecd511a6283c5fa7/README.md)] [[Notes](docs/catalog.en.md#rsi-ccl)]<br>
+  `Built-in Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Uses an inner multi-role search to synthesize AllGather/AllReduce schedules from symbolic checks and optional SimAI/ns-3 replay. An outer loop distills trajectories into scoped strategy cards, with isolated criticism, paired gates and leave-one-out pruning before later reuse. Public code includes model-provider and offline modes.
+
 - **InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure**. InfraRSI Team · arXiv · 2026-11. [[Paper](https://arxiv.org/abs/2611.11558v1)] [[Code](https://github.com/TokenRhythm/InfraRSI)] [[Notes](docs/catalog.en.md#infrarsi)]<br>
   `Memory` `Search & Evolution` `Model Guidance` — Jointly searches distributed-training configurations, kernels and communication choices. Runtime, OOM and verification feedback revise online priors and time/memory models, while a cross-hardware experience bank guides subsequent trials under a frozen workload contract.
 
@@ -457,6 +460,9 @@ Updated 2026-12-26
 
 - **Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels**. Stanford / EPFL · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.14258v1)] [[Notes](docs/catalog.en.md#revolta)]<br>
   `Evaluation Feedback` — Provides a verification component for generated ML kernels across NVIDIA PTX, AMD ISA and Trainium NKI. Event graphs check synchronization and races, while shared expression lifting combines fast canonicalization with Lean proofs. Reusable rewrites reduce repeated verification cost and supply feedback for further kernel generation.
+
+- **rocJITsu Kernel Check — Catching broken AMD GPU kernels without an AMD GPU**. DevManpreet5 · Project · 2026-12. [[Code](https://github.com/DevManpreet5/rocjitsu-kernel-check)] [[Write-up](https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/README.md)] [[Notes](docs/catalog.en.md#rocjitsu-kernel-check)]<br>
+  `Evaluation Feedback` — Evaluates CPU-emulation screening before GEAK’s GPU acceptance. Output, buffer guards and races are compared with the original kernel to produce PASS/FAIL/UNCLEAR and return rejection reasons to the agent. Measurements support reduced GPU-check occupancy, with full agent campaigns and real AMD-device gains still unverified.
 
 - **RowBench**. Row Major · Project · 2026-12. [[Code](https://github.com/rowmajor-labs/rowbench)] [[Write-up](https://github.com/rowmajor-labs/rowbench/blob/858da0c2fec1fc0df5edac5883647f438aedac3b/docs/technical-report-001.md)] [[Notes](docs/catalog.en.md#rowbench)]<br>
   `Evaluation Feedback` — Provides a callable machine-graded environment for autonomous kernel development across six operator families and 28 shapes. All shapes must pass correctness before comparison with fused/compiled PyTorch baselines. Published scoreboards and Triton examples currently establish baseline headroom and the validation protocol.
