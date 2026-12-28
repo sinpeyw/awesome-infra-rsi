@@ -26,7 +26,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2026-12-27
+Updated 2026-12-28
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -146,7 +146,7 @@ Updated 2026-12-27
   `Memory` `Harness Evolution` `Evaluation Feedback` — Learns diagnostic tools and optimization guides from agent–expert kernel gaps, then tests and revises them through independent writers and retrieval updates. A library built from ten Trainium 2 practice kernels verifies all 40 unseen kernels and achieves 1.58× over NKIPy.
 
 - **Ascend KernelForge**. zabr1314 · Project · 2026-12. [[Code](https://github.com/zabr1314/ascend-kernel-forge)] [[Write-up](https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/README.md)] [[Notes](docs/catalog.en.md#ascend-kernel-forge)]<br>
-  `Search & Evolution` `Evaluation Feedback` — Provides compile diagnostics, candidate repair and independent evaluation for multi-backend kernel agents. An optional built-in loop refines the best accepted code from failure feedback and retains JSONL trajectories. The release separates isolated-judge demos, per-shape C550 device measurements and unverified full-loop gains.
+  `Search & Evolution` `Evaluation Feedback` — Provides compile diagnostics, candidate repair and independent evaluation for multi-backend kernel agents. An optional built-in loop refines the best accepted code from failure feedback and retains trajectories. Public evidence includes C550 kernel ledgers and live cold 910C tests of curated candidates, with device measurements, simulated demos and autonomous-loop gains distinguished.
 
 - **Ascend Mega Kernel Orchestrator**. CANNBot Community · Project · 2026-12. [[Code](https://github.com/hicann/cannbot/tree/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator)] [[Write-up](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/README.md)] [[Notes](docs/catalog.en.md#ascend-mega-kernel-orchestrator)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Organizes iterative Ascend fusion development from specifications through independent retests. Designs use cost estimates, pipeline plans and targeted device experiments. Measurements feed revisions, and pinned implementations receive numerical and device-timing checks.

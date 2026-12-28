@@ -26,7 +26,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-27
+更新于 2026-12-28
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -146,7 +146,7 @@
   `经验记忆` `Harness 进化` `评测反馈` — 从代理与专家内核的差距中学习诊断工具和优化指南，用新代理的独立优化结果检验并修订知识及检索规则。Trainium 2 上以 10 个练习内核构建知识库，在 40 个未见内核上全部通过验证，相对 NKIPy 加速 1.58×。
 
 - **Ascend KernelForge**. zabr1314 · 项目 · 2026-12. [[代码](https://github.com/zabr1314/ascend-kernel-forge)] [[技术说明](https://github.com/zabr1314/ascend-kernel-forge/blob/d3935efd0f3f520576b3f5e7d1a24224fcdbe366/README.md)] [[详注](docs/catalog.md#ascend-kernel-forge)]<br>
-  `搜索进化` `评测反馈` — 为多后端内核代理提供编译诊断、候选自修复与独立评测。可选内置循环继承最佳已验收代码，用失败反馈提出下一候选，保留 JSONL 轨迹。发布隔离裁判、离线演示和 C550 逐形状算子账本，明确区分模拟演示、设备测量与完整循环增益。
+  `搜索进化` `评测反馈` — 为多后端内核代理提供编译诊断、候选自修复与独立评测。可选内置循环继承最佳已验收代码，用失败反馈提出下一候选并保留轨迹。公开 C550 算子账本及 910C 预设候选的真实冷态评测，区分设备测量、模拟演示和自主循环收益。
 
 - **Ascend Mega Kernel Orchestrator**. CANNBot Community · 项目 · 2026-12. [[代码](https://github.com/hicann/cannbot/tree/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator)] [[技术说明](https://github.com/hicann/cannbot/blob/28911e3bc1c5efcd05f516ee79f7a694bcb946f2/plugins-community/ascend-mega-kernel-orchestrator/README.md)] [[详注](docs/catalog.md#ascend-mega-kernel-orchestrator)]<br>
   `外部 Agent` `搜索进化` `评测反馈` — 为昇腾融合算子组织从规格到独立复测的迭代开发。候选设计结合成本估算、流水计划和定向设备实验，并将实测差异交回设计者处理，最终固定版本核查精度与设备耗时。

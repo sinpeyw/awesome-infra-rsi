@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -6110,8 +6110,8 @@
         "en": "Profiles and edits hotspots from the current best implementation, retains candidates under a frozen judge, and carries outcomes, measurements and logs into subsequent optimization."
       },
       "finding": {
-        "zh": "12 月 25 日结果目录加入 LLaVA-OneVision-2.5 与 SolarWM-H3 整合记录。前者报告八卡 B200 上 1,000 步训练加速 2.37–2.55×。对应上游 PR 分别已于 12 月 22 日和 11 月 20 日合并，本次是目录更新。",
-        "en": "The December 25 catalog adds LLaVA-OneVision-2.5 and SolarWM-H3 integration records. The former reports 2.37–2.55× faster 1,000-step training on eight B200s. Their upstream PRs merged December 22 and November 20 respectively. This event is a catalog update."
+        "zh": "12 月 27 日增加快速内层探测运行时，提供写时复制工作区、预热 CPU/GPU 进程、跨轮编译缓存和分阶段 GPU 租约。最终评测另启冷态子进程并停用预热进程与共享编译缓存，未新增受控吞吐提升实验。",
+        "en": "December 27 adds a fast inner-loop runtime with copy-on-write workspaces, warm CPU/GPU workers, compile caches across rounds and staged GPU leases. Final judging uses a fresh cold subprocess with warm workers and shared compile caches disabled. No new controlled throughput experiment accompanies the change."
       },
       "limitation": {
         "zh": "技能卡与外层流程固定，任务内继承和会话恢复不代表跨任务学习。最佳受评运行不能替代发布代码的复测。位级与统计验收保证不同，短程检查不能替代长程训练验证。",
@@ -6187,9 +6187,19 @@
           "url": "https://github.com/Junchao-cs/SolarWM/pull/25",
           "locator": "Merged November 20. Existing three-stage training result, not a newly performed December 25 experiment.",
           "version": "merged PR #25"
+        },
+        {
+          "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/6e77b56e55b1a9b72bdecf423f265d884b8d6457/docs/goal-mode.md",
+          "locator": "December 27 fast inner-loop runtime: scratch overlays, warm probes and persistent compile caches, separate from the frozen final judge.",
+          "version": "commit 6e77b56e55b1a9b72bdecf423f265d884b8d6457"
+        },
+        {
+          "url": "https://github.com/DAGroup-PKU/ResearchBoost-Agent/blob/6e77b56e55b1a9b72bdecf423f265d884b8d6457/goal/sandbox/sandbox.sh",
+          "locator": "The final-evaluation marker stops warm daemons, omits the inner-loop compile-cache mount and sets RBA_FINAL_COLD. Source inspection, not an independent throughput measurement.",
+          "version": "commit 6e77b56e55b1a9b72bdecf423f265d884b8d6457"
         }
       ],
-      "reviewed_on": "2026-12-26",
+      "reviewed_on": "2026-12-28",
       "reproduced": false,
       "publication": "Project technical release",
       "code_status": "public",
@@ -6499,7 +6509,7 @@
       "reuse": [
         "evaluation"
       ],
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-28",
       "reproduced": false,
       "publication": "arXiv",
       "code_status": "public",
@@ -6516,12 +6526,12 @@
         "en": "Evaluates call, functional and performance stages against GPU-matched timing references. GEAK round analysis separates how often refinement repairs code from whether correct kernels actually become faster."
       },
       "finding": {
-        "zh": "176 项任务覆盖 15 类运算。实验发现迭代可提升编译率却降低平均加速比，功能通过和性能改进并不等价。",
-        "en": "Across 176 tasks in 15 categories, experiments show that refinement can increase compilation rates while lowering average speedup, separating functional recovery from performance improvement."
+        "zh": "176 项任务覆盖 15 类运算，论文显示迭代可提高编译率却降低平均加速比。12 月 27 日代码快照公开 352 个 GEAK 历史轮次转移及五类 GPU 上的 1,760 条结果，分开记录代码变化、功能修复与速度变化。",
+        "en": "The 176-task, 15-category paper shows refinement can improve compilation rates while lowering average speedup. The December 27 code snapshot packages 352 historical GEAK round transitions and 1,760 outcomes across five GPU types, separating code changes, functional repairs and speed changes."
       },
       "limitation": {
-        "zh": "研究对象是固定任务与所比较方法，不足以推断所有代理的迭代行为。不同 GPU 的参考实现和计时不能混用，测试也不构成任意输入上的证明。",
-        "en": "Findings concern the fixed suite and compared methods rather than all agents. GPU-specific references and timings are not interchangeable, and tests are not proofs for arbitrary inputs."
+        "zh": "历史回放未将反馈送回模型，结果也未按最新参考实现修订重算，不能当作当前任务的性能。任务与测试内容重合，不宜作为独立训练集。设备行不代表更多进化轮次，单次计时差异不证明稳定收益，GPU 基线不能混用。",
+        "en": "Historical replay did not feed results back to the models, and its outcomes were not recomputed after the latest reference fixes. They do not establish current-task performance. Task overlap makes the corpus unsuitable as an independent training set. Device rows are not extra generations, single timing differences do not establish stable gains, and GPU baselines are not interchangeable."
       },
       "summary": {
         "zh": "按运算类别拆分 Triton 内核评价，将调用、执行和性能检查分阶段记录，并使用匹配 GPU 的计时基线。逐轮分析 GEAK 的修复与速度变化，揭示正确率上升却性能下降的优化失败模式。",
@@ -6566,6 +6576,16 @@
           "url": "https://huggingface.co/papers/2605.04956",
           "locator": "Author-submitted paper record · Jintao Zhang and Tsinghua University affiliation",
           "version": "checked 2026-12-05"
+        },
+        {
+          "url": "https://github.com/BonnieW05/KernelBenchX/blob/38a38190fa9b79f15ca7cf53f4ee3e2077193aeb/README.md",
+          "locator": "December 27 current code snapshot: staged evaluation, task manifest, five-GPU reference timing files and required local Golden measurements.",
+          "version": "commit 38a38190fa9b79f15ca7cf53f4ee3e2077193aeb"
+        },
+        {
+          "url": "https://github.com/BonnieW05/KernelBenchX/blob/38a38190fa9b79f15ca7cf53f4ee3e2077193aeb/data/kbx_corpus/README.md",
+          "locator": "Historical replay schema 4: 352 before/after pairs and 1,760 GPU outcomes, unchanged-code cases, reference-revision flags, overlapping event views and test-content leakage. Replay does not update the models.",
+          "version": "commit 38a38190fa9b79f15ca7cf53f4ee3e2077193aeb"
         }
       ],
       "institutions": [
@@ -9978,12 +9998,12 @@
         "en": "TileProver iteratively constructs proofs using Lean errors and remaining goals, a lemma library and specialized tactics, followed by independent checking. Floating-point rewrites are proved or statistically tested and retained as explicit assumptions."
       },
       "finding": {
-        "zh": "论文 v1 的 417/518 项形式化、176/177 个实数目标及 364 对浮点等价统计保持原范围。12 月 26 日源码把源访问安全纳入对外正确性陈述，联结平坦内存检查、成功执行、输出和 frame 条件。",
-        "en": "Paper v1 counts remain scoped to 417/518 formalizations, 176/177 real goals and 364 floating-point equivalents. December 26 source adds source-access safety to headline correctness statements, connecting flat-memory checks with successful execution, outputs and frame conditions."
+        "zh": "论文 v1 的 417/518 项形式化、176/177 个实数目标及 364 对浮点等价统计保持原范围。12 月 27 日源码支持条件依赖内存或循环体结果的 while，分别提供不变量、递减量终止证明和逐轮访问安全引理。",
+        "en": "Paper v1 counts retain their scope: 417/518 formalizations, 176/177 real goals and 364 floating-point equivalents. December 27 source supports while conditions that depend on memory or body results, with separate lemmas for invariants, termination by a decreasing measure and per-iteration access safety."
       },
       "limitation": {
-        "zh": "证明受源码子集、输入契约和显式规则约束。正确性陈述的浮点值按实数解释，浮点等价依赖给定规则，不能视为完整 IEEE-754 模型。Tensor Descriptor 的既有参考核对限离线编译，部分硬件约束未建模。",
-        "en": "Proofs depend on the supported source subset, input contracts and explicit rules. Correctness treats floating values as reals, and floating equivalence depends on admitted rules rather than a complete IEEE-754 model. Existing tensor-descriptor reference checks are compile-only, with some hardware constraints outside the model."
+        "zh": "证明受源码子集、输入契约和显式规则约束。while 的访问安全不代表终止，终止证明需额外递减量。正确性中的浮点值按实数解释，浮点等价依赖给定规则。Tensor Descriptor 既有参考检查限离线编译，未覆盖完整 IEEE-754 或任意并发 GPU 执行。",
+        "en": "Proofs depend on the supported subset, input contracts and explicit rules. While-loop access safety does not imply termination, which needs an additional decreasing measure. Correctness treats floating values as reals, and floating equivalence depends on admitted rules. Existing tensor-descriptor reference checks are compile-only. Neither complete IEEE-754 nor arbitrary concurrent GPU execution is covered."
       },
       "summary": {
         "zh": "为代理生成或改写 Triton 内核提供机器可检查的验证环节。TileProver 根据 Lean 反馈搜索证明并复用引理与策略，区分实数正确性、带显式浮点规则的等价性及反例，避免把有限测试通过直接视为正确性证明。",
@@ -10073,9 +10093,24 @@
           "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/42a096f1c31f2e7f52d7c02cb37b5292ce6b0cfe/documents/CorrectnessSurfaces.md",
           "locator": "Headline KernelIO correctness includes trace/source-access safety and flat-memory transport. Grid statements retain explicit sequential execution models and supported fragments.",
           "version": "commit 42a096f1c31f2e7f52d7c02cb37b5292ce6b0cfe"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/b916311b04b0e5d86b41c8a3975cad0a5c31888e/documents/TritonSubset.md",
+          "locator": "December 27 general while semantics, runtime conditions, retained variable types and explicit unsupported source/concurrency forms.",
+          "version": "commit b916311b04b0e5d86b41c8a3975cad0a5c31888e"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/b916311b04b0e5d86b41c8a3975cad0a5c31888e/VeriTile/Triton/KernelLemmas/WhileInvariant.lean",
+          "locator": "stepWhileR_inv, stepWhileR_ends and whileTraceSafeR_inv separate postconditions, termination under a natural-number measure and safety of every finite iteration.",
+          "version": "commit b916311b04b0e5d86b41c8a3975cad0a5c31888e"
+        },
+        {
+          "url": "https://github.com/VeriInfra-Lab/VeriTile/blob/b916311b04b0e5d86b41c8a3975cad0a5c31888e/tests/lean/WhileLoops.lean",
+          "locator": "Source-level cases with body-computed or loaded conditions and explicit accepted/rejected forms. Not a new paper-wide benchmark.",
+          "version": "commit b916311b04b0e5d86b41c8a3975cad0a5c31888e"
         }
       ],
-      "reviewed_on": "2026-12-27",
+      "reviewed_on": "2026-12-28",
       "reproduced": false
     },
     {
@@ -13796,7 +13831,8 @@
       ],
       "hardware": [
         "MetaX C550",
-        "Huawei Ascend and NVIDIA harness support"
+        "Huawei Ascend 910C (Ascend910_9362)",
+        "NVIDIA harness support"
       ],
       "mechanisms": [
         "search",
@@ -13818,16 +13854,16 @@
         "en": "An optional built-in loop supplies hardware constraints, the best accepted code and failure diagnostics to an LLM for the next candidate. Framework-owned harnesses evaluate in separate processes and record outcomes. External-agent workflows are also supplied."
       },
       "finding": {
-        "zh": "12 月 25 日推进至 v0.9.4 源码，增加 Ascend Triton 规则与编译知识、AST 预检、批量 SARIF 扫描及 GitHub/GitCode CI 门控。既有 C550 账本与离线模拟演示仍须分开读取。",
-        "en": "December 25 source reaches v0.9.4, adding Ascend Triton rules/compiler knowledge, AST preflight, batch SARIF scanning and GitHub/GitCode CI gates. Existing C550 measurements remain separate from offline simulated demos."
+        "zh": "12 月 27 日公开真实 910C 上的门控与冷态 ABBA 评测。四个 FFN 形状中，预设 Gen3 相对 Gen2 的 P50 几何平均加速为 1.4407×，相对华为原生两算子为 0.9745×，后者无显著胜出形状。",
+        "en": "December 27 publishes live 910C gate checks and cold ABBA measurements. Across four FFN shapes, curated Gen3 achieves a 1.4407× geometric-mean P50 speedup over Gen2, but 0.9745× over Huawei's stock two-op baseline, with no statistically significant wins against stock."
       },
       "limitation": {
-        "zh": "离线演示指标为模拟值。设备算子账本不独立证明整个自主循环的增益，未完成端到端轨迹归因。精度策略和基线须逐后端核对，开放 PR 不等于已合并成果。",
-        "en": "Offline-demo metrics are simulated. Device kernel ledgers do not independently establish full-loop gains, and complete trajectory attribution was not verified. Precision policies and baselines are backend-specific. Open PRs are not merged results."
+        "zh": "本次 NPU 执行真实，但候选生成明确为 llm_simulated=true 的预设轨迹，验证的是评测链路，不能归因为 LLM 自主改进。既有离线演示的计时仍为模拟值。结果限四个形状与给定精度策略，完整自主循环及跨设备收益仍未核实。",
+        "en": "The NPU executions are real, but candidate generation explicitly uses a curated trajectory with llm_simulated=true. This validates the evaluation chain rather than autonomous LLM improvement. Earlier offline-demo timings remain simulated. Results cover four shapes under the stated precision policy. Full autonomous-loop and cross-device gains remain unverified."
       },
       "summary": {
-        "zh": "为多后端内核代理提供编译诊断、候选自修复与独立评测。可选内置循环继承最佳已验收代码，用失败反馈提出下一候选，保留 JSONL 轨迹。发布隔离裁判、离线演示和 C550 逐形状算子账本，明确区分模拟演示、设备测量与完整循环增益。",
-        "en": "Provides compile diagnostics, candidate repair and independent evaluation for multi-backend kernel agents. An optional built-in loop refines the best accepted code from failure feedback and retains JSONL trajectories. The release separates isolated-judge demos, per-shape C550 device measurements and unverified full-loop gains."
+        "zh": "为多后端内核代理提供编译诊断、候选自修复与独立评测。可选内置循环继承最佳已验收代码，用失败反馈提出下一候选并保留轨迹。公开 C550 算子账本及 910C 预设候选的真实冷态评测，区分设备测量、模拟演示和自主循环收益。",
+        "en": "Provides compile diagnostics, candidate repair and independent evaluation for multi-backend kernel agents. An optional built-in loop refines the best accepted code from failure feedback and retains trajectories. Public evidence includes C550 kernel ledgers and live cold 910C tests of curated candidates, with device measurements, simulated demos and autonomous-loop gains distinguished."
       },
       "links": {
         "code": "https://github.com/zabr1314/ascend-kernel-forge",
@@ -13863,9 +13899,19 @@
           "url": "https://github.com/zabr1314/ascend-kernel-forge/blob/30ef10bfcbec2601c3c035ae13ce1a307cd2159c/README.md",
           "locator": "v0.9.4 source: static preflight and compiler knowledge used before candidate execution, repository scanning and CI integration. Existing device ledgers do not establish full-loop gains.",
           "version": "commit 30ef10bfcbec2601c3c035ae13ce1a307cd2159c"
+        },
+        {
+          "url": "https://github.com/zabr1314/ascend-kernel-forge/blob/64642d6d1886217cb860aeed8e33a7af18a16014/case_studies/05_ascend_910c_live_e2e_closed_loop.md",
+          "locator": "December 27 Ascend910_9362 live gates, four curated candidates, ABBA comparisons and explicit llm_simulated=true. Gen3 vs Gen2 gains are separate from the slower stock-baseline geometric mean.",
+          "version": "commit 64642d6d1886217cb860aeed8e33a7af18a16014"
+        },
+        {
+          "url": "https://github.com/zabr1314/ascend-kernel-forge/blob/64642d6d1886217cb860aeed8e33a7af18a16014/evidence/ascend_910c_live_e2e_summary.json",
+          "locator": "Structured run timestamp, hardware/software environment, deterministic generator disclosure, four-shape paired statistics and separate stock/candidate comparisons.",
+          "version": "commit 64642d6d1886217cb860aeed8e33a7af18a16014"
         }
       ],
-      "reviewed_on": "2026-12-26",
+      "reviewed_on": "2026-12-28",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
