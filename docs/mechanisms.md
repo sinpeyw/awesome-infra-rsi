@@ -25,6 +25,7 @@
 | [Inference Optimization Agent](catalog.md#inference-optimization-agent) | 推理系统 | 平台与工具 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
+| [P102-3GPU Qwen4](catalog.md#p102-multi-agent-inference) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
 | [RSI-Infra](catalog.md#rsi-infra-cui) | 推理系统（兼及：内核优化） | 平台与工具 |
@@ -95,14 +96,17 @@
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
 | [Assay](catalog.md#assay) | 推理系统 | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
+| [Edge-Inference-RSI](catalog.md#edge-inference-rsi) | 推理系统 | 平台与工具 |
 | [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Inference Optimization Agent](catalog.md#inference-optimization-agent) | 推理系统 | 平台与工具 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
+| [P102-3GPU Qwen4](catalog.md#p102-multi-agent-inference) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
+| [RSI-infer · Ascend 910B4](catalog.md#rsi-infer-910b4) | 推理系统 | 平台与工具 |
 | [RSI-Infra](catalog.md#rsi-infra-cui) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
@@ -125,6 +129,7 @@
 | [KDA](catalog.md#kda) | 内核优化 | 方法与系统 |
 | [kernel-agent-rsi](catalog.md#kernel-agent-rsi) | 内核优化 | 平台与工具 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
+| [KernelGym-R1](catalog.md#kernelgym-r1) | 内核优化 | 方法与系统 |
 | [KernelProof](catalog.md#kernelproof) | 内核优化 | 平台与工具 |
 | [Lightspeed](catalog.md#lightspeed) | 内核优化 | 方法与系统 |
 | [MAGOS](catalog.md#magos) | 内核优化 | 方法与系统 |
@@ -239,6 +244,7 @@
 | 工作 | Infra 优化对象 | 主要贡献 |
 | --- | --- | --- |
 | [LMSysDojo](catalog.md#lmsysdojo) | 推理系统 | 方法与系统 |
+| [KernelGym-R1](catalog.md#kernelgym-r1) | 内核优化 | 方法与系统 |
 | [KernelZero](catalog.md#kernelzero) | 内核优化 | 方法与系统 |
 | [daVinci-kernel](catalog.md#davinci-kernel) | 内核优化 | 方法与系统 |
 | [Kernel-Smith](catalog.md#kernel-smith) | 内核优化 | 方法与系统 |
@@ -260,6 +266,7 @@
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
 | [Assay](catalog.md#assay) | 推理系统 | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
+| [Edge-Inference-RSI](catalog.md#edge-inference-rsi) | 推理系统 | 平台与工具 |
 | [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
@@ -270,8 +277,11 @@
 | [InfraMaint](catalog.md#inframaint) | 推理系统（兼及：编译优化） | 评测与分析 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
+| [P102-3GPU Qwen4](catalog.md#p102-multi-agent-inference) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [RecuRSInfer](catalog.md#recursinfer) | 推理系统 | 方法与系统 |
+| [RSI-infer · Ascend 910B4](catalog.md#rsi-infer-910b4) | 推理系统 | 平台与工具 |
 | [RSI-Infra](catalog.md#rsi-infra-cui) | 推理系统（兼及：内核优化） | 平台与工具 |
+| [RSI KV Cache](catalog.md#rsi-kv-cache) | 推理系统 | 评测与分析 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
 | [RSInferSkill](catalog.md#rsinfer-skill) | 推理系统 | 平台与工具 |
@@ -297,6 +307,7 @@
 | [Kernel Agent Repro](catalog.md#kernel-agent-repro) | 内核优化 | 评测与分析 |
 | [kernel-agent-rsi](catalog.md#kernel-agent-rsi) | 内核优化 | 平台与工具 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
+| [KernelGym-R1](catalog.md#kernelgym-r1) | 内核优化 | 方法与系统 |
 | [KernelProof](catalog.md#kernelproof) | 内核优化 | 平台与工具 |
 | [KernelRank](catalog.md#kernelrank) | 内核优化 | 评测与分析 |
 | [Lightspeed](catalog.md#lightspeed) | 内核优化 | 方法与系统 |

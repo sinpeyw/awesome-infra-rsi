@@ -26,7 +26,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-28
+更新于 2026-12-29
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -64,6 +64,9 @@
 - **Bi-Level RSI for LLM Serving — Bi-Level Recursive Self-Improvement for Low-Budget LLM Serving Configuration Auto-Tuning**. CatCattle · 项目 · 2026-12. [[代码](https://github.com/CatCattle/bi-level-rsi-llm-serving)] [[技术说明](https://github.com/CatCattle/bi-level-rsi-llm-serving/blob/46279b0254041e2ec874f4f4a91d914d3ccba7b3/report_latex/neurips_2024.tex)] [[详注](docs/catalog.md#bi-level-rsi-llm-serving)]<br>
   `经验记忆` `搜索进化` `Harness 进化` `评测反馈` — 将低预算推理调优分成真机试验与优化器更新。内层评测服务参数，外层用失败及排序反馈修订知识和可执行排序器，回放后冻结版本。公开记录覆盖 Ascend 910C 与 A100，并单列开发流量和封存复验。
 
+- **Edge-Inference-RSI**. KMnO4-zx · 项目 · 2026-12. [[代码](https://github.com/KMnO4-zx/Edge-Inference-RSI)] [[技术说明](https://github.com/KMnO4-zx/Edge-Inference-RSI/blob/74c1b1c39e9b4fb2918d5ae431730754cefbf314/README.md)] [[详注](docs/catalog.md#edge-inference-rsi)]<br>
+  `外部 Agent` `搜索进化` `评测反馈` — 让 Mac 上的外部编码 Agent 根据板端反馈迭代优化 RDK X5 的 llama.cpp CPU 解码。限定源码改动范围，以质量门控和交错配对筛选候选，再独立终测留出请求。已公开基线校准与模拟演练，尚未证实优化候选的终测收益。
+
 - **EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement**. PKU / Kuaishou · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.27311v1)] [[详注](docs/catalog.md#evoserve-pku)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 由代理逐轮剖析并改进 SGLang 部署，研究者按阶段目标和质量约束审核改动。持久化实验技能把配置、实测结果和失败原因交给后续会话。两套部署分别报告单实例吞吐从 1.14 提升至 2.14 QPS 和饱和吞吐从 28.81 提升至 34.34 QPS。
 
@@ -82,11 +85,17 @@
 - **LocalAIOptimizer (inferopt)**. rndaom · 项目 · 2026-12. [[代码](https://github.com/rndaom/LocalAIOptimizer)] [[技术说明](https://github.com/rndaom/LocalAIOptimizer/blob/0def1628f155f4d2556f2a3e20efd8d4adf818ff/README.md)] [[详注](docs/catalog.md#local-ai-optimizer)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `Harness 进化` `评测反馈` — 把本地推理配置试验组织成实测、筛选和复用循环。编码代理用交错测量与质量门槛选择改动，按硬件和引擎检索历史经验，失败账本帮助减少重复尝试。项目也提供固定场景检查，供后续修订优化技能。
 
+- **P102-3GPU Qwen4: A 35B model on three retired mining cards**. FarmerAndzej / Hampter02 · 项目 · 2026-12. [[代码](https://github.com/FarmerAndzej/p102-3gpu-qwen4)] [[技术说明](https://github.com/FarmerAndzej/p102-3gpu-qwen4/blob/fbaaf5b7d5e24b81aa9196e03df4b38333a820ca/README.md)] [[详注](docs/catalog.md#p102-multi-agent-inference)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 记录外部编码代理在三张 Pascal 卡上持续优化推理引擎的过程。设计者与 GPU 执行者通过信箱、配对测量和接班协议共享经验，保留有效补丁并撤回失效结论。公开 CUDA 补丁、实验摘要和失败记录，同时披露解码收益与预填充退化。
+
 - **RecuRSInfer: Experience-Guided vLLM Scheduling on Ascend**. GML-Ascend · 项目 · 2026-12. [[代码](https://github.com/GML-Ascend/RecuRSInfer)] [[技术说明](https://github.com/GML-Ascend/RecuRSInfer/blob/3cd3eb0690609e6bc4962c39e25697b0a2f741d2/docs/EXPERIENCE.md)] [[详注](docs/catalog.md#recursinfer)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 用设备回放的吞吐、时延和正确性反馈调优 vLLM 合批与排队，高斯过程读取历史实测，独立请求比较候选和既有策略。新增启动期并行方案及 Qwen4 混合负载实验，区分预设调度锚点的收益与经验复用的贡献。
 
 - **RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving**. Xiaohongshu / PKU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18163v2)] [[代码](https://github.com/redai-studio/RedRSI-Serve)] [[技术说明](https://github.com/redai-studio/RedRSI-Serve/blob/eafd577b723b805f5c689dfb97bda9e0fc1a62fd/docs/technical_report/README.md)] [[详注](docs/catalog.md#redrsi-serve)]<br>
   `内置 Agent` `经验记忆` `搜索进化` `Harness 进化` — 将多代理推理优化与常驻引擎热更新结合。共享尝试谱系和验收反馈驱动阶段、护栏与角色调整，硬件限定经验可从运行轨迹提炼并复用。公开基础引擎热更新补丁与八组场景优化补丁。
+
+- **RSI-infer (Ascend 910B4)**. Nin-zhihao · 项目 · 2026-12. [[代码](https://github.com/Nin-zhihao/RSI-infer)] [[技术说明](https://github.com/Nin-zhihao/RSI-infer/blob/27c336069ea9c51a7f7f36ce5b082d22d4026a8518c6a78698ccf0fada88bd89/README.md)] [[详注](docs/catalog.md#rsi-infer-910b4)]<br>
+  `搜索进化` `评测反馈` — 为 Ascend 910B4 推理优化提供候选隔离、冻结合同和配对裁决，连接失败反馈与后续提案，并要求独立确认及人工评审。公开证据覆盖 SGLang W8A8 基线复验，未证明自动候选生成或多轮性能提升。
 
 - **RSI-Infra: Multi-Agent Inference Optimization**. cuihangbin · 项目 · 2026-12. [[代码](https://github.com/cuihangbin/RSI-Infra)] [[技术说明](https://github.com/cuihangbin/RSI-Infra/blob/1fdad4b6bae88a9d998971d78a5f2a7915531e22/README.md)] [[详注](docs/catalog.md#rsi-infra-cui)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 为 vLLM 与 SGLang 提供候选生成、组合试验和留出验收流程。历史记录可为同类任务重排搜索，入选实现可以复建、验证和回退。公开证据包括合成试验回放、CPU 内核演示和独立的 H20 解码对照。
@@ -165,6 +174,9 @@
 
 - **KernelFuser: Automating Kernel Fusion with LLM Agents**. Meta / Ohio State · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.21258v1)] [[产物](https://github.com/facebookresearch/ads_model_kernel_library)] [[详注](docs/catalog.md#kernelfuser)]<br>
   `经验记忆` `搜索进化` `模型引导` `评测反馈` — 由历史性能账本筛选融合计划，再让代理生成、测试与迭代调优正反向内核。梯度、参数更新及最强未融合基线共同决定准入，已验证实现可跨运行复用。实验同时报告生产训练收益与融合随形状失效的边界。
+
+- **KernelGym-R1**. arman1o1 · 项目 · 2026-12. [[代码](https://github.com/arman1o1/kernelgym-r1)] [[技术说明](https://github.com/arman1o1/kernelgym-r1/blob/ff3125ae9492ae39fd6408ec31aa428658f8d0c5/README.md)] [[产物](https://huggingface.co/arman1o1/kernelgym-r1-qwen3-4b)] [[详注](docs/catalog.md#kernelgym-r1)]<br>
+  `参数学习` `搜索进化` `评测反馈` — 以可调用验证、剖析和 IR 检查工具的多轮环境训练 Triton 优化策略，并比较速度奖励与仅正确性奖励。单 T4 的短程 Dr. GRPO 提高已见算子新形状的通过数，同时暴露冗余启动和量化服务不匹配问题，未带来未见算子的泛化收益。
 
 - **KernelProof**. ahmadmustafaanis · 项目 · 2026-12. [[代码](https://github.com/ahmadmustafaanis/KernelProof)] [[技术说明](https://github.com/ahmadmustafaanis/KernelProof/blob/ff79fe7b18c0f78dec61ed258b26b6b9c01f2735/README.md)] [[详注](docs/catalog.md#kernelproof)]<br>
   `搜索进化` `评测反馈` — 将 Lean 检查器接入有界的模型生成与修复循环，把证明、拒绝或反例反馈给下一次候选。源码模型的精确核验与浮点样本测试分别报告，公开负对照展示容差测试可能漏掉的 RMSNorm 错误。
@@ -340,7 +352,7 @@
 - **ASPL Agent (V1) — Adaptive Self-improvement LLM Agentic System for ML Library Development**. Stanford · <a href="https://proceedings.mlr.press/v267/zhang25at.html"><img src="assets/venues/icml-2025.svg" alt="ICML ’25" height="20" align="absmiddle"></a> · 2025-02. [[论文](https://arxiv.org/abs/2502.02534v2)] [[代码](https://github.com/zhang677/PCL-lite)] [[博客](https://zhang677.github.io/blog_md/aspl.html)] [[详注](docs/catalog.md#aspl-agent)]<br>
   `内置 Agent` `经验记忆` — 面向架构专用机器学习算子库，用功能正确性筛选可复用实现，再去重、分层组织为示例。后续未解决或新增任务读取这些示例，逐轮积累成功经验。
 
-**相关应用：** [Anydev-Auto](docs/catalog.md#anydev-auto) · [Armil](docs/catalog.md#armil) · [GEAK v5](docs/catalog.md#geak) · [GPU Speedrun](docs/catalog.md#gpu-speedrun) · [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [RSI-Infra](docs/catalog.md#rsi-infra-cui) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [kern](docs/catalog.md#kern)
+**相关应用：** [Anydev-Auto](docs/catalog.md#anydev-auto) · [Armil](docs/catalog.md#armil) · [GEAK v5](docs/catalog.md#geak) · [GPU Speedrun](docs/catalog.md#gpu-speedrun) · [HyperInfraRSI](docs/catalog.md#hyperinfrarsi) · [P102-3GPU Qwen4](docs/catalog.md#p102-multi-agent-inference) · [RSI-Infra](docs/catalog.md#rsi-infra-cui) · [ARSI · Infra](docs/catalog.md#arsi-infra) · [InfraRSI](docs/catalog.md#infrarsi) · [ResearchBoost-Agent](docs/catalog.md#researchboost-agent) · [Hyperloom](docs/catalog.md#hyperloom) · [CAKE · Compiler–Agent](docs/catalog.md#cake-compiler) · [Arbor](docs/catalog.md#arbor) · [kern](docs/catalog.md#kern)
 
 <a id="compilers"></a>
 
@@ -472,6 +484,9 @@
 
 - **RSI-Index: Large-Scale Evaluation Infrastructure for Recursive Self-Improvement**. HKU / CUHK · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.23623v1)] [[详注](docs/catalog.md#rsi-index-infra)]<br>
   `评测反馈` — 在通用 RSI 评测中单列 25 项 AI 内核任务，复用上游数值与性能契约，并把代理研究环境和最终评分隔离。此条仅覆盖该 Infra 子集，重点记录冻结提交、运行环境与轨迹分析，不把跨领域总榜当作内核自改进能力。
+
+- **RSI KV Cache**. WenjunKV24 · 项目 · 2026-12. [[代码](https://github.com/WenjunKV24/rsi-kv-cache)] [[技术说明](https://github.com/WenjunKV24/rsi-kv-cache/blob/fdf286f1dc722007c7c8bef6618871f98ff7ec12/rsi/README.md)] [[详注](docs/catalog.md#rsi-kv-cache)]<br>
+  `评测反馈` — 用 Qwen3-14B 的真实缓存裁剪检验反馈是否能改善后续提案。每次换任务清空最佳配置，只迁移诊断条件下的动作收益统计，并用冻结版本、归因干预和等预算对照评测。晚期提案器优于初始版本，但手写规则更强，结果限合成任务族。
 
 - **Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study**. UGA · <a href="https://aics.site/AICS2027/program.html"><img src="assets/venues/aaai-aics-workshop-2027.svg" alt="AAAI AICS Workshop ’27" height="20" align="absmiddle"></a> · 2026-12. [[论文](https://arxiv.org/abs/2612.19294v1)] [[详注](docs/catalog.md#silent-miscompilation)]<br>
   `评测反馈` — 审计同时用于训练奖励与输出准入的 Alive2 检查器，发现默认循环边界可能把错误改写当成成功优化。通过更深检查和真实执行反例区分形式批准与实际正确性，揭示不可靠反馈会夸大优化能力的风险。
