@@ -31,6 +31,7 @@
 | [RSI-Infra](catalog.md#rsi-infra-cui) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInferSkill](catalog.md#rsinfer-skill) | 推理系统 | 平台与工具 |
+| [Spark RSI](catalog.md#spark-rsi) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [SEIS](catalog.md#seis) | 推理系统 | 平台与工具 |
 | [Hyperloom](catalog.md#hyperloom) | 推理系统（兼及：内核优化） | 方法与系统 |
@@ -38,6 +39,7 @@
 | [Arbor](catalog.md#arbor) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
+| [Agentic kernels](catalog.md#agentic-kernels) | 内核优化 | 平台与工具 |
 | [AMD KernelForge](catalog.md#amd-kernelforge) | 内核优化 | 方法与系统 |
 | [ARTISAN](catalog.md#artisan) | 内核优化 | 方法与系统 |
 | [Kanon](catalog.md#kanon) | 内核优化 | 方法与系统 |
@@ -116,6 +118,7 @@
 | [rsi-serve-rs](catalog.md#rsi-serve-rs) | 推理系统 | 平台与工具 |
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
 | [ShadowSched](catalog.md#shadowsched) | 推理系统 | 方法与系统 |
+| [Spark RSI](catalog.md#spark-rsi) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [ARSI · Infra](catalog.md#arsi-infra) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [LMSysDojo](catalog.md#lmsysdojo) | 推理系统 | 方法与系统 |
 | [SEIS](catalog.md#seis) | 推理系统 | 平台与工具 |
@@ -126,6 +129,7 @@
 | [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
+| [Agentic kernels](catalog.md#agentic-kernels) | 内核优化 | 平台与工具 |
 | [AMD KernelForge](catalog.md#amd-kernelforge) | 内核优化 | 方法与系统 |
 | [Ascend KernelForge](catalog.md#ascend-kernel-forge) | 内核优化 | 平台与工具 |
 | [Ascend Mega Kernel Orchestrator](catalog.md#ascend-mega-kernel-orchestrator) | 内核优化 | 平台与工具 |
@@ -298,6 +302,7 @@
 | [RSInfer](catalog.md#rsinfer) | 推理系统 | 平台与工具 |
 | [RSInferSkill](catalog.md#rsinfer-skill) | 推理系统 | 平台与工具 |
 | [ShadowSched](catalog.md#shadowsched) | 推理系统 | 方法与系统 |
+| [Spark RSI](catalog.md#spark-rsi) | 推理系统（兼及：内核优化） | 平台与工具 |
 | [OpenRSI-AI-Infra-Bench](catalog.md#openrsi-ai-infra-bench) | 推理系统 | 评测与分析 |
 | [RSIBench-Infra](catalog.md#rsibench-infra) | 推理系统（兼及：训练系统 / 内核优化） | 评测与分析 |
 | [LMSysDojo](catalog.md#lmsysdojo) | 推理系统 | 方法与系统 |
@@ -306,6 +311,7 @@
 | [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
 | [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
+| [Agentic kernels](catalog.md#agentic-kernels) | 内核优化 | 平台与工具 |
 | [AMD KernelForge](catalog.md#amd-kernelforge) | 内核优化 | 方法与系统 |
 | [ARTISAN](catalog.md#artisan) | 内核优化 | 方法与系统 |
 | [Ascend KernelForge](catalog.md#ascend-kernel-forge) | 内核优化 | 平台与工具 |
@@ -376,5 +382,6 @@
 | [DeciTrain](catalog.md#decitrain) | 资源调度（兼及：训练系统） | 方法与系统 |
 | [The Exploration Cost of Feedback](catalog.md#feedback-exploration-cost) | 资源调度 | 评测与分析 |
 | [Making Heterogeneity Count](catalog.md#heterogeneity-agent-dse) | 资源调度 | 评测与分析 |
+| [RSI-Harness-Scheduler](catalog.md#rsi-harness-scheduler) | 资源调度 | 评测与分析 |
 | [RSI-Scale](catalog.md#rsi-scale) | 资源调度（兼及：推理系统） | 方法与系统 |
 | [SOCR](catalog.md#socr) | 资源调度 | 评测与分析 |

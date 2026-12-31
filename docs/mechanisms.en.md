@@ -31,6 +31,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [RSI-Infra](catalog.en.md#rsi-infra-cui) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInferSkill](catalog.en.md#rsinfer-skill) | Inference Systems | Platforms & Tools |
+| [Spark RSI](catalog.en.md#spark-rsi) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platforms & Tools |
 | [Hyperloom](catalog.en.md#hyperloom) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
@@ -38,6 +39,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [Arbor](catalog.en.md#arbor) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platforms & Tools |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
+| [Agentic kernels](catalog.en.md#agentic-kernels) | Kernel Optimization | Platforms & Tools |
 | [AMD KernelForge](catalog.en.md#amd-kernelforge) | Kernel Optimization | Methods & Systems |
 | [ARTISAN](catalog.en.md#artisan) | Kernel Optimization | Methods & Systems |
 | [Kanon](catalog.en.md#kanon) | Kernel Optimization | Methods & Systems |
@@ -116,6 +118,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [rsi-serve-rs](catalog.en.md#rsi-serve-rs) | Inference Systems | Platforms & Tools |
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [ShadowSched](catalog.en.md#shadowsched) | Inference Systems | Methods & Systems |
+| [Spark RSI](catalog.en.md#spark-rsi) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [ARSI · Infra](catalog.en.md#arsi-infra) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [LMSysDojo](catalog.en.md#lmsysdojo) | Inference Systems | Methods & Systems |
 | [SEIS](catalog.en.md#seis) | Inference Systems | Platforms & Tools |
@@ -126,6 +129,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platforms & Tools |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
+| [Agentic kernels](catalog.en.md#agentic-kernels) | Kernel Optimization | Platforms & Tools |
 | [AMD KernelForge](catalog.en.md#amd-kernelforge) | Kernel Optimization | Methods & Systems |
 | [Ascend KernelForge](catalog.en.md#ascend-kernel-forge) | Kernel Optimization | Platforms & Tools |
 | [Ascend Mega Kernel Orchestrator](catalog.en.md#ascend-mega-kernel-orchestrator) | Kernel Optimization | Platforms & Tools |
@@ -298,6 +302,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [RSInfer](catalog.en.md#rsinfer) | Inference Systems | Platforms & Tools |
 | [RSInferSkill](catalog.en.md#rsinfer-skill) | Inference Systems | Platforms & Tools |
 | [ShadowSched](catalog.en.md#shadowsched) | Inference Systems | Methods & Systems |
+| [Spark RSI](catalog.en.md#spark-rsi) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
 | [OpenRSI-AI-Infra-Bench](catalog.en.md#openrsi-ai-infra-bench) | Inference Systems | Evaluation / Analysis |
 | [RSIBench-Infra](catalog.en.md#rsibench-infra) | Inference Systems (also: Training Systems / Kernel Optimization) | Evaluation / Analysis |
 | [LMSysDojo](catalog.en.md#lmsysdojo) | Inference Systems | Methods & Systems |
@@ -306,6 +311,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Methods & Systems |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
+| [Agentic kernels](catalog.en.md#agentic-kernels) | Kernel Optimization | Platforms & Tools |
 | [AMD KernelForge](catalog.en.md#amd-kernelforge) | Kernel Optimization | Methods & Systems |
 | [ARTISAN](catalog.en.md#artisan) | Kernel Optimization | Methods & Systems |
 | [Ascend KernelForge](catalog.en.md#ascend-kernel-forge) | Kernel Optimization | Platforms & Tools |
@@ -376,5 +382,6 @@ Select improvements through correctness checks, reliable timing and independent 
 | [DeciTrain](catalog.en.md#decitrain) | Resource Scheduling (also: Training Systems) | Methods & Systems |
 | [The Exploration Cost of Feedback](catalog.en.md#feedback-exploration-cost) | Resource Scheduling | Evaluation / Analysis |
 | [Making Heterogeneity Count](catalog.en.md#heterogeneity-agent-dse) | Resource Scheduling | Evaluation / Analysis |
+| [RSI-Harness-Scheduler](catalog.en.md#rsi-harness-scheduler) | Resource Scheduling | Evaluation / Analysis |
 | [RSI-Scale](catalog.en.md#rsi-scale) | Resource Scheduling (also: Inference Systems) | Methods & Systems |
 | [SOCR](catalog.en.md#socr) | Resource Scheduling | Evaluation / Analysis |

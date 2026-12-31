@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-30
+Updated 2026-12-31
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -173,6 +173,8 @@ KMnO4-zx · Project · 2026-12 · `External Agent` · Search & Evolution / Evalu
 - [commit 74c1b1c39e9b4fb2918d5ae431730754cefbf314](https://github.com/KMnO4-zx/Edge-Inference-RSI/commit/74c1b1c39e9b4fb2918d5ae431730754cefbf314 "commit 74c1b1c39e9b4fb2918d5ae431730754cefbf314") — Public source snapshot reviewed December 29. Repository created December 28. This dates the code release, not all experiments described in it. Exact first-public time is unconfirmed.
 - [availability 2026-12-30](https://github.com/KMnO4-zx/Edge-Inference-RSI "availability 2026-12-30") — Availability check December 30: repository API, public repository URL and previously pinned source paths return 404. This does not distinguish deletion, privacy changes or another access issue. Historical evidence was reviewed December 29.
 
+Sources reviewed: 2026-12-30.
+
 <a id="evoserve-pku"></a>
 
 ### EvoServe
@@ -220,6 +222,8 @@ Alibaba · arXiv v1 · 2026-12 · Search & Evolution / Model Guidance / Evaluati
 
 - [arXiv v1](https://arxiv.org/abs/2612.45300v1 "arXiv v1") — Official title, authors and first submission December 28 at 18:20:44 UTC. New arXiv announcement December 29, reviewed December 30.
 - [arXiv v1](https://arxiv.org/html/2612.45300v1 "arXiv v1") — Author block · §4 generation ownership, quiesced R2 transitions and R3 escalation · §5 RevaFX and candidate lineage · §6 fresh-process R4 certification · §7.1 budget accounting · §7.3 cold-restart ablations · §8 limitations.
+
+Sources reviewed: 2026-12-30.
 
 <a id="fleetrsi"></a>
 
@@ -525,6 +529,8 @@ cuihangbin · Project · 2026-12 · Memory / Search & Evolution / Evaluation Fee
 - [commit cd1b7e1c13c6602794e7468d386518dbd8304144](https://github.com/cuihangbin/RSI-Infra/blob/cd1b7e1c13c6602794e7468d386518dbd8304144/rsi_infra/parallelism.py "commit cd1b7e1c13c6602794e7468d386518dbd8304144") — Layout feasibility and communication ordering estimates. Estimates do not replace measurements or choose an offline winner.
 - [commit cd1b7e1c13c6602794e7468d386518dbd8304144](https://github.com/cuihangbin/RSI-Infra/blob/cd1b7e1c13c6602794e7468d386518dbd8304144/README.md "commit cd1b7e1c13c6602794e7468d386518dbd8304144") — Current inference workflow and linked fixed-budget topology planner. Historical synthetic and H20 findings remain distinct from the newly released implementation.
 
+Sources reviewed: 2026-12-30.
+
 <a id="rsi-serve-rs"></a>
 
 ### rsi-serve-rs
@@ -644,6 +650,32 @@ SJTU / Alibaba · arXiv v1 · 2026-12 · Model Guidance / Search & Evolution / E
 
 Sources reviewed: 2026-12-11.
 
+<a id="spark-rsi"></a>
+
+### Spark RSI
+
+**Spark RSI**
+
+single2339 · Project · 2026-12 · `Built-in Agent` · Memory / Search & Evolution / Evaluation Feedback · Within task / Across runs
+
+- **Main Contribution**: Platforms & Tools
+- **Target**: Client scheduling, engine settings and localized TensorFold source optimization on two DGX Sparks
+- **Inherited State**: Retained versions, development profiles, previous patches/diagnostics, candidate history and independent comparisons
+- **Mechanism**: Its controller sends measurements and prior feedback to a model API to generate constrained source replacements or choose the next pre-reviewed candidate. Build/quality checks precede freezing, then questions excluded from proposals compare baseline and candidate in alternating order. Failed candidates leave the incumbent in place and restore service.
+- **Evidence**: Publishes iterative patches, requests/responses, paired timings and rejection records. In solo-009, independent replays produce the same 888 token IDs, but TILEPAIR is about 0.45% slower in decoding, so solo-006 is retained.
+- **Limitations**: This is an independent Infra application of RRSI, not a new experiment from the upstream paper. The reviewed solo-009 run selects pre-reviewed patches rather than freely rewriting the engine. Partial environment/records require additional TensorFold source and a two-node toolchain to rebuild. Published test questions are no longer unseen holdouts for new studies.
+- **Platforms**: Two NVIDIA DGX Sparks (GB10)
+
+[Code](https://github.com/single2339/spark-rsi) · [Write-up](https://github.com/single2339/spark-rsi/blob/27fc9bcab6089c61390cf8e13f81618dd111b326/README.zh-CN.md)
+
+**Sources**
+
+- [commit 27fc9bcab6089c61390cf8e13f81618dd111b326](https://github.com/single2339/spark-rsi/blob/27fc9bcab6089c61390cf8e13f81618dd111b326/README.zh-CN.md "commit 27fc9bcab6089c61390cf8e13f81618dd111b326") — Public project design, implementation and documented evidence scope.
+- [commit 27fc9bcab6089c61390cf8e13f81618dd111b326](https://github.com/single2339/spark-rsi/commit/27fc9bcab6089c61390cf8e13f81618dd111b326 "commit 27fc9bcab6089c61390cf8e13f81618dd111b326") — Public source snapshot dated 2026-12-30T04:22:47Z. Repository created 2026-12-30T04:14:21Z. These date the code release, not every underlying experiment. Exact first-public time is unconfirmed.
+- [commit 27fc9bcab6089c61390cf8e13f81618dd111b326](https://github.com/single2339/spark-rsi/blob/27fc9bcab6089c61390cf8e13f81618dd111b326/spark_rsi/engine_code.py "commit 27fc9bcab6089c61390cf8e13f81618dd111b326") — propose_patch includes measured timings, previous trial and review feedback in direct model-API calls. Literal localized replacements are checked and saved as patches for review.
+- [commit 27fc9bcab6089c61390cf8e13f81618dd111b326](https://github.com/single2339/spark-rsi/blob/27fc9bcab6089c61390cf8e13f81618dd111b326/runs/spark-solo-009/loop.py "commit 27fc9bcab6089c61390cf8e13f81618dd111b326") — Own HTTP model loop selects among pre-reviewed candidates from sequential training evidence, then freezes the selection before independent comparisons.
+- [commit 27fc9bcab6089c61390cf8e13f81618dd111b326](https://github.com/single2339/spark-rsi/blob/27fc9bcab6089c61390cf8e13f81618dd111b326/runs/spark-solo-009/decision.json "commit 27fc9bcab6089c61390cf8e13f81618dd111b326") — quality true, qualified false. Per-variant 888-token replay, paired throughput and separate uninstrumented wall measurements. A/B decode rates imply approximately -0.45% for the candidate.
+
 <a id="arsi-infra"></a>
 
 ### ARSI · Infra
@@ -748,8 +780,8 @@ AMD · Project · Blog 2026-09 · `External Agent` · Memory / Search & Evolutio
 - **Target**: LLM serving launch configuration, framework implementation and runtime performance on AMD GPUs.
 - **Inherited State**: Isolated branch candidates, frozen measurement evidence and reusable recipes.
 - **Mechanism**: A judge allocates further budget from measurement evidence and an integrator retests compatible changes. Later sessions can reuse validated recipes within the same software stack and scope.
-- **Evidence**: December 28–29 main adds measured-window rocprofv3 dispatch summaries for llama.cpp. If two cold FINAL runs disagree on speed guards, a third resolves them by two passing runs. Completion, power and accuracy failures remain blocking.
-- **Limitations**: These are main-branch profiling/acceptance features, not new device-gain experiments. The llama.cpp digest supplies neither op shares nor rooflines, and raw traces are deleted after aggregation. Distinguish main from v1.3.0 and retain the human map-review/external-agent requirements.
+- **Evidence**: December 30 main adds AgentX GSM8K checks for the PRELUDE root and FINAL candidates. Checks remove acceptance simulation, require the model-specific floor and at most a five-percentage-point drop from the root, and preserve root scores across resume. Request error rates remain a separate gate, alongside existing cold FINAL speed retests.
+- **Limitations**: These are main-branch quality/acceptance implementations, not new device-gain controls or release experiments. GSM8K does not establish arbitrary application quality. The llama.cpp digest provides neither op shares nor rooflines, and raw traces are deleted after aggregation. Distinguish main from v1.3.0 and retain human map-review/external-agent requirements.
 - **Platforms**: AMD GPU
 - **Related work**: [Arbor](#arbor) · [GEAK v5](#geak) · [AMD KernelForge](#amd-kernelforge)
 
@@ -775,8 +807,9 @@ AMD · Project · Blog 2026-09 · `External Agent` · Memory / Search & Evolutio
 - [commit 352dd7e57ea32420b6ebed0c9499bc743628acca](https://github.com/AMD-AGI/Hyperloom/blob/352dd7e57ea32420b6ebed0c9499bc743628acca/docs/release-notes.md "commit 352dd7e57ea32420b6ebed0c9499bc743628acca") — December 25 main: --max-rounds, persisted map/review, warm agent continuation and cross-node baseline remeasurement. Distinct from v1.3.0.
 - [commit ba7a3c359b8d0bc16dda0ebdd59090667c481972](https://github.com/AMD-AGI/Hyperloom/commit/ba7a3c359b8d0bc16dda0ebdd59090667c481972 "commit ba7a3c359b8d0bc16dda0ebdd59090667c481972") — FINAL code, gate contracts, documentation and regression cases for a third cold test on speed-only disagreement. Non-speed failures are not majority-voted.
 - [commit 934a16d282cbfb5eb7c4db7140f6337314d1468e](https://github.com/AMD-AGI/Hyperloom/commit/934a16d282cbfb5eb7c4db7140f6337314d1468e "commit 934a16d282cbfb5eb7c4db7140f6337314d1468e") — llama.cpp rocprofv3 integration, measured-window dispatch digest, specialist feedback and deletion of raw traces after aggregation.
-
-Sources reviewed: 2026-12-29.
+- [commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3](https://github.com/AMD-AGI/Hyperloom/blob/4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3/docs/reference/environment-variables/env-vars-accuracy-gates.md "commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3") — AgentX full GSM8K root/candidate accuracy, fixed five-point tolerance and separate request-error gate. HYPERLOOM_EVAL_LIMIT does not shorten the AgentX test.
+- [commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3](https://github.com/AMD-AGI/Hyperloom/blob/4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3/hyperloom/program/hyperloom/scheduling/prelude.py "commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3") — Session root accuracy staging and persistent reference before exploration.
+- [commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3](https://github.com/AMD-AGI/Hyperloom/blob/4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3/hyperloom/program/hyperloom/scheduling/final_steps.py "commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3") — Candidate accuracy step integration with final validation and session time bounds.
 
 <a id="llm4llm"></a>
 
@@ -992,6 +1025,34 @@ Herts / RWTH Aachen · arXiv v1 · 2026-12 · `External Agent` · Search & Evolu
 
 Sources reviewed: 2026-12-18.
 
+<a id="agentic-kernels"></a>
+
+### Agentic kernels
+
+**Agentic kernels**
+
+WarpRomo · Project · 2026-12 · `External Agent` · Memory / Search & Evolution / Evaluation Feedback · Within task / Across runs
+
+- **Main Contribution**: Platforms & Tools
+- **Target**: Device-kernel optimization for operators such as Gated DeltaNet and Flash Attention
+- **Inherited State**: Best kernels, parent/attempt records, chip descriptions and lessons with applicability conditions and measurements
+- **Mechanism**: Each external coding-agent round reads the best implementation, relevant lessons and chip description, then edits in a separate directory. Project-controlled reference checks gate interleaved baseline timing and best-version retention. Agent-written lessons gain measured outcomes and can be merged into the knowledge base for later retrieval.
+- **Evidence**: The Intel GPU archive contains 24 attempts from three agents over two rounds. The current NPU archive has 12 attempts, including four compilation failures and three wrong-output cases. Code, rejection reasons and lessons distinguish direct Claude coding, the older GPU loop and the newer knowledge-base workflow.
+- **Limitations**: Single-laptop random-input layer timings do not establish whole-model gains. GPU/NPU archives come from different stages, and the README’s initial NPU attempt count differs from the expanded archive. Cross-chip transfer and lesson/no-lesson controls remain unrun. The custom NPU kernel remains slower than OpenVINO, and reference tests are not formal proofs.
+- **Platforms**: NVIDIA RTX 5060, Intel GPU and Intel NPU (one laptop)
+
+[Code](https://github.com/WarpRomo/agentic-kernels) · [Write-up](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/README.md)
+
+**Sources**
+
+- [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/README.md "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Public project design, implementation and documented evidence scope.
+- [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/commit/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Public source snapshot dated 2026-12-30T23:51:44Z. Repository created 2026-12-30T11:58:27Z. These date the code release, not every underlying experiment. Exact first-public time is unconfirmed.
+- [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/loop/README.md "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — External-agent round protocol, immutable project checks, current versus earlier loop, knowledge merge and planned cross-chip control experiment.
+- [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/loop/knowledge.py "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Measured lesson merge and applicability-scoped retrieval. Supports carrying lessons into later runs without establishing a causal transfer benefit.
+- [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/flash-attention/runs/intel/README.md "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Older GPU experiment: three agents, two rounds, 24 attempts and direct-code starting kernels.
+- [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/gated-deltanet/runs/npu/attempts.jsonl "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Twelve archived attempts in two rounds: four compile, three wrong, five ok. Quick-timing speed fields are distinct from full-model performance and independent final measurements.
+- [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/gated-deltanet/kernels/npu/README.md "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Single-device setup, custom kernel versus plain C/Claude/OpenVINO comparisons and device limitations.
+
 <a id="amd-kernelforge"></a>
 
 ### AMD KernelForge
@@ -1180,6 +1241,8 @@ InfynAI · arXiv v1 · 2026-12 · Memory / Search & Evolution / Evaluation Feedb
 - [commit 056581e1302e9e55ef8af0961416a6416a984366](https://github.com/InfynAI-Research/KanonBench/blob/056581e1302e9e55ef8af0961416a6416a984366/README.md "commit 056581e1302e9e55ef8af0961416a6416a984366") — Public evaluator, workloads and verified Ascend C implementations. This is an artifact release, not a verified release of the complete optimizer.
 - [commit 056581e1302e9e55ef8af0961416a6416a984366](https://github.com/InfynAI-Research/KanonBench/blob/056581e1302e9e55ef8af0961416a6416a984366/docs/VALIDATION.md "commit 056581e1302e9e55ef8af0961416a6416a984366") — Frozen 136-implementation leaderboard, seven sampled operators per chip, timing methods, supplementary sub-1× conversion results and limits of offline task construction.
 
+Sources reviewed: 2026-12-30.
+
 <a id="kda"></a>
 
 ### KDA
@@ -1218,8 +1281,8 @@ err0r4eve3 · Project · 2026-12 · Memory / Search & Evolution / Evaluation Fee
 - **Target**: Independent evaluation and evidence reuse for agent-generated GPU kernel candidates.
 - **Inherited State**: Candidate and artifact fingerprints, paired timings, tiered experience and traceable verdicts.
 - **Mechanism**: Isolates cold paired benchmarks in separate processes and gates performance on correctness. Records lessons with provenance and validation status to inform later candidate screening and scheduling.
-- **Evidence**: December 28 main adds architecture/held-out-task isolation for layered memory, append-only notes, citation-utility accounting and eviction feedback. Dream treats unconfirmed campaign gains as observations and promotes them to verified gains only after independent confirmation.
-- **Limitations**: Reviewed evidence concerns memory/provenance source and regression design, not new device gains. V0.11.0 and main differ, and compatibility rules remain for older non-campaign records. C500-to-C600 transfer still needs target-device revalidation.
+- **Evidence**: December 30 main’s Schema 17 settles attribution decisions and database counters in one transaction, with idempotent file-delivery recovery. Search hits remain audit records. References meeting citation/explicit-ID-read rules enter attribution, while quick wins stay tentative until full-suite scoring.
+- **Limitations**: Reviewed evidence concerns memory attribution/recovery, not new device-gain controls. Citation or opening is a usage proxy, not proof of causal benefit. V0.11.0 and main differ, with compatibility rules for older records. C500-to-C600 transfer still needs target-device revalidation.
 - **Platforms**: MetaX C500/C600 (documented campaigns and target setup)
 - **Related work**: [KARSI-Corpus & KARSI-Bench](#karsi-bench)
 
@@ -1238,6 +1301,8 @@ err0r4eve3 · Project · 2026-12 · Memory / Search & Evolution / Evaluation Fee
 - [commit 3cb836bc31bf7afdd5469b9bc526f7a7ba46947a](https://github.com/err0r4eve3/kernel-agent-rsi/blob/3cb836bc31bf7afdd5469b9bc526f7a7ba46947a/specs/archive/2026-12-29-memory-flywheel-v2.md "commit 3cb836bc31bf7afdd5469b9bc526f7a7ba46947a") — Delivered layered-memory routing, task/architecture isolation, utility/citation feedback and explicit provisional-versus-confirmed gain handling.
 - [commit 3cb836bc31bf7afdd5469b9bc526f7a7ba46947a](https://github.com/err0r4eve3/kernel-agent-rsi/blob/3cb836bc31bf7afdd5469b9bc526f7a7ba46947a/internal/rsi/dream.go "commit 3cb836bc31bf7afdd5469b9bc526f7a7ba46947a") — isConfirmedGainEpisode separates campaign observations from verified-gain sections. Older non-campaign records retain compatibility behavior.
 - [commit b39177cea81279645bd0a07efcf6f356c1489243](https://github.com/err0r4eve3/karsi-dataset/blob/b39177cea81279645bd0a07efcf6f356c1489243/README.md "commit b39177cea81279645bd0a07efcf6f356c1489243") — December 29 separate KARSI-Corpus/KARSI-Bench public export and connected kernel-agent-rsi suite/sync commands. Linked as a benchmark resource, not as new hardware performance evidence.
+- [commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe](https://github.com/err0r4eve3/kernel-agent-rsi/blob/866649e34f74b53b6d2e7076ab7ab6bc018cd3fe/internal/search/attribution_settlement.go "commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe") — decideSettlement and adoptedRefs: search hits versus citations/ID-opened knowledge, provisional quick wins, full-score gates, transactional decision and replayable delivery.
+- [commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe](https://github.com/err0r4eve3/kernel-agent-rsi/blob/866649e34f74b53b6d2e7076ab7ab6bc018cd3fe/internal/memory/usage.go "commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe") — Separate explicit lookup counts from settled helpful/harmful feedback. Delivery IDs prevent repeated accounting. These are usage proxies rather than causal experiments.
 
 <a id="kernel-factory"></a>
 
@@ -1251,8 +1316,8 @@ gan3sh500 · Project · 2026-12 · `External Agent` · Memory / Search & Evoluti
 - **Target**: Discovery, iterative implementation, three-mode validation and release of Hugging Face kernels
 - **Inherited State**: Missing operators, reference implementations, candidate code, benchmark results and accumulated engineering lessons
 - **Mechanism**: External coding agents read LEARNINGS before generating candidates and repeatedly use the CLI to check inference, training forward/backward and torch.compile modes. Correctness, cold-memory timing and utilization feedback guide revisions. New findings are appended for later kernels, with publication gated on checks.
-- **Evidence**: Releases discovery, scaffolding, verification, benchmarking and publishing CLIs alongside the Skill, lesson file and kernel sources. L4 tables separate single-kernel and multi-layer stack tests, while recorded lessons include tuning configurations, hardware constraints and failed approaches.
-- **Limitations**: Lesson reuse depends on the external agent following the Skill, without a matched-budget memory ablation. Large reported ratios use eager references and reduced multi-layer stacks, not full pretrained-model serving throughput. Lessons and benchmark code are public, without independent reproduction or demonstrated growth in optimizer capability.
+- **Evidence**: December 30–31 adds xLSTM mLSTM forward/backward kernels and lessons. The author also reports 1.32B xLSTM architecture training results, but the public bench.py times only operator forward execution, without a corresponding full-model training script or raw receipts.
+- **Limitations**: Lesson reuse depends on the external agent following the Skill, without a matched-budget memory ablation. Early large ratios use eager references and reduced stacks. Later full-architecture training claims do not replace replayable measurements or establish pretrained-model serving throughput. Independent reproduction and growing optimizer capability remain unverified.
 - **Platforms**: NVIDIA L4 (reported benchmarks), Local GPUs / Hugging Face Jobs
 
 [Code](https://github.com/gan3sh500/kernel-factory) · [Write-up](https://github.com/gan3sh500/kernel-factory/blob/f7e8456852baf12618c22ac5f4d56782ceee99c8/README.md)
@@ -1264,6 +1329,8 @@ gan3sh500 · Project · 2026-12 · `External Agent` · Memory / Search & Evoluti
 - [commit f7e8456852baf12618c22ac5f4d56782ceee99c8](https://github.com/gan3sh500/kernel-factory/blob/f7e8456852baf12618c22ac5f4d56782ceee99c8/skills/kernel-factory/SKILL.md "commit f7e8456852baf12618c22ac5f4d56782ceee99c8") — External-agent workflow: read lessons before implementation, iterate verification/benchmark feedback, append findings for later kernels and gate release.
 - [commit f7e8456852baf12618c22ac5f4d56782ceee99c8](https://github.com/gan3sh500/kernel-factory/blob/f7e8456852baf12618c22ac5f4d56782ceee99c8/skills/kernel-factory/LEARNINGS.md "commit f7e8456852baf12618c22ac5f4d56782ceee99c8") — Recorded hardware quirks, timing hygiene, working configurations, failed approaches and per-kernel benchmark scope.
 - [commit f7e8456852baf12618c22ac5f4d56782ceee99c8](https://github.com/gan3sh500/kernel-factory/blob/f7e8456852baf12618c22ac5f4d56782ceee99c8/benchmarks/e2e_qwen4_hybrid_bench.py "commit f7e8456852baf12618c22ac5f4d56782ceee99c8") — Reduced multi-layer hybrid stack with random tensors and eager references. The script does not load a complete pretrained model or establish serving throughput.
+- [commit 62d01ea2dbed9c807e84403cb33f00b3ef37a896](https://github.com/gan3sh500/kernel-factory/blob/62d01ea2dbed9c807e84403cb33f00b3ef37a896/skills/kernel-factory/LEARNINGS.md "commit 62d01ea2dbed9c807e84403cb33f00b3ef37a896") — New xLSTM forward/backward lessons and author-reported full-architecture figures. Full-model training artifacts were not located in the reviewed public tree.
+- [commit 62d01ea2dbed9c807e84403cb33f00b3ef37a896](https://github.com/gan3sh500/kernel-factory/blob/62d01ea2dbed9c807e84403cb33f00b3ef37a896/kernels/xlstm_mlstm/bench.py "commit 62d01ea2dbed9c807e84403cb33f00b3ef37a896") — Published benchmark runs torch.no_grad operator-forward timing at two sequence lengths, not a full 1.32B-model training benchmark.
 
 <a id="kernelfuser"></a>
 
@@ -1503,6 +1570,8 @@ wangzhao-11a · Project · 2026-12 · Memory / Search & Evolution / Evaluation F
 - [commit 6f14e2fc5d21e24633e432325853c725487e1838](https://github.com/wangzhao-11a/rsi-op-agent/commit/6f14e2fc5d21e24633e432325853c725487e1838 "commit 6f14e2fc5d21e24633e432325853c725487e1838") — Public source snapshot dated 2026-12-29T15:22:48Z. Repository created 2026-12-29T11:13:25Z. These date the repository release, not all underlying experiments. Exact first-public time is unconfirmed.
 - [commit 6f14e2fc5d21e24633e432325853c725487e1838](https://github.com/wangzhao-11a/rsi-op-agent/blob/6f14e2fc5d21e24633e432325853c725487e1838/op_agent/loop.py "commit 6f14e2fc5d21e24633e432325853c725487e1838") — AgentLoop.run passes prior diagnostics and scoped memory into proposals, routes repair versus abandonment, cleans accepted diffs and emits an outer-verifier handoff.
 - [commit 6f14e2fc5d21e24633e432325853c725487e1838](https://github.com/wangzhao-11a/rsi-op-agent/blob/6f14e2fc5d21e24633e432325853c725487e1838/op_agent/memory.py "commit 6f14e2fc5d21e24633e432325853c725487e1838") — MemoryStore records scoped facts/failures and attribution. ingest_rsi_ledger imports outer verdicts. GB10 seeds are source data, not independent final-test evidence.
+
+Sources reviewed: 2026-12-30.
 
 <a id="veritile"></a>
 
@@ -3044,6 +3113,8 @@ zhouhuaman · Project · 2026-12 · Memory / Search & Evolution / Model Guidance
 - [commit eb68715f69656320f26746e2f2d066db56129762](https://github.com/zhouhuaman/AutoTango/blob/eb68715f69656320f26746e2f2d066db56129762/docs/06-benchmarks/02-pretraining-t01-t06.md "commit eb68715f69656320f26746e2f2d066db56129762") — Explicit local V2 scope: random initial weights, synthetic tokens, no official acceptance, changed recipes/denominators and raw-receipt gaps.
 - [commit eb68715f69656320f26746e2f2d066db56129762](https://github.com/zhouhuaman/AutoTango/blob/eb68715f69656320f26746e2f2d066db56129762/docs/06-benchmarks/05-master-24task-report.md "commit eb68715f69656320f26746e2f2d066db56129762") — Author-reported 24-task 910B2 summary, 22 local passes, S10/S11 rejection and separate simulation-calibration error metrics. The linked agents/ receipt tree is absent from the reviewed public tree.
 
+Sources reviewed: 2026-12-30.
+
 <a id="enigma-training"></a>
 
 ### ENIGMA
@@ -3451,6 +3522,8 @@ ZJU / UCAS · arXiv v1 · 2026-12 · Evaluation Feedback
 - [arXiv v1](https://arxiv.org/html/2612.44332v1 "arXiv v1") — Author block · §3 task construction, fixed-budget continuation, checkpointing and blind verification · §4 first-pass versus final-pass results and metric denominators · five-domain task distribution and HCCS L5 scope.
 - [commit e20137ce642ce3f9ea470b160d7aa79bd9d4459e](https://github.com/TinyTigerPan/C2A-Kernel-Bench/blob/e20137ce642ce3f9ea470b160d7aa79bd9d4459e/README.md "commit e20137ce642ce3f9ea470b160d7aa79bd9d4459e") — Public L1–L5 task environments, hidden checks, migration protocol, hardware setup and released benchmark files.
 
+Sources reviewed: 2026-12-30.
+
 <a id="feedback-exploration-cost"></a>
 
 ### The Exploration Cost of Feedback
@@ -3667,8 +3740,8 @@ err0r4eve3 · Project · 2026-12 · Evaluation Feedback
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: GPU kernel optimization trajectories, evaluator calibration and multi-shape operator tasks
 - **Mechanism**: Exports kernel-agent-rsi records into calibration, multi-shape campaign and evolution tracks. Evol-Corpus admits only samples labelled autonomous_agent and T_full, with manual tuning, prewritten stress tests and synthetic checks labelled separately.
-- **Evidence**: The December 29 snapshot lists 1,422 runs and 28,250 measurements. The three track files contain 224 calibration cases, 20 operator tasks and 1,105 evolution samples from 185 runs. Track counts/checksums and candidate/parent source references were checked against the public tree.
-- **Limitations**: The overall corpus mixes origin regimes, and 1,105 counts samples rather than independent campaigns. Coverage is concentrated on gfx1100 and xcore1020. Confirmation labels are not independent reproductions. The benchmark CLI lives in the related kernel-agent-rsi repository, and no hardware trials were rerun.
+- **Evidence**: The December 30 incremental release contains 1,615 runs and 33,826 measurements. Track files contain 240 calibration cases, 20 operator tasks and 1,169 evolution samples from 199 runs. Counts, all three checksums and 2,331 candidate/parent source references were checked, with no missing paths.
+- **Limitations**: The overall corpus mixes origin regimes, and 1,169 counts samples rather than independent campaigns. Coverage is concentrated on gfx1100 and xcore1020. Confirmation labels are not independent reproductions. The benchmark CLI lives in the related kernel-agent-rsi repository, and no hardware trials were rerun.
 - **Platforms**: NVIDIA sm80/sm89, AMD gfx1100, MetaX xcore1000/xcore1020/xcore1500
 - **Related work**: [kernel-agent-rsi](#kernel-agent-rsi)
 
@@ -3678,8 +3751,8 @@ err0r4eve3 · Project · 2026-12 · Evaluation Feedback
 
 - [commit b39177cea81279645bd0a07efcf6f356c1489243](https://github.com/err0r4eve3/karsi-dataset/blob/b39177cea81279645bd0a07efcf6f356c1489243/README.md "commit b39177cea81279645bd0a07efcf6f356c1489243") — Public design, supported workflow, implementation layout and release scope.
 - [commit b39177cea81279645bd0a07efcf6f356c1489243](https://github.com/err0r4eve3/karsi-dataset/commit/b39177cea81279645bd0a07efcf6f356c1489243 "commit b39177cea81279645bd0a07efcf6f356c1489243") — Public source snapshot dated 2026-12-29T20:31:27Z. Repository created 2026-12-29T07:49:49Z. These date the repository release, not all underlying experiments. Exact first-public time is unconfirmed.
-- [commit b39177cea81279645bd0a07efcf6f356c1489243](https://github.com/err0r4eve3/karsi-dataset/blob/b39177cea81279645bd0a07efcf6f356c1489243/dataset-catalog.json "commit b39177cea81279645bd0a07efcf6f356c1489243") — Snapshot totals, origin regimes, architecture distribution and benchmark track counts. Counts are records/samples, not interchangeable campaign counts.
-- [commit b39177cea81279645bd0a07efcf6f356c1489243](https://github.com/err0r4eve3/karsi-dataset/blob/b39177cea81279645bd0a07efcf6f356c1489243/benchmarks/BENCH_MANIFEST.json "commit b39177cea81279645bd0a07efcf6f356c1489243") — Three track checksums and 224/20/1105 counts. Public JSONL files were read and checksummed on December 30. Evol-Corpus has 185 distinct run IDs, all labelled autonomous_agent/T_full, with source references present in the repository tree.
+- [commit 53978786882c4a1b4435169ce230e45bc9702a3a](https://github.com/err0r4eve3/karsi-dataset/blob/53978786882c4a1b4435169ce230e45bc9702a3a/dataset-catalog.json "commit 53978786882c4a1b4435169ce230e45bc9702a3a") — December 30 incremental export: corpus totals, origin regimes, architecture distribution and evidence-tier counts.
+- [commit 53978786882c4a1b4435169ce230e45bc9702a3a](https://github.com/err0r4eve3/karsi-dataset/blob/53978786882c4a1b4435169ce230e45bc9702a3a/benchmarks/BENCH_MANIFEST.json "commit 53978786882c4a1b4435169ce230e45bc9702a3a") — 240/20/1169 track counts and SHA256 checksums, verified against all three JSONL files December 31. Evol samples have 199 run IDs, all autonomous_agent/T_full. All 2331 candidate/parent references exist in the public tree.
 
 <a id="kernel-agent-repro"></a>
 
@@ -3883,6 +3956,32 @@ UNC · arXiv v1 · 2026-12 · Evaluation Feedback
 
 Sources reviewed: 2026-12-10.
 
+<a id="rsi-harness-scheduler"></a>
+
+### RSI-Harness-Scheduler
+
+**RSI-Harness-Scheduler**
+
+lirz2026 · Project · 2026-12 · Evaluation Feedback
+
+- **Main Contribution**: Evaluation / Analysis
+- **Target**: Effects of scheduling-rule edits and improver feedback memory in shared training/inference resources
+- **Mechanism**: Within a human-defined edit set, each round evaluates two new rule configurations and retains an eligible version, increasing the sampling weight of successful operators. Equal-candidate controls compare numeric-only, random, no-operator-memory and no-arrival-window search, followed by validation selection and CPU-transfer checks.
+- **Evidence**: Five search variants use five seeds, each with an initial version and 20 candidates. The full method’s mean simulated test miss rate is 1.159%, exceeding its 1% target, without consistently beating random selection. Two CPU archives also expose fragile direct transfer and the importance of target-machine search and additional validation.
+- **Limitations**: This is a bounded rule-improvement component study, without an LLM or generation of new Python update procedures. CPU neural-network tests use synthetic digits and alternate within one process rather than concurrent GPU execution. Equal candidate counts do not equal wall-clock budgets, and ablations do not establish stable generalization benefits from operator memory.
+- **Platforms**: AMD Ryzen 7 H 255 (CPU), Synthetic training/inference resource simulation
+
+[Code](https://github.com/lirz2026/RSI-Harness-Scheduler) · [Write-up](https://github.com/lirz2026/RSI-Harness-Scheduler/blob/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7/labs/README.md)
+
+**Sources**
+
+- [commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7](https://github.com/lirz2026/RSI-Harness-Scheduler/blob/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7/labs/README.md "commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7") — Public project design, implementation and documented evidence scope.
+- [commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7](https://github.com/lirz2026/RSI-Harness-Scheduler/commit/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7 "commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7") — Public source snapshot dated 2026-12-30T14:52:02Z. Repository created 2026-12-30T14:19:55Z. These date the code release, not every underlying experiment. Exact first-public time is unconfirmed.
+- [commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7](https://github.com/lirz2026/RSI-Harness-Scheduler/blob/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7/labs/harness.py "commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7") — Agent.act, finite neighbors and evolve: rule execution, matched candidate counts, feedback direction and operator-weight updates. No LLM API or self-authored Python update code.
+- [commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7](https://github.com/lirz2026/RSI-Harness-Scheduler/blob/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7/LaTeX/main.tex "commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7") — §6 matched-budget variants and 1.159% full-method miss rate · §7 holdout selection and adverse load shift · §9–10 CPU setup and repeat run. Report source reviewed without executing its experiments.
+- [commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7](https://github.com/lirz2026/RSI-Harness-Scheduler/blob/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7/labs/reference/cpu-test.json "commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7") — Initial public CPU measurement archive, four policies and 48 test segments.
+- [commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7](https://github.com/lirz2026/RSI-Harness-Scheduler/blob/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7/labs/repeat/cpu-test.json "commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7") — Second CPU measurement archive, separately retained from the first timing run.
+
 <a id="rsi-index-infra"></a>
 
 ### RSI-Index · Infra scope
@@ -3894,19 +3993,20 @@ HKU / CUHK · arXiv v1 · 2026-12 · Evaluation Feedback
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: The 25 AI-kernel optimization tasks within RSI-Index
 - **Mechanism**: Novix-Infra runs long-horizon agent experiments with composable runtime overlays and grades frozen submissions in separate containers. Upstream raw metrics are retained before versioned normalization, keeping grading answers outside the optimization workspace.
-- **Evidence**: The v1.0.0 Infra subset contains 25 tasks from KernelGenBench, KernelBench-Verified and FlashInfer-Bench. The paper studies isolated grading, time budgets and trajectory differences, while its 104-task composite mixes five categories.
-- **Limitations**: Scope is limited to Infra, without treating composite ranks as kernel capability. Scores measure final artifacts under a budget, not isolated refinement gains or recursive growth. Novix-Lab/RSI-Index returned 404 and is distinct from the collected OpenRSI-Index.
+- **Evidence**: The Infra subset contains 10 KernelGenBench, 10 KernelBench-Verified and five FlashInfer-Bench tasks. On December 31 the repository is accessible again, with all 25 packages located in the manifest and public tree. The 104-task composite still mixes five categories.
+- **Limitations**: Only the Infra subset is collected, without interpreting composite ranks as kernel capability. Final-artifact scores do not isolate refinement gains or recursive growth. Some data, models and runtime environments need external access. Restored access is not a new paper or experiment, and packages were not independently rerun on GPUs.
 - **Platforms**: GPU task environments
 - **Aliases**: Novix RSI-Index
 
-[Paper](https://arxiv.org/abs/2612.23623v1)
+[Paper](https://arxiv.org/abs/2612.23623v1) · [Code](https://github.com/Novix-Lab/RSI-Index)
 
 **Sources**
 
 - [arXiv v1](https://arxiv.org/abs/2612.23623v1 "arXiv v1") — Official title, authors and first-submission history. Newly announced on December 15 or 16.
 - [arXiv v1](https://arxiv.org/html/2612.23623v1 "arXiv v1") — Author block · §3.1 AI for AI Infrastructure subset and task contracts · §3 normalization/final-artifact interpretation · §4 Novix-Infra isolation · §5 budget and trajectory analyses · §6 distinction from recursive improvement.
-
-Sources reviewed: 2026-12-16.
+- [commit cad1c34df19304b3339de76c051f831be563e96a](https://github.com/Novix-Lab/RSI-Index/blob/cad1c34df19304b3339de76c051f831be563e96a/README.md "commit cad1c34df19304b3339de76c051f831be563e96a") — Author-linked paper 2612.23623, isolated agent/assessment workflow and public task packages. Repository accessible December 31 after prior 404 checks. Source snapshot itself is from December 17.
+- [commit cad1c34df19304b3339de76c051f831be563e96a](https://github.com/Novix-Lab/RSI-Index/blob/cad1c34df19304b3339de76c051f831be563e96a/manifests/packages.json "commit cad1c34df19304b3339de76c051f831be563e96a") — 104 total packages, exactly 25 ai-for-ai-infrastructure entries: 5 FlashInfer-Bench, 10 KernelBench-Verified, 10 KernelGenBench. All referenced Infra archive paths exist in the public tree.
+- [commit cad1c34df19304b3339de76c051f831be563e96a](https://github.com/Novix-Lab/RSI-Index/blob/cad1c34df19304b3339de76c051f831be563e96a/tasks/ai-for-ai-infrastructure/KernelBench-Verified/README.md "commit cad1c34df19304b3339de76c051f831be563e96a") — Upstream provenance, preserved package layout, external assets and environment limitations.
 
 <a id="rsi-kv-cache"></a>
 
@@ -4010,6 +4110,8 @@ IBM Research · arXiv v1 · 2026-12 · Evaluation Feedback
 - [commit d3c2fb0179f9de8ab242b6b83eeb4da96a1797b1](https://github.com/IBM/swe-kernel-bench/blob/d3c2fb0179f9de8ab242b6b83eeb4da96a1797b1/docs/release_notes.md "commit d3c2fb0179f9de8ab242b6b83eeb4da96a1797b1") — v0.1.1 fixed cohort versus original admission, 13 paper-reference speedups below 1×, FP16 source-oracle defect and repeated-input exception.
 - [commit e6b2c7400fecb45098ebe9ec52a8c6aeb6203438](https://github.com/IBM/swe-kernel-bench/blob/e6b2c7400fecb45098ebe9ec52a8c6aeb6203438/docs/release_notes.md "commit e6b2c7400fecb45098ebe9ec52a8c6aeb6203438") — Unreleased 0.1.2, new A100 histories for 118/119 compatible tasks, unchanged task revisions/H100 references and retained source-oracle limitations.
 - [commit e6b2c7400fecb45098ebe9ec52a8c6aeb6203438](https://github.com/IBM/swe-kernel-bench/blob/e6b2c7400fecb45098ebe9ec52a8c6aeb6203438/docs/experiments/a100.md "commit e6b2c7400fecb45098ebe9ec52a8c6aeb6203438") — GPU-filtered reference retrieval and original November 11 selection snapshot for the 106-task, 95-PR A100 cohort. Publication of records is distinct from experiment time.
+
+Sources reviewed: 2026-12-30.
 
 <a id="vitakernels"></a>
 
@@ -4453,28 +4555,27 @@ Sources reviewed: 2026-12-25.
 
 **KernelBenchX: A Comprehensive Benchmark for Evaluating LLM-Generated GPU Kernels**
 
-Tsinghua · arXiv v2 · 2026-05 · Evaluation Feedback
+Tsinghua · arXiv v3 · 2026-05 · Evaluation Feedback
 
 - **Main Contribution**: Evaluation / Analysis
 - **Target**: Functional correctness and hardware efficiency of Triton generation and refinement
 - **Mechanism**: Evaluates call, functional and performance stages against GPU-matched timing references. GEAK round analysis separates how often refinement repairs code from whether correct kernels actually become faster.
-- **Evidence**: The 176-task, 15-category paper shows refinement can improve compilation rates while lowering average speedup. The December 27 code snapshot packages 352 historical GEAK round transitions and 1,760 outcomes across five GPU types, separating code changes, functional repairs and speed changes.
-- **Limitations**: Historical replay did not feed results back to the models, and its outcomes were not recomputed after the latest reference fixes. They do not establish current-task performance. Task overlap makes the corpus unsuitable as an independent training set. Device rows are not extra generations, single timing differences do not establish stable gains, and GPU baselines are not interchangeable.
-- **Platforms**: NVIDIA GPUs
+- **Evidence**: V3 separates call success, strict Triton acceptance and performance on 176 tasks across five GPUs. Across three GEAK rounds, call rate rises from 43.8% to 53.4% and strict acceptance from 14.5% to 23.0%, while average speedup falls from 1.26× to 1.16×. Candidates correct in adjacent rounds with modified code have a median speed ratio of only 1.000×.
+- **Limitations**: Strict versus hybrid criteria include post-hoc source review beyond execution checks. Performance aggregates cover accepted slots with complete timings, with changing populations across rounds. The December 27 historical transition archive was not rerun against updated references. Adjacent-round results do not establish a capability limit for all RSI methods.
+- **Platforms**: NVIDIA RTX 5090, NVIDIA RTX 4090, NVIDIA A100-PCIE-40GB, NVIDIA H20, NVIDIA H800
 - **Aliases**: KernelBench-X, KernelBench_X
 - **Related work**: [KernelBench](#kernelbench)
 
-[Paper](https://arxiv.org/abs/2605.04956v2) · [Code](https://github.com/BonnieW05/KernelBenchX)
+[Paper](https://arxiv.org/abs/2605.04956v3) · [Code](https://github.com/BonnieW05/KernelBenchX)
 
 **Sources**
 
-- [arXiv v2](https://arxiv.org/html/2605.04956v2 "arXiv v2") — §3 category-aware benchmark · §4 iterative GEAK results and efficiency · Evaluation protocol
 - [Snapshot c57b34f352](https://github.com/BonnieW05/KernelBenchX/blob/fd4192293bf9a8c645327a9d46aa1e807f1f9cf2/README.md "blob c57b34f3529f67b18732fecc156478f6a2a2484c · checked 2026-12-05") — Evaluation stages · Setup & Run · GPU-Specific Golden Timing Baselines
 - [Technical article](https://huggingface.co/papers/2605.04956 "checked 2026-12-05") — Author-submitted paper record · Jintao Zhang and Tsinghua University affiliation
 - [commit 38a38190fa9b79f15ca7cf53f4ee3e2077193aeb](https://github.com/BonnieW05/KernelBenchX/blob/38a38190fa9b79f15ca7cf53f4ee3e2077193aeb/README.md "commit 38a38190fa9b79f15ca7cf53f4ee3e2077193aeb") — December 27 current code snapshot: staged evaluation, task manifest, five-GPU reference timing files and required local Golden measurements.
 - [commit 38a38190fa9b79f15ca7cf53f4ee3e2077193aeb](https://github.com/BonnieW05/KernelBenchX/blob/38a38190fa9b79f15ca7cf53f4ee3e2077193aeb/data/kbx_corpus/README.md "commit 38a38190fa9b79f15ca7cf53f4ee3e2077193aeb") — Historical replay schema 4: 352 before/after pairs and 1,760 GPU outcomes, unchanged-code cases, reference-revision flags, overlapping event views and test-content leakage. Replay does not update the models.
-
-Sources reviewed: 2026-12-28.
+- [arXiv v3](https://arxiv.org/abs/2605.04956v3 "arXiv v3") — Original May 6 first submission retained. V3 submitted December 29 at 02:05:12 UTC, observed December 31. Official comments identify protocol/result updates.
+- [arXiv v3](https://arxiv.org/html/2605.04956v3 "arXiv v3") — Author block · §3 strict/hybrid criteria · §4.1 configurations and GPU-matched baselines · §4.4 repair versus matched-candidate speed changes · §4.5 complete-timing denominators · Appendix E 352 adjacent-round pairs/1760 device records.
 
 <a id="sol-execbench"></a>
 
