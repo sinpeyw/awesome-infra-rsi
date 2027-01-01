@@ -26,7 +26,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2026-12-31
+更新于 2027-01-01
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -154,8 +154,8 @@
 - **Agent-written tapeless adjoints: a rule-constrained writer-reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA**. Herts / RWTH Aachen · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.26419v1)] [[代码](https://github.com/greandrew/tad)] [[详注](docs/catalog.md#agent-written-tapeless-adjoints)]<br>
   `外部 Agent` `搜索进化` `评测反馈` `经验记忆` — 用写作者和独立审核者构造、验证并维护 C++ 与 CUDA 反向计算内核。伴随实现与依赖记录供后续改动复用，隐藏检查和故意修改正向代码的实验检验审核与维护流程。
 
-- **Agentic kernels**. WarpRomo · 项目 · 2026-12. [[代码](https://github.com/WarpRomo/agentic-kernels)] [[技术说明](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/README.md)] [[详注](docs/catalog.md#agentic-kernels)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 让外部编码 Agent 从最佳内核和已有经验开始下一轮，用项目控制的参考检查与设备交错计时决定保留谁。公开 GPU/NPU 尝试、失败代码和带实测结果的经验库。跨芯片知识迁移已提供接口，效果对照仍待完成。
+- **Agentic kernels**. WarpRomo · 项目 · 2026-12. [[代码](https://github.com/WarpRomo/agentic-kernels)] [[技术说明](https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/README.md)] [[详注](docs/catalog.md#agentic-kernels)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 让外部编码 Agent 从最佳内核和经验开始下一轮，以参考检查和设备交错计时决定保留谁。新版加入最佳内核副本和独立重测，避免把计时噪声记成经验。公开 GPU/NPU 尝试及 Intel 长运行档案，跨芯片迁移收益仍待检验。
 
 - **AMD KernelForge: Long-Horizon GPU Kernel Optimization**. AMD · 项目 · 博客 2026-12. [[代码](https://github.com/AMD-AGI/Hyperloom/tree/e98ad3c675bd42e9618a471faa9be2be5f8c1c8d/src/kernelforge)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html)] [[详注](docs/catalog.md#amd-kernelforge)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — Hyperloom 的长程内核优化组件，用独立评测保留正确且更快的实现，把候选、失败经验与剖析证据留给后续代理。AMD 在 GLM 5.2 的 21 个算子上各运行 48 小时，相对 AITER 的报告平均加速为 1.50×。
@@ -181,8 +181,11 @@
 - **KDA: Kernel Design Agents**. NVIDIA / CMU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.38337v1)] [[代码](https://github.com/NVlabs/kda)] [[详注](docs/catalog.md#kda)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 将生产瓶颈转为带输入与数值契约的内核任务，由外部编码代理持续优化，共享 GPU 调度器和隔离裁判负责验收。Humanize 工作流连接任务提取、内核迭代与引擎回接。对照实验分别检验调度设施、Ralph Loop 与专家技能的贡献，B300 服务报告平均 TPOT 加速 1.13–1.42×。
 
-- **kernel-agent-rsi**. err0r4eve3 · 项目 · 2026-12. [[代码](https://github.com/err0r4eve3/kernel-agent-rsi)] [[技术说明](https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.md)] [[详注](docs/catalog.md#kernel-agent-rsi)]<br>
-  `经验记忆` `搜索进化` `评测反馈` — 为 GPU 内核代理提供独立冷态配对评测与带来源的经验库。候选先通过正确性门控，最终优胜者还需用新种子独立复测。仅确认后的收益进入长期经验，失败候选从后续父节点集合中撤销。
+- **KDA Proof Task**. draconitic-labs · 项目 · 2026-12. [[代码](https://github.com/draconitic-labs/kda-proof-task)] [[技术说明](https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/README.md)] [[详注](docs/catalog.md#kda-proof-task)]<br>
+  `搜索进化` `评测反馈` — 为 KDA 的 Q8_0 内核优化任务加入执行前 Lean 证明门控，将固定契约、证明诊断和数值计时接入同一裁判。对照提交展示数值测试可能漏掉的越界写，也明确内存安全证明不能替代数值正确性检查。
+
+- **kernel-agent-rsi**. err0r4eve3 · 项目 · 2026-12. [[代码](https://github.com/err0r4eve3/kernel-agent-rsi)] [[技术说明](https://github.com/err0r4eve3/kernel-agent-rsi/blob/16012a71bde66c4bfa6ac21ff2502b2ce5dca237/README.md)] [[详注](docs/catalog.md#kernel-agent-rsi)]<br>
+  `经验记忆` `搜索进化` `评测反馈` — 为 GPU 内核代理提供独立冷态配对评测、复测门控和带来源的经验库。新版用历史快核校准静态检查，从编译失败生成可被后续成功案例反证的规则。真机回放已公开，尚未证明新版代理的优化胜率提高。
 
 - **kernel-factory**. gan3sh500 · 项目 · 2026-12. [[代码](https://github.com/gan3sh500/kernel-factory)] [[技术说明](https://github.com/gan3sh500/kernel-factory/blob/f7e8456852baf12618c22ac5f4d56782ceee99c8/README.md)] [[详注](docs/catalog.md#kernel-factory)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 为外部编码 Agent 提供算子缺口发现、候选实现、三模式验证和冷态计时工具。Skill 要求在优化前读取经验、测试后记录新发现，让后续内核复用成功配置与失败教训。公开 L4 内核及模型栈测试，尚无记忆收益消融。
@@ -379,8 +382,14 @@
 - **AGEN-Compiler: An Agent-Assisted Meta-Compiler for Neural Network Accelerators**. Stanford / NVIDIA Research · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.29913v1)] [[详注](docs/catalog.md#agen-compiler)]<br>
   `外部 Agent` `搜索进化` `评测反馈` — 让编码代理构建可复用的加速器编译器组件，再由共享分析核心为新工作负载搜索映射。Gemmini 上 ResNet-18 平均比逐项生成代码快 1.40×。Trainium2 实验展示经专家指导后对新形状和模型的复用。
 
+- **Agentic Compute Proofs**. WarpRomo · 项目 · 2026-12. [[代码](https://github.com/WarpRomo/agentic-compute-proofs)] [[技术说明](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/README.md)] [[详注](docs/catalog.md#agentic-compute-proofs)]<br>
+  `搜索进化` `评测反馈` — 把数值反例搜索、Lean 反馈驱动的证明修改和独立检查结合，为注意力编译优化提供可核查答案。已在真实编译变换上检查规则适用性，但优化 Agent 如何据此保留、收窄或放弃改动仍由人工衔接。
+
 - **KCert: A Verified Optimizing Compiler for GPU Kernels**. UT Austin · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18795v1)] [[详注](docs/catalog.md#kcert)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 让代理搜索经 Rocq 证明的 MLIR Pass 组合，以分层验证淘汰无效序列，再实测保留高性能候选。搜索暴露缺失优化时，可先验证收益、证明新变换并扩充跨任务 Pass 库，将可复用的正确性保证带入后续搜索。
+
+- **SNLIR: Can Repair Dependencies Guide Schedule Search in LLM-Assisted GPU Programming?** Youngstown State / Penn State · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.48983v1)] [[详注](docs/catalog.md#snlir)]<br>
+  `搜索进化` `模型引导` `评测反馈` — 用结构化中间表示跟踪 GPU 调度决策与产物依赖，在执行反馈后局部修复，并研究如何据此选择下一次搜索。对照表明，减少重生成范围不一定改善优化结果，修复所需的依赖信息与分配设备评测预算所需的证据应分别检验。
 
 - **Conjugate Compilation: Self-Improving Agentic Co-Compilation for Speculative Decoding**. UCSD / MIT · arXiv · 2026-10. [[论文](https://arxiv.org/abs/2610.25012v1)] [[详注](docs/catalog.md#conjugate-compilation)]<br>
   `搜索进化` `评测反馈` — 围绕 Draft 与 Target 的共同执行搜索跨模型编译计划，用 MCTS 保留计划与奖励，并把编译诊断、局部内核门控和完整轮次配对计时反馈给后续提案，避免仅按孤立内核收益选计划。
@@ -451,6 +460,12 @@
 <a id="evaluation"></a>
 
 ## 评测基准
+
+- **Ascend Qwen3.8 Inference RSI**. VinciJL · 项目 · 2026-12. [[代码](https://github.com/VinciJL/ascend-qwen38-infer-rsi)] [[技术说明](https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/README.md)] [[详注](docs/catalog.md#ascend-qwen38-infer-rsi)]<br>
+  `评测反馈` — 为双卡 Ascend 上的 Qwen3.8 推理优化提供固定评测器与保留、回滚规约。三次吞吐计时配合正确性门控，约束代理只改引擎、内核和执行配置。当前公开基线与评测代码，尚无 Agent 优化轨迹或完整父任务包。
+
+- **Ascend Qwen3.8 Training RSI**. VinciJL · 项目 · 2026-12. [[代码](https://github.com/VinciJL/ascend-qwen38-train-rsi)] [[技术说明](https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/README.md)] [[详注](docs/catalog.md#ascend-qwen38-train-rsi)]<br>
+  `评测反馈` — 为双卡 Ascend 上的 LoRA 训练执行优化提供固定工作负载、步时反馈和独立确认规约。代理可调整算子、分片与通信，但须保持训练数学与输入不变。当前发布基线和评测脚本，八步测量不能替代长期训练等价验证。
 
 - **Auto-KForge — Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation**. Gimlet Labs · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.15895v1)] [[详注](docs/catalog.md#auto-kforge-analysis)]<br>
   `评测反馈` — 从硬件上限达成率、数值合约和形状覆盖分析 Auto-KForge 的生产内核搜索。共享谱系与剖析反馈指导后续修改，全案例正确性和几何平均计时约束单形状投机。实际失败案例揭示高提速分数掩盖的输入范围与部署问题。

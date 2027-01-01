@@ -4,7 +4,7 @@
 
 [Home](../README.md) · [中文](catalog.md) · [BibTeX](../references.bib) · [Mechanisms](mechanisms.en.md)
 
-Updated 2026-12-31
+Updated 2027-01-01
 
 Performance results are author-reported and have not been independently reproduced here.
 
@@ -676,6 +676,8 @@ single2339 · Project · 2026-12 · `Built-in Agent` · Memory / Search & Evolut
 - [commit 27fc9bcab6089c61390cf8e13f81618dd111b326](https://github.com/single2339/spark-rsi/blob/27fc9bcab6089c61390cf8e13f81618dd111b326/runs/spark-solo-009/loop.py "commit 27fc9bcab6089c61390cf8e13f81618dd111b326") — Own HTTP model loop selects among pre-reviewed candidates from sequential training evidence, then freezes the selection before independent comparisons.
 - [commit 27fc9bcab6089c61390cf8e13f81618dd111b326](https://github.com/single2339/spark-rsi/blob/27fc9bcab6089c61390cf8e13f81618dd111b326/runs/spark-solo-009/decision.json "commit 27fc9bcab6089c61390cf8e13f81618dd111b326") — quality true, qualified false. Per-variant 888-token replay, paired throughput and separate uninstrumented wall measurements. A/B decode rates imply approximately -0.45% for the candidate.
 
+Sources reviewed: 2026-12-31.
+
 <a id="arsi-infra"></a>
 
 ### ARSI · Infra
@@ -810,6 +812,8 @@ AMD · Project · Blog 2026-09 · `External Agent` · Memory / Search & Evolutio
 - [commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3](https://github.com/AMD-AGI/Hyperloom/blob/4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3/docs/reference/environment-variables/env-vars-accuracy-gates.md "commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3") — AgentX full GSM8K root/candidate accuracy, fixed five-point tolerance and separate request-error gate. HYPERLOOM_EVAL_LIMIT does not shorten the AgentX test.
 - [commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3](https://github.com/AMD-AGI/Hyperloom/blob/4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3/hyperloom/program/hyperloom/scheduling/prelude.py "commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3") — Session root accuracy staging and persistent reference before exploration.
 - [commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3](https://github.com/AMD-AGI/Hyperloom/blob/4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3/hyperloom/program/hyperloom/scheduling/final_steps.py "commit 4aa7ec6cd1aacb5cfe24ceed61cfbaddc41e00c3") — Candidate accuracy step integration with final validation and session time bounds.
+
+Sources reviewed: 2026-12-31.
 
 <a id="llm4llm"></a>
 
@@ -1036,12 +1040,12 @@ WarpRomo · Project · 2026-12 · `External Agent` · Memory / Search & Evolutio
 - **Main Contribution**: Platforms & Tools
 - **Target**: Device-kernel optimization for operators such as Gated DeltaNet and Flash Attention
 - **Inherited State**: Best kernels, parent/attempt records, chip descriptions and lessons with applicability conditions and measurements
-- **Mechanism**: Each external coding-agent round reads the best implementation, relevant lessons and chip description, then edits in a separate directory. Project-controlled reference checks gate interleaved baseline timing and best-version retention. Agent-written lessons gain measured outcomes and can be merged into the knowledge base for later retrieval.
-- **Evidence**: The Intel GPU archive contains 24 attempts from three agents over two rounds. The current NPU archive has 12 attempts, including four compilation failures and three wrong-output cases. Code, rejection reasons and lessons distinguish direct Claude coding, the older GPU loop and the newer knowledge-base workflow.
-- **Limitations**: Single-laptop random-input layer timings do not establish whole-model gains. GPU/NPU archives come from different stages, and the README’s initial NPU attempt count differs from the expanded archive. Cross-chip transfer and lesson/no-lesson controls remain unrun. The custom NPU kernel remains slower than OpenVINO, and reference tests are not formal proofs.
+- **Mechanism**: External coding agents revise the best kernel using prior lessons, gated by project-controlled correctness checks. Current timing includes an exact copy of the incumbent, requiring improvement beyond copy noise and at least 1%. Close contenders are independently retimed, with measured lessons retained for later retrieval.
+- **Evidence**: A new Intel Flash Attention run starts from a plain kernel and archives 11 attempts by two sequential agents, including two wrong-output cases. Earlier GPU and NPU archives retain their separate 24- and 12-attempt histories. The new timing protocol uses copy controls to address clock/startup noise in short tasks.
+- **Limitations**: The new run stopped after two of eight planned rounds. Its 19.19× quick-timing ratio is against the plain starting kernel, not a vendor baseline or full model. Multiple lessons are used together without isolated causal benefits. Cross-chip and lesson/no-lesson controls remain unrun, and the custom NPU kernel remains slower than OpenVINO.
 - **Platforms**: NVIDIA RTX 5060, Intel GPU and Intel NPU (one laptop)
 
-[Code](https://github.com/WarpRomo/agentic-kernels) · [Write-up](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/README.md)
+[Code](https://github.com/WarpRomo/agentic-kernels) · [Write-up](https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/README.md)
 
 **Sources**
 
@@ -1052,6 +1056,10 @@ WarpRomo · Project · 2026-12 · `External Agent` · Memory / Search & Evolutio
 - [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/flash-attention/runs/intel/README.md "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Older GPU experiment: three agents, two rounds, 24 attempts and direct-code starting kernels.
 - [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/gated-deltanet/runs/npu/attempts.jsonl "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Twelve archived attempts in two rounds: four compile, three wrong, five ok. Quick-timing speed fields are distinct from full-model performance and independent final measurements.
 - [commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc](https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/gated-deltanet/kernels/npu/README.md "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc") — Single-device setup, custom kernel versus plain C/Claude/OpenVINO comparisons and device limitations.
+- [commit 3b5534056d99a8466ddab5e4cb569c850d18a300](https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/README.md "commit 3b5534056d99a8466ddab5e4cb569c850d18a300") — Updated loop scope and separate old/new device experiment histories.
+- [commit 3b5534056d99a8466ddab5e4cb569c850d18a300](https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/loop/README.md "commit 3b5534056d99a8466ddab5e4cb569c850d18a300") — Exact-copy noise guard, at-least-1% acceptance, fresh retiming within 10%, hidden checks and immutable references.
+- [commit 3b5534056d99a8466ddab5e4cb569c850d18a300](https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/flash-attention/runs/intel-long/README.md "commit 3b5534056d99a8466ddab5e4cb569c850d18a300") — Newly published plain-start run: two sequential agents, 11 attempts, two wrong outputs, stopped after two of eight planned rounds. Ratios use quick timings against the plain start, not vendor code.
+- [commit 3b5534056d99a8466ddab5e4cb569c850d18a300](https://github.com/WarpRomo/agentic-kernels/commit/3b5534056d99a8466ddab5e4cb569c850d18a300 "commit 3b5534056d99a8466ddab5e4cb569c850d18a300") — Source publication update dated December 31, 2026 at 18:35:10 UTC. This does not establish the exact underlying experiment time.
 
 <a id="amd-kernelforge"></a>
 
@@ -1269,6 +1277,33 @@ NVIDIA / CMU · arXiv v1 · 2026-12 · `External Agent` · Memory / Search & Evo
 
 Sources reviewed: 2026-12-25.
 
+<a id="kda-proof-task"></a>
+
+### KDA Proof Task
+
+**KDA Proof Task**
+
+draconitic-labs · Project · 2026-12 · Search & Evolution / Evaluation Feedback · Within task
+
+- **Main Contribution**: Platforms & Tools
+- **Target**: Candidate verification and rejection feedback for iterative KDA kernel optimization
+- **Inherited State**: Fixed kernel contracts, candidate Rust bodies, Lean verdicts and numerical/timing feedback
+- **Mechanism**: The fixed judge parses submissions without executing their files and builds proofs against a contract candidates cannot weaken. KDA then tests and times PTX from the same build. Proof or compilation failures return diagnostics for later revisions.
+- **Evidence**: Releases a Q8_0 matrix-vector task and three controlled submissions. An out-of-bounds writer passes all numerical tests but is rejected by the proof gate. A memory-safe, numerically wrong candidate is instead rejected by reference tests.
+- **Limitations**: This is a verification component without a published multi-round agent-optimization comparison. Proofs cover index bounds and disjoint output writes under the contract, not full numerical correctness, output coverage or toolchain correctness. A 32-bit address overflow can still read incorrect data within bounds.
+- **Platforms**: NVIDIA RTX 5060 Ti
+- **Related work**: [KDA](#kda)
+
+[Code](https://github.com/draconitic-labs/kda-proof-task) · [Write-up](https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/README.md)
+
+**Sources**
+
+- [commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084](https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/README.md "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084") — Public technical design, released component and documented evidence boundaries.
+- [commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084](https://github.com/draconitic-labs/kda-proof-task/commit/26da4e3ee2f5e6c894fed8316b7fd12be6c92084 "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084") — Public source snapshot dated 2026-12-31T05:59:14Z. Repository created 2026-12-31T06:10:04Z. These date the code release, not the underlying measurements. Exact first-public time is unconfirmed.
+- [commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084](https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/gguf_q8_0/prove.py "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084") — constants, prove and why: parse without executing, fixed contract, proof-output gate, same-build launcher and returned compiler/prover diagnostics.
+- [commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084](https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/gguf_q8_0/proof/src/main.rs "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084") — Judge-owned launch contract and verify(no_oob_idx, disjoint_writes), separate from numerical correctness.
+- [commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084](https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/judge.py "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084") — KDA judge integration and controlled submissions. Source reviewed without running external code or GPU experiments.
+
 <a id="kernel-agent-rsi"></a>
 
 ### kernel-agent-rsi
@@ -1279,14 +1314,14 @@ err0r4eve3 · Project · 2026-12 · Memory / Search & Evolution / Evaluation Fee
 
 - **Main Contribution**: Platforms & Tools
 - **Target**: Independent evaluation and evidence reuse for agent-generated GPU kernel candidates.
-- **Inherited State**: Candidate and artifact fingerprints, paired timings, tiered experience and traceable verdicts.
-- **Mechanism**: Isolates cold paired benchmarks in separate processes and gates performance on correctness. Records lessons with provenance and validation status to inform later candidate screening and scheduling.
-- **Evidence**: December 30 main’s Schema 17 settles attribution decisions and database counters in one transaction, with idempotent file-delivery recovery. Search hits remain audit records. References meeting citation/explicit-ID-read rules enter attribution, while quick wins stay tentative until full-suite scoring.
-- **Limitations**: Reviewed evidence concerns memory attribution/recovery, not new device-gain controls. Citation or opening is a usage proxy, not proof of causal benefit. V0.11.0 and main differ, with compatibility rules for older records. C500-to-C600 transfer still needs target-device revalidation.
-- **Platforms**: MetaX C500/C600 (documented campaigns and target setup)
+- **Inherited State**: Candidate/artifact fingerprints, paired timings, tiered experience, failure verdicts and backend-specific learned checking rules
+- **Mechanism**: Uses independent cold paired evaluation and new-seed retesting, with transactional experience attribution/counters. The new version derives backend rules from compilation failures, retires them when contradicted by successfully compiled kernels and calibrates static gates to reduce false rejections.
+- **Evidence**: Newly published records report three historical-kernel replay rounds on an RX 7900 XTX, totaling 27 campaigns and 57 submissions, recovering kernels falsely rejected by earlier gates. Attribution, failure logging and rule feedback are corrected, without a real-model test of the new kernel-generation win rate.
+- **Limitations**: New device evidence replays historical candidates rather than running a new agent optimization campaign. Reported operator ratios do not establish whole-model gains, and citation/opening remains a usage proxy. Release and main differ, while C500-to-C600 transfer still needs target-device revalidation.
+- **Platforms**: MetaX C500/C600 (documented campaigns and target setup), AMD Radeon RX 7900 XTX (historical-kernel replay)
 - **Related work**: [KARSI-Corpus & KARSI-Bench](#karsi-bench)
 
-[Code](https://github.com/err0r4eve3/kernel-agent-rsi) · [Write-up](https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.md)
+[Code](https://github.com/err0r4eve3/kernel-agent-rsi) · [Write-up](https://github.com/err0r4eve3/kernel-agent-rsi/blob/16012a71bde66c4bfa6ac21ff2502b2ce5dca237/README.md)
 
 **Sources**
 
@@ -1303,6 +1338,9 @@ err0r4eve3 · Project · 2026-12 · Memory / Search & Evolution / Evaluation Fee
 - [commit b39177cea81279645bd0a07efcf6f356c1489243](https://github.com/err0r4eve3/karsi-dataset/blob/b39177cea81279645bd0a07efcf6f356c1489243/README.md "commit b39177cea81279645bd0a07efcf6f356c1489243") — December 29 separate KARSI-Corpus/KARSI-Bench public export and connected kernel-agent-rsi suite/sync commands. Linked as a benchmark resource, not as new hardware performance evidence.
 - [commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe](https://github.com/err0r4eve3/kernel-agent-rsi/blob/866649e34f74b53b6d2e7076ab7ab6bc018cd3fe/internal/search/attribution_settlement.go "commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe") — decideSettlement and adoptedRefs: search hits versus citations/ID-opened knowledge, provisional quick wins, full-score gates, transactional decision and replayable delivery.
 - [commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe](https://github.com/err0r4eve3/kernel-agent-rsi/blob/866649e34f74b53b6d2e7076ab7ab6bc018cd3fe/internal/memory/usage.go "commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe") — Separate explicit lookup counts from settled helpful/harmful feedback. Delivery IDs prevent repeated accounting. These are usage proxies rather than causal experiments.
+- [commit f17337a293b7f5e260a250584f48da763698e9f5](https://github.com/err0r4eve3/kernel-agent-rsi/blob/f17337a293b7f5e260a250584f48da763698e9f5/specs/archive/2027-01-01-verifier-evidence-loop.md "commit f17337a293b7f5e260a250584f48da763698e9f5") — Delivered verification-evidence record: false rejects, counterexample attribution, failure-led rule induction/retirement and RX 7900 XTX replay of 27 campaigns/57 submissions. Author-reported tests, not locally rerun. Document is titled January 1 but was committed December 31.
+- [commit f17337a293b7f5e260a250584f48da763698e9f5](https://github.com/err0r4eve3/kernel-agent-rsi/commit/f17337a293b7f5e260a250584f48da763698e9f5 "commit f17337a293b7f5e260a250584f48da763698e9f5") — December 31, 2026 at 21:17:06 UTC source publication archives the verifier round as delivered. Experiment time is not independently established.
+- [commit 16012a71bde66c4bfa6ac21ff2502b2ce5dca237](https://github.com/err0r4eve3/kernel-agent-rsi/blob/16012a71bde66c4bfa6ac21ff2502b2ce5dca237/README.md "commit 16012a71bde66c4bfa6ac21ff2502b2ce5dca237") — Current verifier/memory workflow, tiered preflight, candidate retesting and documented implementation layout. Read with the separately published hardware-replay record.
 
 <a id="kernel-factory"></a>
 
@@ -1331,6 +1369,8 @@ gan3sh500 · Project · 2026-12 · `External Agent` · Memory / Search & Evoluti
 - [commit f7e8456852baf12618c22ac5f4d56782ceee99c8](https://github.com/gan3sh500/kernel-factory/blob/f7e8456852baf12618c22ac5f4d56782ceee99c8/benchmarks/e2e_qwen4_hybrid_bench.py "commit f7e8456852baf12618c22ac5f4d56782ceee99c8") — Reduced multi-layer hybrid stack with random tensors and eager references. The script does not load a complete pretrained model or establish serving throughput.
 - [commit 62d01ea2dbed9c807e84403cb33f00b3ef37a896](https://github.com/gan3sh500/kernel-factory/blob/62d01ea2dbed9c807e84403cb33f00b3ef37a896/skills/kernel-factory/LEARNINGS.md "commit 62d01ea2dbed9c807e84403cb33f00b3ef37a896") — New xLSTM forward/backward lessons and author-reported full-architecture figures. Full-model training artifacts were not located in the reviewed public tree.
 - [commit 62d01ea2dbed9c807e84403cb33f00b3ef37a896](https://github.com/gan3sh500/kernel-factory/blob/62d01ea2dbed9c807e84403cb33f00b3ef37a896/kernels/xlstm_mlstm/bench.py "commit 62d01ea2dbed9c807e84403cb33f00b3ef37a896") — Published benchmark runs torch.no_grad operator-forward timing at two sequence lengths, not a full 1.32B-model training benchmark.
+
+Sources reviewed: 2026-12-31.
 
 <a id="kernelfuser"></a>
 
@@ -2875,10 +2915,10 @@ OpenEvolve · Project · Blog 2025-06 · `Built-in Agent` · Search & Evolution 
 
 - **Main Contribution**: Methods & Systems
 - **Target**: Metal attention kernels on Apple Silicon
-- **Inherited State**: Metal candidate archives and populations selected by numerical and performance evaluation
-- **Mechanism**: Maintains candidate archives and island populations from numerical and performance evaluation, sampling parents and inspirations for further Metal-code mutation.
-- **Evidence**: The corrected Metal example’s best of 25 iterations remains 3.2% slower than MLX. December 26 main separately adds optional evaluation-process isolation, recording crashes, timeouts and memory-limit failures before continuing to the next candidate. No new Metal measurement is reported.
-- **Limitations**: Historical blog claims differ from the corrected evaluation. This case covers a particular model, shape and bf16 path rather than general GPU acceleration by OpenEvolve. Process isolation is off by default. Polled resource limits do not provide an untrusted-code sandbox.
+- **Inherited State**: Metal candidate archives, island populations and optional model-allocation statistics from numerical/performance evaluation
+- **Mechanism**: Maintains candidate archives and island populations, sampling parents and inspirations for further Metal edits. V0.4.3 optionally uses discounted UCB1 or Thompson scheduling to update model allocation from candidate validity and fitness gains, while static allocation remains the default.
+- **Evidence**: The corrected Metal example’s best of 25 iterations remains 3.2% slower than MLX. December 31 v0.4.3 releases optional adaptive model scheduling and incorporates the previously added evaluation-process isolation, without a new Metal performance comparison.
+- **Limitations**: Historical blog claims differ from the corrected evaluation, and this specific Metal case does not establish general GPU acceleration. Adaptive model scheduling and process isolation are opt-in, without demonstrated benefits on this case. Process resource limits are not an untrusted-code sandbox.
 - **Platforms**: Apple Silicon GPU
 - **Related work**: [Kernel-Smith](#kernel-smith)
 
@@ -2890,9 +2930,8 @@ OpenEvolve · Project · Blog 2025-06 · `Built-in Agent` · Search & Evolution 
 - [Snapshot e7fae54c6e](https://github.com/algorithmicsuperintelligence/openevolve/blob/49b201e9196a5edbd8c09890f50c77aa2ed5c9d2/examples/mlx_metal_kernel_opt/README.md "blob e7fae54c6e6795772a3ed44f982f70a884b226ae · checked 2026-12-05") — Validity Fixes · Current Status · committed corrected run and Known Limitations · Quick Start: Gemini API credentials and the OpenEvolve CLI drive the Metal-kernel evolution loop
 - [arXiv v2](https://arxiv.org/html/2603.28342v2 "arXiv v2") — §3.2: Kernel-Smith explicitly instantiates OpenEvolve for GPU kernel search
 - [v0.4.2](https://github.com/algorithmicsuperintelligence/openevolve/releases/tag/v0.4.2 "v0.4.2") — December 25 release: token budgeting, selection controls and parent-artifact fixes. No new Metal performance experiment is reported.
-- [commit 0bc65fddcaba35201a8af1c68a57e34ed9a003e5](https://github.com/algorithmicsuperintelligence/openevolve/blob/0bc65fddcaba35201a8af1c68a57e34ed9a003e5/docs/configuration.md "commit 0bc65fddcaba35201a8af1c68a57e34ed9a003e5") — Stopping Programs That Crash, Hang, or Use Too Much Memory: opt-in isolation: process, timeout, memory polling, child-process handling and explicit sandbox boundary.
-
-Sources reviewed: 2026-12-27.
+- [v0.4.3](https://github.com/algorithmicsuperintelligence/openevolve/releases/tag/v0.4.3 "v0.4.3") — Official release published December 31, 2026 at 02:57:29 UTC: adaptive ensemble scheduling and evaluation-process isolation. No new Metal experiment.
+- [commit 383641bad53117f697d96a28be849be1e1757149](https://github.com/algorithmicsuperintelligence/openevolve/blob/383641bad53117f697d96a28be849be1e1757149/docs/configuration.md "commit 383641bad53117f697d96a28be849be1e1757149") — Adaptive Ensemble Scheduling: opt-in discounted UCB1/Thompson rewards, exploration floor and optional cost penalties. Stopping Programs: opt-in process isolation, limits and explicit sandbox boundary.
 
 <a id="aspl-agent"></a>
 
@@ -2950,6 +2989,34 @@ Stanford / NVIDIA Research · arXiv v1 · 2026-12 · `External Agent` · Search 
 
 Sources reviewed: 2026-12-22.
 
+<a id="agentic-compute-proofs"></a>
+
+### Agentic Compute Proofs
+
+**Agentic Compute Proofs**
+
+WarpRomo · Project · 2026-12 · Search & Evolution / Evaluation Feedback · Within task
+
+- **Main Contribution**: Platforms & Tools
+- **Target**: Correctness verification and feedback for attention-compiler transformations
+- **Inherited State**: Fixed claims, numerical assumptions, counterexamples, Lean proofs and checking records
+- **Mechanism**: First searches for inputs that break a transformation, then lets a proving agent revise proofs of a fixed claim using Lean errors. A separate checker rejects changed claims, proof gaps and new axioms, returning proved, broken or unresolved.
+- **Evidence**: Of 12 published claims, ten are proved and two refuted, all reported complete on the first attempt. Additional checks inspect whether 2,150 shared-head kernels, 57 masking programs and 25 single-kernel attention instances follow the proved rules.
+- **Limitations**: The proving-agent feedback loop works, but optimization-agent questions and adoption of answers remain manually connected, without an autonomous end-to-end experiment. Proofs concern mathematical transformations under explicit numerical assumptions, not later tinygrad lowering or final device binaries. An additional weaker-proof attempt is omitted from the main table.
+- **Platforms**: CPU (Lean 4 and NumPy checks)
+- **Related work**: [Agentic kernels](#agentic-kernels)
+
+[Code](https://github.com/WarpRomo/agentic-compute-proofs) · [Write-up](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/README.md)
+
+**Sources**
+
+- [commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/README.md "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d") — Public technical design, released component and documented evidence boundaries.
+- [commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d](https://github.com/WarpRomo/agentic-compute-proofs/commit/8614ce51c2a639087b08c2934f5e7d3c0d358f3d "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d") — Public source snapshot dated 2026-12-31T15:38:50Z. Repository created 2026-12-31T11:48:20Z. These date the code release, not the underlying measurements. Exact first-public time is unconfirmed.
+- [commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/loop/README.md "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d") — Ten-try proof-revision interface, fixed claims, three-way answers and explicitly manual outer workflow.
+- [commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/loop/loop.py "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d") — start/report/close workflow and attempt accounting. External proof agents are launched by the operator, not an autonomous optimization caller.
+- [commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/tools/check.py "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d") — Claim and assumption checking, rejected proof shortcuts and separate Lean checking. The checker is not an execution sandbox.
+- [commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/EXPLAINED.md "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d") — Numerical assumptions, what the agent proofs cover, finite compiler-output checks and downstream-code limitations.
+
 <a id="kcert"></a>
 
 ### KCert
@@ -2974,6 +3041,29 @@ UT Austin · arXiv v1 · 2026-12 · Memory / Search & Evolution / Evaluation Fee
 - [arXiv v1](https://arxiv.org/html/2612.18795v1 "arXiv v1") — Author block · §3.5 trust boundary and optional range checks · §4.1 feedback-driven pass search · §4.2 measured/proved library growth · §5.3 single-run 25-task comparisons.
 
 Sources reviewed: 2026-12-15.
+
+<a id="snlir"></a>
+
+### SNLIR
+
+**SNLIR: Can Repair Dependencies Guide Schedule Search in LLM-Assisted GPU Programming?**
+
+Youngstown State / Penn State · arXiv v1 · 2026-12 · Search & Evolution / Model Guidance / Evaluation Feedback · Within task
+
+- **Main Contribution**: Methods & Systems
+- **Target**: Dependency repair and schedule search in LLM-assisted GPU programming
+- **Inherited State**: Trial bindings, lasting commitments, artifact dependencies, cached source and version-bound validation/timing evidence
+- **Mechanism**: Plugins reopen decisions from execution evidence, propagate invalidations and selectively regenerate source. The CBR controller fits latency from observations in the current search and ranks later schedules by expected improvement per revision cost, retaining the parent after a rejected trial.
+- **Evidence**: Repairing two modules reduces source emission by 93%, but ten-proposal graph-attention results trail a source generator with the same plugins by 4.03 percentage points. Analysis of 896 schedules and 41,088 directed revisions finds no consistent additional search value from repair scope.
+- **Limitations**: Evaluation uses one GPU type and finite schedule domains. Later controller comparisons make no LLM calls, and timing tables known during development do not establish unseen-task generalization. Reduced source emission is not a compilation-time or end-to-end throughput gain. No public implementation was verified.
+- **Platforms**: NVIDIA H100 NVL
+
+[Paper](https://arxiv.org/abs/2612.48983v1)
+
+**Sources**
+
+- [arXiv v1](https://arxiv.org/abs/2612.48983v1 "arXiv v1") — Exact title, authors and first-submission history: December 30, 2026 at 17:55:13 UTC. Announced December 31.
+- [arXiv v1](https://arxiv.org/html/2612.48983v1 "arXiv v1") — Author affiliations · §§3.1–3.6 typed decisions, repair and GP-guided CBR · §4 finite GPU schedule spaces and controller-only protocol · §5 repair, matched controls and negative search findings · §7 limitations.
 
 <a id="conjugate-compilation"></a>
 
@@ -3474,6 +3564,56 @@ Sources reviewed: 2026-12-07.
 
 ## Benchmarks
 
+<a id="ascend-qwen38-infer-rsi"></a>
+
+### Ascend Qwen3.8 Inference RSI
+
+**Ascend Qwen3.8 Inference RSI**
+
+VinciJL · Project · 2026-12 · Evaluation Feedback
+
+- **Main Contribution**: Evaluation / Analysis
+- **Target**: Correctness gates and throughput feedback for iterative inference-system optimization under fixed model/numerical constraints
+- **Mechanism**: Allows edits to the inference engine, kernels and launch configuration while fixing weights, precision and workload. The protocol requires three timings, a 20-question gate, at least 3% throughput improvement and independent confirmation before retaining a change.
+- **Evidence**: Releases dual-device Qwen3.8-27B W8A8 evaluation code, fixed prompt settings and a reference reporting 1,135.435 tokens/s with 20/20 accuracy. All five declared file hashes were verified. No agent candidate trajectory or optimization gain is published.
+- **Limitations**: This release contains an evaluator and optimization protocol. The linked parent task package and rubric are unavailable. Thirty-two short prompts and 20 public questions do not guarantee numerical equivalence or long-context quality. The script does not enforce every protocol rule, requiring outer checks for unchanged files and all three results.
+- **Platforms**: 2 × Ascend 950PR 128 GB
+
+[Code](https://github.com/VinciJL/ascend-qwen38-infer-rsi) · [Write-up](https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/README.md)
+
+**Sources**
+
+- [commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166](https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/README.md "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166") — Public technical design, released component and documented evidence boundaries.
+- [commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166](https://github.com/VinciJL/ascend-qwen38-infer-rsi/commit/5bf559c0e3d17622f41c1d5491e93c9645b9c166 "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166") — Public source snapshot dated 2026-12-31T07:56:22Z. Repository created 2026-12-31T07:56:26Z. These date the code release, not the underlying measurements. Exact first-public time is unconfirmed.
+- [commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166](https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/evaluator/AGENTS.md "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166") — Source material defining immutable numerics, search scope, three timings, 20-question gate, 3% acceptance, confirmation and rollback. These are benchmark instructions, not instructions executed during this review.
+- [commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166](https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/evaluator/eval.sh "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166") — Released restart/benchmark/accuracy implementation. Output can contain fewer than three parsed timing files, so the outer protocol must check runs and file immutability.
+- [commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166](https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/evaluator/reference_baseline.json "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166") — Fixed baseline, workload, numerical gate and SHA256 manifest. All five declared hashes independently matched GitHub blob bytes on January 1. Baseline is author-reported, not independently rerun.
+
+<a id="ascend-qwen38-train-rsi"></a>
+
+### Ascend Qwen3.8 Training RSI
+
+**Ascend Qwen3.8 Training RSI**
+
+VinciJL · Project · 2026-12 · Evaluation Feedback
+
+- **Main Contribution**: Evaluation / Analysis
+- **Target**: Timing and numerical feedback for training-execution optimization under fixed LoRA mathematics and workload
+- **Mechanism**: Allows operator, sharding and communication-execution edits while fixing the loss, optimizer, precision, data and LoRA targets. The protocol measures eight training steps after two warmups, requires endpoint losses within ±2% of baseline and retains at least 3% speedups only after independent confirmation.
+- **Evidence**: Releases dual-device Qwen3.8-27B LoRA execution scripts and a baseline reporting 13,896.083 ms/step, 147.4 tokens/s and 76.32 GB peak memory. All three declared file hashes were verified. No agent optimization result is published.
+- **Limitations**: This is a training-system evaluation component, included for execution optimization rather than model-capability improvement. Eight synthetic-input steps and endpoint-loss constraints do not prove long-run training equivalence. The complete parent task package and rubric are unavailable, and the timing script does not enforce every protocol constraint.
+- **Platforms**: 2 × Ascend 950PR 128 GB
+
+[Code](https://github.com/VinciJL/ascend-qwen38-train-rsi) · [Write-up](https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/README.md)
+
+**Sources**
+
+- [commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f](https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/README.md "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f") — Public technical design, released component and documented evidence boundaries.
+- [commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f](https://github.com/VinciJL/ascend-qwen38-train-rsi/commit/4d5f3348acdb48c9449b6c8a74f65766dda39f3f "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f") — Public source snapshot dated 2026-12-31T07:28:50Z. Repository created 2026-12-31T07:25:54Z. These date the code release, not the underlying measurements. Exact first-public time is unconfirmed.
+- [commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f](https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/evaluator/AGENTS.md "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f") — Source material defining fixed LoRA mathematics, execution search scope, endpoint-loss tolerance, 3% acceptance, confirmation and rollback. These are benchmark instructions, not instructions executed during this review.
+- [commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f](https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/evaluator/train_step.py "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f") — LoRA injection, fixed-seed synthetic input, distributed timing, loss endpoints and metrics. Endpoint tolerance and full optimization-protocol acceptance are external to this script.
+- [commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f](https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/evaluator/reference_baseline.json "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f") — Eight timed steps after two warmups, reference results and SHA256 manifest. All three declared hashes independently matched GitHub blob bytes on January 1. Baseline is author-reported, not independently rerun.
+
 <a id="auto-kforge-analysis"></a>
 
 ### Auto-KForge
@@ -3754,6 +3894,8 @@ err0r4eve3 · Project · 2026-12 · Evaluation Feedback
 - [commit 53978786882c4a1b4435169ce230e45bc9702a3a](https://github.com/err0r4eve3/karsi-dataset/blob/53978786882c4a1b4435169ce230e45bc9702a3a/dataset-catalog.json "commit 53978786882c4a1b4435169ce230e45bc9702a3a") — December 30 incremental export: corpus totals, origin regimes, architecture distribution and evidence-tier counts.
 - [commit 53978786882c4a1b4435169ce230e45bc9702a3a](https://github.com/err0r4eve3/karsi-dataset/blob/53978786882c4a1b4435169ce230e45bc9702a3a/benchmarks/BENCH_MANIFEST.json "commit 53978786882c4a1b4435169ce230e45bc9702a3a") — 240/20/1169 track counts and SHA256 checksums, verified against all three JSONL files December 31. Evol samples have 199 run IDs, all autonomous_agent/T_full. All 2331 candidate/parent references exist in the public tree.
 
+Sources reviewed: 2026-12-31.
+
 <a id="kernel-agent-repro"></a>
 
 ### Kernel Agent Repro
@@ -3982,6 +4124,8 @@ lirz2026 · Project · 2026-12 · Evaluation Feedback
 - [commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7](https://github.com/lirz2026/RSI-Harness-Scheduler/blob/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7/labs/reference/cpu-test.json "commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7") — Initial public CPU measurement archive, four policies and 48 test segments.
 - [commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7](https://github.com/lirz2026/RSI-Harness-Scheduler/blob/3f1ab081c649d7948f4d8a59fa913e0edb33c2f7/labs/repeat/cpu-test.json "commit 3f1ab081c649d7948f4d8a59fa913e0edb33c2f7") — Second CPU measurement archive, separately retained from the first timing run.
 
+Sources reviewed: 2026-12-31.
+
 <a id="rsi-index-infra"></a>
 
 ### RSI-Index · Infra scope
@@ -4007,6 +4151,8 @@ HKU / CUHK · arXiv v1 · 2026-12 · Evaluation Feedback
 - [commit cad1c34df19304b3339de76c051f831be563e96a](https://github.com/Novix-Lab/RSI-Index/blob/cad1c34df19304b3339de76c051f831be563e96a/README.md "commit cad1c34df19304b3339de76c051f831be563e96a") — Author-linked paper 2612.23623, isolated agent/assessment workflow and public task packages. Repository accessible December 31 after prior 404 checks. Source snapshot itself is from December 17.
 - [commit cad1c34df19304b3339de76c051f831be563e96a](https://github.com/Novix-Lab/RSI-Index/blob/cad1c34df19304b3339de76c051f831be563e96a/manifests/packages.json "commit cad1c34df19304b3339de76c051f831be563e96a") — 104 total packages, exactly 25 ai-for-ai-infrastructure entries: 5 FlashInfer-Bench, 10 KernelBench-Verified, 10 KernelGenBench. All referenced Infra archive paths exist in the public tree.
 - [commit cad1c34df19304b3339de76c051f831be563e96a](https://github.com/Novix-Lab/RSI-Index/blob/cad1c34df19304b3339de76c051f831be563e96a/tasks/ai-for-ai-infrastructure/KernelBench-Verified/README.md "commit cad1c34df19304b3339de76c051f831be563e96a") — Upstream provenance, preserved package layout, external assets and environment limitations.
+
+Sources reviewed: 2026-12-31.
 
 <a id="rsi-kv-cache"></a>
 
@@ -4576,6 +4722,8 @@ Tsinghua · arXiv v3 · 2026-05 · Evaluation Feedback
 - [commit 38a38190fa9b79f15ca7cf53f4ee3e2077193aeb](https://github.com/BonnieW05/KernelBenchX/blob/38a38190fa9b79f15ca7cf53f4ee3e2077193aeb/data/kbx_corpus/README.md "commit 38a38190fa9b79f15ca7cf53f4ee3e2077193aeb") — Historical replay schema 4: 352 before/after pairs and 1,760 GPU outcomes, unchanged-code cases, reference-revision flags, overlapping event views and test-content leakage. Replay does not update the models.
 - [arXiv v3](https://arxiv.org/abs/2605.04956v3 "arXiv v3") — Original May 6 first submission retained. V3 submitted December 29 at 02:05:12 UTC, observed December 31. Official comments identify protocol/result updates.
 - [arXiv v3](https://arxiv.org/html/2605.04956v3 "arXiv v3") — Author block · §3 strict/hybrid criteria · §4.1 configurations and GPU-matched baselines · §4.4 repair versus matched-candidate speed changes · §4.5 complete-timing denominators · Appendix E 352 adjacent-round pairs/1760 device records.
+
+Sources reviewed: 2026-12-31.
 
 <a id="sol-execbench"></a>
 

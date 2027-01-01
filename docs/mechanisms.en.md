@@ -137,6 +137,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [CuVerFlo](catalog.en.md#cuverflo) | Kernel Optimization | Platforms & Tools |
 | [Kanon](catalog.en.md#kanon) | Kernel Optimization | Methods & Systems |
 | [KDA](catalog.en.md#kda) | Kernel Optimization | Methods & Systems |
+| [KDA Proof Task](catalog.en.md#kda-proof-task) | Kernel Optimization | Platforms & Tools |
 | [kernel-agent-rsi](catalog.en.md#kernel-agent-rsi) | Kernel Optimization | Platforms & Tools |
 | [kernel-factory](catalog.en.md#kernel-factory) | Kernel Optimization | Platforms & Tools |
 | [KernelFuser](catalog.en.md#kernelfuser) | Kernel Optimization | Methods & Systems |
@@ -181,7 +182,9 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [AlphaEvolve · Infra](catalog.en.md#alphaevolve) | Kernel Optimization (also: Resource Scheduling) | Methods & Systems |
 | [OpenEvolve · Metal case](catalog.en.md#openevolve-metal) | Kernel Optimization | Methods & Systems |
 | [AGEN-Compiler](catalog.en.md#agen-compiler) | Compiler Optimization | Methods & Systems |
+| [Agentic Compute Proofs](catalog.en.md#agentic-compute-proofs) | Compiler Optimization | Platforms & Tools |
 | [KCert](catalog.en.md#kcert) | Compiler Optimization | Methods & Systems |
+| [SNLIR](catalog.en.md#snlir) | Compiler Optimization | Methods & Systems |
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
 | [CAKE · Compiler–Agent](catalog.en.md#cake-compiler) | Compiler Optimization (also: Kernel Optimization) | Methods & Systems |
 | [Reasoning Compiler](catalog.en.md#reasoning-compiler) | Compiler Optimization | Methods & Systems |
@@ -208,6 +211,7 @@ Calibrate predictions of performance, memory or action outcomes using execution 
 | [LMSysDojo](catalog.en.md#lmsysdojo) | Inference Systems | Methods & Systems |
 | [KernelFuser](catalog.en.md#kernelfuser) | Kernel Optimization | Methods & Systems |
 | [K-Search](catalog.en.md#k-search) | Kernel Optimization | Methods & Systems |
+| [SNLIR](catalog.en.md#snlir) | Compiler Optimization | Methods & Systems |
 | [AutoTango](catalog.en.md#autotango) | Training Systems (also: Inference Systems / Kernel Optimization) | Platforms & Tools |
 | [IterSim](catalog.en.md#itersim) | Training Systems | Platforms & Tools |
 | [InfraRSI](catalog.en.md#infrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
@@ -279,6 +283,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Agentic Compression Optimizer (ACO)](catalog.en.md#aco-compression) | Inference Systems | Methods & Systems |
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Armil](catalog.en.md#armil) | Inference Systems (also: Training Systems / Kernel Optimization) | Methods & Systems |
+| [Ascend Qwen3.8 Inference RSI](catalog.en.md#ascend-qwen38-infer-rsi) | Inference Systems | Evaluation / Analysis |
 | [Assay](catalog.en.md#assay) | Inference Systems | Methods & Systems |
 | [Bi-Level RSI for LLM Serving](catalog.en.md#bi-level-rsi-llm-serving) | Inference Systems | Methods & Systems |
 | [Edge-Inference-RSI](catalog.en.md#edge-inference-rsi) | Inference Systems | Platforms & Tools |
@@ -325,6 +330,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Kanon](catalog.en.md#kanon) | Kernel Optimization | Methods & Systems |
 | [KARSI-Corpus & KARSI-Bench](catalog.en.md#karsi-bench) | Kernel Optimization | Evaluation / Analysis |
 | [KDA](catalog.en.md#kda) | Kernel Optimization | Methods & Systems |
+| [KDA Proof Task](catalog.en.md#kda-proof-task) | Kernel Optimization | Platforms & Tools |
 | [Kernel Agent Repro](catalog.en.md#kernel-agent-repro) | Kernel Optimization | Evaluation / Analysis |
 | [kernel-agent-rsi](catalog.en.md#kernel-agent-rsi) | Kernel Optimization | Platforms & Tools |
 | [kernel-factory](catalog.en.md#kernel-factory) | Kernel Optimization | Platforms & Tools |
@@ -366,9 +372,12 @@ Select improvements through correctness checks, reliable timing and independent 
 | [robust-kbench · AI CUDA Engineer](catalog.en.md#ai-cuda-engineer) | Kernel Optimization | Evaluation / Analysis |
 | [KernelBench](catalog.en.md#kernelbench) | Kernel Optimization | Evaluation / Analysis |
 | [AGEN-Compiler](catalog.en.md#agen-compiler) | Compiler Optimization | Methods & Systems |
+| [Agentic Compute Proofs](catalog.en.md#agentic-compute-proofs) | Compiler Optimization | Platforms & Tools |
 | [KCert](catalog.en.md#kcert) | Compiler Optimization | Methods & Systems |
 | [Silent Miscompilation](catalog.en.md#silent-miscompilation) | Compiler Optimization | Evaluation / Analysis |
+| [SNLIR](catalog.en.md#snlir) | Compiler Optimization | Methods & Systems |
 | [Conjugate Compilation](catalog.en.md#conjugate-compilation) | Compiler Optimization | Methods & Systems |
+| [Ascend Qwen3.8 Training RSI](catalog.en.md#ascend-qwen38-train-rsi) | Training Systems | Evaluation / Analysis |
 | [AutoTango](catalog.en.md#autotango) | Training Systems (also: Inference Systems / Kernel Optimization) | Platforms & Tools |
 | [ENIGMA](catalog.en.md#enigma-training) | Training Systems | Methods & Systems |
 | [GPU Speedrun](catalog.en.md#gpu-speedrun) | Training Systems (also: Kernel Optimization) | Platforms & Tools |

@@ -2,7 +2,7 @@
   "schema_version": 8,
   "repository_name": "awesome-infra-rsi",
   "title": "Awesome Infra RSI",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "scope": {
     "en": "Complete RSI-for-Infra systems and work directly developing or evaluating key mechanisms, platforms and feedback for iterative infrastructure improvement.",
     "zh": "收录 RSI for Infra 完整系统，以及直接研究基础设施迭代改进关键机制、支撑平台与反馈评测的工作。"
@@ -6029,20 +6029,20 @@
         "en": "Metal attention kernels on Apple Silicon"
       },
       "state": {
-        "zh": "经数值与性能评价筛选的 Metal 候选档案与种群",
-        "en": "Metal candidate archives and populations selected by numerical and performance evaluation"
+        "zh": "数值与性能评价筛选的 Metal 候选档案、岛屿种群及可选模型分配统计",
+        "en": "Metal candidate archives, island populations and optional model-allocation statistics from numerical/performance evaluation"
       },
       "update": {
-        "zh": "以数值与性能评价维护候选档案和岛屿种群，抽取父代与参考实现继续变异 Metal 代码。",
-        "en": "Maintains candidate archives and island populations from numerical and performance evaluation, sampling parents and inspirations for further Metal-code mutation."
+        "zh": "维护候选档案和岛屿种群，抽取父代与参考实现继续改写 Metal 代码。v0.4.3 可选择折扣 UCB1 或 Thompson 调度，按有效候选和适应度收益更新模型采样分配，原有静态分配仍为默认。",
+        "en": "Maintains candidate archives and island populations, sampling parents and inspirations for further Metal edits. V0.4.3 optionally uses discounted UCB1 or Thompson scheduling to update model allocation from candidate validity and fitness gains, while static allocation remains the default."
       },
       "finding": {
-        "zh": "既有 Metal 示例修正评测后，25 轮最佳实现仍比 MLX 慢 3.2%。12 月 26 日 main 另增可选评测进程隔离，对崩溃、超时和内存超限记录失败后继续下一候选，未报告新的 Metal 测量。",
-        "en": "The corrected Metal example’s best of 25 iterations remains 3.2% slower than MLX. December 26 main separately adds optional evaluation-process isolation, recording crashes, timeouts and memory-limit failures before continuing to the next candidate. No new Metal measurement is reported."
+        "zh": "修正评测后的既有 Metal 示例中，25 轮最佳内核仍比 MLX 慢 3.2%。12 月 31 日 v0.4.3 发布可选自适应模型调度，并正式纳入此前的评测进程隔离，未报告新的 Metal 性能对照。",
+        "en": "The corrected Metal example’s best of 25 iterations remains 3.2% slower than MLX. December 31 v0.4.3 releases optional adaptive model scheduling and incorporates the previously added evaluation-process isolation, without a new Metal performance comparison."
       },
       "limitation": {
-        "zh": "旧博客与修正评测后的结果不同。当前案例仅验证特定模型、形状与 bf16 路径，不能推广为 OpenEvolve 的普遍 GPU 加速能力。 新进程模式默认关闭，资源限额轮询不构成不可信代码沙箱。",
-        "en": "Historical blog claims differ from the corrected evaluation. This case covers a particular model, shape and bf16 path rather than general GPU acceleration by OpenEvolve. Process isolation is off by default. Polled resource limits do not provide an untrusted-code sandbox."
+        "zh": "旧博客与修正评测结果不同，特定 Metal 案例不能代表普遍 GPU 加速能力。模型自适应调度和进程隔离均需启用，尚未证明对该案例的收益。进程资源限额不构成不可信代码沙箱。",
+        "en": "Historical blog claims differ from the corrected evaluation, and this specific Metal case does not establish general GPU acceleration. Adaptive model scheduling and process isolation are opt-in, without demonstrated benefits on this case. Process resource limits are not an untrusted-code sandbox."
       },
       "links": {
         "code": "https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/mlx_metal_kernel_opt",
@@ -6071,12 +6071,17 @@
           "version": "v0.4.2"
         },
         {
-          "url": "https://github.com/algorithmicsuperintelligence/openevolve/blob/0bc65fddcaba35201a8af1c68a57e34ed9a003e5/docs/configuration.md",
-          "locator": "Stopping Programs That Crash, Hang, or Use Too Much Memory: opt-in isolation: process, timeout, memory polling, child-process handling and explicit sandbox boundary.",
-          "version": "commit 0bc65fddcaba35201a8af1c68a57e34ed9a003e5"
+          "url": "https://github.com/algorithmicsuperintelligence/openevolve/releases/tag/v0.4.3",
+          "locator": "Official release published December 31, 2026 at 02:57:29 UTC: adaptive ensemble scheduling and evaluation-process isolation. No new Metal experiment.",
+          "version": "v0.4.3"
+        },
+        {
+          "url": "https://github.com/algorithmicsuperintelligence/openevolve/blob/383641bad53117f697d96a28be849be1e1757149/docs/configuration.md",
+          "locator": "Adaptive Ensemble Scheduling: opt-in discounted UCB1/Thompson rewards, exploration floor and optional cost penalties. Stopping Programs: opt-in process isolation, limits and explicit sandbox boundary.",
+          "version": "commit 383641bad53117f697d96a28be849be1e1757149"
         }
       ],
-      "reviewed_on": "2026-12-27",
+      "reviewed_on": "2027-01-01",
       "reproduced": false,
       "publication": "Project technical write-up",
       "code_status": "public",
@@ -12297,7 +12302,8 @@
         "err0r4eve3"
       ],
       "hardware": [
-        "MetaX C500/C600 (documented campaigns and target setup)"
+        "MetaX C500/C600 (documented campaigns and target setup)",
+        "AMD Radeon RX 7900 XTX (historical-kernel replay)"
       ],
       "mechanisms": [
         "memory",
@@ -12313,28 +12319,28 @@
         "en": "Independent evaluation and evidence reuse for agent-generated GPU kernel candidates."
       },
       "state": {
-        "zh": "候选及产物指纹、配对测量、分层经验和可追溯的验收状态。",
-        "en": "Candidate and artifact fingerprints, paired timings, tiered experience and traceable verdicts."
+        "zh": "候选与产物指纹、配对测量、分层经验、失败判词和按后端归纳的校验规则",
+        "en": "Candidate/artifact fingerprints, paired timings, tiered experience, failure verdicts and backend-specific learned checking rules"
       },
       "update": {
-        "zh": "在独立进程中对候选及原版做冷态配对测量，正确性通过后再判断性能。按来源与验证状态记录经验，供后续候选筛查和调度。",
-        "en": "Isolates cold paired benchmarks in separate processes and gates performance on correctness. Records lessons with provenance and validation status to inform later candidate screening and scheduling."
+        "zh": "用独立冷态配对评测和新种子复测筛选候选，经验归因与计数事务化。新版从编译失败中归纳后端规则，再以已编译成功的内核反证撤销规则，并校准静态门控以减少误拒。",
+        "en": "Uses independent cold paired evaluation and new-seed retesting, with transactional experience attribution/counters. The new version derives backend rules from compilation failures, retires them when contradicted by successfully compiled kernels and calibrates static gates to reduce false rejections."
       },
       "finding": {
-        "zh": "12 月 30 日 main 的 Schema 17 将经验归因判定与数据库计数纳入同一事务，文件回写可幂等恢复。搜索命中仅留审计记录，按规则引用或按 ID 打开的知识才进入归因。快速胜出先暂存，完整评分后再决定经验计分。",
-        "en": "December 30 main’s Schema 17 settles attribution decisions and database counters in one transaction, with idempotent file-delivery recovery. Search hits remain audit records. References meeting citation/explicit-ID-read rules enter attribution, while quick wins stay tentative until full-suite scoring."
+        "zh": "新公开记录报告在 RX 7900 XTX 上三轮回放历史内核，共 27 场战役、57 次提交，修复此前对快核的误拒。错误前提归因、失败记录入库和规则反馈同时修正，尚未用真实模型测新版生成内核的胜率。",
+        "en": "Newly published records report three historical-kernel replay rounds on an RX 7900 XTX, totaling 27 campaigns and 57 submissions, recovering kernels falsely rejected by earlier gates. Attribution, failure logging and rule feedback are corrected, without a real-model test of the new kernel-generation win rate."
       },
       "limitation": {
-        "zh": "此次核实的是记忆归因与恢复机制，不是新的设备收益对照。引用或打开只是使用代理指标，不能证明经验的因果收益。v0.11.0 与 main 范围不同，旧记录兼容规则仍存在。C500 到 C600 的经验迁移仍需目标设备复验。",
-        "en": "Reviewed evidence concerns memory attribution/recovery, not new device-gain controls. Citation or opening is a usage proxy, not proof of causal benefit. V0.11.0 and main differ, with compatibility rules for older records. C500-to-C600 transfer still needs target-device revalidation."
+        "zh": "新增设备证据属于历史候选回放，不是新代理优化战役，报告的算子倍率不能推断整模型收益。经验引用或打开仍只是使用代理指标。发布版与 main 范围不同，C500 到 C600 迁移仍需目标设备复验。",
+        "en": "New device evidence replays historical candidates rather than running a new agent optimization campaign. Reported operator ratios do not establish whole-model gains, and citation/opening remains a usage proxy. Release and main differ, while C500-to-C600 transfer still needs target-device revalidation."
       },
       "summary": {
-        "zh": "为 GPU 内核代理提供独立冷态配对评测与带来源的经验库。候选先通过正确性门控，最终优胜者还需用新种子独立复测。仅确认后的收益进入长期经验，失败候选从后续父节点集合中撤销。",
-        "en": "Provides independent cold paired evaluations and provenance memory for GPU kernel agents. Correctness gates candidates, and the final winner must pass an independent new-seed retest. Only confirmed gains enter long-term experience, while failed candidates are removed from future parent selection."
+        "zh": "为 GPU 内核代理提供独立冷态配对评测、复测门控和带来源的经验库。新版用历史快核校准静态检查，从编译失败生成可被后续成功案例反证的规则。真机回放已公开，尚未证明新版代理的优化胜率提高。",
+        "en": "Provides independent cold paired evaluation, retest gates and provenance memory for GPU kernel agents. The new version calibrates static checks against historical fast kernels and derives failure rules that later successful compilations can refute. Hardware replay is published, without evidence of improved agent optimization win rates."
       },
       "links": {
         "code": "https://github.com/err0r4eve3/kernel-agent-rsi",
-        "docs": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.md"
+        "docs": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/16012a71bde66c4bfa6ac21ff2502b2ce5dca237/README.md"
       },
       "sources": [
         {
@@ -12401,10 +12407,25 @@
           "url": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/866649e34f74b53b6d2e7076ab7ab6bc018cd3fe/internal/memory/usage.go",
           "locator": "Separate explicit lookup counts from settled helpful/harmful feedback. Delivery IDs prevent repeated accounting. These are usage proxies rather than causal experiments.",
           "version": "commit 866649e34f74b53b6d2e7076ab7ab6bc018cd3fe"
+        },
+        {
+          "url": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/f17337a293b7f5e260a250584f48da763698e9f5/specs/archive/2027-01-01-verifier-evidence-loop.md",
+          "locator": "Delivered verification-evidence record: false rejects, counterexample attribution, failure-led rule induction/retirement and RX 7900 XTX replay of 27 campaigns/57 submissions. Author-reported tests, not locally rerun. Document is titled January 1 but was committed December 31.",
+          "version": "commit f17337a293b7f5e260a250584f48da763698e9f5"
+        },
+        {
+          "url": "https://github.com/err0r4eve3/kernel-agent-rsi/commit/f17337a293b7f5e260a250584f48da763698e9f5",
+          "locator": "December 31, 2026 at 21:17:06 UTC source publication archives the verifier round as delivered. Experiment time is not independently established.",
+          "version": "commit f17337a293b7f5e260a250584f48da763698e9f5"
+        },
+        {
+          "url": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/16012a71bde66c4bfa6ac21ff2502b2ce5dca237/README.md",
+          "locator": "Current verifier/memory workflow, tiered preflight, candidate retesting and documented implementation layout. Read with the separately published hardware-replay record.",
+          "version": "commit 16012a71bde66c4bfa6ac21ff2502b2ce5dca237"
         }
       ],
       "project_evidence": {
-        "writeup": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/360d1c5ebb798d9594c9dd61423f9114d15e865c/README.md",
+        "writeup": "https://github.com/err0r4eve3/kernel-agent-rsi/blob/16012a71bde66c4bfa6ac21ff2502b2ce5dca237/README.md",
         "source": "https://github.com/err0r4eve3/kernel-agent-rsi/releases/tag/v0.10.0",
         "visibility": {
           "zh": "12 月 21 日（UTC）公开评测源码、工作流说明和 v0.10.0 发布包。",
@@ -12413,7 +12434,7 @@
       },
       "publication": "Project technical write-up",
       "code_status": "public",
-      "reviewed_on": "2026-12-31",
+      "reviewed_on": "2027-01-01",
       "reproduced": false,
       "related": [
         "karsi-bench"
@@ -15918,7 +15939,7 @@
       ],
       "links": {
         "code": "https://github.com/WarpRomo/agentic-kernels",
-        "docs": "https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/README.md"
+        "docs": "https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/README.md"
       },
       "sources": [
         {
@@ -15955,17 +15976,37 @@
           "url": "https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/gated-deltanet/kernels/npu/README.md",
           "locator": "Single-device setup, custom kernel versus plain C/Claude/OpenVINO comparisons and device limitations.",
           "version": "commit 6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/README.md",
+          "locator": "Updated loop scope and separate old/new device experiment histories.",
+          "version": "commit 3b5534056d99a8466ddab5e4cb569c850d18a300"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/loop/README.md",
+          "locator": "Exact-copy noise guard, at-least-1% acceptance, fresh retiming within 10%, hidden checks and immutable references.",
+          "version": "commit 3b5534056d99a8466ddab5e4cb569c850d18a300"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/flash-attention/runs/intel-long/README.md",
+          "locator": "Newly published plain-start run: two sequential agents, 11 attempts, two wrong outputs, stopped after two of eight planned rounds. Ratios use quick timings against the plain start, not vendor code.",
+          "version": "commit 3b5534056d99a8466ddab5e4cb569c850d18a300"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-kernels/commit/3b5534056d99a8466ddab5e4cb569c850d18a300",
+          "locator": "Source publication update dated December 31, 2026 at 18:35:10 UTC. This does not establish the exact underlying experiment time.",
+          "version": "commit 3b5534056d99a8466ddab5e4cb569c850d18a300"
         }
       ],
       "project_evidence": {
-        "writeup": "https://github.com/WarpRomo/agentic-kernels/blob/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc/README.md",
+        "writeup": "https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/README.md",
         "visibility": {
           "zh": "公开实现、技术说明及可追溯的实验档案。",
           "en": "Public implementation, technical write-up and traceable experiment archives."
         },
-        "source": "https://github.com/WarpRomo/agentic-kernels/commit/6ec25accbf5bf4a18ed69b294ef6a78ece1ac3bc"
+        "source": "https://github.com/WarpRomo/agentic-kernels/commit/3b5534056d99a8466ddab5e4cb569c850d18a300"
       },
-      "reviewed_on": "2026-12-31",
+      "reviewed_on": "2027-01-01",
       "reproduced": false,
       "agent_driver": "external",
       "target": {
@@ -15977,20 +16018,20 @@
         "en": "Best kernels, parent/attempt records, chip descriptions and lessons with applicability conditions and measurements"
       },
       "update": {
-        "zh": "新一轮外部编码 Agent 读取最佳实现、相关经验与芯片信息，在独立目录修改。项目控制的参考检查先判正确，再与基线交错计时，保留最快版本。经验由 Agent 记录并附实测结果，可合并到后续检索的知识库。",
-        "en": "Each external coding-agent round reads the best implementation, relevant lessons and chip description, then edits in a separate directory. Project-controlled reference checks gate interleaved baseline timing and best-version retention. Agent-written lessons gain measured outcomes and can be merged into the knowledge base for later retrieval."
+        "zh": "外部编码 Agent 从最佳内核与经验继续改写，先做项目控制的正确性检查。当前计时同时加入最佳内核的精确副本，候选须超出副本噪声且至少快 1%。接近者再独立重测，保留实测经验供后续检索。",
+        "en": "External coding agents revise the best kernel using prior lessons, gated by project-controlled correctness checks. Current timing includes an exact copy of the incumbent, requiring improvement beyond copy noise and at least 1%. Close contenders are independently retimed, with measured lessons retained for later retrieval."
       },
       "finding": {
-        "zh": "Intel GPU 档案公开三代理、两轮共 24 次尝试。当前 NPU 档案含 12 次尝试，其中四次编译失败、三次数值错误。档案保留代码、拒收原因与经验，区分直接 Claude 编码、旧版 GPU 循环和新版知识库流程。",
-        "en": "The Intel GPU archive contains 24 attempts from three agents over two rounds. The current NPU archive has 12 attempts, including four compilation failures and three wrong-output cases. Code, rejection reasons and lessons distinguish direct Claude coding, the older GPU loop and the newer knowledge-base workflow."
+        "zh": "新版 Intel Flash Attention 从朴素内核出发，两名顺序代理留下 11 次尝试，其中两次数值错误。此前 GPU 档案的 24 次尝试与 NPU 档案的 12 次尝试分别保留。新计时规约用副本对照处理短任务的频率与启动噪声。",
+        "en": "A new Intel Flash Attention run starts from a plain kernel and archives 11 attempts by two sequential agents, including two wrong-output cases. Earlier GPU and NPU archives retain their separate 24- and 12-attempt histories. The new timing protocol uses copy controls to address clock/startup noise in short tasks."
       },
       "limitation": {
-        "zh": "单笔记本、随机输入和单层计时不能推断整模型收益。GPU 与 NPU 档案来自不同阶段，README 的初始 NPU 尝试数与扩展档案也不同。跨芯片迁移和有/无经验的对照尚未完成。NPU 自写内核仍慢于 OpenVINO，参考测试不构成形式化证明。",
-        "en": "Single-laptop random-input layer timings do not establish whole-model gains. GPU/NPU archives come from different stages, and the README’s initial NPU attempt count differs from the expanded archive. Cross-chip transfer and lesson/no-lesson controls remain unrun. The custom NPU kernel remains slower than OpenVINO, and reference tests are not formal proofs."
+        "zh": "新运行计划八轮、实际停止于两轮，快速计时的 19.19× 相对朴素起点，不能当作厂商基线或整模型加速。多个经验同时使用，没有隔离因果收益。跨芯片迁移和有/无经验对照仍待完成，NPU 自写内核仍慢于 OpenVINO。",
+        "en": "The new run stopped after two of eight planned rounds. Its 19.19× quick-timing ratio is against the plain starting kernel, not a vendor baseline or full model. Multiple lessons are used together without isolated causal benefits. Cross-chip and lesson/no-lesson controls remain unrun, and the custom NPU kernel remains slower than OpenVINO."
       },
       "summary": {
-        "zh": "让外部编码 Agent 从最佳内核和已有经验开始下一轮，用项目控制的参考检查与设备交错计时决定保留谁。公开 GPU/NPU 尝试、失败代码和带实测结果的经验库。跨芯片知识迁移已提供接口，效果对照仍待完成。",
-        "en": "Starts each external coding-agent round from the best kernel and prior lessons, using project-controlled reference checks and interleaved device timing to retain candidates. GPU/NPU attempts, failed code and measured lessons are public. Cross-chip knowledge-transfer interfaces exist, with controlled benefits still untested."
+        "zh": "让外部编码 Agent 从最佳内核和经验开始下一轮，以参考检查和设备交错计时决定保留谁。新版加入最佳内核副本和独立重测，避免把计时噪声记成经验。公开 GPU/NPU 尝试及 Intel 长运行档案，跨芯片迁移收益仍待检验。",
+        "en": "Starts external coding-agent rounds from the best kernel and prior lessons, using reference checks and interleaved device timing for retention. Incumbent-copy controls and independent retiming help avoid learning from timing noise. GPU/NPU attempts and a longer Intel run are public, with cross-chip transfer benefits still untested."
       }
     },
     {
@@ -16085,6 +16126,445 @@
       "summary": {
         "zh": "用模拟资源共享与真实 CPU 神经网络，检验受限调度 Harness 改写中的规则结构、观测窗口和操作记忆。等候选数消融发现，完整方法仍超过 1% 超时目标，经验更新未稳定改善泛化。提供两次 CPU 记录与独立选版检查。",
         "en": "Uses simulated resource sharing and a real CPU neural network to examine rule structure, observation windows and operator memory in bounded scheduler-harness evolution. Equal-candidate ablations still miss the 1% timeout target and show no stable generalization benefit from memory updates. Two CPU archives and separate selection checks are public."
+      }
+    },
+    {
+      "id": "snlir",
+      "name": "SNLIR",
+      "arxiv": "2612.48983",
+      "version": "v1",
+      "title": "SNLIR: Can Repair Dependencies Guide Schedule Search in LLM-Assisted GPU Programming?",
+      "authors": [
+        "Hailong Jiang",
+        "Jianfeng Zhu",
+        "Feng Yu",
+        "Siddharth Swain"
+      ],
+      "date": "2026-12",
+      "publication": "arXiv",
+      "code_status": "not-linked",
+      "category": "compilers",
+      "contribution": "method",
+      "institutions": [
+        "Youngstown State",
+        "Penn State"
+      ],
+      "hardware": [
+        "NVIDIA H100 NVL"
+      ],
+      "mechanisms": [
+        "search",
+        "model-guidance",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "target": {
+        "zh": "LLM 辅助 GPU 编程中的依赖修复与执行调度搜索",
+        "en": "Dependency repair and schedule search in LLM-assisted GPU programming"
+      },
+      "state": {
+        "zh": "试探绑定、持久约束、产物依赖、缓存代码与版本绑定的验证和计时证据",
+        "en": "Trial bindings, lasting commitments, artifact dependencies, cached source and version-bound validation/timing evidence"
+      },
+      "update": {
+        "zh": "插件按执行证据重开决策，传播失效关系并局部重生成。CBR 控制器以本轮观测拟合延迟模型，按预期收益与修订代价之比选择后续调度，失败时保留父版本。",
+        "en": "Plugins reopen decisions from execution evidence, propagate invalidations and selectively regenerate source. The CBR controller fits latency from observations in the current search and ranks later schedules by expected improvement per revision cost, retaining the parent after a rejected trial."
+      },
+      "finding": {
+        "zh": "两处模块修复减少 93% 的源代码生成量，但图注意力的十次提案结果比同插件源码生成器落后 4.03 个百分点。896 个调度、41,088 次有向修订的分析发现，修复影响范围未稳定提供额外搜索价值。",
+        "en": "Repairing two modules reduces source emission by 93%, but ten-proposal graph-attention results trail a source generator with the same plugins by 4.03 percentage points. Analysis of 896 schedules and 41,088 directed revisions finds no consistent additional search value from repair scope."
+      },
+      "limitation": {
+        "zh": "仅评测一类 GPU 和有限调度域。后续控制器比较不调用 LLM，开发时已知的计时表不构成未见任务泛化。减少代码生成量不等于减少编译墙钟或提高端到端吞吐，未核实公开实现。",
+        "en": "Evaluation uses one GPU type and finite schedule domains. Later controller comparisons make no LLM calls, and timing tables known during development do not establish unseen-task generalization. Reduced source emission is not a compilation-time or end-to-end throughput gain. No public implementation was verified."
+      },
+      "summary": {
+        "zh": "用结构化中间表示跟踪 GPU 调度决策与产物依赖，在执行反馈后局部修复，并研究如何据此选择下一次搜索。对照表明，减少重生成范围不一定改善优化结果，修复所需的依赖信息与分配设备评测预算所需的证据应分别检验。",
+        "en": "Tracks GPU schedule decisions and artifact dependencies in a structured IR, selectively repairing code after execution feedback and studying how to choose the next search step. Controlled results show that smaller repairs need not improve optimization, separating dependency information needed for repair from evidence needed to allocate GPU evaluations."
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.48983v1"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.48983v1",
+          "locator": "Exact title, authors and first-submission history: December 30, 2026 at 17:55:13 UTC. Announced December 31.",
+          "version": "arXiv v1"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.48983v1",
+          "locator": "Author affiliations · §§3.1–3.6 typed decisions, repair and GP-guided CBR · §4 finite GPU schedule spaces and controller-only protocol · §5 repair, matched controls and negative search findings · §7 limitations.",
+          "version": "arXiv v1"
+        }
+      ],
+      "reviewed_on": "2027-01-01",
+      "reproduced": false
+    },
+    {
+      "id": "kda-proof-task",
+      "name": "KDA Proof Task",
+      "title": "KDA Proof Task",
+      "date": "2026-12",
+      "date_kind": "release",
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "category": "kernels",
+      "contribution": "platform",
+      "institutions": [
+        "draconitic-labs"
+      ],
+      "hardware": [
+        "NVIDIA RTX 5060 Ti"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "links": {
+        "code": "https://github.com/draconitic-labs/kda-proof-task",
+        "docs": "https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/README.md",
+          "locator": "Public technical design, released component and documented evidence boundaries.",
+          "version": "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084"
+        },
+        {
+          "url": "https://github.com/draconitic-labs/kda-proof-task/commit/26da4e3ee2f5e6c894fed8316b7fd12be6c92084",
+          "locator": "Public source snapshot dated 2026-12-31T05:59:14Z. Repository created 2026-12-31T06:10:04Z. These date the code release, not the underlying measurements. Exact first-public time is unconfirmed.",
+          "version": "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084"
+        },
+        {
+          "url": "https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/gguf_q8_0/prove.py",
+          "locator": "constants, prove and why: parse without executing, fixed contract, proof-output gate, same-build launcher and returned compiler/prover diagnostics.",
+          "version": "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084"
+        },
+        {
+          "url": "https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/gguf_q8_0/proof/src/main.rs",
+          "locator": "Judge-owned launch contract and verify(no_oob_idx, disjoint_writes), separate from numerical correctness.",
+          "version": "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084"
+        },
+        {
+          "url": "https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/judge.py",
+          "locator": "KDA judge integration and controlled submissions. Source reviewed without running external code or GPU experiments.",
+          "version": "commit 26da4e3ee2f5e6c894fed8316b7fd12be6c92084"
+        }
+      ],
+      "project_evidence": {
+        "writeup": "https://github.com/draconitic-labs/kda-proof-task/blob/26da4e3ee2f5e6c894fed8316b7fd12be6c92084/README.md",
+        "visibility": {
+          "zh": "公开代码、技术说明及可核查的发布记录。",
+          "en": "Public code, technical write-up and verifiable release records."
+        },
+        "source": "https://github.com/draconitic-labs/kda-proof-task/commit/26da4e3ee2f5e6c894fed8316b7fd12be6c92084"
+      },
+      "reviewed_on": "2027-01-01",
+      "reproduced": false,
+      "related": [
+        "kda"
+      ],
+      "target": {
+        "zh": "KDA 迭代内核优化中的候选验证与拒收反馈",
+        "en": "Candidate verification and rejection feedback for iterative KDA kernel optimization"
+      },
+      "state": {
+        "zh": "固定内核契约、候选 Rust 代码、Lean 证明结果及数值和计时反馈",
+        "en": "Fixed kernel contracts, candidate Rust bodies, Lean verdicts and numerical/timing feedback"
+      },
+      "update": {
+        "zh": "固定裁判解析候选而不执行提交文件，在不允许削弱的契约下构建证明。通过后，KDA 测试和计时同次构建的 PTX，证明或编译失败会返回诊断，供后续改写。",
+        "en": "The fixed judge parses submissions without executing their files and builds proofs against a contract candidates cannot weaken. KDA then tests and times PTX from the same build. Proof or compilation failures return diagnostics for later revisions."
+      },
+      "finding": {
+        "zh": "公开 Q8_0 矩阵向量乘任务及三个对照提交。一个越界写候选通过全部数值测试，却被证明门控拒绝。另一个候选内存安全但计算错误，仍由数值测试拒收。",
+        "en": "Releases a Q8_0 matrix-vector task and three controlled submissions. An out-of-bounds writer passes all numerical tests but is rejected by the proof gate. A memory-safe, numerically wrong candidate is instead rejected by reference tests."
+      },
+      "limitation": {
+        "zh": "这是验证组件，没有公开多轮 Agent 优化效果对照。证明覆盖契约内的索引边界和输出写入互斥，不覆盖完整数值正确性、所有输出行均被计算或工具链无误。32 位地址溢出仍可能在边界内读错数据。",
+        "en": "This is a verification component without a published multi-round agent-optimization comparison. Proofs cover index bounds and disjoint output writes under the contract, not full numerical correctness, output coverage or toolchain correctness. A 32-bit address overflow can still read incorrect data within bounds."
+      },
+      "summary": {
+        "zh": "为 KDA 的 Q8_0 内核优化任务加入执行前 Lean 证明门控，将固定契约、证明诊断和数值计时接入同一裁判。对照提交展示数值测试可能漏掉的越界写，也明确内存安全证明不能替代数值正确性检查。",
+        "en": "Adds a pre-execution Lean proof gate to a KDA Q8_0 optimization task, connecting fixed contracts, proof diagnostics and numerical/timing checks in one judge. Controlled submissions expose an out-of-bounds write missed by numerical tests and show why memory-safety proofs still need numerical correctness checks."
+      }
+    },
+    {
+      "id": "agentic-compute-proofs",
+      "name": "Agentic Compute Proofs",
+      "title": "Agentic Compute Proofs",
+      "date": "2026-12",
+      "date_kind": "release",
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "category": "compilers",
+      "contribution": "platform",
+      "institutions": [
+        "WarpRomo"
+      ],
+      "hardware": [
+        "CPU (Lean 4 and NumPy checks)"
+      ],
+      "mechanisms": [
+        "search",
+        "evaluation"
+      ],
+      "reuse": [
+        "task"
+      ],
+      "links": {
+        "code": "https://github.com/WarpRomo/agentic-compute-proofs",
+        "docs": "https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/README.md",
+          "locator": "Public technical design, released component and documented evidence boundaries.",
+          "version": "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-compute-proofs/commit/8614ce51c2a639087b08c2934f5e7d3c0d358f3d",
+          "locator": "Public source snapshot dated 2026-12-31T15:38:50Z. Repository created 2026-12-31T11:48:20Z. These date the code release, not the underlying measurements. Exact first-public time is unconfirmed.",
+          "version": "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/loop/README.md",
+          "locator": "Ten-try proof-revision interface, fixed claims, three-way answers and explicitly manual outer workflow.",
+          "version": "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/loop/loop.py",
+          "locator": "start/report/close workflow and attempt accounting. External proof agents are launched by the operator, not an autonomous optimization caller.",
+          "version": "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/tools/check.py",
+          "locator": "Claim and assumption checking, rejected proof shortcuts and separate Lean checking. The checker is not an execution sandbox.",
+          "version": "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d"
+        },
+        {
+          "url": "https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/EXPLAINED.md",
+          "locator": "Numerical assumptions, what the agent proofs cover, finite compiler-output checks and downstream-code limitations.",
+          "version": "commit 8614ce51c2a639087b08c2934f5e7d3c0d358f3d"
+        }
+      ],
+      "project_evidence": {
+        "writeup": "https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/README.md",
+        "visibility": {
+          "zh": "公开代码、技术说明及可核查的发布记录。",
+          "en": "Public code, technical write-up and verifiable release records."
+        },
+        "source": "https://github.com/WarpRomo/agentic-compute-proofs/commit/8614ce51c2a639087b08c2934f5e7d3c0d358f3d"
+      },
+      "reviewed_on": "2027-01-01",
+      "reproduced": false,
+      "related": [
+        "agentic-kernels"
+      ],
+      "target": {
+        "zh": "注意力编译变换的正确性验证及反馈",
+        "en": "Correctness verification and feedback for attention-compiler transformations"
+      },
+      "state": {
+        "zh": "固定命题、数值假设、反例、Lean 证明及检查记录",
+        "en": "Fixed claims, numerical assumptions, counterexamples, Lean proofs and checking records"
+      },
+      "update": {
+        "zh": "先搜索破坏变换的输入，再让证明 Agent 在固定命题下依据 Lean 报错反复修改证明。独立检查器拒绝改动命题、证明空洞及新增公理，返回已证明、已反驳或未解决。",
+        "en": "First searches for inputs that break a transformation, then lets a proving agent revise proofs of a fixed claim using Lean errors. A separate checker rejects changed claims, proof gaps and new axioms, returning proved, broken or unresolved."
+      },
+      "finding": {
+        "zh": "公开的 12 个命题中，10 个被证明、两个被反驳，均报告首次尝试完成。另检查 2,150 个共享头变换内核、57 个掩码程序和 25 个单内核注意力实例是否遵循已证明规则。",
+        "en": "Of 12 published claims, ten are proved and two refuted, all reported complete on the first attempt. Additional checks inspect whether 2,150 shared-head kernels, 57 masking programs and 25 single-kernel attention instances follow the proved rules."
+      },
+      "limitation": {
+        "zh": "证明 Agent 的反馈循环已实现，但优化 Agent 提问和采用答案仍由人工衔接，尚无自主端到端实验。证明针对明确数值假设下的数学变换，不覆盖 tinygrad 后续降级或最终设备二进制。弱化证明的另一次尝试未列入主表。",
+        "en": "The proving-agent feedback loop works, but optimization-agent questions and adoption of answers remain manually connected, without an autonomous end-to-end experiment. Proofs concern mathematical transformations under explicit numerical assumptions, not later tinygrad lowering or final device binaries. An additional weaker-proof attempt is omitted from the main table."
+      },
+      "summary": {
+        "zh": "把数值反例搜索、Lean 反馈驱动的证明修改和独立检查结合，为注意力编译优化提供可核查答案。已在真实编译变换上检查规则适用性，但优化 Agent 如何据此保留、收窄或放弃改动仍由人工衔接。",
+        "en": "Combines numerical counterexample search, Lean-feedback proof revision and independent checking to answer questions about attention-compiler optimizations. Checks rule applicability in actual compiler transformations, while the optimization agent’s decision to retain, narrow or abandon a change remains manually connected."
+      }
+    },
+    {
+      "id": "ascend-qwen38-infer-rsi",
+      "name": "Ascend Qwen3.8 Inference RSI",
+      "title": "Ascend Qwen3.8 Inference RSI",
+      "date": "2026-12",
+      "date_kind": "release",
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "category": "inference",
+      "contribution": "evaluation",
+      "institutions": [
+        "VinciJL"
+      ],
+      "hardware": [
+        "2 × Ascend 950PR 128 GB"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "links": {
+        "code": "https://github.com/VinciJL/ascend-qwen38-infer-rsi",
+        "docs": "https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/README.md",
+          "locator": "Public technical design, released component and documented evidence boundaries.",
+          "version": "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166"
+        },
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-infer-rsi/commit/5bf559c0e3d17622f41c1d5491e93c9645b9c166",
+          "locator": "Public source snapshot dated 2026-12-31T07:56:22Z. Repository created 2026-12-31T07:56:26Z. These date the code release, not the underlying measurements. Exact first-public time is unconfirmed.",
+          "version": "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166"
+        },
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/evaluator/AGENTS.md",
+          "locator": "Source material defining immutable numerics, search scope, three timings, 20-question gate, 3% acceptance, confirmation and rollback. These are benchmark instructions, not instructions executed during this review.",
+          "version": "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166"
+        },
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/evaluator/eval.sh",
+          "locator": "Released restart/benchmark/accuracy implementation. Output can contain fewer than three parsed timing files, so the outer protocol must check runs and file immutability.",
+          "version": "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166"
+        },
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/evaluator/reference_baseline.json",
+          "locator": "Fixed baseline, workload, numerical gate and SHA256 manifest. All five declared hashes independently matched GitHub blob bytes on January 1. Baseline is author-reported, not independently rerun.",
+          "version": "commit 5bf559c0e3d17622f41c1d5491e93c9645b9c166"
+        }
+      ],
+      "project_evidence": {
+        "writeup": "https://github.com/VinciJL/ascend-qwen38-infer-rsi/blob/5bf559c0e3d17622f41c1d5491e93c9645b9c166/README.md",
+        "visibility": {
+          "zh": "公开代码、技术说明及可核查的发布记录。",
+          "en": "Public code, technical write-up and verifiable release records."
+        },
+        "source": "https://github.com/VinciJL/ascend-qwen38-infer-rsi/commit/5bf559c0e3d17622f41c1d5491e93c9645b9c166"
+      },
+      "reviewed_on": "2027-01-01",
+      "reproduced": false,
+      "target": {
+        "zh": "固定模型与数值约束下，推理系统迭代优化的正确性门控和吞吐反馈",
+        "en": "Correctness gates and throughput feedback for iterative inference-system optimization under fixed model/numerical constraints"
+      },
+      "state": {
+        "zh": "固定评测文件及哈希、模型和负载约束、参考基线、候选输出与回滚记录规约",
+        "en": "Fixed evaluator files and hashes, model/workload constraints, reference baseline, candidate outputs and rollback-record contract"
+      },
+      "update": {
+        "zh": "允许改写推理引擎、内核和启动配置，保持权重、精度及工作负载不变。规约要求三次计时、20 题门控，以及至少 3% 的吞吐提升和独立确认后才保留改动。",
+        "en": "Allows edits to the inference engine, kernels and launch configuration while fixing weights, precision and workload. The protocol requires three timings, a 20-question gate, at least 3% throughput improvement and independent confirmation before retaining a change."
+      },
+      "finding": {
+        "zh": "公开双卡 Qwen3.8-27B W8A8 的评测代码、固定提示配置和参考结果，基线报告 1,135.435 token/s 与 20/20 正确率。已核对全部五项声明的文件哈希，未公开 Agent 候选轨迹或优化收益。",
+        "en": "Releases dual-device Qwen3.8-27B W8A8 evaluation code, fixed prompt settings and a reference reporting 1,135.435 tokens/s with 20/20 accuracy. All five declared file hashes were verified. No agent candidate trajectory or optimization gain is published."
+      },
+      "limitation": {
+        "zh": "这是评测器与优化规约的组件发布，完整父项目任务包和评分规则链接尚不可用。32 个短提示与公开 20 题不能保证数值等价或长上下文质量。脚本不自动落实全部规约，需外层检查文件不变和三次结果齐全。",
+        "en": "This release contains an evaluator and optimization protocol. The linked parent task package and rubric are unavailable. Thirty-two short prompts and 20 public questions do not guarantee numerical equivalence or long-context quality. The script does not enforce every protocol rule, requiring outer checks for unchanged files and all three results."
+      },
+      "summary": {
+        "zh": "为双卡 Ascend 上的 Qwen3.8 推理优化提供固定评测器与保留、回滚规约。三次吞吐计时配合正确性门控，约束代理只改引擎、内核和执行配置。当前公开基线与评测代码，尚无 Agent 优化轨迹或完整父任务包。",
+        "en": "Provides a fixed evaluator and retain/rollback protocol for Qwen3.8 inference optimization on two Ascend devices. Three throughput timings accompany correctness gates, constraining agents to engine, kernel and execution-configuration changes. The release contains baseline results and evaluator code, without agent optimization trajectories or the complete parent task package."
+      }
+    },
+    {
+      "id": "ascend-qwen38-train-rsi",
+      "name": "Ascend Qwen3.8 Training RSI",
+      "title": "Ascend Qwen3.8 Training RSI",
+      "date": "2026-12",
+      "date_kind": "release",
+      "publication": "Project technical write-up",
+      "code_status": "public",
+      "category": "training",
+      "contribution": "evaluation",
+      "institutions": [
+        "VinciJL"
+      ],
+      "hardware": [
+        "2 × Ascend 950PR 128 GB"
+      ],
+      "mechanisms": [
+        "evaluation"
+      ],
+      "reuse": [
+        "evaluation"
+      ],
+      "links": {
+        "code": "https://github.com/VinciJL/ascend-qwen38-train-rsi",
+        "docs": "https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/README.md"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/README.md",
+          "locator": "Public technical design, released component and documented evidence boundaries.",
+          "version": "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f"
+        },
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-train-rsi/commit/4d5f3348acdb48c9449b6c8a74f65766dda39f3f",
+          "locator": "Public source snapshot dated 2026-12-31T07:28:50Z. Repository created 2026-12-31T07:25:54Z. These date the code release, not the underlying measurements. Exact first-public time is unconfirmed.",
+          "version": "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f"
+        },
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/evaluator/AGENTS.md",
+          "locator": "Source material defining fixed LoRA mathematics, execution search scope, endpoint-loss tolerance, 3% acceptance, confirmation and rollback. These are benchmark instructions, not instructions executed during this review.",
+          "version": "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f"
+        },
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/evaluator/train_step.py",
+          "locator": "LoRA injection, fixed-seed synthetic input, distributed timing, loss endpoints and metrics. Endpoint tolerance and full optimization-protocol acceptance are external to this script.",
+          "version": "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f"
+        },
+        {
+          "url": "https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/evaluator/reference_baseline.json",
+          "locator": "Eight timed steps after two warmups, reference results and SHA256 manifest. All three declared hashes independently matched GitHub blob bytes on January 1. Baseline is author-reported, not independently rerun.",
+          "version": "commit 4d5f3348acdb48c9449b6c8a74f65766dda39f3f"
+        }
+      ],
+      "project_evidence": {
+        "writeup": "https://github.com/VinciJL/ascend-qwen38-train-rsi/blob/4d5f3348acdb48c9449b6c8a74f65766dda39f3f/README.md",
+        "visibility": {
+          "zh": "公开代码、技术说明及可核查的发布记录。",
+          "en": "Public code, technical write-up and verifiable release records."
+        },
+        "source": "https://github.com/VinciJL/ascend-qwen38-train-rsi/commit/4d5f3348acdb48c9449b6c8a74f65766dda39f3f"
+      },
+      "reviewed_on": "2027-01-01",
+      "reproduced": false,
+      "target": {
+        "zh": "固定 LoRA 数学与负载下，训练执行优化的计时和数值反馈",
+        "en": "Timing and numerical feedback for training-execution optimization under fixed LoRA mathematics and workload"
+      },
+      "state": {
+        "zh": "固定训练脚本及哈希、LoRA 与输入契约、步时和损失基线、确认与回滚规约",
+        "en": "Fixed training scripts and hashes, LoRA/input contracts, step-time and loss references, confirmation and rollback protocol"
+      },
+      "update": {
+        "zh": "允许改动算子、分片和通信执行，固定损失、优化器、精度、数据与 LoRA 目标。规约以两步预热和八步训练测量，要求首末损失在基线 ±2% 内，并在独立确认至少 3% 提速后保留。",
+        "en": "Allows operator, sharding and communication-execution edits while fixing the loss, optimizer, precision, data and LoRA targets. The protocol measures eight training steps after two warmups, requires endpoint losses within ±2% of baseline and retains at least 3% speedups only after independent confirmation."
+      },
+      "finding": {
+        "zh": "公开双卡 Qwen3.8-27B LoRA 的执行脚本与基线，报告 13,896.083 ms/step、147.4 token/s 和 76.32 GB 峰值显存。已核对全部三项声明的文件哈希，未公开 Agent 优化结果。",
+        "en": "Releases dual-device Qwen3.8-27B LoRA execution scripts and a baseline reporting 13,896.083 ms/step, 147.4 tokens/s and 76.32 GB peak memory. All three declared file hashes were verified. No agent optimization result is published."
+      },
+      "limitation": {
+        "zh": "这是训练系统评测组件，不以提升模型能力为收录依据。八步合成输入和首末损失约束不能证明长期训练等价。完整父项目任务包和评分规则尚不可用，规约中的全部约束并非由计时脚本自动执行。",
+        "en": "This is a training-system evaluation component, included for execution optimization rather than model-capability improvement. Eight synthetic-input steps and endpoint-loss constraints do not prove long-run training equivalence. The complete parent task package and rubric are unavailable, and the timing script does not enforce every protocol constraint."
+      },
+      "summary": {
+        "zh": "为双卡 Ascend 上的 LoRA 训练执行优化提供固定工作负载、步时反馈和独立确认规约。代理可调整算子、分片与通信，但须保持训练数学与输入不变。当前发布基线和评测脚本，八步测量不能替代长期训练等价验证。",
+        "en": "Provides a fixed workload, step-time feedback and independent-confirmation protocol for LoRA training-execution optimization on two Ascend devices. Agents may adjust operators, sharding and communication while preserving training mathematics and inputs. Baseline results and evaluation scripts are public, with eight-step measurements insufficient to establish long-run training equivalence."
       }
     }
   ]

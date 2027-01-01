@@ -137,6 +137,7 @@
 | [CuVerFlo](catalog.md#cuverflo) | 内核优化 | 平台与工具 |
 | [Kanon](catalog.md#kanon) | 内核优化 | 方法与系统 |
 | [KDA](catalog.md#kda) | 内核优化 | 方法与系统 |
+| [KDA Proof Task](catalog.md#kda-proof-task) | 内核优化 | 平台与工具 |
 | [kernel-agent-rsi](catalog.md#kernel-agent-rsi) | 内核优化 | 平台与工具 |
 | [kernel-factory](catalog.md#kernel-factory) | 内核优化 | 平台与工具 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
@@ -181,7 +182,9 @@
 | [AlphaEvolve · Infra](catalog.md#alphaevolve) | 内核优化（兼及：资源调度） | 方法与系统 |
 | [OpenEvolve · Metal case](catalog.md#openevolve-metal) | 内核优化 | 方法与系统 |
 | [AGEN-Compiler](catalog.md#agen-compiler) | 编译优化 | 方法与系统 |
+| [Agentic Compute Proofs](catalog.md#agentic-compute-proofs) | 编译优化 | 平台与工具 |
 | [KCert](catalog.md#kcert) | 编译优化 | 方法与系统 |
+| [SNLIR](catalog.md#snlir) | 编译优化 | 方法与系统 |
 | [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 方法与系统 |
 | [CAKE · Compiler–Agent](catalog.md#cake-compiler) | 编译优化（兼及：内核优化） | 方法与系统 |
 | [Reasoning Compiler](catalog.md#reasoning-compiler) | 编译优化 | 方法与系统 |
@@ -208,6 +211,7 @@
 | [LMSysDojo](catalog.md#lmsysdojo) | 推理系统 | 方法与系统 |
 | [KernelFuser](catalog.md#kernelfuser) | 内核优化 | 方法与系统 |
 | [K-Search](catalog.md#k-search) | 内核优化 | 方法与系统 |
+| [SNLIR](catalog.md#snlir) | 编译优化 | 方法与系统 |
 | [AutoTango](catalog.md#autotango) | 训练系统（兼及：推理系统 / 内核优化） | 平台与工具 |
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
 | [InfraRSI](catalog.md#infrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
@@ -279,6 +283,7 @@
 | [Agentic Compression Optimizer (ACO)](catalog.md#aco-compression) | 推理系统 | 方法与系统 |
 | [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Armil](catalog.md#armil) | 推理系统（兼及：训练系统 / 内核优化） | 方法与系统 |
+| [Ascend Qwen3.8 Inference RSI](catalog.md#ascend-qwen38-infer-rsi) | 推理系统 | 评测与分析 |
 | [Assay](catalog.md#assay) | 推理系统 | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
 | [Edge-Inference-RSI](catalog.md#edge-inference-rsi) | 推理系统 | 平台与工具 |
@@ -325,6 +330,7 @@
 | [Kanon](catalog.md#kanon) | 内核优化 | 方法与系统 |
 | [KARSI-Corpus & KARSI-Bench](catalog.md#karsi-bench) | 内核优化 | 评测与分析 |
 | [KDA](catalog.md#kda) | 内核优化 | 方法与系统 |
+| [KDA Proof Task](catalog.md#kda-proof-task) | 内核优化 | 平台与工具 |
 | [Kernel Agent Repro](catalog.md#kernel-agent-repro) | 内核优化 | 评测与分析 |
 | [kernel-agent-rsi](catalog.md#kernel-agent-rsi) | 内核优化 | 平台与工具 |
 | [kernel-factory](catalog.md#kernel-factory) | 内核优化 | 平台与工具 |
@@ -366,9 +372,12 @@
 | [robust-kbench · AI CUDA Engineer](catalog.md#ai-cuda-engineer) | 内核优化 | 评测与分析 |
 | [KernelBench](catalog.md#kernelbench) | 内核优化 | 评测与分析 |
 | [AGEN-Compiler](catalog.md#agen-compiler) | 编译优化 | 方法与系统 |
+| [Agentic Compute Proofs](catalog.md#agentic-compute-proofs) | 编译优化 | 平台与工具 |
 | [KCert](catalog.md#kcert) | 编译优化 | 方法与系统 |
 | [Silent Miscompilation](catalog.md#silent-miscompilation) | 编译优化 | 评测与分析 |
+| [SNLIR](catalog.md#snlir) | 编译优化 | 方法与系统 |
 | [Conjugate Compilation](catalog.md#conjugate-compilation) | 编译优化 | 方法与系统 |
+| [Ascend Qwen3.8 Training RSI](catalog.md#ascend-qwen38-train-rsi) | 训练系统 | 评测与分析 |
 | [AutoTango](catalog.md#autotango) | 训练系统（兼及：推理系统 / 内核优化） | 平台与工具 |
 | [ENIGMA](catalog.md#enigma-training) | 训练系统 | 方法与系统 |
 | [GPU Speedrun](catalog.md#gpu-speedrun) | 训练系统（兼及：内核优化） | 平台与工具 |
