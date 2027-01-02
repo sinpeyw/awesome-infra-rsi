@@ -21,6 +21,7 @@
 | [Assay](catalog.md#assay) | 推理系统 | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
 | [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
+| [Fenjue & Sharinga](catalog.md#fenjue-sharinga) | 推理系统 | 方法与系统 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Inference Optimization Agent](catalog.md#inference-optimization-agent) | 推理系统 | 平台与工具 |
 | [kern-edge-skills](catalog.md#kern-edge-skills) | 推理系统 | 平台与工具 |
@@ -105,6 +106,7 @@
 | [Edge-Inference-RSI](catalog.md#edge-inference-rsi) | 推理系统 | 平台与工具 |
 | [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [FastRSI](catalog.md#fastrsi) | 推理系统 | 平台与工具 |
+| [Fenjue & Sharinga](catalog.md#fenjue-sharinga) | 推理系统 | 方法与系统 |
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Inference Optimization Agent](catalog.md#inference-optimization-agent) | 推理系统 | 平台与工具 |
@@ -128,6 +130,7 @@
 | [Autopoiesis](catalog.md#autopoiesis) | 推理系统 | 平台与工具 |
 | [InferRSI](catalog.md#inferrsi) | 推理系统 | 平台与工具 |
 | [kern](catalog.md#kern) | 推理系统（兼及：内核优化） | 平台与工具 |
+| [CUDA Performance Agent](catalog.md#cuda-performance-agent) | 内核优化 | 平台与工具 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
 | [Agentic kernels](catalog.md#agentic-kernels) | 内核优化 | 平台与工具 |
 | [AMD KernelForge](catalog.md#amd-kernelforge) | 内核优化 | 方法与系统 |
@@ -228,6 +231,7 @@
 | --- | --- | --- |
 | [Anydev-Auto](catalog.md#anydev-auto) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [Bi-Level RSI for LLM Serving](catalog.md#bi-level-rsi-llm-serving) | 推理系统 | 方法与系统 |
+| [Fenjue & Sharinga](catalog.md#fenjue-sharinga) | 推理系统 | 方法与系统 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [LocalAIOptimizer](catalog.md#local-ai-optimizer) | 推理系统 | 平台与工具 |
 | [RedRSI-Serve](catalog.md#redrsi-serve) | 推理系统 | 方法与系统 |
@@ -289,6 +293,7 @@
 | [Edge-Inference-RSI](catalog.md#edge-inference-rsi) | 推理系统 | 平台与工具 |
 | [EvoServe](catalog.md#evoserve-pku) | 推理系统 | 方法与系统 |
 | [FastRSI](catalog.md#fastrsi) | 推理系统 | 平台与工具 |
+| [Fenjue & Sharinga](catalog.md#fenjue-sharinga) | 推理系统 | 方法与系统 |
 | [FleetRSI](catalog.md#fleetrsi) | 推理系统 | 平台与工具 |
 | [GEAK v5](catalog.md#geak) | 推理系统（兼及：内核优化） | 方法与系统 |
 | [HotSwap-Bench](catalog.md#hotswap-bench) | 推理系统 | 评测与分析 |
@@ -315,6 +320,7 @@
 | [Stacking LLM Inference Optimizations](catalog.md#stacking-llm-inference) | 推理系统 | 评测与分析 |
 | [LLM4LLM](catalog.md#llm4llm) | 推理系统 | 方法与系统 |
 | [InferenceBench](catalog.md#inferencebench) | 推理系统 | 评测与分析 |
+| [CUDA Performance Agent](catalog.md#cuda-performance-agent) | 内核优化 | 平台与工具 |
 | [Agent-written tapeless adjoints](catalog.md#agent-written-tapeless-adjoints) | 内核优化 | 方法与系统 |
 | [Agentic kernels](catalog.md#agentic-kernels) | 内核优化 | 平台与工具 |
 | [AMD KernelForge](catalog.md#amd-kernelforge) | 内核优化 | 方法与系统 |
@@ -384,6 +390,7 @@
 | [HyperInfraRSI](catalog.md#hyperinfrarsi) | 训练系统（兼及：内核优化） | 方法与系统 |
 | [IterSim](catalog.md#itersim) | 训练系统 | 平台与工具 |
 | [NumericBridge](catalog.md#numericbridge) | 训练系统（兼及：推理系统） | 平台与工具 |
+| [Robust-RSI](catalog.md#robust-rsi) | 训练系统 | 评测与分析 |
 | [RSI-CCL](catalog.md#rsi-ccl) | 训练系统 | 方法与系统 |
 | [AlignDiag](catalog.md#aligndiag) | 训练系统 | 评测与分析 |
 | [ResearchBoost-Agent](catalog.md#researchboost-agent) | 训练系统（兼及：内核优化） | 平台与工具 |

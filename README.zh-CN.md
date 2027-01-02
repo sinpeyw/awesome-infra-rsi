@@ -26,7 +26,7 @@
 本仓库汇总 **AI 基础设施递归自改进（RSI）** 相关论文、项目与评测基准，覆盖内核优化、编译优化、推理系统、训练系统和资源调度。既收录完整系统，也收录直接研究经验复用、改进流程演化、优化代理训练与可靠反馈等关键环节的工作，以及支撑迭代优化的平台和评测。
 
 <!-- BEGIN UPDATED -->
-更新于 2027-01-01
+更新于 2027-01-02
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -72,6 +72,9 @@
 
 - **FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines**. Alibaba · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.45300v1)] [[详注](docs/catalog.md#fastrsi)]<br>
   `搜索进化` `模型引导` `评测反馈` — 通过驻留权重上的完整引擎重建、调度器回放模型和独立冷进程认证，降低 SGLang 等引擎的迭代试验成本。八候选回放达到 2.26 倍试验速率，五组消融的认证在线吞吐比冷重启搜索高 11.7%–42.9%。
+
+- **Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving**. Baidu · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.50314v1)] [[详注](docs/catalog.md#fenjue-sharinga)]<br>
+  `经验记忆` `搜索进化` `Harness 进化` `评测反馈` — 以内层代码搜索和外层架构探索优化 SGLang 推理，用独立诊断、数值门控和交错计时筛选改动。除保留更快的内核与调度，代理还改进常驻评测设施、技能卡和失败账本，缩短后续搜索周转。外层设计仍需工程师参与。
 
 - **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.16214v1)] [[详注](docs/catalog.md#fleetrsi)]<br>
   `搜索进化` `评测反馈` — 将无 GPU 的代理探索与有状态 GPU 执行池分离，按快照并行搜索服务引擎改动。候选在当前主干上重新验证后接纳，收益排序的推测验证与常驻引擎亲和调度提高有效试验吞吐。
@@ -151,11 +154,14 @@
 
 ## 内核优化
 
+- **CUDA Performance Agent**. TejasBhat99 · 项目 · 2027-01. [[代码](https://github.com/TejasBhat99/CUDA-Performance-Agent)] [[技术说明](https://github.com/TejasBhat99/CUDA-Performance-Agent/blob/593f9e5332ab1a860ec68d78b4231baa406024284a3f56df87596948c9bdc830/README.md)] [[详注](docs/catalog.md#cuda-performance-agent)]<br>
+  `内置 Agent` `搜索进化` `评测反馈` — 让本地代码模型根据 CUDA 编译、数值检查和设备计时反复改写内核，以配对复测决定保留或回退。公开提示、候选和拒收记录，12 项任务的一轮与三轮对照获得相同收益，展示迭代接口可运行但增加尝试未必改善结果。
+
 - **Agent-written tapeless adjoints: a rule-constrained writer-reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA**. Herts / RWTH Aachen · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.26419v1)] [[代码](https://github.com/greandrew/tad)] [[详注](docs/catalog.md#agent-written-tapeless-adjoints)]<br>
   `外部 Agent` `搜索进化` `评测反馈` `经验记忆` — 用写作者和独立审核者构造、验证并维护 C++ 与 CUDA 反向计算内核。伴随实现与依赖记录供后续改动复用，隐藏检查和故意修改正向代码的实验检验审核与维护流程。
 
-- **Agentic kernels**. WarpRomo · 项目 · 2026-12. [[代码](https://github.com/WarpRomo/agentic-kernels)] [[技术说明](https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/README.md)] [[详注](docs/catalog.md#agentic-kernels)]<br>
-  `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 让外部编码 Agent 从最佳内核和经验开始下一轮，以参考检查和设备交错计时决定保留谁。新版加入最佳内核副本和独立重测，避免把计时噪声记成经验。公开 GPU/NPU 尝试及 Intel 长运行档案，跨芯片迁移收益仍待检验。
+- **Agentic kernels**. WarpRomo · 项目 · 2026-12. [[代码](https://github.com/WarpRomo/agentic-kernels)] [[技术说明](https://github.com/WarpRomo/agentic-kernels/blob/bd8a22ad143dfaf57342cbba0ae0060e3b6bbed1/README.md)] [[详注](docs/catalog.md#agentic-kernels)]<br>
+  `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 让外部编码 Agent 从最佳内核和经验继续优化，以参考检查、副本噪声对照和交错复测决定保留。新增跨芯片迁移与 PyTorch 调用记录，既展示算子收益，也报告较小的模型收益和较高的代理成本，经验本身的贡献仍待隔离。
 
 - **AMD KernelForge: Long-Horizon GPU Kernel Optimization**. AMD · 项目 · 博客 2026-12. [[代码](https://github.com/AMD-AGI/Hyperloom/tree/e98ad3c675bd42e9618a471faa9be2be5f8c1c8d/src/kernelforge)] [[博客](https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html)] [[详注](docs/catalog.md#amd-kernelforge)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — Hyperloom 的长程内核优化组件，用独立评测保留正确且更快的实现，把候选、失败经验与剖析证据留给后续代理。AMD 在 GLM 5.2 的 21 个算子上各运行 48 小时，相对 AITER 的报告平均加速为 1.50×。
@@ -175,7 +181,7 @@
 - **CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels**. U. Dhaka / BUET · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.29125v1)] [[代码](https://github.com/meunaught/CuVerFlo)] [[详注](docs/catalog.md#cuverflo)]<br>
   `外部 Agent` `搜索进化` `评测反馈` — 用可反复调用的 Verus 验证器引导编码代理修订 Rust CUDA 内核和证明。冻结规格、PTX 检查及 GPU 参考对照共同把关。在五类 30 个 KernelBench 基础任务上，最佳代理在固定验证预算内全部通过。
 
-- **Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels**. InfynAI · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.41831v1)] [[产物](https://github.com/InfynAI-Research/KanonBench)] [[详注](docs/catalog.md#kanon)]<br>
+- **Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels**. InfynAI · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.41831v2)] [[产物](https://github.com/InfynAI-Research/KanonBench)] [[详注](docs/catalog.md#kanon)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 用流水瓶颈反馈、主机候选筛选和可迁移的调度知识库迭代优化 Ascend C 内核。屏蔽同算子知识检索的五轮消融中，知识复用使 910B2C 的 WHM 提高 10.5%，跨代迁移并重调优使 950PR 提高 20.2%。已公开内核与评测产物。
 
 - **KDA: Kernel Design Agents**. NVIDIA / CMU · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.38337v1)] [[代码](https://github.com/NVlabs/kda)] [[详注](docs/catalog.md#kda)]<br>
@@ -185,7 +191,7 @@
   `搜索进化` `评测反馈` — 为 KDA 的 Q8_0 内核优化任务加入执行前 Lean 证明门控，将固定契约、证明诊断和数值计时接入同一裁判。对照提交展示数值测试可能漏掉的越界写，也明确内存安全证明不能替代数值正确性检查。
 
 - **kernel-agent-rsi**. err0r4eve3 · 项目 · 2026-12. [[代码](https://github.com/err0r4eve3/kernel-agent-rsi)] [[技术说明](https://github.com/err0r4eve3/kernel-agent-rsi/blob/16012a71bde66c4bfa6ac21ff2502b2ce5dca237/README.md)] [[详注](docs/catalog.md#kernel-agent-rsi)]<br>
-  `经验记忆` `搜索进化` `评测反馈` — 为 GPU 内核代理提供独立冷态配对评测、复测门控和带来源的经验库。新版用历史快核校准静态检查，从编译失败生成可被后续成功案例反证的规则。真机回放已公开，尚未证明新版代理的优化胜率提高。
+  `经验记忆` `搜索进化` `评测反馈` — 为 GPU 内核代理提供冷态配对评测、独立终验和带来源的经验库。新版同步搜索与终验合同，并让首轮提示反映裁判实测要求。55 场真实模型留出对照显示输出 token 增加，首次提交收益尚无统计显著改善。
 
 - **kernel-factory**. gan3sh500 · 项目 · 2026-12. [[代码](https://github.com/gan3sh500/kernel-factory)] [[技术说明](https://github.com/gan3sh500/kernel-factory/blob/f7e8456852baf12618c22ac5f4d56782ceee99c8/README.md)] [[详注](docs/catalog.md#kernel-factory)]<br>
   `外部 Agent` `经验记忆` `搜索进化` `评测反馈` — 为外部编码 Agent 提供算子缺口发现、候选实现、三模式验证和冷态计时工具。Skill 要求在优化前读取经验、测试后记录新发现，让后续内核复用成功配置与失败教训。公开 L4 内核及模型栈测试，尚无记忆收益消融。
@@ -382,8 +388,8 @@
 - **AGEN-Compiler: An Agent-Assisted Meta-Compiler for Neural Network Accelerators**. Stanford / NVIDIA Research · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.29913v1)] [[详注](docs/catalog.md#agen-compiler)]<br>
   `外部 Agent` `搜索进化` `评测反馈` — 让编码代理构建可复用的加速器编译器组件，再由共享分析核心为新工作负载搜索映射。Gemmini 上 ResNet-18 平均比逐项生成代码快 1.40×。Trainium2 实验展示经专家指导后对新形状和模型的复用。
 
-- **Agentic Compute Proofs**. WarpRomo · 项目 · 2026-12. [[代码](https://github.com/WarpRomo/agentic-compute-proofs)] [[技术说明](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/README.md)] [[详注](docs/catalog.md#agentic-compute-proofs)]<br>
-  `搜索进化` `评测反馈` — 把数值反例搜索、Lean 反馈驱动的证明修改和独立检查结合，为注意力编译优化提供可核查答案。已在真实编译变换上检查规则适用性，但优化 Agent 如何据此保留、收窄或放弃改动仍由人工衔接。
+- **Agentic Compute Proofs**. WarpRomo · 项目 · 2026-12. [[代码](https://github.com/WarpRomo/agentic-compute-proofs)] [[技术说明](https://github.com/WarpRomo/agentic-compute-proofs/blob/6d4673173b8560fefffcce3d21fd60a8467e16d6/README.md)] [[详注](docs/catalog.md#agentic-compute-proofs)]<br>
+  `搜索进化` `评测反馈` — 结合数值反例搜索、Lean 证明修改和独立检查，为编译优化提供反馈。新版已有优化 Agent 主动提问并据答修改的案例，但两条模拟反例未在真实 NPU 复现。数学保证、真机验证与反馈收益分别记录。
 
 - **KCert: A Verified Optimizing Compiler for GPU Kernels**. UT Austin · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.18795v1)] [[详注](docs/catalog.md#kcert)]<br>
   `经验记忆` `搜索进化` `评测反馈` — 让代理搜索经 Rocq 证明的 MLIR Pass 组合，以分层验证淘汰无效序列，再实测保留高性能候选。搜索暴露缺失优化时，可先验证收益、证明新变换并扩充跨任务 Pass 库，将可复用的正确性保证带入后续搜索。
@@ -514,6 +520,9 @@
 
 - **Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels**. Stanford / EPFL · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.14258v1)] [[详注](docs/catalog.md#revolta)]<br>
   `评测反馈` — 为生成的机器学习内核提供跨 NVIDIA PTX、AMD ISA 与 Trainium NKI 的核验组件。事件图检查同步和竞争，共享表达式转换结合快速规范化与 Lean 证明。可复用重写降低重复核验成本，为后续内核生成提供反馈。
+
+- **Robust-RSI: Fault Repair in Autonomous Model Training for Recursive Self-Improvement**. SJTU / Shanghai AI Lab · arXiv · 2026-12. [[论文](https://arxiv.org/abs/2612.50976v1)] [[代码](https://github.com/SAIL-Research-Lab/Robust-RSI)] [[详注](docs/catalog.md#robust-rsi)]<br>
+  `评测反馈` — 用独立行为探针评测训练管线的迭代改写，区分模型分数提高与实现错误被修复。记录代码版本和父子关系后发现，代理会丢弃先前正确修复，也可能把新故障传给后续版本。继承对象是训练代码，模型权重每次重置。
 
 - **rocJITsu Kernel Check — Catching broken AMD GPU kernels without an AMD GPU**. DevManpreet5 · 项目 · 2026-12. [[代码](https://github.com/DevManpreet5/rocjitsu-kernel-check)] [[技术说明](https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/README.md)] [[详注](docs/catalog.md#rocjitsu-kernel-check)]<br>
   `评测反馈` — 评估在 GEAK 的 GPU 验收前用 CPU 仿真筛掉错误内核。对比原实现与候选的输出、保护区和竞态，返回 PASS/FAIL/UNCLEAR，并把失败原因送回代理。测量显示可减少部分 GPU 检查占用，但未验证完整代理运行或真实 AMD 设备收益。

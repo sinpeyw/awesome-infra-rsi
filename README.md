@@ -26,7 +26,7 @@
 A curated collection of papers, projects and benchmarks on **recursive self-improvement (RSI) for AI infrastructure**, covering kernel and compiler optimization, inference and training systems, and resource scheduling. It brings together complete systems and key components for experience reuse, improvement-process evolution, optimizer training and reliable feedback, alongside platforms and benchmarks for iterative optimization.
 
 <!-- BEGIN UPDATED -->
-Updated 2027-01-01
+Updated 2027-01-02
 <!-- END UPDATED -->
 
 <!-- BEGIN CONTENTS -->
@@ -72,6 +72,9 @@ Updated 2027-01-01
 
 - **FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines**. Alibaba · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.45300v1)] [[Notes](docs/catalog.en.md#fastrsi)]<br>
   `Search & Evolution` `Model Guidance` `Evaluation Feedback` — Reduces iterative trial costs for engines such as SGLang through complete engine reconstruction over resident weights, scheduler-replay modeling and independent cold-process certification. An eight-candidate replay reaches 2.26× the trial rate, with 11.7%–42.9% higher certified online throughput than cold-restart search across five ablations.
+
+- **Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving**. Baidu · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.50314v1)] [[Notes](docs/catalog.en.md#fenjue-sharinga)]<br>
+  `Memory` `Search & Evolution` `Harness Evolution` `Evaluation Feedback` — Optimizes SGLang serving through inner code search and outer architectural exploration, gated by separate diagnostics, numerical checks and interleaved timing. Agents retain faster kernels/schedules and revise resident evaluation infrastructure, skill cards and failure ledgers to accelerate later search. Outer design remains engineer-led.
 
 - **FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation**. Xiaohongshu / SJTU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.16214v1)] [[Notes](docs/catalog.en.md#fleetrsi)]<br>
   `Search & Evolution` `Evaluation Feedback` — Separates GPU-free agent exploration from a stateful GPU execution pool for parallel serving-engine optimization. Workers search pinned snapshots, while speculative integration revalidates candidates against the current trunk before acceptance. Affinity batching reuses resident engines, improving verified experiment throughput as agents and GPUs scale.
@@ -151,11 +154,14 @@ Updated 2027-01-01
 
 ## Kernel Optimization
 
+- **CUDA Performance Agent**. TejasBhat99 · Project · 2027-01. [[Code](https://github.com/TejasBhat99/CUDA-Performance-Agent)] [[Write-up](https://github.com/TejasBhat99/CUDA-Performance-Agent/blob/593f9e5332ab1a860ec68d78b4231baa406024284a3f56df87596948c9bdc830/README.md)] [[Notes](docs/catalog.en.md#cuda-performance-agent)]<br>
+  `Built-in Agent` `Search & Evolution` `Evaluation Feedback` — Uses a local code model to revise CUDA kernels from compilation, numerical checks and device timing, retaining or reverting changes through paired confirmation. Public prompts, candidates and rejection records show equal gains for one and three attempts across 12 tasks: a working iterative interface without benefits from additional attempts.
+
 - **Agent-written tapeless adjoints: a rule-constrained writer-reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA**. Herts / RWTH Aachen · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.26419v1)] [[Code](https://github.com/greandrew/tad)] [[Notes](docs/catalog.en.md#agent-written-tapeless-adjoints)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` `Memory` — Uses writer and independent reviewer agents to construct, verify and maintain C++ and CUDA reverse-mode kernels. Adjoint implementations and dependency records guide later changes. Hidden checks and deliberate primal-code mutations evaluate review and maintenance.
 
-- **Agentic kernels**. WarpRomo · Project · 2026-12. [[Code](https://github.com/WarpRomo/agentic-kernels)] [[Write-up](https://github.com/WarpRomo/agentic-kernels/blob/3b5534056d99a8466ddab5e4cb569c850d18a300/README.md)] [[Notes](docs/catalog.en.md#agentic-kernels)]<br>
-  `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Starts external coding-agent rounds from the best kernel and prior lessons, using reference checks and interleaved device timing for retention. Incumbent-copy controls and independent retiming help avoid learning from timing noise. GPU/NPU attempts and a longer Intel run are public, with cross-chip transfer benefits still untested.
+- **Agentic kernels**. WarpRomo · Project · 2026-12. [[Code](https://github.com/WarpRomo/agentic-kernels)] [[Write-up](https://github.com/WarpRomo/agentic-kernels/blob/bd8a22ad143dfaf57342cbba0ae0060e3b6bbed1/README.md)] [[Notes](docs/catalog.en.md#agentic-kernels)]<br>
+  `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Lets external coding agents continue from the best kernel and lessons, gated by reference checks, copy-noise controls and interleaved retesting. New cross-chip and PyTorch-call records show kernel gains alongside smaller model gains and substantial agent cost. The contribution of lessons remains unisolated.
 
 - **AMD KernelForge: Long-Horizon GPU Kernel Optimization**. AMD · Project · Blog 2026-12. [[Code](https://github.com/AMD-AGI/Hyperloom/tree/e98ad3c675bd42e9618a471faa9be2be5f8c1c8d/src/kernelforge)] [[Blog](https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html)] [[Notes](docs/catalog.en.md#amd-kernelforge)]<br>
   `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Hyperloom’s long-horizon kernel optimizer retains correct, faster variants under independent measurement and carries candidates, failed trials and profiles across agent rounds. AMD reports a mean 1.50× speedup over AITER after 48-hour campaigns for 21 GLM 5.2 operators.
@@ -175,7 +181,7 @@ Updated 2027-01-01
 - **CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels**. U. Dhaka / BUET · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.29125v1)] [[Code](https://github.com/meunaught/CuVerFlo)] [[Notes](docs/catalog.en.md#cuverflo)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Guides coding agents through successive Rust CUDA kernel and proof revisions with a callable Verus verifier. Frozen specifications, compiled PTX checks and GPU reference tests gate acceptance. The best agent passes all 30 selected KernelBench Level 1 tasks within the fixed verifier budget.
 
-- **Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels**. InfynAI · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.41831v1)] [[Artifacts](https://github.com/InfynAI-Research/KanonBench)] [[Notes](docs/catalog.en.md#kanon)]<br>
+- **Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels**. InfynAI · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.41831v2)] [[Artifacts](https://github.com/InfynAI-Research/KanonBench)] [[Notes](docs/catalog.en.md#kanon)]<br>
   `Memory` `Search & Evolution` `Evaluation Feedback` — Iterates Ascend C kernels using pipeline feedback, host-side candidate screening and reusable scheduling knowledge. Five-round ablations excluding same-operator knowledge from retrieval show a 10.5% WHM improvement on 910B2C and a 20.2% improvement on 950PR after cross-generation transfer and retuning. Kernels and evaluation artifacts are public.
 
 - **KDA: Kernel Design Agents**. NVIDIA / CMU · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.38337v1)] [[Code](https://github.com/NVlabs/kda)] [[Notes](docs/catalog.en.md#kda)]<br>
@@ -185,7 +191,7 @@ Updated 2027-01-01
   `Search & Evolution` `Evaluation Feedback` — Adds a pre-execution Lean proof gate to a KDA Q8_0 optimization task, connecting fixed contracts, proof diagnostics and numerical/timing checks in one judge. Controlled submissions expose an out-of-bounds write missed by numerical tests and show why memory-safety proofs still need numerical correctness checks.
 
 - **kernel-agent-rsi**. err0r4eve3 · Project · 2026-12. [[Code](https://github.com/err0r4eve3/kernel-agent-rsi)] [[Write-up](https://github.com/err0r4eve3/kernel-agent-rsi/blob/16012a71bde66c4bfa6ac21ff2502b2ce5dca237/README.md)] [[Notes](docs/catalog.en.md#kernel-agent-rsi)]<br>
-  `Memory` `Search & Evolution` `Evaluation Feedback` — Provides independent cold paired evaluation, retest gates and provenance memory for GPU kernel agents. The new version calibrates static checks against historical fast kernels and derives failure rules that later successful compilations can refute. Hardware replay is published, without evidence of improved agent optimization win rates.
+  `Memory` `Search & Evolution` `Evaluation Feedback` — Provides cold paired evaluation, independent final checks and provenance memory for GPU kernel agents. The new version synchronizes search/final contracts and exposes measured judge requirements in first-turn prompts. A 55-campaign real-model holdout shows higher output-token use without significant first-submission improvement.
 
 - **kernel-factory**. gan3sh500 · Project · 2026-12. [[Code](https://github.com/gan3sh500/kernel-factory)] [[Write-up](https://github.com/gan3sh500/kernel-factory/blob/f7e8456852baf12618c22ac5f4d56782ceee99c8/README.md)] [[Notes](docs/catalog.en.md#kernel-factory)]<br>
   `External Agent` `Memory` `Search & Evolution` `Evaluation Feedback` — Provides external coding agents with kernel-gap discovery, implementation scaffolds, three-mode verification and cold-memory timing. Its Skill reads lessons before optimization and records new findings afterward, carrying configurations and failures into later kernels. L4 kernel/stack tests are public, without a memory-benefit ablation.
@@ -382,8 +388,8 @@ Updated 2027-01-01
 - **AGEN-Compiler: An Agent-Assisted Meta-Compiler for Neural Network Accelerators**. Stanford / NVIDIA Research · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.29913v1)] [[Notes](docs/catalog.en.md#agen-compiler)]<br>
   `External Agent` `Search & Evolution` `Evaluation Feedback` — Uses coding agents to build reusable accelerator compiler components, then searches mappings for new workloads with a shared analytical core. On Gemmini, ResNet-18 averages 1.40× the speed of direct agent-written code. Expert-guided Trainium2 experiments demonstrate transfer to new shapes and models.
 
-- **Agentic Compute Proofs**. WarpRomo · Project · 2026-12. [[Code](https://github.com/WarpRomo/agentic-compute-proofs)] [[Write-up](https://github.com/WarpRomo/agentic-compute-proofs/blob/8614ce51c2a639087b08c2934f5e7d3c0d358f3d/README.md)] [[Notes](docs/catalog.en.md#agentic-compute-proofs)]<br>
-  `Search & Evolution` `Evaluation Feedback` — Combines numerical counterexample search, Lean-feedback proof revision and independent checking to answer questions about attention-compiler optimizations. Checks rule applicability in actual compiler transformations, while the optimization agent’s decision to retain, narrow or abandon a change remains manually connected.
+- **Agentic Compute Proofs**. WarpRomo · Project · 2026-12. [[Code](https://github.com/WarpRomo/agentic-compute-proofs)] [[Write-up](https://github.com/WarpRomo/agentic-compute-proofs/blob/6d4673173b8560fefffcce3d21fd60a8467e16d6/README.md)] [[Notes](docs/catalog.en.md#agentic-compute-proofs)]<br>
+  `Search & Evolution` `Evaluation Feedback` — Combines numerical counterexample search, Lean proof revision and independent checking for compiler optimization. A new optimization-agent caller revises code from answers, but its two simulated counterexamples do not reproduce on the real NPU. Mathematical guarantees, device validation and feedback benefits are recorded separately.
 
 - **KCert: A Verified Optimizing Compiler for GPU Kernels**. UT Austin · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.18795v1)] [[Notes](docs/catalog.en.md#kcert)]<br>
   `Memory` `Search & Evolution` `Evaluation Feedback` — Lets agents search combinations of Rocq-proved MLIR passes, filtering invalid schedules before measuring and retaining fast candidates. Missing optimizations can be prototyped for benefit, proved and added to a cross-task pass library, carrying reusable correctness guarantees into later searches.
@@ -514,6 +520,9 @@ Updated 2027-01-01
 
 - **Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels**. Stanford / EPFL · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.14258v1)] [[Notes](docs/catalog.en.md#revolta)]<br>
   `Evaluation Feedback` — Provides a verification component for generated ML kernels across NVIDIA PTX, AMD ISA and Trainium NKI. Event graphs check synchronization and races, while shared expression lifting combines fast canonicalization with Lean proofs. Reusable rewrites reduce repeated verification cost and supply feedback for further kernel generation.
+
+- **Robust-RSI: Fault Repair in Autonomous Model Training for Recursive Self-Improvement**. SJTU / Shanghai AI Lab · arXiv · 2026-12. [[Paper](https://arxiv.org/abs/2612.50976v1)] [[Code](https://github.com/SAIL-Research-Lab/Robust-RSI)] [[Notes](docs/catalog.en.md#robust-rsi)]<br>
+  `Evaluation Feedback` — Uses independent behavioral probes to evaluate iterative training-pipeline edits, separating model-score gains from repaired implementation faults. Code-version lineage reveals discarded valid repairs and newly inherited faults. Training code carries forward, while model weights reset for each trial.
 
 - **rocJITsu Kernel Check — Catching broken AMD GPU kernels without an AMD GPU**. DevManpreet5 · Project · 2026-12. [[Code](https://github.com/DevManpreet5/rocjitsu-kernel-check)] [[Write-up](https://github.com/DevManpreet5/rocjitsu-kernel-check/blob/d83c1fdf72a544f6c5f6343f866a766e59ef03f2/README.md)] [[Notes](docs/catalog.en.md#rocjitsu-kernel-check)]<br>
   `Evaluation Feedback` — Evaluates CPU-emulation screening before GEAK’s GPU acceptance. Output, buffer guards and races are compared with the original kernel to produce PASS/FAIL/UNCLEAR and return rejection reasons to the agent. Measurements support reduced GPU-check occupancy, with full agent campaigns and real AMD-device gains still unverified.

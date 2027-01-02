@@ -21,6 +21,7 @@ Retain and retrieve execution experience, verified implementations or optimizati
 | [Assay](catalog.en.md#assay) | Inference Systems | Methods & Systems |
 | [Bi-Level RSI for LLM Serving](catalog.en.md#bi-level-rsi-llm-serving) | Inference Systems | Methods & Systems |
 | [EvoServe](catalog.en.md#evoserve-pku) | Inference Systems | Methods & Systems |
+| [Fenjue & Sharinga](catalog.en.md#fenjue-sharinga) | Inference Systems | Methods & Systems |
 | [GEAK v5](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Inference Optimization Agent](catalog.en.md#inference-optimization-agent) | Inference Systems | Platforms & Tools |
 | [kern-edge-skills](catalog.en.md#kern-edge-skills) | Inference Systems | Platforms & Tools |
@@ -105,6 +106,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [Edge-Inference-RSI](catalog.en.md#edge-inference-rsi) | Inference Systems | Platforms & Tools |
 | [EvoServe](catalog.en.md#evoserve-pku) | Inference Systems | Methods & Systems |
 | [FastRSI](catalog.en.md#fastrsi) | Inference Systems | Platforms & Tools |
+| [Fenjue & Sharinga](catalog.en.md#fenjue-sharinga) | Inference Systems | Methods & Systems |
 | [FleetRSI](catalog.en.md#fleetrsi) | Inference Systems | Platforms & Tools |
 | [GEAK v5](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Inference Optimization Agent](catalog.en.md#inference-optimization-agent) | Inference Systems | Platforms & Tools |
@@ -128,6 +130,7 @@ Use measured feedback to select and evolve candidate programs, retaining impleme
 | [Autopoiesis](catalog.en.md#autopoiesis) | Inference Systems | Platforms & Tools |
 | [InferRSI](catalog.en.md#inferrsi) | Inference Systems | Platforms & Tools |
 | [kern](catalog.en.md#kern) | Inference Systems (also: Kernel Optimization) | Platforms & Tools |
+| [CUDA Performance Agent](catalog.en.md#cuda-performance-agent) | Kernel Optimization | Platforms & Tools |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
 | [Agentic kernels](catalog.en.md#agentic-kernels) | Kernel Optimization | Platforms & Tools |
 | [AMD KernelForge](catalog.en.md#amd-kernelforge) | Kernel Optimization | Methods & Systems |
@@ -228,6 +231,7 @@ Adapt prompts, tools, verification rules or agent coordination from feedback.
 | --- | --- | --- |
 | [Anydev-Auto](catalog.en.md#anydev-auto) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [Bi-Level RSI for LLM Serving](catalog.en.md#bi-level-rsi-llm-serving) | Inference Systems | Methods & Systems |
+| [Fenjue & Sharinga](catalog.en.md#fenjue-sharinga) | Inference Systems | Methods & Systems |
 | [GEAK v5](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [LocalAIOptimizer](catalog.en.md#local-ai-optimizer) | Inference Systems | Platforms & Tools |
 | [RedRSI-Serve](catalog.en.md#redrsi-serve) | Inference Systems | Methods & Systems |
@@ -289,6 +293,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Edge-Inference-RSI](catalog.en.md#edge-inference-rsi) | Inference Systems | Platforms & Tools |
 | [EvoServe](catalog.en.md#evoserve-pku) | Inference Systems | Methods & Systems |
 | [FastRSI](catalog.en.md#fastrsi) | Inference Systems | Platforms & Tools |
+| [Fenjue & Sharinga](catalog.en.md#fenjue-sharinga) | Inference Systems | Methods & Systems |
 | [FleetRSI](catalog.en.md#fleetrsi) | Inference Systems | Platforms & Tools |
 | [GEAK v5](catalog.en.md#geak) | Inference Systems (also: Kernel Optimization) | Methods & Systems |
 | [HotSwap-Bench](catalog.en.md#hotswap-bench) | Inference Systems | Evaluation / Analysis |
@@ -315,6 +320,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [Stacking LLM Inference Optimizations](catalog.en.md#stacking-llm-inference) | Inference Systems | Evaluation / Analysis |
 | [LLM4LLM](catalog.en.md#llm4llm) | Inference Systems | Methods & Systems |
 | [InferenceBench](catalog.en.md#inferencebench) | Inference Systems | Evaluation / Analysis |
+| [CUDA Performance Agent](catalog.en.md#cuda-performance-agent) | Kernel Optimization | Platforms & Tools |
 | [Agent-written tapeless adjoints](catalog.en.md#agent-written-tapeless-adjoints) | Kernel Optimization | Methods & Systems |
 | [Agentic kernels](catalog.en.md#agentic-kernels) | Kernel Optimization | Platforms & Tools |
 | [AMD KernelForge](catalog.en.md#amd-kernelforge) | Kernel Optimization | Methods & Systems |
@@ -384,6 +390,7 @@ Select improvements through correctness checks, reliable timing and independent 
 | [HyperInfraRSI](catalog.en.md#hyperinfrarsi) | Training Systems (also: Kernel Optimization) | Methods & Systems |
 | [IterSim](catalog.en.md#itersim) | Training Systems | Platforms & Tools |
 | [NumericBridge](catalog.en.md#numericbridge) | Training Systems (also: Inference Systems) | Platforms & Tools |
+| [Robust-RSI](catalog.en.md#robust-rsi) | Training Systems | Evaluation / Analysis |
 | [RSI-CCL](catalog.en.md#rsi-ccl) | Training Systems | Methods & Systems |
 | [AlignDiag](catalog.en.md#aligndiag) | Training Systems | Evaluation / Analysis |
 | [ResearchBoost-Agent](catalog.en.md#researchboost-agent) | Training Systems (also: Kernel Optimization) | Platforms & Tools |
